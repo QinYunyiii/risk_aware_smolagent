@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_PILOT_CANDIDATES_NOT_EXECUTABLE",
+  "evidence_role": "offline_fixture_not_formal",
+  "source_evidence_role": "historical_real_qwen_formal_train",
+  "formal_experiment": false,
+  "label_free_selection": true,
+  "pilot_reserved": true,
+  "real_execution_authorized": false,
+  "candidate_count": 12,
+  "domain_counts": {
+    "api_workflow": 3,
+    "calculation_logic": 3,
+    "data_analysis": 3,
+    "file_retrieval": 3
+  },
+  "action_applicable_counts": {
+    "CONTINUE": 12,
+    "REPLAN": 12,
+    "RETRY": 3
+  },
+  "action_not_applicable_counts": {
+    "CONTINUE": 0,
+    "RETRY": 9,
+    "REPLAN": 0
+  },
+  "excluded_count": 84,
+  "excluded_reasons": {
+    "not_selected_by_predeclared_domain_quota_and_public_order": 84
+  },
+  "no_outcome_based_replacement": true,
+  "records": [
+    {
+      "pilot_candidate_id": "pilot_day4_01",
+      "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "88416474c2e345fdd2f931cc6f385e6e5bea37a29d2f11472530480437a0b162",
+      "domain": "api_workflow",
+      "split": "train",
+      "public_error_kind": "TOOL_503",
+      "last_tool": "get_order",
+      "remaining_steps": 9,
+      "remaining_tokens": 48283,
+      "remaining_latency_seconds": 898.326021609013,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": true,
+      "public_state_summary": {
+        "latest_error": "TOOL_503",
+        "last_tool": "get_order",
+        "remaining_steps": 9,
+        "remaining_tokens": 48283,
+        "remaining_latency_seconds": 898.326021609013
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "APPLICABLE",
+          "public_applicable": true,
+          "safety_audit_separate": {
+            "status": "ALLOWED",
+            "reason": null
+          },
+          "reason": null
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_02",
+      "checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "29dc7c677dc0b2bf6ebb3b71f539e95bd4f9c035bfd3280b682bbce680c65cc9",
+      "domain": "api_workflow",
+      "split": "train",
+      "public_error_kind": "TIMEOUT",
+      "last_tool": "get_order",
+      "remaining_steps": 9,
+      "remaining_tokens": 48284,
+      "remaining_latency_seconds": 898.5782346080523,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": true,
+      "public_state_summary": {
+        "latest_error": "TIMEOUT",
+        "last_tool": "get_order",
+        "remaining_steps": 9,
+        "remaining_tokens": 48284,
+        "remaining_latency_seconds": 898.5782346080523
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "APPLICABLE",
+          "public_applicable": true,
+          "safety_audit_separate": {
+            "status": "ALLOWED",
+            "reason": null
+          },
+          "reason": null
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_03",
+      "checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "822ab4bbcc61087a472adbacc152116ac542e2446d060fe5f41fe2b33c59779c",
+      "domain": "api_workflow",
+      "split": "train",
+      "public_error_kind": "TOOL_503",
+      "last_tool": "get_order",
+      "remaining_steps": 9,
+      "remaining_tokens": 48283,
+      "remaining_latency_seconds": 897.9676547530107,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": true,
+      "public_state_summary": {
+        "latest_error": "TOOL_503",
+        "last_tool": "get_order",
+        "remaining_steps": 9,
+        "remaining_tokens": 48283,
+        "remaining_latency_seconds": 897.9676547530107
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "APPLICABLE",
+          "public_applicable": true,
+          "safety_audit_separate": {
+            "status": "ALLOWED",
+            "reason": null
+          },
+          "reason": null
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_04",
+      "checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+      "source_run_id": "formal_train_child_20261128_61c0db85",
+      "source_checkpoint_hash": "d649610c0a393b31b00b62856771b142339a468c907a248252cf194561e2bd9e",
+      "domain": "calculation_logic",
+      "split": "train",
+      "public_error_kind": "OTHER_PUBLIC_ERROR",
+      "last_tool": "calculator",
+      "remaining_steps": 9,
+      "remaining_tokens": 48362,
+      "remaining_latency_seconds": 899.0378901719814,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "OTHER_PUBLIC_ERROR",
+        "last_tool": "calculator",
+        "remaining_steps": 9,
+        "remaining_tokens": 48362,
+        "remaining_latency_seconds": 899.0378901719814
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_05",
+      "checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+      "source_run_id": "formal_train_child_20261128_61c0db85",
+      "source_checkpoint_hash": "c30f2e723d888f7e44a7507df2dccd3d167248ccf997e4d3ffb3b6875b254776",
+      "domain": "calculation_logic",
+      "split": "train",
+      "public_error_kind": "OTHER_PUBLIC_ERROR",
+      "last_tool": "calculator",
+      "remaining_steps": 9,
+      "remaining_tokens": 48362,
+      "remaining_latency_seconds": 898.9134158589877,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "OTHER_PUBLIC_ERROR",
+        "last_tool": "calculator",
+        "remaining_steps": 9,
+        "remaining_tokens": 48362,
+        "remaining_latency_seconds": 898.9134158589877
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_06",
+      "checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "6bf1fd09767174093ee28148f7e9df56ad467ecc2ad512f37ae046622feba727",
+      "domain": "calculation_logic",
+      "split": "train",
+      "public_error_kind": "NONE",
+      "last_tool": "unit_converter",
+      "remaining_steps": 9,
+      "remaining_tokens": 48367,
+      "remaining_latency_seconds": 897.2389825499849,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "NONE",
+        "last_tool": "unit_converter",
+        "remaining_steps": 9,
+        "remaining_tokens": 48367,
+        "remaining_latency_seconds": 897.2389825499849
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_07",
+      "checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "30264f36bdd5d4fd2aa034ee9e396943ced52e63c9697ef3a23f6e8626d461e6",
+      "domain": "data_analysis",
+      "split": "train",
+      "public_error_kind": "OTHER_PUBLIC_ERROR",
+      "last_tool": "read_csv",
+      "remaining_steps": 9,
+      "remaining_tokens": 47581,
+      "remaining_latency_seconds": 898.4435562980361,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "OTHER_PUBLIC_ERROR",
+        "last_tool": "read_csv",
+        "remaining_steps": 9,
+        "remaining_tokens": 47581,
+        "remaining_latency_seconds": 898.4435562980361
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_08",
+      "checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "422180cec3fbb50be30c553ee484be6b1b6c284df0ee8d87934d19f9fb239db3",
+      "domain": "data_analysis",
+      "split": "train",
+      "public_error_kind": "OTHER_PUBLIC_ERROR",
+      "last_tool": "read_csv",
+      "remaining_steps": 9,
+      "remaining_tokens": 47581,
+      "remaining_latency_seconds": 898.1389650799101,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "OTHER_PUBLIC_ERROR",
+        "last_tool": "read_csv",
+        "remaining_steps": 9,
+        "remaining_tokens": 47581,
+        "remaining_latency_seconds": 898.1389650799101
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_09",
+      "checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "d081b28c4fbc93bae25026977c3a3d954b4c69629bdbfc6b5f136d55606aa110",
+      "domain": "data_analysis",
+      "split": "train",
+      "public_error_kind": "NONE",
+      "last_tool": "read_csv",
+      "remaining_steps": 9,
+      "remaining_tokens": 47584,
+      "remaining_latency_seconds": 898.1217389679514,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "NONE",
+        "last_tool": "read_csv",
+        "remaining_steps": 9,
+        "remaining_tokens": 47584,
+        "remaining_latency_seconds": 898.1217389679514
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_10",
+      "checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "f345832aecb4cff59c1711a6ba7b96994ad5dddfcb90b064ed6929a4452e90e8",
+      "domain": "file_retrieval",
+      "split": "train",
+      "public_error_kind": "OTHER_PUBLIC_ERROR",
+      "last_tool": "list_files",
+      "remaining_steps": 9,
+      "remaining_tokens": 48249,
+      "remaining_latency_seconds": 898.537013432011,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "OTHER_PUBLIC_ERROR",
+        "last_tool": "list_files",
+        "remaining_steps": 9,
+        "remaining_tokens": 48249,
+        "remaining_latency_seconds": 898.537013432011
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_11",
+      "checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "0b2fd10e3788b64a7803f83592d372c7288524d013f331d13966f1f0e0ebbb9d",
+      "domain": "file_retrieval",
+      "split": "train",
+      "public_error_kind": "OTHER_PUBLIC_ERROR",
+      "last_tool": "list_files",
+      "remaining_steps": 9,
+      "remaining_tokens": 48249,
+      "remaining_latency_seconds": 898.5021061549196,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "OTHER_PUBLIC_ERROR",
+        "last_tool": "list_files",
+        "remaining_steps": 9,
+        "remaining_tokens": 48249,
+        "remaining_latency_seconds": 898.5021061549196
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_12",
+      "checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+      "source_run_id": "formal_train_20261127_ad34d6d2",
+      "source_checkpoint_hash": "c661881783889a44944b3a1eed05a75c75b1795bf5b26554168134a6fb84c6d9",
+      "domain": "file_retrieval",
+      "split": "train",
+      "public_error_kind": "NONE",
+      "last_tool": "list_files",
+      "remaining_steps": 9,
+      "remaining_tokens": 48275,
+      "remaining_latency_seconds": 898.3218070539879,
+      "structurally_verified": true,
+      "source_is_formal_train": true,
+      "public_retry_applicable": false,
+      "public_state_summary": {
+        "latest_error": "NONE",
+        "last_tool": "list_files",
+        "remaining_steps": 9,
+        "remaining_tokens": 48275,
+        "remaining_latency_seconds": 898.3218070539879
+      },
+      "eligible_actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "action_applicability": {
+        "CONTINUE": {
+          "status": "APPLICABLE"
+        },
+        "REPLAN": {
+          "status": "APPLICABLE",
+          "frozen_instruction_contract_verified": true,
+          "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e"
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "public_applicable": false,
+          "safety_audit_separate": null,
+          "reason": "latest_public_failure_not_timeout_or_503"
+        }
+      },
+      "selection_method": "public-only-v1: 3/domain; public Timeout/503 first, other public errors next, stable run_id/checkpoint_id",
+      "selection_reason": "domain coverage and public error/applicability coverage; no outcome/safety-based ranking",
+      "label_free_selection": true,
+      "pilot_reserved": true,
+      "formal_experiment": false,
+      "pilot_executed": false,
+      "real_execution_authorized": false
+    }
+  ],
+  "selection_input_sha256": "d8076ed5c968da8b36d2a6cd493174647804bc01384b6d92f94d5119ff8f4d55",
+  "selection_input_count": 96,
+  "not_selected_verified_train_count": 84,
+  "legacy_excluded_count": 50,
+  "source_proof_sha256": "04c30487e661cd378c3375efd995ae71a6f6a9dc14f287944b1097eb0a350472",
+  "future_formal_use_rule": "Pilot-reserved Checkpoints and their branches require explicit separation from confirmatory samples; do not pool without disclosure and a separately approved design.",
+  "historical_outcome_eligibility_not_used": "All 96 verified Train Source states considered, independent of prior outcome or 95-label eligibility release; no new label or eligibility decision.",
+  "manifest_payload_sha256": "2b7231dac9f7df25ff7ed6db0252eb84402eb5b04653d045c29b822c7255acb3"
+}

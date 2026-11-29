@@ -59,6 +59,33 @@ def exception_chain(exc: BaseException) -> list[dict[str, str]]:
     return chain
 
 
+def budget_rejection(exc: BaseException) -> str | None:
+    """Only model-boundary resource rejections are budget exhaustion.
+
+    A provider timeout, missing usage or input-contract mismatch is not evidence
+    that the experiment's remaining budget was exhausted.
+    """
+    known = {"retry_step_budget", "task_wall_clock_budget", "context_token_budget",
+        "model_call_budget", "token_budget", "latency_budget", "tool_call_budget",
+        "terminal_model_call_budget", "terminal_token_budget", "terminal_latency_budget",
+        "terminal_tool_call_budget", "token_budget_exceeded", "latency_budget_exceeded"}
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc, ModelRequestRejected):
+            message = str(exc)
+            if message.startswith("Model request differs at ") and message.removeprefix("Model request differs at ") in {
+                    "model_call_budget", "token_budget", "latency_budget", "tool_call_budget"}:
+                return message.removeprefix("Model request differs at ")
+            if message.split(":", 1)[0] in known:
+                return message
+            if message.startswith("post_response_") and any(code in message for code in (
+                    "token_budget_exceeded", "latency_budget_exceeded")):
+                return message
+        exc = exc.__cause__ or (None if exc.__suppress_context__ else exc.__context__)
+    return None
+
+
 def publish_manifest(directory: Path) -> dict:
     inventory = checkpoint_inventory(directory)
     write_json(directory / "artifact_manifest.json", inventory)
@@ -323,7 +350,8 @@ class ModelBackedInterventionRunner:
                         termination = (ContinueTermination.FINAL_ANSWER if any(
                             isinstance(s, ActionStep) and s.is_final_answer for s in agent.memory.steps)
                             else ContinueTermination.BUDGET_EXHAUSTION)
-                status = BranchStatus.VERIFIED
+                status = (BranchStatus.BUDGET_EXHAUSTION
+                    if termination is ContinueTermination.BUDGET_EXHAUSTION else BranchStatus.VERIFIED)
         except SafetyVeto as exc:
             status, reason = BranchStatus.SAFETY_VETO, str(exc)
             result["exception_chain"] = exception_chain(exc)
@@ -333,9 +361,17 @@ class ModelBackedInterventionRunner:
         except Exception as exc:
             reason = f"{type(exc).__name__}: {exc}"
             result["exception_chain"] = exception_chain(exc)
-            cause = exc.__cause__ if isinstance(exc, AgentGenerationError) else exc
-            if isinstance(cause, ModelRequestRejected) and "budget" in str(cause):
+            constraint = budget_rejection(exc)
+            if (constraint is None and agent is not None and agent.step_number > agent.max_steps
+                    and any(item['type']=='ModelRequestRejected' and item['message']=='Model request differs at remaining_steps'
+                            for item in result['exception_chain'])):
+                constraint = 'agent_step_budget'
+            if constraint is not None:
                 status, termination = BranchStatus.BUDGET_EXHAUSTION, ContinueTermination.BUDGET_EXHAUSTION
+                result["budget_exhaustion_reason"] = constraint
+                if constraint in {'task_wall_clock_budget','latency_budget','terminal_latency_budget'} and hasattr(model,'task_started'):
+                    runtime.budget.latency_seconds_used = max(runtime.budget.latency_seconds_used,
+                        model.task_clock()-model.task_started)
             else:
                 status, termination = BranchStatus.INFRASTRUCTURE_CENSORING, ContinueTermination.MODEL_SERVICE_FAILURE
         finally:
@@ -371,7 +407,9 @@ class ModelBackedInterventionRunner:
                 if label is None:
                     status = BranchStatus.INFRASTRUCTURE_CENSORING
                 elif label == 0:
-                    if any(s.error is not None and not s.tool_calls for s in agent.memory.steps if isinstance(s, ActionStep)):
+                    if termination is ContinueTermination.BUDGET_EXHAUSTION:
+                        status = BranchStatus.BUDGET_EXHAUSTION
+                    elif any(s.error is not None and not s.tool_calls for s in agent.memory.steps if isinstance(s, ActionStep)):
                         status = BranchStatus.MODEL_PLANNING_FAILURE
                     elif any(s.error is not None for s in agent.memory.steps if isinstance(s, ActionStep)
                              and s.step_number > result["initial_step"]):

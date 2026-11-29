@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "review_gate": "CONDITIONAL PASS",
+  "evidence_role": "offline_fixture_not_formal",
+  "real_qwen_calls": 0,
+  "external_api_requests": 0,
+  "mock_transport_requests_are_not_live_requests": true,
+  "configuration": {
+    "source": "configs/remote_model_continue_v2_2.yaml",
+    "sha256": "3257d2daf1da5c5622dda2ab2715a81c3f18a9689e5de0a03300ef4d8a6f634c",
+    "model_id": "Qwen/Qwen3-8B",
+    "model_version": "Qwen3-8B-modelscope-snapshot",
+    "endpoints": [
+      "https://localhost:8000/v1",
+      "https://localhost:8001/v1"
+    ],
+    "request_timeout_seconds": 120,
+    "connect_timeout_seconds": 30,
+    "tls_verify": true,
+    "hostname_verification": true,
+    "trust_env": false,
+    "authentication_source": "environment; not read by this audit",
+    "sdk_max_retries": 0,
+    "smolagents_max_attempts": 1,
+    "custom_http_transport_retries": "no retry middleware configured"
+  },
+  "completed_capabilities": [
+    "Existing production _create_openai_server_model factory inspected and instantiated only with injected MockTransport and dummy credentials",
+    "Production HTTP factory preserves CERT_REQUIRED, check_hostname, trust_env=False and configured Timeout",
+    "Mock 200 request records exact model/messages/public schemas/seed/temperature/completion cap/thinking parameters",
+    "RecordingModel persists input hash, raw SDK response, usage, response ID and provided HTTP request ID",
+    "Mock 401/429/503 and ReadTimeout make exactly one transport attempt; owned SDK and HTTP clients closed",
+    "RecordingModel rejects both SDK and smolagents retry configuration changes before request",
+    "Production provider is still rejected by OfflineExecutionConfig admission; no live switch added",
+    "Historical 96 exact inputs bind to RecordingModel contracts without generate/run/resume"
+  ],
+  "remaining_requirements": [
+    {
+      "id": "LIVE_ADMISSION_BINDING",
+      "risk": "HIGH",
+      "status": "NOT_IMPLEMENTED",
+      "requirement": "Separately reviewed authorization-bound provider admission; preserve ActionInputContract, ActionSafetyGuard, source identity/version, worker, replay and inherited budgets. Do not relax OfflineExecutionConfig."
+    },
+    {
+      "id": "COMPLETE_TASKSPEC_VERIFIER_BINDING",
+      "risk": "HIGH",
+      "status": "NOT_IMPLEMENTED_FOR_GATE_B",
+      "requirement": "Bind the complete original Train TaskSpec and exact frozen Verifier/catalog identity through a Train-only loader. RestoreIdentity used in Gate A deliberately has no expected/reference_steps and cannot run a Verifier."
+    },
+    {
+      "id": "PRODUCTION_LINEAGE_AND_LIFECYCLE",
+      "risk": "HIGH",
+      "status": "NOT_BOUND_IN_NEW_RUNNER",
+      "requirement": "Replace the offline factory audit metadata with verified model version, endpoint, worker/source lineage and explicit owned client closure on every failure; share the existing engine without a parallel rollout implementation."
+    },
+    {
+      "id": "LIVE_TLS_AUTH_SERVICE_STATE",
+      "risk": "MEDIUM",
+      "status": "BLOCKED_BY_LIVE_GATE",
+      "requirement": "Only after separate authorization: fresh TLS/auth/model/worker identity and ownership/service checks. MockTransport proves no TLS handshake or remote availability."
+    },
+    {
+      "id": "REQUEST_ID_OBSERVABILITY",
+      "risk": "MEDIUM",
+      "status": "OBSERVABILITY_LIMIT",
+      "requirement": "Historical x-request-id is absent for all 96 states; preserve null plus local audit_request_id, observed provider response ID and input/response hashes. Do not fabricate an HTTP request ID."
+    }
+  ],
+  "historical_request_id_observed_checkpoints": 0,
+  "historical_response_id_observed_checkpoints": 96,
+  "mock_test_count": 9,
+  "mock_receipt_sha256": "0fd65ee5eb2ba4436bb06de2b1bb45afe0f47a17db759b495c9dba227f517efe",
+  "ready_to_request_live_gate_b": false,
+  "ready_for_offline_gate_b_integration_preparation": true,
+  "real_execution_enabled": false,
+  "api_keys_or_passwords_recorded": false
+}
