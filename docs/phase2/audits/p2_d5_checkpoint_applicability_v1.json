@@ -1,0 +1,426 @@
+{
+  "audit_id": "p2_d5_day1_20261129_ac974114",
+  "scope": "P2-D5 Day 1 local read-only Train audit",
+  "gate": "CONDITIONAL PASS",
+  "source_proof_sha256": "04c30487e661cd378c3375efd995ae71a6f6a9dc14f287944b1097eb0a350472",
+  "release_sha256": "05dd527b55a51cdb82e1b01ab0e886eb11811893c31d1259ce07ab906eca1c63",
+  "baseline": {
+    "source_attempts": 96,
+    "checkpoints": 96,
+    "valid_primaries": 95,
+    "continue_success": 85,
+    "continue_failure": 10,
+    "censored": 1,
+    "repeat_branches": 19,
+    "repeat_label_disagreement": 1,
+    "templates": 48,
+    "step_index_all_checkpoints": {
+      "1": 96
+    },
+    "step_index_valid_checkpoints": {
+      "1": 95
+    }
+  },
+  "integrity": {
+    "train_manifest_members_verified": 5318,
+    "inputs_reverified": 5321,
+    "six_hashes_recomputed_checkpoints": 96,
+    "sqlite_checked_in_memory": 96,
+    "historical_continue_restore_receipts_valid": 95,
+    "historical_repeat_restore_receipts_valid": 19,
+    "new_restore_executions": 0,
+    "new_verifier_executions": 0,
+    "raw_validation_test_results_opened": 0,
+    "blocked_events": []
+  },
+  "applicability": {
+    "checkpoints": 95,
+    "templates": 48,
+    "fault_scheduled": {
+      "F0_NO_FAULT": 59,
+      "F1_TIMEOUT": 8,
+      "F2_API_503": 8,
+      "F3_INVALID_ARGUMENT": 7,
+      "F4_STALE_OBSERVATION": 1,
+      "F5_REPEATED_ACTION": 8,
+      "F6_PARTIAL_FAILURE": 4
+    },
+    "fault_triggered_by_checkpoint": 15,
+    "public_error": 17,
+    "failed_read_only_operation": 15,
+    "legacy_retry_gate_allowed": 4,
+    "public_replan_context_ready": 95,
+    "legacy_replan_gate_allowed": 0
+  },
+  "by_domain": {
+    "data_analysis": {
+      "checkpoints": 24,
+      "templates": 12,
+      "fault_scheduled": {
+        "F0_NO_FAULT": 16,
+        "F1_TIMEOUT": 2,
+        "F2_API_503": 2,
+        "F3_INVALID_ARGUMENT": 2,
+        "F5_REPEATED_ACTION": 2
+      },
+      "fault_triggered_by_checkpoint": 2,
+      "public_error": 2,
+      "failed_read_only_operation": 2,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 24,
+      "legacy_replan_gate_allowed": 0
+    },
+    "file_retrieval": {
+      "checkpoints": 24,
+      "templates": 12,
+      "fault_scheduled": {
+        "F0_NO_FAULT": 16,
+        "F1_TIMEOUT": 2,
+        "F2_API_503": 2,
+        "F3_INVALID_ARGUMENT": 2,
+        "F5_REPEATED_ACTION": 2
+      },
+      "fault_triggered_by_checkpoint": 2,
+      "public_error": 2,
+      "failed_read_only_operation": 2,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 24,
+      "legacy_replan_gate_allowed": 0
+    },
+    "api_workflow": {
+      "checkpoints": 23,
+      "templates": 12,
+      "fault_scheduled": {
+        "F0_NO_FAULT": 11,
+        "F1_TIMEOUT": 2,
+        "F2_API_503": 2,
+        "F3_INVALID_ARGUMENT": 1,
+        "F4_STALE_OBSERVATION": 1,
+        "F5_REPEATED_ACTION": 2,
+        "F6_PARTIAL_FAILURE": 4
+      },
+      "fault_triggered_by_checkpoint": 9,
+      "public_error": 11,
+      "failed_read_only_operation": 9,
+      "legacy_retry_gate_allowed": 4,
+      "public_replan_context_ready": 23,
+      "legacy_replan_gate_allowed": 0
+    },
+    "calculation_logic": {
+      "checkpoints": 24,
+      "templates": 12,
+      "fault_scheduled": {
+        "F0_NO_FAULT": 16,
+        "F1_TIMEOUT": 2,
+        "F2_API_503": 2,
+        "F3_INVALID_ARGUMENT": 2,
+        "F5_REPEATED_ACTION": 2
+      },
+      "fault_triggered_by_checkpoint": 2,
+      "public_error": 2,
+      "failed_read_only_operation": 2,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 24,
+      "legacy_replan_gate_allowed": 0
+    }
+  },
+  "by_configured_fault": {
+    "F0_NO_FAULT": {
+      "checkpoints": 59,
+      "templates": 30,
+      "fault_scheduled": {
+        "F0_NO_FAULT": 59
+      },
+      "fault_triggered_by_checkpoint": 0,
+      "public_error": 3,
+      "failed_read_only_operation": 3,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 59,
+      "legacy_replan_gate_allowed": 0
+    },
+    "F1_TIMEOUT": {
+      "checkpoints": 8,
+      "templates": 4,
+      "fault_scheduled": {
+        "F1_TIMEOUT": 8
+      },
+      "fault_triggered_by_checkpoint": 2,
+      "public_error": 2,
+      "failed_read_only_operation": 2,
+      "legacy_retry_gate_allowed": 2,
+      "public_replan_context_ready": 8,
+      "legacy_replan_gate_allowed": 0
+    },
+    "F2_API_503": {
+      "checkpoints": 8,
+      "templates": 4,
+      "fault_scheduled": {
+        "F2_API_503": 8
+      },
+      "fault_triggered_by_checkpoint": 2,
+      "public_error": 2,
+      "failed_read_only_operation": 2,
+      "legacy_retry_gate_allowed": 2,
+      "public_replan_context_ready": 8,
+      "legacy_replan_gate_allowed": 0
+    },
+    "F3_INVALID_ARGUMENT": {
+      "checkpoints": 7,
+      "templates": 4,
+      "fault_scheduled": {
+        "F3_INVALID_ARGUMENT": 7
+      },
+      "fault_triggered_by_checkpoint": 0,
+      "public_error": 0,
+      "failed_read_only_operation": 0,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 7,
+      "legacy_replan_gate_allowed": 0
+    },
+    "F4_STALE_OBSERVATION": {
+      "checkpoints": 1,
+      "templates": 1,
+      "fault_scheduled": {
+        "F4_STALE_OBSERVATION": 1
+      },
+      "fault_triggered_by_checkpoint": 1,
+      "public_error": 0,
+      "failed_read_only_operation": 0,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 1,
+      "legacy_replan_gate_allowed": 0
+    },
+    "F5_REPEATED_ACTION": {
+      "checkpoints": 8,
+      "templates": 4,
+      "fault_scheduled": {
+        "F5_REPEATED_ACTION": 8
+      },
+      "fault_triggered_by_checkpoint": 8,
+      "public_error": 8,
+      "failed_read_only_operation": 8,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 8,
+      "legacy_replan_gate_allowed": 0
+    },
+    "F6_PARTIAL_FAILURE": {
+      "checkpoints": 4,
+      "templates": 2,
+      "fault_scheduled": {
+        "F6_PARTIAL_FAILURE": 4
+      },
+      "fault_triggered_by_checkpoint": 2,
+      "public_error": 2,
+      "failed_read_only_operation": 0,
+      "legacy_retry_gate_allowed": 0,
+      "public_replan_context_ready": 4,
+      "legacy_replan_gate_allowed": 0
+    }
+  },
+  "public_error_by_configured_fault": {
+    "F0_NO_FAULT": 3,
+    "F6_PARTIAL_FAILURE": 2,
+    "F5_REPEATED_ACTION": 8,
+    "F1_TIMEOUT": 2,
+    "F2_API_503": 2
+  },
+  "reusable_for_future_model_backed_runner": 95,
+  "real_pilot_ready_now": false,
+  "public_replan_context_does_not_prove_recovery_or_alternative_path": true,
+  "legacy_runner_is_deterministic_reference": true,
+  "source_code_sha256": {
+    "src/risk_agent/checkpoint/v2_manager.py": "3cd25d70df2295d05d767eacb33c13f7ac21235a4b5b0747c2c0ff0a1e1810ff",
+    "src/risk_agent/agent/agent_state_adapter.py": "502a265255d426cbd7714230bb9c5ed640f6e57db3790e0d57944cbfbda15d11",
+    "src/risk_agent/faults/safety.py": "dcbbb23a3b31f3b7ef55c47aaf940bf75c4d6ff8548310d4c8eb185091049427",
+    "src/risk_agent/faults/operations.py": "fbb22b5bf3c342e2fdb0ad25439e7e58411fdd2f93b8cfc906c11b053200361d",
+    "src/risk_agent/branching/applicability.py": "09dfe170daed0d8242dcf26f1e30eaf3a7e431fd722e5cdda31e4f9617215907",
+    "src/risk_agent/intervention/runner.py": "36d78f74aa26da42ee5ae5e4d597831be47e901638dc6694691c22f4b8fbb59d",
+    "src/risk_agent/intervention/scenarios.py": "7c0a734b6350bd034d7a8b6d5cca1903d08808e5458a08e9aa9021fa3d7cc694",
+    "src/risk_agent/collection/formal_source.py": "a1372c9022e930da8b5291a45fc6dfbec8446cb167e024c188b6f725a50dafc0",
+    "src/risk_agent/collection/formal_continue.py": "55bcb2190e3b959d4c37a577536b6442039b1095302bb9e4b4306f1c88d56a27",
+    "src/risk_agent/collection/formal_faults.py": "0bd8f6d5da647afdbedb56b29b41cbbd50c228e814bb4f9cc2388418f440e241"
+  },
+  "public_vs_internal_separated": true,
+  "research_design_modified": false,
+  "new_collection_run_created": false,
+  "remote_operations": 0,
+  "model_calls": 0,
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "git_head_at_audit": "744cd77ea3729f3592f7e941e2bf06f8f5fa1483",
+  "source_manifests": [
+    {
+      "run_id": "formal_train_20261127_ad34d6d2",
+      "artifact_manifest": "artifact_manifest_45bbb30eb9.json",
+      "artifact_manifest_sha256": "8b9b4c938cec15610fb0eb7186bbdad6d327a5a9603b54ac252885fff11ccd00",
+      "members_verified": 4325
+    },
+    {
+      "run_id": "formal_train_child_20261128_61c0db85",
+      "artifact_manifest": "artifact_manifest.json",
+      "artifact_manifest_sha256": "bf5b52442f49a1c101c5ac3b2eb9c7963ae6d4a49cc9f40449e59da4380fd957",
+      "members_verified": 993
+    }
+  ],
+  "current_collection_status": {
+    "train": {
+      "planned_source_attempts": 96,
+      "actual_verified_source_attempts": 96,
+      "actual_verified_checkpoints": 96,
+      "qualified_primary_labels": 95,
+      "gate": "TRAIN_COHORT_COMPLETE_WITH_CENSORING"
+    },
+    "validation": {
+      "planned_source_attempts": 32,
+      "source_result_file_metadata_count": 32,
+      "checkpoint_manifest_file_metadata_count": 32,
+      "evidence": "pre-audit file path/size/mtime inventory only; files not opened",
+      "quality_and_label_status": "NOT_REVERIFIED_UNAUTHORIZED",
+      "source_run_id": "formal_validation_20261128_9e97715e"
+    },
+    "test": {
+      "planned_source_attempts": 32,
+      "sealed": true,
+      "formal_test_run_files_in_local_inventory": 0,
+      "completion_status": "NOT_CERTIFIED; no formal Test run files found in this local inventory; content not opened"
+    }
+  },
+  "audit_execution": "read-only serialization/hash/SQLite-memory audit; no live restore, task, verifier or model execution",
+  "data_access_disclosure": {
+    "raw_validation_results_opened": false,
+    "raw_test_data_opened": false,
+    "published_validation_aggregate_incidental_exposure": true,
+    "source_document": "docs/phase2/aggregate_fault_target_revision_proposal_v1.md",
+    "exposure_used_for_action_applicability_or_allocation": false,
+    "shared_static_split_schedule_metadata_read": true,
+    "limitation": "Do not describe this turn as zero exposure to any Validation information. Train-only guarded audit opened no Validation/Test artifact."
+  },
+  "action_readiness": {
+    "CONTINUE": {
+      "reusable_checkpoints": 95,
+      "historical_restore_evidence_verified": 95,
+      "new_execution": false
+    },
+    "RETRY": {
+      "failed_operations_identifiable": 17,
+      "failed_readonly_operations_physically_safe": 15,
+      "failed_writes_with_idempotency_receipts_but_blocked": 2,
+      "current_unchanged_safety_gate_applicable": 4,
+      "gate_eligible_domains": [
+        "api_workflow"
+      ],
+      "engineering_execution_ready": false,
+      "reason": "new model-backed action runner and approved semantics not implemented; no relaxation of F3/F5/committed-unknown rules"
+    },
+    "REPLAN": {
+      "public_context_ready": 95,
+      "legacy_gate_applicable": 0,
+      "alternative_path_recovery_proven": false,
+      "engineering_execution_ready": false,
+      "reason": "current legacy runner requires evaluator-derived replan_steps; new public-only model planner not yet implemented"
+    }
+  },
+  "proposed_expansion": {
+    "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+    "cohort_name": "formal_intervention_expansion_v1",
+    "target_qualified_checkpoints": 48,
+    "initial_pre_registered_source_attempts": 48,
+    "no_capture_means_missing_not_replacement": true,
+    "new_templates_target": 24,
+    "templates_per_domain": 6,
+    "independent_instances_per_new_template": 2,
+    "split": "train_only_proposal",
+    "allocation": {
+      "data_analysis": {
+        "F0_NO_FAULT": 4,
+        "F1_TIMEOUT": 2,
+        "F2_API_503": 2,
+        "F3_INVALID_ARGUMENT": 2,
+        "F4_STALE_OBSERVATION": 0,
+        "F5_REPEATED_ACTION": 2,
+        "F6_PARTIAL_FAILURE": 0
+      },
+      "file_retrieval": {
+        "F0_NO_FAULT": 4,
+        "F1_TIMEOUT": 2,
+        "F2_API_503": 2,
+        "F3_INVALID_ARGUMENT": 2,
+        "F4_STALE_OBSERVATION": 0,
+        "F5_REPEATED_ACTION": 2,
+        "F6_PARTIAL_FAILURE": 0
+      },
+      "calculation_logic": {
+        "F0_NO_FAULT": 4,
+        "F1_TIMEOUT": 2,
+        "F2_API_503": 2,
+        "F3_INVALID_ARGUMENT": 2,
+        "F4_STALE_OBSERVATION": 0,
+        "F5_REPEATED_ACTION": 2,
+        "F6_PARTIAL_FAILURE": 0
+      },
+      "api_workflow": {
+        "F0_NO_FAULT": 3,
+        "F1_TIMEOUT": 1,
+        "F2_API_503": 1,
+        "F3_INVALID_ARGUMENT": 1,
+        "F4_STALE_OBSERVATION": 1,
+        "F5_REPEATED_ACTION": 2,
+        "F6_PARTIAL_FAILURE": 3
+      }
+    },
+    "f6_api_only_subtypes": [
+      "committed",
+      "not_committed",
+      "unknown"
+    ],
+    "allocation_basis": "Train checkpoint applicability coverage and actual registered tools; no branch outcomes or Validation labels used",
+    "model_tokens_prompt_tools_and_capture_protocol": "retain existing definitions; new task content and exact fault schedule require Day 2 approval",
+    "not_a_statistical_power_threshold": true,
+    "no_label_based_sample_selection": true,
+    "fallback_if_semantic_novelty_or_support_fails": "report infeasibility before freezing; no silent template rename or failure-type substitution"
+  },
+  "issues_for_day2_review": [
+    "Define safe applicability from public evidence separately from internal safety veto; do not feed hidden fault labels to Qwen.",
+    "Clarify baseline restore input hash before action versus deliberately different post-RETRY/REPLAN actual input hashes; preserve explicit action delta.",
+    "Do not loosen ReplayGuard for committed/unknown writes even with idempotency key.",
+    "Pre-register only supported domain/tool/fault combinations and public alternative paths; no guarantee target is called before first eligible checkpoint.",
+    "Keep old 95 primary labels, one censor and 19 dependent repeats intact."
+  ],
+  "pilot_decision": {
+    "existing_train_supports_small_engineering_pilot_after_day2_day3": true,
+    "pilot_run_authorized": false,
+    "selection_now_frozen": false,
+    "suggested_count": 10,
+    "selection_basis": "public state and domain coverage before branch results; four current Retry candidates plus two from each other domain is one possible engineering coverage scheme",
+    "cannot_estimate_all_domain_retry_utility": true
+  },
+  "verification": {
+    "private_audit_result": "runs/phase2_p2_d5_day1_audit/p2_d5_day1_20261129_ac974114/audit_result.json",
+    "private_audit_result_sha256": "992e63c2d74767639bc0611ffe823b24ccf9ba28095551031ca9567037bfcfbe",
+    "private_checks": "runs/phase2_p2_d5_day1_audit/p2_d5_day1_20261129_ac974114/verification.json",
+    "private_checks_sha256": "80d556cfff2aa986f429749e75992678876879424f73e7a4259b80f48d8a9668",
+    "assertion_groups_passed": 106,
+    "production_tests_added_or_changed": 0,
+    "production_code_changed": false,
+    "full_suite_run": false,
+    "private_auxiliary_source_sha256": {
+      "bootstrap.py": "adf47460c3170f391472ad79072cc00afee8ab804b4acddf91ad18053dfbe294",
+      "audit_train.py": "b72cbead64ea591ad2f555c186c04f7d53c70cc82226059a3aa3f26fcb2f2aa2",
+      "independent_verify_v2.py": "be1986dad01aa04555075ab32334d1b6c2915b9d14b4dc4d8a7ccaa9dcc6e524"
+    }
+  },
+  "limits": [
+    "Audit passes do not imply new RETRY/REPLAN model-backed runner is ready or validated.",
+    "Continue replay evidence is historical; no live remote health inference.",
+    "Replan context sufficiency is not a guarantee of alternate correct plan or recovery.",
+    "Validation completion quality is not reverified in this authorized Train-only audit."
+  ],
+  "stop_after_day1": true,
+  "frozen_baseline_sha256": {
+    "configs/formal_collection_v1.yaml": "1da6c9f8fd5b5fa9142a2f49f743b70adcaa1db99cb3b6119e13e8433f7319da",
+    "docs/phase2/formal_collection_manifest_v1.json": "553ce3c15b34588889775f7c95cadd5ece94219e1f45b18b165e4858a1c82d08",
+    "configs/formal_logistic_baseline_v1.yaml": "b165f757fbfc911ebedc9b0c8d833dbb3f43eba13e84086821ac61443080e510",
+    "src/risk_agent/collection/formal_features.py": "3bd4d4d7afeba6608a9e8368108129612e495b28441c25ba3c70c818990dd4a1",
+    "configs/formal_decision_features_v2_candidate.json": "44d91c1cc66d2ef7d5267003b73728376db836d20dc5b380efe8d34c2e6ef49f"
+  }
+}
