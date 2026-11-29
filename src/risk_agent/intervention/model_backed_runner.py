@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from smolagents.agents import AgentGenerationError, AgentToolExecutionError
+from smolagents.agents import AgentGenerationError, AgentToolExecutionError, ToolOutput
 from smolagents.memory import ActionStep, FinalAnswerStep, TaskStep, ToolCall
 
 from risk_agent.agent import AgentStateAdapter, ModelRequestRejected, RecordingModel
@@ -108,11 +108,15 @@ class StrictToolWriter:
 
 def build_agent(*, client: Any, runtime: Any, tools: list, directory: Path, task: Any,
                 max_steps: int, max_model_calls: int, agent_class: Any = BudgetAgent,
-                model_class: Any = AcceptanceRecordingModel) -> tuple[Any, Any]:
+                model_class: Any = AcceptanceRecordingModel, production_identity: dict | None = None) -> tuple[Any, Any]:
     audit = ProviderResponseAudit(directory / "provider_audit")
     context = ProviderAuditContext(run_id=directory.name, task_id=task.task_id, attempt_index=1,
         worker_id="worker-0", model_id=client.model_id, model_version="offline-fixture-v1",
         endpoint="offline://fixture", phase="intervention_offline")
+    if production_identity is not None:
+        context = ProviderAuditContext(run_id=directory.name,task_id=task.task_id,attempt_index=1,
+            worker_id=production_identity['worker_id'],model_id=production_identity['model_id'],
+            model_version=production_identity['model_version'],endpoint=production_identity['endpoint'],phase='production_adapter_offline')
     kwargs = dict(runtime_state=runtime) if model_class is RecordingModel else dict(
         runtime=runtime, started=time.monotonic()-runtime.budget.latency_seconds_used,
         clock=time.monotonic, max_context=8192)
@@ -148,11 +152,12 @@ def build_agent(*, client: Any, runtime: Any, tools: list, directory: Path, task
     return agent, model
 
 
-def make_monitor(task: Any, runtime: Any, directory: Path) -> ExecutionMonitor:
+def make_monitor(task: Any, runtime: Any, directory: Path, production_identity: dict | None = None) -> ExecutionMonitor:
+    identity=production_identity or {}
     return ExecutionMonitor(writer=StrictToolWriter(directory / "tools.jsonl"), runtime_state=runtime,
-        experiment_id="p2_d5_day3_offline", run_id=directory.name, task_id=task.task_id,
-        template_id=task.template_id, instance_id=task.instance_id, worker_id="worker-0",
-        model_id="Qwen/Qwen3-8B", model_version="offline-fixture-v1", prompt_version="day3-offline",
+        experiment_id="p2_d5_day4_1_offline" if production_identity else "p2_d5_day3_offline", run_id=directory.name, task_id=task.task_id,
+        template_id=task.template_id, instance_id=task.instance_id, worker_id=identity.get('worker_id','worker-0'),
+        model_id=identity.get('model_id','Qwen/Qwen3-8B'), model_version=identity.get('model_version','offline-fixture-v1'), prompt_version=identity.get('prompt_version','day3-offline'),
         tool_version="b2-day5-local-tools-v1", environment_id=directory.name,
         additional_context={"evidence_role": ROLE, "formal_experiment": False,
                             "tool_invocation_origin": "model_agent"})
@@ -176,6 +181,7 @@ class ModelBackedInterventionRunner:
         if proposal["status"] != "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE" or any(proposal["approvals"].values()):
             raise ValueError("Day 3 offline admission must not activate a candidate")
         self.replan_prompt = proposal["actions"]["REPLAN"]["intervention_prompt"]
+        self._frozen_replan_prompt = self.replan_prompt
         self.proposal_hash = canonical_hash(proposal)
 
     def run_checkpoint(self, checkpoint: CheckpointInput, action: Action, model_client: Any,
@@ -183,13 +189,47 @@ class ModelBackedInterventionRunner:
         # No SDK creation, environment credentials, live clients or authorization bypass.
         if type(execution_config) is not OfflineExecutionConfig or type(model_client) is not OfflineScriptedModel:
             raise ValueError("Only explicit Day 3 offline fixture admission is implemented")
-        if model_client.client.closed or any(model_client is c or model_client.client is c.client for c in self.clients):
+        from .production_adapter import ResourceLease
+        resources=ResourceLease(model_client,owned=True)
+        try:return self._run_checkpoint_engine(checkpoint,action,model_client,resources=resources)
+        finally:resources.close()
+
+    def run_bound_checkpoint(self, binding: Any, action: Action, adapter: Any, execution_config: Any,
+                             *, borrowed_lease: Any = None) -> dict:
+        from .production_adapter import ProductionAdapter,MockProductionExecutionConfig
+        from .train_task_binding import BoundTask
+        if type(binding) is not BoundTask or type(adapter) is not ProductionAdapter or type(execution_config) is not MockProductionExecutionConfig:
+            raise PermissionError('Explicit bound task and MockTransport production admission required')
+        resources=None
+        try:
+            if self.replan_prompt != self._frozen_replan_prompt:
+                raise InputContractViolation('replan_prompt_differs_from_frozen_proposal')
+            adapter.validate_binding(binding,self.root)
+            if borrowed_lease is not None:
+                if borrowed_lease.owned or borrowed_lease.model not in adapter.models:
+                    raise PermissionError('Borrowed lease ownership mismatch')
+                resources=borrowed_lease
+            else:resources=adapter.acquire()
+            return self._run_checkpoint_engine(binding.checkpoint,action,resources.model,
+                resources=resources,binding=binding,adapter=adapter)
+        except BaseException as exc:
+            write_json(self.directory/f'production_admission_failure_{uuid.uuid4().hex}.json',{
+                'evidence_role':ROLE,'error_type':type(exc).__name__,'error_message':str(exc),
+                'checkpoint_id':binding.checkpoint.checkpoint_id,'owned_resources_created':resources is not None,
+                'constructor_cleanup_failures':getattr(adapter,'constructor_cleanup_failures',[])})
+            raise
+        finally:
+            if resources is not None:resources.close()
+
+    def _run_checkpoint_engine(self, checkpoint: CheckpointInput, action: Action, model_client: Any,
+                              *, resources: Any, binding: Any = None, adapter: Any = None) -> dict:
+        state=getattr(model_client.client,'is_closed',getattr(model_client.client,'closed',False))
+        if (state() if callable(state) else state) or any(model_client is c or model_client.client is c.client for c in self.clients):
             raise ValueError("model_client_state_shared_or_already_closed")
         self.clients.append(model_client)
         action = Action(action)
         task = checkpoint.task
         if str(task.split) != "train":
-            model_client.client.close()
             raise ValueError("Intervention Day 3 is Train-only")
         directory = self.directory / f"{checkpoint.checkpoint_id}_{action.value}_{uuid.uuid4().hex[:8]}"
         directory.mkdir(exist_ok=False)
@@ -207,10 +247,18 @@ class ModelBackedInterventionRunner:
         retry_record = None
         reason = None
         outcome = None
+        production_identity=adapter.identity() if adapter is not None else None
         result: dict = {"evidence_role": ROLE, "formal_experiment": False,
             "research_dataset_eligible": False, "action": action.value,
             "checkpoint_id": checkpoint.checkpoint_id, "directory": str(directory),
             "real_network_requests": 0, "real_qwen_calls": 0}
+        if binding is not None:
+            result['production_identity']=production_identity
+            result['source_lineage']={
+                'source_checkpoint_id':checkpoint.checkpoint_id,'source_checkpoint_hash':binding.record['source_checkpoint_hash'],
+                'source_run_id':binding.record['source_run_id'],'source_task_id':task.task_id,
+                'source_taskspec_hash':binding.record['taskspec_hash'],'source_verifier_version':binding.record['verifier_version'],
+                'source_catalog_version':binding.record['catalog_version'],'action':action.value,'branch_id':directory.name}
         try:
             verified = manager.verify_v2(checkpoint_id=checkpoint.checkpoint_id, environment=environment)
             restored = manager.restore_v2(checkpoint_id=checkpoint.checkpoint_id, environment=environment)
@@ -235,12 +283,12 @@ class ModelBackedInterventionRunner:
                 injector = FormalFaultInjector(FormalFaultConfig.from_case({
                     **raw, "fault_seed": raw["seed"]}))
                 injector.restore_checkpoint_state(state)
-            monitor = make_monitor(task, runtime, directory)
+            monitor = make_monitor(task, runtime, directory,production_identity)
             tools = create_formal_tools(environment=environment, monitor=monitor,
                 checkpoint_id=checkpoint.checkpoint_id, fault_injector=injector,
                 prohibited_call_signatures=_prohibited_source_signatures(runtime, replay_policy=READONLY_REFRESH_POLICY))
-            adapter = json.loads((checkpoint.checkpoint_path / "runtime/tool_adapter_state.json").read_text())
-            restore_local_tool_adapter_state(tools, adapter["state"]["tools"])
+            tool_adapter = json.loads((checkpoint.checkpoint_path / "runtime/tool_adapter_state.json").read_text())
+            restore_local_tool_adapter_state(tools, tool_adapter["state"]["tools"])
             payload = restored.agent_state_snapshot.payload
             agents = {f"{cls.__module__}.{cls.__qualname__}": cls for cls in (BudgetAgent, LosslessAgent)}
             models = {f"{cls.__module__}.{cls.__qualname__}": cls for cls in (RecordingModel, AcceptanceRecordingModel)}
@@ -249,7 +297,8 @@ class ModelBackedInterventionRunner:
             agent, model = build_agent(client=model_client, runtime=runtime, tools=tools,
                 directory=directory, task=task, max_steps=int(manifest.agent_context["max_steps"]),
                 max_model_calls=int(manifest.runtime_state["budget_state"]["max_model_calls"]),
-                agent_class=agent_cls, model_class=model_cls)
+                agent_class=agent_cls, model_class=model_cls,production_identity=production_identity)
+            if adapter is not None:adapter.bind_recorder(model)
             model.restore_model_calls_used(int(manifest.runtime_state["budget_state"]["model_calls_used"]))
             agent.restore_snapshot(restored.agent_state_snapshot)
             agent.protect_restored_tool_call_ids()
@@ -312,7 +361,16 @@ class ModelBackedInterventionRunner:
                         model.record_parsing_outcome(message, parsing_status="success",
                             reason="action_safety_veto_before_tool_execution")
                     raise  # BaseException escapes ordinary Agent tool recovery.
-                yield from process(message, memory_step)
+                for output in process(message,memory_step):
+                    if binding is not None and isinstance(output,ToolOutput) and not output.is_final_answer:
+                        def private_control(value: Any) -> bool:
+                            if isinstance(value,dict):
+                                if {'expected','reference_steps','evaluation_control','fault_plan','commit_status','verifier_outcome'} & value.keys():return True
+                                return any(private_control(v) for v in value.values())
+                            return isinstance(value,list) and any(private_control(v) for v in value)
+                        if private_control(output.output):
+                            raise InputContractViolation('tool_observation_contains_private_evaluator_control')
+                    yield output
             agent.process_tool_calls = types.MethodType(guarded_process, agent)
             contract = ActionInputContract(agent, baseline, action,
                 self.replan_prompt if action is Action.REPLAN else None)
@@ -375,9 +433,8 @@ class ModelBackedInterventionRunner:
             else:
                 status, termination = BranchStatus.INFRASTRUCTURE_CENSORING, ContinueTermination.MODEL_SERVICE_FAILURE
         finally:
-            if stream is not None:
-                stream.close()
-            model_client.client.close()
+            resources.close_stream(stream)
+            resources.close()
         if agent is not None:
             final = AgentStateAdapter.capture(agent)
             runtime.agent_memory = copy.deepcopy(final.payload["memory"]["steps"])
@@ -395,8 +452,9 @@ class ModelBackedInterventionRunner:
                 final_step=max((s.step_number for s in agent.memory.steps if isinstance(s, ActionStep)), default=0),
                 runtime_memory_aligned=runtime.agent_memory == final.payload["memory"]["steps"])
             if status in {BranchStatus.VERIFIED, BranchStatus.BUDGET_EXHAUSTION}:
-                verifier = ExpansionVerifier() if task.expected.get("expansion_verifier_version") else DeterministicVerifier()
-                lineage = ContinueLineage(checkpoint.checkpoint_id, "offline_source", action.value,
+                verifier = (binding.verifier(self.root) if binding is not None else
+                    ExpansionVerifier() if task.expected.get("expansion_verifier_version") else DeterministicVerifier())
+                lineage = ContinueLineage(checkpoint.checkpoint_id, manifest.identity['task_run_id'] if binding is not None else "offline_source", directory.name if binding is not None else action.value,
                     directory.name, hashes.get("combined_state_hash", ""), result["actual_first_model_input_hash"],
                     (), (), "final_agent_state.json", "final_environment.json")
                 outcome = ContinueOutcomeEvaluator(verifier).evaluate(task=task, environment=environment,
@@ -418,10 +476,36 @@ class ModelBackedInterventionRunner:
                         status = BranchStatus.VERIFICATION_FAILURE
         if checkpoint_inventory(checkpoint.checkpoint_path) != source_inventory:
             status, label, reason = BranchStatus.INFRASTRUCTURE_CENSORING, None, "source_checkpoint_changed"
+        release=resources.receipt()
+        if resources.errors:
+            status,label=BranchStatus.INFRASTRUCTURE_CENSORING,None
+            reason=reason or 'resource_cleanup_failure'
         result.update(status=status.value, y=label, reason=reason, retry=retry_record,
             termination=termination.value, outcome=outcome, source_unchanged=checkpoint_inventory(
-                checkpoint.checkpoint_path) == source_inventory, client_closed=model_client.client.closed,
+                checkpoint.checkpoint_path) == source_inventory, client_closed=release['closed'],
+            resource_release=release,
             replan_prompt_config_hash=self.proposal_hash)
+        if agent is not None:
+            result['final_agent_state_hash']=final.agent_state_hash
+            result['final_environment_hash']=environment.state_hash()
+            result['final_runtime_hash']=canonical_hash(runtime.to_dict())
+        if adapter is not None and model is not None:
+            write_json(directory/'production_wire_audit.json',adapter.wire_records)
+            provider_path=directory/'provider_audit/provider_response_audit.jsonl'
+            provider_rows=[json.loads(line) for line in provider_path.read_text().splitlines()] if provider_path.exists() else []
+            contracts=[]
+            for index,record in enumerate(provider_rows):
+                matching=next((r for r in model.requests if r.input_hash==record['input_hash']),None)
+                wire=adapter.wire_records[index] if index<len(adapter.wire_records) else {}
+                contracts.append({**{k:record.get(k) for k in ('model_id','model_version','endpoint','worker_id',
+                    'audit_request_id','provider_request_id','provider_response_id','generation_config_hash',
+                    'prompt_tokens','completion_tokens','total_tokens','request_started_at','response_received_at','latency_seconds','request_status')},
+                    'endpoint_id':production_identity['endpoint_id'],'messages_hash':record['input_hash'],
+                    'tool_schema_hash':canonical_hash(matching.public_tool_schemas) if matching else None,
+                    **{key:wire.get(key) for key in ('http_status','sdk_messages_hash','sdk_tool_schema_hash',
+                        'wire_provider_request_id','wire_provider_response_id','transport_error_type')}})
+            write_json(directory/'production_request_contracts.json',contracts)
+            result['production_request_count']=len(contracts)
         write_json(directory / "result.json", result)
         publish_manifest(directory)
         return result

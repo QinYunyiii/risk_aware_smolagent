@@ -1,0 +1,362 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "evidence_role": "offline_fixture_not_formal",
+  "formal_experiment": false,
+  "research_dataset_eligible": false,
+  "real_execution_authorized": false,
+  "initial_head": "4b309f18b57e2b51d9399f346563b4d7a6ecdf9c",
+  "private_evidence_root": "runs/phase2_p2_d5_day4_1/p2_d5_day4_1_20261129_5e56376c",
+  "real_qwen_calls": 0,
+  "real_network_requests": 0,
+  "source_role": "historical_real_qwen_train",
+  "gate": "PASS",
+  "owned_pilot_clients": 36,
+  "closed_pilot_clients": 36,
+  "pilot_cleanup_errors": [],
+  "specialized_test_count": 20,
+  "test_receipt_sha256": "b6a6426eda397691ed2d2b498ddf908c5cb78c82d99bc519add0b8538bcb34a8",
+  "tested_paths": [
+    "normal",
+    "provider_exception",
+    "tool_execution_failure",
+    "safety_veto",
+    "budget_exhaustion",
+    "verifier_exception",
+    "restore_exception",
+    "taskspec_binding_exception",
+    "provider_initialization_exception",
+    "stream_interruption",
+    "owned_close_failure",
+    "constructor_secondary_cleanup_failure",
+    "external_borrowed_client"
+  ],
+  "cleanup_error_behavior": "Independent cleanup receipt, primary exception preserved. Owned close failure censors the result even if the deterministic verifier passed. Test-owned cleanup is released explicitly after failure injection.",
+  "external_client_behavior": "Borrowed ResourceLease(owned=False) is not closed by Runner; caller explicitly releases it.",
+  "branch_resource_receipts": [
+    {
+      "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+      "action": "CONTINUE",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+      "action": "REPLAN",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    },
+    {
+      "checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+      "action": "RETRY",
+      "owned": true,
+      "close_attempted": true,
+      "closed": true,
+      "cleanup_errors": [],
+      "external_client_preserved": false
+    }
+  ]
+}

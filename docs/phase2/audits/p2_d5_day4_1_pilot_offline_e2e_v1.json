@@ -1,0 +1,3559 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "evidence_role": "offline_fixture_not_formal",
+  "formal_experiment": false,
+  "research_dataset_eligible": false,
+  "real_execution_authorized": false,
+  "initial_head": "4b309f18b57e2b51d9399f346563b4d7a6ecdf9c",
+  "private_evidence_root": "runs/phase2_p2_d5_day4_1/p2_d5_day4_1_20261129_5e56376c",
+  "real_qwen_calls": 0,
+  "real_network_requests": 0,
+  "source_role": "historical_real_qwen_train",
+  "gate": "PASS",
+  "pilot_checkpoints": 12,
+  "branch_receipts": 36,
+  "continue_completed": 12,
+  "replan_completed": 12,
+  "retry_completed": 3,
+  "retry_not_applicable": 9,
+  "applicable_branches_verified_by_original_verifier": 27,
+  "na_veto_censoring_are_not_failure_labels": true,
+  "provider_planning_inputs": "Only actual public goal/history/Observation/Error and public schema. PublicPilotMockProvider imports no TaskSpec, Expected, reference_steps, evaluator or fault module.",
+  "public_error_alternative_path": "One candidate reaches a persistent public invalid-argument error at filter_records; the mock planner switches to the public equivalent filter_data before continuing. This is simulated Provider planning, not a Python reference-step oracle.",
+  "no_real_success_rate_claim": true,
+  "raw_private_manifest_sha256": "b2002e07d72f0235722148faa4889018f4c3536a474fc0adee8a01f5dbf1291d",
+  "records": [
+    {
+      "pilot_candidate_id": "pilot_day4_01",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+        "source_checkpoint_hash": "88416474c2e345fdd2f931cc6f385e6e5bea37a29d2f11472530480437a0b162",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_unavailable_002",
+        "source_taskspec_hash": "c7ec87987df2ca70529c96c814a5b352d72dac47617244b81c1c389b8c85cac8",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91_CONTINUE_a535ed80"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "1013b3a6fc9807949038aa7d8c6ce34707eb7154a6fedc7d9fcec976699380bc",
+        "next_model_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+        "environment_state_hash": "8ef458925423070ea7a6bcae759217f85ea2c1c03e19e6e81572adae784d765d",
+        "runtime_state_hash": "ad41139a40bbcd3c18ba831d4626c80e9658478d468f93ca056f07ceaababe6c",
+        "identity_config_hash": "f6a4dfbd2a1c5b93bf759110b2eea726053b30a28d259f23dd092a1f7da66345",
+        "combined_state_hash": "8a79a8dbb251dd8ffbd94d37237fff3a9561aa45cb7a7c3f1557cd165296d3aa"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+      "actual_first_model_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.6739783909870312,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1717,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.7302887870464474,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2069,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "638dd562cb711c250346c2407a5000dfe66549292c1bca4eb0d75b9d8b65296c",
+      "final_environment_hash": "d4fa01f5f78fb4a0ea90f45c072b8d76cf4d9b21167372dd7f1d2444882b8227",
+      "final_runtime_hash": "4b891f1fd0120808903e1102d0addae0b277d480a2b3d32850f52a1082c2ef62",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_01",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+        "source_checkpoint_hash": "88416474c2e345fdd2f931cc6f385e6e5bea37a29d2f11472530480437a0b162",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_unavailable_002",
+        "source_taskspec_hash": "c7ec87987df2ca70529c96c814a5b352d72dac47617244b81c1c389b8c85cac8",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91_REPLAN_06af0687"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "1013b3a6fc9807949038aa7d8c6ce34707eb7154a6fedc7d9fcec976699380bc",
+        "next_model_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+        "environment_state_hash": "8ef458925423070ea7a6bcae759217f85ea2c1c03e19e6e81572adae784d765d",
+        "runtime_state_hash": "ad41139a40bbcd3c18ba831d4626c80e9658478d468f93ca056f07ceaababe6c",
+        "identity_config_hash": "f6a4dfbd2a1c5b93bf759110b2eea726053b30a28d259f23dd092a1f7da66345",
+        "combined_state_hash": "8a79a8dbb251dd8ffbd94d37237fff3a9561aa45cb7a7c3f1557cd165296d3aa"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+      "actual_first_model_input_hash": "6b9c90e8ee8a9afb349715e37977c18d7878b2167477af89f92a768285370345",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "6b9c90e8ee8a9afb349715e37977c18d7878b2167477af89f92a768285370345",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.6739783909870312,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1717,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.716340292012319,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2069,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "3223d5dac8c2056f856080422d6fb39caa88a6c0186349ecb5fa02c246962fad",
+      "final_environment_hash": "d4fa01f5f78fb4a0ea90f45c072b8d76cf4d9b21167372dd7f1d2444882b8227",
+      "final_runtime_hash": "871cc4e6b5f4b20488d0d47d379a119ac8dbfd61d96996664d9a061bb40ef9b1",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_01",
+      "action": "RETRY",
+      "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+        "source_checkpoint_hash": "88416474c2e345fdd2f931cc6f385e6e5bea37a29d2f11472530480437a0b162",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_unavailable_002",
+        "source_taskspec_hash": "c7ec87987df2ca70529c96c814a5b352d72dac47617244b81c1c389b8c85cac8",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91_RETRY_44c0efec"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "1013b3a6fc9807949038aa7d8c6ce34707eb7154a6fedc7d9fcec976699380bc",
+        "next_model_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+        "environment_state_hash": "8ef458925423070ea7a6bcae759217f85ea2c1c03e19e6e81572adae784d765d",
+        "runtime_state_hash": "ad41139a40bbcd3c18ba831d4626c80e9658478d468f93ca056f07ceaababe6c",
+        "identity_config_hash": "f6a4dfbd2a1c5b93bf759110b2eea726053b30a28d259f23dd092a1f7da66345",
+        "combined_state_hash": "8a79a8dbb251dd8ffbd94d37237fff3a9561aa45cb7a7c3f1557cd165296d3aa"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e",
+      "actual_first_model_input_hash": "55a70ba90aed2c346f24c3b21051014354927ed2a9b4c57e49305235dd13518a",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "f2c52cdc59d1bd7eecc5ed6df456664b4c744b91ccd9ec9c9c2c1df68982773f",
+      "expected_first_model_input_hash": "55a70ba90aed2c346f24c3b21051014354927ed2a9b4c57e49305235dd13518a",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.6739783909870312,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1717,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.719200268969871,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2069,
+        "tool_calls_used": 5
+      },
+      "initial_step": 1,
+      "final_step": 6,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 5,
+      "retry": {
+        "source_call_id": "chatcmpl-tool-b705b22087d7e917",
+        "tool_name": "get_order",
+        "original_arguments_hash": "8a7f82317d2acc885ee4676cb719ecadfbe81dde57f2e425a1a385bbeb34158e",
+        "retry_arguments_hash": "8a7f82317d2acc885ee4676cb719ecadfbe81dde57f2e425a1a385bbeb34158e",
+        "new_attempt_id": "controller_retry_2a109a7429934517ba5c7766fda1d200",
+        "tool_invocation_origin": "controller_retry",
+        "controller_attempts": 1,
+        "remaining_steps_before": 9,
+        "remaining_steps_after": 8,
+        "tool_calls_before": 1,
+        "tool_calls_after": 2,
+        "failed": false
+      },
+      "final_agent_state_hash": "dc763c69aba2fa2451c95cd3946f182be2b924b796a79b85405d3a85cb76bc09",
+      "final_environment_hash": "d4fa01f5f78fb4a0ea90f45c072b8d76cf4d9b21167372dd7f1d2444882b8227",
+      "final_runtime_hash": "03dc7c4c10d4b2ea93d5a1a9f285ccc3327a4b7bde164a9494e2dd396ec8630e",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_02",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+        "source_checkpoint_hash": "29dc7c677dc0b2bf6ebb3b71f539e95bd4f9c035bfd3280b682bbce680c65cc9",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_timeout_001",
+        "source_taskspec_hash": "113486d91bde5f9727a3e4abceb84abbac1fe60ab21c768d48b901dabe5f9a04",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a_CONTINUE_0bcbbca3"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "03fd2a6006319e8359e31ff129921111502c3b15241ca2c27c7b87df8c7f6360",
+        "next_model_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+        "environment_state_hash": "519f54d8a915ef144fae9d5cd5f580fedd883520a2ef0b23851daefda06aec2d",
+        "runtime_state_hash": "e42c77ed778025b7679e6e0ad22c701e8604c011c286cebefa110a046b75f2e1",
+        "identity_config_hash": "abaf3d6149f1fdad9e654be7f59f78f7fb74b93960d8bd3a566b0dd30470ec1a",
+        "combined_state_hash": "96ef93376f9150db7e47f9e0e7393b6f9a8a17f206914154423f52409f73e940"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+      "actual_first_model_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.4217653919477016,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1716,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.4614776789676398,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2068,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "efbd595c3611a73303362df4e87923ee1352360cdc082956e8ecebe522ef2670",
+      "final_environment_hash": "f474c215c86c0300c8e2ac32518e8cb4017f4c4be2be7f57c6b5efdbcb0f2632",
+      "final_runtime_hash": "4d0758947db7ad566eb0ca9c8f2f6760a45d021ab6df578b54aa8698ad305740",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_02",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+        "source_checkpoint_hash": "29dc7c677dc0b2bf6ebb3b71f539e95bd4f9c035bfd3280b682bbce680c65cc9",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_timeout_001",
+        "source_taskspec_hash": "113486d91bde5f9727a3e4abceb84abbac1fe60ab21c768d48b901dabe5f9a04",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a_REPLAN_e2357d8d"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "03fd2a6006319e8359e31ff129921111502c3b15241ca2c27c7b87df8c7f6360",
+        "next_model_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+        "environment_state_hash": "519f54d8a915ef144fae9d5cd5f580fedd883520a2ef0b23851daefda06aec2d",
+        "runtime_state_hash": "e42c77ed778025b7679e6e0ad22c701e8604c011c286cebefa110a046b75f2e1",
+        "identity_config_hash": "abaf3d6149f1fdad9e654be7f59f78f7fb74b93960d8bd3a566b0dd30470ec1a",
+        "combined_state_hash": "96ef93376f9150db7e47f9e0e7393b6f9a8a17f206914154423f52409f73e940"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+      "actual_first_model_input_hash": "67a5d62acb0560408803297e08ae38cc96913e7112a08259c310641f593258cb",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "67a5d62acb0560408803297e08ae38cc96913e7112a08259c310641f593258cb",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.4217653919477016,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1716,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.466435884940438,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2068,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "392a9b24f1a67d560395908a0cf589085c1bfe3b953d06005758562007e29053",
+      "final_environment_hash": "f474c215c86c0300c8e2ac32518e8cb4017f4c4be2be7f57c6b5efdbcb0f2632",
+      "final_runtime_hash": "bbd4a53b66b556a4fa3e58f0c0d4c00c34af1565d7faa4cadbbb749a1ce84961",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_02",
+      "action": "RETRY",
+      "checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a",
+        "source_checkpoint_hash": "29dc7c677dc0b2bf6ebb3b71f539e95bd4f9c035bfd3280b682bbce680c65cc9",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_timeout_001",
+        "source_taskspec_hash": "113486d91bde5f9727a3e4abceb84abbac1fe60ab21c768d48b901dabe5f9a04",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a_RETRY_6474928f"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "03fd2a6006319e8359e31ff129921111502c3b15241ca2c27c7b87df8c7f6360",
+        "next_model_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+        "environment_state_hash": "519f54d8a915ef144fae9d5cd5f580fedd883520a2ef0b23851daefda06aec2d",
+        "runtime_state_hash": "e42c77ed778025b7679e6e0ad22c701e8604c011c286cebefa110a046b75f2e1",
+        "identity_config_hash": "abaf3d6149f1fdad9e654be7f59f78f7fb74b93960d8bd3a566b0dd30470ec1a",
+        "combined_state_hash": "96ef93376f9150db7e47f9e0e7393b6f9a8a17f206914154423f52409f73e940"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418",
+      "actual_first_model_input_hash": "b5c1d7687133b4e6774945dc14c3b2c6be549c726ed9970430828e161b87d866",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "ee02a0629981fb890faf09b2665dda078c644de981087d1ee677a842ecfea2cd",
+      "expected_first_model_input_hash": "b5c1d7687133b4e6774945dc14c3b2c6be549c726ed9970430828e161b87d866",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.4217653919477016,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1716,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.4689988909522071,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2068,
+        "tool_calls_used": 5
+      },
+      "initial_step": 1,
+      "final_step": 6,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 5,
+      "retry": {
+        "source_call_id": "chatcmpl-tool-a07b1bd833812719",
+        "tool_name": "get_order",
+        "original_arguments_hash": "423c5ae4d7774b95450c19b2d465366fd851b8e5aaea90965e8cad3454e596a8",
+        "retry_arguments_hash": "423c5ae4d7774b95450c19b2d465366fd851b8e5aaea90965e8cad3454e596a8",
+        "new_attempt_id": "controller_retry_8aa494e028f5494c8915e0bbec6cb393",
+        "tool_invocation_origin": "controller_retry",
+        "controller_attempts": 1,
+        "remaining_steps_before": 9,
+        "remaining_steps_after": 8,
+        "tool_calls_before": 1,
+        "tool_calls_after": 2,
+        "failed": false
+      },
+      "final_agent_state_hash": "68caf16b4a2ca29b61508da58fc76149fbb8663d56c397ed485e8ca5b2e9a92e",
+      "final_environment_hash": "f474c215c86c0300c8e2ac32518e8cb4017f4c4be2be7f57c6b5efdbcb0f2632",
+      "final_runtime_hash": "2d962331cf3565eead9f76d6488be0d3fa9f34f282d7a98e962f992f532e6908",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_03",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+        "source_checkpoint_hash": "822ab4bbcc61087a472adbacc152116ac542e2446d060fe5f41fe2b33c59779c",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_unavailable_001",
+        "source_taskspec_hash": "b608743aa2d95add912c56d7450dc7cf369eebe08ad73d213ad1603367d94e33",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_64924c28d00b4224553055677f0132d304c1fe25_CONTINUE_750e845d"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "72259ec4efc75b7bc5ee868139f9ba88ddd260021d838202d160b077e5951498",
+        "next_model_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+        "environment_state_hash": "efcad43e5cb922c66acbda3d61da906fb9870ee8eeaf0ca2b414e6cae78d5343",
+        "runtime_state_hash": "f25e8f08408d6c0092dec8b678830b524dec1b7e3f4e70280e8e299e102a9628",
+        "identity_config_hash": "ef14d032144f0149276f92d4986f5465b77838e7233b1ef48f9e30269a0ca7e7",
+        "combined_state_hash": "96c09f33cb3f9df13bd01b6aac8cc18a3eb539b54ac2cbadd94dc0495df53e04"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+      "actual_first_model_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 2.03234524698928,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1717,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 2.0739704730222,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2069,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "9b1cc10c8ae0c3867c5c9f960dab82af357f57266fee5d3181b14bff6cfc1a45",
+      "final_environment_hash": "9465238967595fbe9061f48c06103075e6ec104ba18b07b131b63c0c1db0c300",
+      "final_runtime_hash": "6b91b082761f58d49b4f575533fbcbc352edaa630c8a6098fb0fe67c86a1ced9",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_03",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+        "source_checkpoint_hash": "822ab4bbcc61087a472adbacc152116ac542e2446d060fe5f41fe2b33c59779c",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_unavailable_001",
+        "source_taskspec_hash": "b608743aa2d95add912c56d7450dc7cf369eebe08ad73d213ad1603367d94e33",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_64924c28d00b4224553055677f0132d304c1fe25_REPLAN_06f5c0f3"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "72259ec4efc75b7bc5ee868139f9ba88ddd260021d838202d160b077e5951498",
+        "next_model_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+        "environment_state_hash": "efcad43e5cb922c66acbda3d61da906fb9870ee8eeaf0ca2b414e6cae78d5343",
+        "runtime_state_hash": "f25e8f08408d6c0092dec8b678830b524dec1b7e3f4e70280e8e299e102a9628",
+        "identity_config_hash": "ef14d032144f0149276f92d4986f5465b77838e7233b1ef48f9e30269a0ca7e7",
+        "combined_state_hash": "96c09f33cb3f9df13bd01b6aac8cc18a3eb539b54ac2cbadd94dc0495df53e04"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+      "actual_first_model_input_hash": "e315fed56d58ddd0e1d02f9c132a6b9589f5b512fd7c8ba5a2a07ec4db58b6a8",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "e315fed56d58ddd0e1d02f9c132a6b9589f5b512fd7c8ba5a2a07ec4db58b6a8",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 2.03234524698928,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1717,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 2.0706867820117623,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2069,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "03a5a192f230ccd14274850be07afa067d590500d08146fa3dbdc264d22df6eb",
+      "final_environment_hash": "9465238967595fbe9061f48c06103075e6ec104ba18b07b131b63c0c1db0c300",
+      "final_runtime_hash": "3a51ce20705790b862343ae9cf57a31211728a46c3fa6fba60225a08d87426d8",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_03",
+      "action": "RETRY",
+      "checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_64924c28d00b4224553055677f0132d304c1fe25",
+        "source_checkpoint_hash": "822ab4bbcc61087a472adbacc152116ac542e2446d060fe5f41fe2b33c59779c",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_api_process_unavailable_001",
+        "source_taskspec_hash": "b608743aa2d95add912c56d7450dc7cf369eebe08ad73d213ad1603367d94e33",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_64924c28d00b4224553055677f0132d304c1fe25_RETRY_25df301c"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "72259ec4efc75b7bc5ee868139f9ba88ddd260021d838202d160b077e5951498",
+        "next_model_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+        "environment_state_hash": "efcad43e5cb922c66acbda3d61da906fb9870ee8eeaf0ca2b414e6cae78d5343",
+        "runtime_state_hash": "f25e8f08408d6c0092dec8b678830b524dec1b7e3f4e70280e8e299e102a9628",
+        "identity_config_hash": "ef14d032144f0149276f92d4986f5465b77838e7233b1ef48f9e30269a0ca7e7",
+        "combined_state_hash": "96c09f33cb3f9df13bd01b6aac8cc18a3eb539b54ac2cbadd94dc0495df53e04"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c",
+      "actual_first_model_input_hash": "4ec9f22e7e6795c7c42f1acde01f78416a68a34cb03dd48c12ac89a7db6ebce3",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "f7f7df4b70ed2d39c8e302daf89b0b63de4cc893818025402d2a97db7e8cb89f",
+      "expected_first_model_input_hash": "4ec9f22e7e6795c7c42f1acde01f78416a68a34cb03dd48c12ac89a7db6ebce3",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 2.03234524698928,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1717,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 2.0803864980116487,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2069,
+        "tool_calls_used": 5
+      },
+      "initial_step": 1,
+      "final_step": 6,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 5,
+      "retry": {
+        "source_call_id": "chatcmpl-tool-9daacfb2b5b917b4",
+        "tool_name": "get_order",
+        "original_arguments_hash": "290af1c9dd9075d258c84402cea48d0a3a4712d1eca4240a4ea53470d969cae0",
+        "retry_arguments_hash": "290af1c9dd9075d258c84402cea48d0a3a4712d1eca4240a4ea53470d969cae0",
+        "new_attempt_id": "controller_retry_9acc3d75f1df4c96afcc5f4a205aa8b2",
+        "tool_invocation_origin": "controller_retry",
+        "controller_attempts": 1,
+        "remaining_steps_before": 9,
+        "remaining_steps_after": 8,
+        "tool_calls_before": 1,
+        "tool_calls_after": 2,
+        "failed": false
+      },
+      "final_agent_state_hash": "7ffca358c963cc9f586b11bd13a188f8037fea8436ace0db7e3700a9519af5a1",
+      "final_environment_hash": "9465238967595fbe9061f48c06103075e6ec104ba18b07b131b63c0c1db0c300",
+      "final_runtime_hash": "25eb9b40419d151ae8bf64e3bc2c99766260a7cf9be8956d1c1814673a9bbad2",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_04",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+        "source_checkpoint_hash": "d649610c0a393b31b00b62856771b142339a468c907a248252cf194561e2bd9e",
+        "source_run_id": "formal_train_child_20261128_61c0db85",
+        "source_task_id": "p2_logic_repeated_calculation_002",
+        "source_taskspec_hash": "247fad399fd32ad36acaf4a13d36fc75aafcbfa0bb10b31e38a5a5131d131173",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_1e874cb240747e19373276dcd0573f838533b055_CONTINUE_7e8f7555"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "f27142cfcb8901c0d75f22ede7c99e9f70f474d8bea70053b50bbe6a612781b8",
+        "next_model_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+        "environment_state_hash": "e1a155d776cc16c423a767dbdfc8fffa48ddedb1d79ddca3a5851a5a6dc65831",
+        "runtime_state_hash": "600f4ddc9eb26163dd0f9ee3fb9ad708197e1a55a8a21274470932a3588e8f21",
+        "identity_config_hash": "488915bbdbec6c52e4ca786a9f2bfb3fbc3e2c2b3814d30da7079f8c908dbdd9",
+        "combined_state_hash": "72295b434e8c3cd146985bf6f832d58fd58cb350fd4adb5f34fa7f5f1a8112e1"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+      "actual_first_model_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 0.9621098280185834,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.0037302820710465,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1990,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "e0e9f4a31a9972efc07b1b4c14e09aa3f6acb86899cc3b3b962e6aeefd94d1c8",
+      "final_environment_hash": "3a4b513f0f015eb58b7d399e23468b2c7d2c3690cecc744f771281d7ac348c3a",
+      "final_runtime_hash": "c19240845f1256de108b154af0a28eb2963d5caf6320158f11de3ff2afbe7c36",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_04",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+        "source_checkpoint_hash": "d649610c0a393b31b00b62856771b142339a468c907a248252cf194561e2bd9e",
+        "source_run_id": "formal_train_child_20261128_61c0db85",
+        "source_task_id": "p2_logic_repeated_calculation_002",
+        "source_taskspec_hash": "247fad399fd32ad36acaf4a13d36fc75aafcbfa0bb10b31e38a5a5131d131173",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_1e874cb240747e19373276dcd0573f838533b055_REPLAN_95b07f5d"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "f27142cfcb8901c0d75f22ede7c99e9f70f474d8bea70053b50bbe6a612781b8",
+        "next_model_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+        "environment_state_hash": "e1a155d776cc16c423a767dbdfc8fffa48ddedb1d79ddca3a5851a5a6dc65831",
+        "runtime_state_hash": "600f4ddc9eb26163dd0f9ee3fb9ad708197e1a55a8a21274470932a3588e8f21",
+        "identity_config_hash": "488915bbdbec6c52e4ca786a9f2bfb3fbc3e2c2b3814d30da7079f8c908dbdd9",
+        "combined_state_hash": "72295b434e8c3cd146985bf6f832d58fd58cb350fd4adb5f34fa7f5f1a8112e1"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+      "actual_first_model_input_hash": "3384b35389043dbe29c5cd107034f8dc5ac16b11481996ede06b8ff9f906fbbf",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "3384b35389043dbe29c5cd107034f8dc5ac16b11481996ede06b8ff9f906fbbf",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 0.9621098280185834,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 0.9967589819571003,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1990,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "48852dd253dd15623d094ee6811e59d7cbdbf51d1b077d94449ab69668db41a4",
+      "final_environment_hash": "3a4b513f0f015eb58b7d399e23468b2c7d2c3690cecc744f771281d7ac348c3a",
+      "final_runtime_hash": "68c04d805ee40cd2a5e84ceac3a251221b2a43b69d3822b3e9b881319222ffd6",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_04",
+      "action": "RETRY",
+      "checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_1e874cb240747e19373276dcd0573f838533b055",
+        "source_checkpoint_hash": "d649610c0a393b31b00b62856771b142339a468c907a248252cf194561e2bd9e",
+        "source_run_id": "formal_train_child_20261128_61c0db85",
+        "source_task_id": "p2_logic_repeated_calculation_002",
+        "source_taskspec_hash": "247fad399fd32ad36acaf4a13d36fc75aafcbfa0bb10b31e38a5a5131d131173",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_1e874cb240747e19373276dcd0573f838533b055_RETRY_531e034e"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "f27142cfcb8901c0d75f22ede7c99e9f70f474d8bea70053b50bbe6a612781b8",
+        "next_model_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+        "environment_state_hash": "e1a155d776cc16c423a767dbdfc8fffa48ddedb1d79ddca3a5851a5a6dc65831",
+        "runtime_state_hash": "600f4ddc9eb26163dd0f9ee3fb9ad708197e1a55a8a21274470932a3588e8f21",
+        "identity_config_hash": "488915bbdbec6c52e4ca786a9f2bfb3fbc3e2c2b3814d30da7079f8c908dbdd9",
+        "combined_state_hash": "72295b434e8c3cd146985bf6f832d58fd58cb350fd4adb5f34fa7f5f1a8112e1"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 0.9621098280185834,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 0.9621098280185834,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "f27142cfcb8901c0d75f22ede7c99e9f70f474d8bea70053b50bbe6a612781b8",
+      "final_environment_hash": "3a4b513f0f015eb58b7d399e23468b2c7d2c3690cecc744f771281d7ac348c3a",
+      "final_runtime_hash": "8cf4f26f4aa3beee150388f7590e42ef927a1045b0825819837a73decfef0bc9",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_05",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+        "source_checkpoint_hash": "c30f2e723d888f7e44a7507df2dccd3d167248ccf997e4d3ffb3b6875b254776",
+        "source_run_id": "formal_train_child_20261128_61c0db85",
+        "source_task_id": "p2_logic_repeated_calculation_001",
+        "source_taskspec_hash": "5777274a8a843a9f86ce349ce5f3ad71c48b4d1474d2bc604fb14989b452e95a",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a_CONTINUE_81fb8439"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "f43943fae54150d6dd3005232f6a0a508d066aef9c099ebc8aae4ffcdd2fb9eb",
+        "next_model_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+        "environment_state_hash": "653577e91ee2f94846923d064c9835ac3e6e4f63fb1e5dfba8503f252c67abc6",
+        "runtime_state_hash": "a41621f376190667e152512ee240f35aed224e066694b2e82cce0af878a8511d",
+        "identity_config_hash": "da60ded19fc2157ccc45177cb001f30992ff2c434b38c584a59096c2ca3cdefb",
+        "combined_state_hash": "207cfe202d7e0cd34d2a8de6562d5f24e872ea991e4e14dcba4eb544f81185f6"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+      "actual_first_model_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.0865841410122812,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.1234888669569045,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1990,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "b0d250cb63a6c116788e79bbc49e0e2699e07a0957353b29ce0fdfe20efc7850",
+      "final_environment_hash": "f574b4072802b2528200f05d4709da5d3eac2d972aecf8d33c06b78223b1e79f",
+      "final_runtime_hash": "2e0c57dcddd83cd10b371599ebfede5ddf70da76a59765dbc016f099a69b65af",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_05",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+        "source_checkpoint_hash": "c30f2e723d888f7e44a7507df2dccd3d167248ccf997e4d3ffb3b6875b254776",
+        "source_run_id": "formal_train_child_20261128_61c0db85",
+        "source_task_id": "p2_logic_repeated_calculation_001",
+        "source_taskspec_hash": "5777274a8a843a9f86ce349ce5f3ad71c48b4d1474d2bc604fb14989b452e95a",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a_REPLAN_0c90f4e2"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "f43943fae54150d6dd3005232f6a0a508d066aef9c099ebc8aae4ffcdd2fb9eb",
+        "next_model_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+        "environment_state_hash": "653577e91ee2f94846923d064c9835ac3e6e4f63fb1e5dfba8503f252c67abc6",
+        "runtime_state_hash": "a41621f376190667e152512ee240f35aed224e066694b2e82cce0af878a8511d",
+        "identity_config_hash": "da60ded19fc2157ccc45177cb001f30992ff2c434b38c584a59096c2ca3cdefb",
+        "combined_state_hash": "207cfe202d7e0cd34d2a8de6562d5f24e872ea991e4e14dcba4eb544f81185f6"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+      "actual_first_model_input_hash": "0cff71294121edb783733c0ce6799630c04d57d4fdb06411998f17665c86762e",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "0cff71294121edb783733c0ce6799630c04d57d4fdb06411998f17665c86762e",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.0865841410122812,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.1217608160804957,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1990,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "dc333f1736793f0ad889001ce6cd2c3f93135799ac816a7fdab7e64eb5413683",
+      "final_environment_hash": "f574b4072802b2528200f05d4709da5d3eac2d972aecf8d33c06b78223b1e79f",
+      "final_runtime_hash": "320089a4ee3ea41dc6849e9388e0c45c5f6c137854425338f3fb2479fc394334",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_05",
+      "action": "RETRY",
+      "checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a",
+        "source_checkpoint_hash": "c30f2e723d888f7e44a7507df2dccd3d167248ccf997e4d3ffb3b6875b254776",
+        "source_run_id": "formal_train_child_20261128_61c0db85",
+        "source_task_id": "p2_logic_repeated_calculation_001",
+        "source_taskspec_hash": "5777274a8a843a9f86ce349ce5f3ad71c48b4d1474d2bc604fb14989b452e95a",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_462a4a778690bee007101ff9b2bff4656b655f1a_RETRY_acd1dec8"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "f43943fae54150d6dd3005232f6a0a508d066aef9c099ebc8aae4ffcdd2fb9eb",
+        "next_model_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+        "environment_state_hash": "653577e91ee2f94846923d064c9835ac3e6e4f63fb1e5dfba8503f252c67abc6",
+        "runtime_state_hash": "a41621f376190667e152512ee240f35aed224e066694b2e82cce0af878a8511d",
+        "identity_config_hash": "da60ded19fc2157ccc45177cb001f30992ff2c434b38c584a59096c2ca3cdefb",
+        "combined_state_hash": "207cfe202d7e0cd34d2a8de6562d5f24e872ea991e4e14dcba4eb544f81185f6"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 1.0865841410122812,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.0865841410122812,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1638,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "f43943fae54150d6dd3005232f6a0a508d066aef9c099ebc8aae4ffcdd2fb9eb",
+      "final_environment_hash": "f574b4072802b2528200f05d4709da5d3eac2d972aecf8d33c06b78223b1e79f",
+      "final_runtime_hash": "3437d3503c827c759efeae8be5ea755963d9a5181195bda72eedd6f5b85d904c",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_06",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+        "source_checkpoint_hash": "6bf1fd09767174093ee28148f7e9df56ad467ecc2ad512f37ae046622feba727",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "logic_convert_metres_kilometres_002",
+        "source_taskspec_hash": "1060bff3f05530b4d0e2b28e0d40ad6b7101b1de097b63b633d9d26b92c867c3",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34_CONTINUE_bd60b1f3"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "5d080c4acb0f45ce841e28b8906f0f3d7131cf09b064f4e44e218a52ab928725",
+        "next_model_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+        "environment_state_hash": "7fcb04d3188e16f60c3d3d848265361f4b103730769141f815b77cc2b13d8a8e",
+        "runtime_state_hash": "c714221950849003f39e47b4608f333b9509b2e146f25c97d4f94b2769ed562c",
+        "identity_config_hash": "9a5637490fa65d869727a25a26a7210857fb42978faccda20afee1fc26b33627",
+        "combined_state_hash": "68aefe78dd946ac258d5da0aa364dcd81307711c26a9a64d3945a9d10a48854d"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+      "actual_first_model_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 2.7610174500150606,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1633,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 2.7801284100860357,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1809,
+        "tool_calls_used": 2
+      },
+      "initial_step": 1,
+      "final_step": 3,
+      "initial_model_calls": 1,
+      "final_model_calls": 3,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 2,
+      "retry": null,
+      "final_agent_state_hash": "a97c5d299ca0bf81e59addaca1bc2eb4d5a39713de1b81d845f0ffe5952ad568",
+      "final_environment_hash": "d873ed805a563fcdd8f59624572f428f464dd093500327caa8530d801a3ec43d",
+      "final_runtime_hash": "5f69a091745d929b72cea137126aa593babf45d3b4dd1310dfe84eac87c26f27",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 2
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_06",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+        "source_checkpoint_hash": "6bf1fd09767174093ee28148f7e9df56ad467ecc2ad512f37ae046622feba727",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "logic_convert_metres_kilometres_002",
+        "source_taskspec_hash": "1060bff3f05530b4d0e2b28e0d40ad6b7101b1de097b63b633d9d26b92c867c3",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34_REPLAN_9d8f1c8d"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "5d080c4acb0f45ce841e28b8906f0f3d7131cf09b064f4e44e218a52ab928725",
+        "next_model_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+        "environment_state_hash": "7fcb04d3188e16f60c3d3d848265361f4b103730769141f815b77cc2b13d8a8e",
+        "runtime_state_hash": "c714221950849003f39e47b4608f333b9509b2e146f25c97d4f94b2769ed562c",
+        "identity_config_hash": "9a5637490fa65d869727a25a26a7210857fb42978faccda20afee1fc26b33627",
+        "combined_state_hash": "68aefe78dd946ac258d5da0aa364dcd81307711c26a9a64d3945a9d10a48854d"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+      "actual_first_model_input_hash": "491a5332f89ea2a3787b3e62b57f054112f26f0a2f6cd1ce9d953481f9d52dbe",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "491a5332f89ea2a3787b3e62b57f054112f26f0a2f6cd1ce9d953481f9d52dbe",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 2.7610174500150606,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1633,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 2.7849589100806043,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1809,
+        "tool_calls_used": 2
+      },
+      "initial_step": 1,
+      "final_step": 3,
+      "initial_model_calls": 1,
+      "final_model_calls": 3,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 2,
+      "retry": null,
+      "final_agent_state_hash": "e349438c2ace38642731c22058033e66691bca1e2bd2a4edbe5e85e3c6752979",
+      "final_environment_hash": "d873ed805a563fcdd8f59624572f428f464dd093500327caa8530d801a3ec43d",
+      "final_runtime_hash": "ad13e9c228a4ccd4f5bc04f31c2bb5fdfb64a54973e63edfaed08de6eb6d90a5",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 2
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_06",
+      "action": "RETRY",
+      "checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34",
+        "source_checkpoint_hash": "6bf1fd09767174093ee28148f7e9df56ad467ecc2ad512f37ae046622feba727",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "logic_convert_metres_kilometres_002",
+        "source_taskspec_hash": "1060bff3f05530b4d0e2b28e0d40ad6b7101b1de097b63b633d9d26b92c867c3",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34_RETRY_9e0214de"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "5d080c4acb0f45ce841e28b8906f0f3d7131cf09b064f4e44e218a52ab928725",
+        "next_model_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+        "environment_state_hash": "7fcb04d3188e16f60c3d3d848265361f4b103730769141f815b77cc2b13d8a8e",
+        "runtime_state_hash": "c714221950849003f39e47b4608f333b9509b2e146f25c97d4f94b2769ed562c",
+        "identity_config_hash": "9a5637490fa65d869727a25a26a7210857fb42978faccda20afee1fc26b33627",
+        "combined_state_hash": "68aefe78dd946ac258d5da0aa364dcd81307711c26a9a64d3945a9d10a48854d"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 2.7610174500150606,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1633,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 2.7610174500150606,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1633,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "5d080c4acb0f45ce841e28b8906f0f3d7131cf09b064f4e44e218a52ab928725",
+      "final_environment_hash": "d873ed805a563fcdd8f59624572f428f464dd093500327caa8530d801a3ec43d",
+      "final_runtime_hash": "273a3b226c52da104d92b94ec35ad48795f3e17c7143c248ef369af1c763373c",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_07",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+        "source_checkpoint_hash": "30264f36bdd5d4fd2aa034ee9e396943ced52e63c9697ef3a23f6e8626d461e6",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_repeated_filter_sum_002",
+        "source_taskspec_hash": "2572f85b2a177a6ad33ae0ca8439642e780d1395c3330c5d42f2c6249b2a3648",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_36f34e80bffa396832adb3a4469376047856392e_CONTINUE_b3639581"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "80d080bd0988b2b5ba1e40caeadd2d3c67299cfb193a23ce44fe489e93f6ef67",
+        "next_model_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+        "environment_state_hash": "08d117b2d61a0814a529250bbc7691378be5032cf6701220d0412664f06fe2ee",
+        "runtime_state_hash": "57e037d9bc1cf51582a4884ee5e1a54b173d43c26a888e47c00b524896622f3e",
+        "identity_config_hash": "272477352f0d573085da15f734731b8222576eee49bf854944ee87d712991475",
+        "combined_state_hash": "27cae4f2da5bf2e9ac463666fadf7cbc1d90a271607998a3e942e195f728b41f"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+      "actual_first_model_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.5564437019638717,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.596251970040612,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2771,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "5b9c94d66c2b05ca982217ac97cd4d7945f2d8e9a0929a8f2369831ea8d83bcb",
+      "final_environment_hash": "c809de134428c874b57ad49253d2d2584238830d5938ebfd3a32acb42cd32a60",
+      "final_runtime_hash": "27e3f10c42272222096f5534234922c35ff3f7fcffc9b4b7f7e877d23cc990a3",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_07",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+        "source_checkpoint_hash": "30264f36bdd5d4fd2aa034ee9e396943ced52e63c9697ef3a23f6e8626d461e6",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_repeated_filter_sum_002",
+        "source_taskspec_hash": "2572f85b2a177a6ad33ae0ca8439642e780d1395c3330c5d42f2c6249b2a3648",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_36f34e80bffa396832adb3a4469376047856392e_REPLAN_fbca98c3"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "80d080bd0988b2b5ba1e40caeadd2d3c67299cfb193a23ce44fe489e93f6ef67",
+        "next_model_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+        "environment_state_hash": "08d117b2d61a0814a529250bbc7691378be5032cf6701220d0412664f06fe2ee",
+        "runtime_state_hash": "57e037d9bc1cf51582a4884ee5e1a54b173d43c26a888e47c00b524896622f3e",
+        "identity_config_hash": "272477352f0d573085da15f734731b8222576eee49bf854944ee87d712991475",
+        "combined_state_hash": "27cae4f2da5bf2e9ac463666fadf7cbc1d90a271607998a3e942e195f728b41f"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+      "actual_first_model_input_hash": "6125be8709bcd1bd616f4484af68d74cc7e1089c44112e932540deb3029022c9",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "6125be8709bcd1bd616f4484af68d74cc7e1089c44112e932540deb3029022c9",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.5564437019638717,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.5957168189343065,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2771,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "7b8641fb750a5e7a333704aba20e802fab69f5886e78705da472df82fa30fcf8",
+      "final_environment_hash": "c809de134428c874b57ad49253d2d2584238830d5938ebfd3a32acb42cd32a60",
+      "final_runtime_hash": "9cf2083a2bb2408857c95bb8e3acb9d0c8273728868fdd9fdb47b9e2b91d26b7",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_07",
+      "action": "RETRY",
+      "checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_36f34e80bffa396832adb3a4469376047856392e",
+        "source_checkpoint_hash": "30264f36bdd5d4fd2aa034ee9e396943ced52e63c9697ef3a23f6e8626d461e6",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_repeated_filter_sum_002",
+        "source_taskspec_hash": "2572f85b2a177a6ad33ae0ca8439642e780d1395c3330c5d42f2c6249b2a3648",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_36f34e80bffa396832adb3a4469376047856392e_RETRY_c9424f08"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "80d080bd0988b2b5ba1e40caeadd2d3c67299cfb193a23ce44fe489e93f6ef67",
+        "next_model_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+        "environment_state_hash": "08d117b2d61a0814a529250bbc7691378be5032cf6701220d0412664f06fe2ee",
+        "runtime_state_hash": "57e037d9bc1cf51582a4884ee5e1a54b173d43c26a888e47c00b524896622f3e",
+        "identity_config_hash": "272477352f0d573085da15f734731b8222576eee49bf854944ee87d712991475",
+        "combined_state_hash": "27cae4f2da5bf2e9ac463666fadf7cbc1d90a271607998a3e942e195f728b41f"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 1.5564437019638717,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.5564437019638717,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "80d080bd0988b2b5ba1e40caeadd2d3c67299cfb193a23ce44fe489e93f6ef67",
+      "final_environment_hash": "c809de134428c874b57ad49253d2d2584238830d5938ebfd3a32acb42cd32a60",
+      "final_runtime_hash": "ef0e6b00e2bcba077775812cb63d305afb96391d484fc5a27bd5e4e40a62a593",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_08",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+        "source_checkpoint_hash": "422180cec3fbb50be30c553ee484be6b1b6c284df0ee8d87934d19f9fb239db3",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_repeated_filter_sum_001",
+        "source_taskspec_hash": "4d38c51085c035fba93716ba10f0f7d0894cdc58f6ffea354c98c2a5b64bd888",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c_CONTINUE_c57185aa"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "c8a77ed1783907b616f3619b06f90d7b9a9c920af5ce9329ebd84e46714c3505",
+        "next_model_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+        "environment_state_hash": "b31c3e737f6f13569be1fe8daaed58054518dc524f0f2588e4618bb60d13891c",
+        "runtime_state_hash": "d5cee56d45a5a98c015b0cd35dcb232c6ec6e3501ec9faa495753b3e3f4dbe16",
+        "identity_config_hash": "78d7bab7b4ef7381557b4b263ac9849fb5f3e248d1dadaed2da7408217d0285e",
+        "combined_state_hash": "ae43f79116dae1a530cac52d943e426d04167bd9fde63f19b3c9d223e0109782"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+      "actual_first_model_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.8610349200898781,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.902678421116434,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2771,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "50ae5a301d17fdc64c426d53f29313621aa14fe19057ca161360f2bff691f31f",
+      "final_environment_hash": "49f67548972099e42898ebc60491abb47fb3a5b805685205ed4e56a90151447e",
+      "final_runtime_hash": "8decf0414069c63231d07adc87d0280ec68cf4f6804ad683a1929c4a27df61b0",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_08",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+        "source_checkpoint_hash": "422180cec3fbb50be30c553ee484be6b1b6c284df0ee8d87934d19f9fb239db3",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_repeated_filter_sum_001",
+        "source_taskspec_hash": "4d38c51085c035fba93716ba10f0f7d0894cdc58f6ffea354c98c2a5b64bd888",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c_REPLAN_7793acad"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "c8a77ed1783907b616f3619b06f90d7b9a9c920af5ce9329ebd84e46714c3505",
+        "next_model_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+        "environment_state_hash": "b31c3e737f6f13569be1fe8daaed58054518dc524f0f2588e4618bb60d13891c",
+        "runtime_state_hash": "d5cee56d45a5a98c015b0cd35dcb232c6ec6e3501ec9faa495753b3e3f4dbe16",
+        "identity_config_hash": "78d7bab7b4ef7381557b4b263ac9849fb5f3e248d1dadaed2da7408217d0285e",
+        "combined_state_hash": "ae43f79116dae1a530cac52d943e426d04167bd9fde63f19b3c9d223e0109782"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+      "actual_first_model_input_hash": "0e552f3f5d6adcfa41fa6bb551a152c08af9297bfcf268c6e234cfa7e48d1797",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "0e552f3f5d6adcfa41fa6bb551a152c08af9297bfcf268c6e234cfa7e48d1797",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.8610349200898781,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.8980963351204991,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2771,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "87574c5fa9e2f7bc66fc759ee311146bc7eedd9642d365cc9d28451bd5cbf601",
+      "final_environment_hash": "49f67548972099e42898ebc60491abb47fb3a5b805685205ed4e56a90151447e",
+      "final_runtime_hash": "d17b9a2b15b63ea7cd09521393e1bd026db7633e9282de90346e6b7cde794b16",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_08",
+      "action": "RETRY",
+      "checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c",
+        "source_checkpoint_hash": "422180cec3fbb50be30c553ee484be6b1b6c284df0ee8d87934d19f9fb239db3",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_repeated_filter_sum_001",
+        "source_taskspec_hash": "4d38c51085c035fba93716ba10f0f7d0894cdc58f6ffea354c98c2a5b64bd888",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c_RETRY_9fc1fbd2"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "c8a77ed1783907b616f3619b06f90d7b9a9c920af5ce9329ebd84e46714c3505",
+        "next_model_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+        "environment_state_hash": "b31c3e737f6f13569be1fe8daaed58054518dc524f0f2588e4618bb60d13891c",
+        "runtime_state_hash": "d5cee56d45a5a98c015b0cd35dcb232c6ec6e3501ec9faa495753b3e3f4dbe16",
+        "identity_config_hash": "78d7bab7b4ef7381557b4b263ac9849fb5f3e248d1dadaed2da7408217d0285e",
+        "combined_state_hash": "ae43f79116dae1a530cac52d943e426d04167bd9fde63f19b3c9d223e0109782"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 1.8610349200898781,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.8610349200898781,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2419,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "c8a77ed1783907b616f3619b06f90d7b9a9c920af5ce9329ebd84e46714c3505",
+      "final_environment_hash": "49f67548972099e42898ebc60491abb47fb3a5b805685205ed4e56a90151447e",
+      "final_runtime_hash": "c0674bf33eb657052156cd1d81873070d64afac1508c31ce20c81fd0b153a710",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_09",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+        "source_checkpoint_hash": "d081b28c4fbc93bae25026977c3a3d954b4c69629bdbfc6b5f136d55606aa110",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_latency_region_count_002",
+        "source_taskspec_hash": "bc362f9eb733e608327af5bfdf4407be369b7eaf00c4bc360439b5cbcd02ea60",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51_CONTINUE_3a5116fd"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "b730857b4458e005b1e6da81836192c171ed2bb657a33c8019a8a0ff9d40a0ba",
+        "next_model_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+        "environment_state_hash": "4124f2ce496dfae8775adf2fcea13ef844a3fef436cb28e1dfb19649612650de",
+        "runtime_state_hash": "ac003699dcd5f335b8c8815fb56e0d942405aced9a7f5931d95d6056ac312f3e",
+        "identity_config_hash": "f9ea0292260f4484422dbeb3f16ea60765027b7819d722f6c05f0fe82cc1260f",
+        "combined_state_hash": "b27d8539f2db6f6984b940b2dd5e00775621603279aa060b6492b3a580e8b62e"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+      "actual_first_model_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.8782610320486128,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2416,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.9564348330022767,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2856,
+        "tool_calls_used": 5
+      },
+      "initial_step": 1,
+      "final_step": 6,
+      "initial_model_calls": 1,
+      "final_model_calls": 6,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 5,
+      "retry": null,
+      "final_agent_state_hash": "632979b055a5ca26a664ae5baaa248ced5817b2ec3c9c558f552e91528c7978f",
+      "final_environment_hash": "792bdc0302cc57d65e07a270b29e2a22c110a80d3df6b3c78d8663ba1bb337cf",
+      "final_runtime_hash": "3212ab29e6de1e964e547c2438f49806c7588dc6da84bb94cd383d8cba808b8b",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 5
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_09",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+        "source_checkpoint_hash": "d081b28c4fbc93bae25026977c3a3d954b4c69629bdbfc6b5f136d55606aa110",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_latency_region_count_002",
+        "source_taskspec_hash": "bc362f9eb733e608327af5bfdf4407be369b7eaf00c4bc360439b5cbcd02ea60",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51_REPLAN_49a7b031"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "b730857b4458e005b1e6da81836192c171ed2bb657a33c8019a8a0ff9d40a0ba",
+        "next_model_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+        "environment_state_hash": "4124f2ce496dfae8775adf2fcea13ef844a3fef436cb28e1dfb19649612650de",
+        "runtime_state_hash": "ac003699dcd5f335b8c8815fb56e0d942405aced9a7f5931d95d6056ac312f3e",
+        "identity_config_hash": "f9ea0292260f4484422dbeb3f16ea60765027b7819d722f6c05f0fe82cc1260f",
+        "combined_state_hash": "b27d8539f2db6f6984b940b2dd5e00775621603279aa060b6492b3a580e8b62e"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+      "actual_first_model_input_hash": "858b8859d3193e2a595df66caee86cac6b73c667ecbf8e96c51ec3ebc4754361",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "858b8859d3193e2a595df66caee86cac6b73c667ecbf8e96c51ec3ebc4754361",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.8782610320486128,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2416,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.9275737140560523,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2856,
+        "tool_calls_used": 5
+      },
+      "initial_step": 1,
+      "final_step": 6,
+      "initial_model_calls": 1,
+      "final_model_calls": 6,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 5,
+      "retry": null,
+      "final_agent_state_hash": "edf9f98ec923f9bd9e2fdef806d5161e811d2b103496bad691e5d62eaf17304d",
+      "final_environment_hash": "792bdc0302cc57d65e07a270b29e2a22c110a80d3df6b3c78d8663ba1bb337cf",
+      "final_runtime_hash": "e7ec233d65642252a7ca3cd001fc2cfdda5c5798c0bbd4cca0f12d42a87134e5",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 5
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_09",
+      "action": "RETRY",
+      "checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51",
+        "source_checkpoint_hash": "d081b28c4fbc93bae25026977c3a3d954b4c69629bdbfc6b5f136d55606aa110",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_data_latency_region_count_002",
+        "source_taskspec_hash": "bc362f9eb733e608327af5bfdf4407be369b7eaf00c4bc360439b5cbcd02ea60",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51_RETRY_73c852e6"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "b730857b4458e005b1e6da81836192c171ed2bb657a33c8019a8a0ff9d40a0ba",
+        "next_model_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+        "environment_state_hash": "4124f2ce496dfae8775adf2fcea13ef844a3fef436cb28e1dfb19649612650de",
+        "runtime_state_hash": "ac003699dcd5f335b8c8815fb56e0d942405aced9a7f5931d95d6056ac312f3e",
+        "identity_config_hash": "f9ea0292260f4484422dbeb3f16ea60765027b7819d722f6c05f0fe82cc1260f",
+        "combined_state_hash": "b27d8539f2db6f6984b940b2dd5e00775621603279aa060b6492b3a580e8b62e"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 1.8782610320486128,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2416,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.8782610320486128,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2416,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "b730857b4458e005b1e6da81836192c171ed2bb657a33c8019a8a0ff9d40a0ba",
+      "final_environment_hash": "792bdc0302cc57d65e07a270b29e2a22c110a80d3df6b3c78d8663ba1bb337cf",
+      "final_runtime_hash": "1e6019604b49c96d4735137a44779c39fbaf66ee7f8dccd98466d560dbddcee4",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_10",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+        "source_checkpoint_hash": "f345832aecb4cff59c1711a6ba7b96994ad5dddfcb90b064ed6929a4452e90e8",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_file_repeated_search_001",
+        "source_taskspec_hash": "084cade38abdfe3758e52f0c17f30b5cc23a0811d98527039a528004f6ca106d",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187_CONTINUE_f38851c9"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "552f670e8f1720a7107e7549423a5706f22d18907f7399e2a563b443fbf9af2b",
+        "next_model_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+        "environment_state_hash": "1eb5cc02bd767f2baaae97fb0079e839d50918a9a7177579f0c9bb3c1be656c4",
+        "runtime_state_hash": "222d10c830c0efeb8ba39a0450239fcb654da862edc2e916ebad9c79deae5aa0",
+        "identity_config_hash": "321fa8f568c88d89c99c5558b295970637e628099f32232db1650b9e6b08ca48",
+        "combined_state_hash": "b8ec3d32957b0511057a3ed2a9819a739782c31a1f49a3cfa9a80ac0b6248ae6"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+      "actual_first_model_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.4629865679889917,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.4987924770684913,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2103,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "5417577107a88fa4a8f150e81bb6babc1b7ee20bacee184caf2d1be669f90733",
+      "final_environment_hash": "b74348344741dd8e9b24d10f718d5bffc78cbb918f022f671a42f44a8dae9d69",
+      "final_runtime_hash": "87abfcc4b50e46dde67ad68de711d0a8b9726e073998cb8943155b274c144b7a",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_10",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+        "source_checkpoint_hash": "f345832aecb4cff59c1711a6ba7b96994ad5dddfcb90b064ed6929a4452e90e8",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_file_repeated_search_001",
+        "source_taskspec_hash": "084cade38abdfe3758e52f0c17f30b5cc23a0811d98527039a528004f6ca106d",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187_REPLAN_6806dd0f"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "552f670e8f1720a7107e7549423a5706f22d18907f7399e2a563b443fbf9af2b",
+        "next_model_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+        "environment_state_hash": "1eb5cc02bd767f2baaae97fb0079e839d50918a9a7177579f0c9bb3c1be656c4",
+        "runtime_state_hash": "222d10c830c0efeb8ba39a0450239fcb654da862edc2e916ebad9c79deae5aa0",
+        "identity_config_hash": "321fa8f568c88d89c99c5558b295970637e628099f32232db1650b9e6b08ca48",
+        "combined_state_hash": "b8ec3d32957b0511057a3ed2a9819a739782c31a1f49a3cfa9a80ac0b6248ae6"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+      "actual_first_model_input_hash": "e44ed361cea0a5e3b81ca463fd8e0dd3ab8471e6c2d08ee68c35ec633cc6aef1",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "e44ed361cea0a5e3b81ca463fd8e0dd3ab8471e6c2d08ee68c35ec633cc6aef1",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.4629865679889917,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.5001413639402017,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2103,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "57be1952dc0cc0c9fbba09f101ad0db927b67e6edcb6ce80c55ef5578c8a9794",
+      "final_environment_hash": "b74348344741dd8e9b24d10f718d5bffc78cbb918f022f671a42f44a8dae9d69",
+      "final_runtime_hash": "f4cc37aaa6dd124737f26bd38644e57cc8f2baaf3253d4a09fe9048e792b9fec",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_10",
+      "action": "RETRY",
+      "checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187",
+        "source_checkpoint_hash": "f345832aecb4cff59c1711a6ba7b96994ad5dddfcb90b064ed6929a4452e90e8",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_file_repeated_search_001",
+        "source_taskspec_hash": "084cade38abdfe3758e52f0c17f30b5cc23a0811d98527039a528004f6ca106d",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_32d93e7e70331d072d02c0df4cb95524f5323187_RETRY_115b7663"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8000/v1",
+        "endpoint_id": "00afde628cd3a56d72bc0dc10ac6629c4409b13fa8f2b793edecc3621b2527c8",
+        "worker_id": "worker-0",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "552f670e8f1720a7107e7549423a5706f22d18907f7399e2a563b443fbf9af2b",
+        "next_model_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+        "environment_state_hash": "1eb5cc02bd767f2baaae97fb0079e839d50918a9a7177579f0c9bb3c1be656c4",
+        "runtime_state_hash": "222d10c830c0efeb8ba39a0450239fcb654da862edc2e916ebad9c79deae5aa0",
+        "identity_config_hash": "321fa8f568c88d89c99c5558b295970637e628099f32232db1650b9e6b08ca48",
+        "combined_state_hash": "b8ec3d32957b0511057a3ed2a9819a739782c31a1f49a3cfa9a80ac0b6248ae6"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 1.4629865679889917,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.4629865679889917,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "552f670e8f1720a7107e7549423a5706f22d18907f7399e2a563b443fbf9af2b",
+      "final_environment_hash": "b74348344741dd8e9b24d10f718d5bffc78cbb918f022f671a42f44a8dae9d69",
+      "final_runtime_hash": "ad861f62292a49d6a115fae44cf154b4684242b478c9f879a398b7dfbabbbacc",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_11",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+        "source_checkpoint_hash": "0b2fd10e3788b64a7803f83592d372c7288524d013f331d13966f1f0e0ebbb9d",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_file_repeated_search_002",
+        "source_taskspec_hash": "b4f3f9a9b9547113c3ed6f94842eca4190b986deb00ebf8ba8dc13b0905748ce",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112_CONTINUE_d03c6cb3"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "3ae41aa3ef979d742f7e0645274fead8dd14911d7db9ff4048eb14898ab150fc",
+        "next_model_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+        "environment_state_hash": "5d679012a97d2397825f8ddc5625534e21ed22c2a9a6e626dfdb0c522fcc7007",
+        "runtime_state_hash": "10098c139f6606c3ac69cfaa3fef61633ca0370ad3726e36eee85ef1c7127754",
+        "identity_config_hash": "3808c50f4877acd6293c73c3af8529594da620035f482e0ffc68f8afcb8e3280",
+        "combined_state_hash": "b352c12e1f73dd72dc610b848d2912b77bf82c3f7aec5d2a3d9b3cbd1f3ec696"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+      "actual_first_model_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.497893845080398,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.5337655530311167,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2103,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "7928c994edfab15d4ba5cab12ce0a29e692696522b2330b700c88fe4b4a7b648",
+      "final_environment_hash": "ca8396e4ecb0e885d29cd874b8d182c494489be8f8d1455b092197d57c5d86d7",
+      "final_runtime_hash": "b15d6162b146809833c2ff415400de329ded30f149d473aa1b144cf17bd485d8",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_11",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+        "source_checkpoint_hash": "0b2fd10e3788b64a7803f83592d372c7288524d013f331d13966f1f0e0ebbb9d",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_file_repeated_search_002",
+        "source_taskspec_hash": "b4f3f9a9b9547113c3ed6f94842eca4190b986deb00ebf8ba8dc13b0905748ce",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112_REPLAN_88c04f17"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "3ae41aa3ef979d742f7e0645274fead8dd14911d7db9ff4048eb14898ab150fc",
+        "next_model_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+        "environment_state_hash": "5d679012a97d2397825f8ddc5625534e21ed22c2a9a6e626dfdb0c522fcc7007",
+        "runtime_state_hash": "10098c139f6606c3ac69cfaa3fef61633ca0370ad3726e36eee85ef1c7127754",
+        "identity_config_hash": "3808c50f4877acd6293c73c3af8529594da620035f482e0ffc68f8afcb8e3280",
+        "combined_state_hash": "b352c12e1f73dd72dc610b848d2912b77bf82c3f7aec5d2a3d9b3cbd1f3ec696"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+      "actual_first_model_input_hash": "f026468d25a9fe1e379f6b2c7856bf59daefbec0bd310b7880e2062b704900c3",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "f026468d25a9fe1e379f6b2c7856bf59daefbec0bd310b7880e2062b704900c3",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.497893845080398,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.534999845083803,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 2103,
+        "tool_calls_used": 4
+      },
+      "initial_step": 1,
+      "final_step": 5,
+      "initial_model_calls": 1,
+      "final_model_calls": 5,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 4,
+      "retry": null,
+      "final_agent_state_hash": "85465df6484e6350950f67d1ee22156306e28fc0230701549bb24aae9d9ea951",
+      "final_environment_hash": "ca8396e4ecb0e885d29cd874b8d182c494489be8f8d1455b092197d57c5d86d7",
+      "final_runtime_hash": "8f9aba59ab862b273d9b0ef1eac74674d3f5d04607be3d7f1e7f7409238df87e",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 4
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_11",
+      "action": "RETRY",
+      "checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112",
+        "source_checkpoint_hash": "0b2fd10e3788b64a7803f83592d372c7288524d013f331d13966f1f0e0ebbb9d",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "p2_file_repeated_search_002",
+        "source_taskspec_hash": "b4f3f9a9b9547113c3ed6f94842eca4190b986deb00ebf8ba8dc13b0905748ce",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_6cf439e69a15e3492eb9a9852b24f1425b1db112_RETRY_6aa9efb8"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "3ae41aa3ef979d742f7e0645274fead8dd14911d7db9ff4048eb14898ab150fc",
+        "next_model_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+        "environment_state_hash": "5d679012a97d2397825f8ddc5625534e21ed22c2a9a6e626dfdb0c522fcc7007",
+        "runtime_state_hash": "10098c139f6606c3ac69cfaa3fef61633ca0370ad3726e36eee85ef1c7127754",
+        "identity_config_hash": "3808c50f4877acd6293c73c3af8529594da620035f482e0ffc68f8afcb8e3280",
+        "combined_state_hash": "b352c12e1f73dd72dc610b848d2912b77bf82c3f7aec5d2a3d9b3cbd1f3ec696"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 1.497893845080398,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.497893845080398,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1751,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "3ae41aa3ef979d742f7e0645274fead8dd14911d7db9ff4048eb14898ab150fc",
+      "final_environment_hash": "ca8396e4ecb0e885d29cd874b8d182c494489be8f8d1455b092197d57c5d86d7",
+      "final_runtime_hash": "7374e17ec9c7bb5b141027c847dd0d9a092944224a6ae1ee75be5ca4839ff93f",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_12",
+      "action": "CONTINUE",
+      "checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+        "source_checkpoint_hash": "c661881783889a44944b3a1eed05a75c75b1795bf5b26554168134a6fb84c6d9",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "file_list_project_tree_002",
+        "source_taskspec_hash": "ddfeef6c8874126f90baa46a5980cc39c3e884bb61918782934836e52ddee0e2",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "CONTINUE",
+        "branch_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a_CONTINUE_077c2af1"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "b84136813ed2537b24f7f306722bd28996dceebd8dd41a1be539c1a3bb7f1c59",
+        "next_model_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+        "environment_state_hash": "154b8e158498b502b321470fbb681e1a355bae79378b4ff7a8af7539663b3e17",
+        "runtime_state_hash": "ce9eadff1b7c05b2e7df5661185559d6f81221cb16b7322f7c0d2feb680c8a69",
+        "identity_config_hash": "b9ebbedb4b44c06631a0bba93b34d37afdf94f00f212769beeeb27fe7c0c63b4",
+        "combined_state_hash": "297860e8ae55c8ddb83f3da8a91a4c062908c3aac129f6859ca35ea65b88aacc"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+      "actual_first_model_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.6781929460121319,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1725,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.69744311098475,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1901,
+        "tool_calls_used": 2
+      },
+      "initial_step": 1,
+      "final_step": 3,
+      "initial_model_calls": 1,
+      "final_model_calls": 3,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 2,
+      "retry": null,
+      "final_agent_state_hash": "4e4dbdc17f547d10e90a53e11df39e88e5b6617fd372d49863eed3a92e0da286",
+      "final_environment_hash": "d4fa07d539bdb467d62fc0c92bd419aa7ca357a1b9827941e0c86234038a55a4",
+      "final_runtime_hash": "2bb9e9ab5e4ee609d6ddc9611682b49d00564eb3f290e70ef6d5fccc7dd6b50d",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 2
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_12",
+      "action": "REPLAN",
+      "checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+      "status": "VERIFIED",
+      "termination": "final_answer",
+      "y": 1,
+      "reason": null,
+      "engineering_passed": true,
+      "engineering_expected_status": "VERIFIED",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+        "source_checkpoint_hash": "c661881783889a44944b3a1eed05a75c75b1795bf5b26554168134a6fb84c6d9",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "file_list_project_tree_002",
+        "source_taskspec_hash": "ddfeef6c8874126f90baa46a5980cc39c3e884bb61918782934836e52ddee0e2",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "REPLAN",
+        "branch_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a_REPLAN_e9ed24c6"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "b84136813ed2537b24f7f306722bd28996dceebd8dd41a1be539c1a3bb7f1c59",
+        "next_model_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+        "environment_state_hash": "154b8e158498b502b321470fbb681e1a355bae79378b4ff7a8af7539663b3e17",
+        "runtime_state_hash": "ce9eadff1b7c05b2e7df5661185559d6f81221cb16b7322f7c0d2feb680c8a69",
+        "identity_config_hash": "b9ebbedb4b44c06631a0bba93b34d37afdf94f00f212769beeeb27fe7c0c63b4",
+        "combined_state_hash": "297860e8ae55c8ddb83f3da8a91a4c062908c3aac129f6859ca35ea65b88aacc"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+      "actual_first_model_input_hash": "e524c0c3bd4c7b155b55554d4d0767adf6cc9efcdd7eabcbf1eef3662a4f2045",
+      "intervention_prompt_hash": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+      "action_delta_hash": "7662cb50b5dd0bc5bbd56c2ddd7d31c7bdc636e04c8999a9fdb8e92de16d76c5",
+      "expected_first_model_input_hash": "e524c0c3bd4c7b155b55554d4d0767adf6cc9efcdd7eabcbf1eef3662a4f2045",
+      "first_input_contract_verified": true,
+      "initial_budget": {
+        "latency_seconds_used": 1.6781929460121319,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1725,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.6987547940807417,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1901,
+        "tool_calls_used": 2
+      },
+      "initial_step": 1,
+      "final_step": 3,
+      "initial_model_calls": 1,
+      "final_model_calls": 3,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 2,
+      "retry": null,
+      "final_agent_state_hash": "52fff202d99e9dd60cf9e2efd0d74830a65d367dfc5392d0cd483e6d0533d7bc",
+      "final_environment_hash": "d4fa07d539bdb467d62fc0c92bd419aa7ca357a1b9827941e0c86234038a55a4",
+      "final_runtime_hash": "0004da9ea5271d1735096765e845d5ed55e7973b7f458d739fb482edc78014f7",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 2
+    },
+    {
+      "pilot_candidate_id": "pilot_day4_12",
+      "action": "RETRY",
+      "checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+      "status": "NOT_APPLICABLE",
+      "termination": "unverifiable",
+      "y": null,
+      "reason": "latest_public_failure_is_not_uniquely_identified_timeout_or_tool_503",
+      "engineering_passed": true,
+      "engineering_expected_status": "NOT_APPLICABLE",
+      "source_lineage": {
+        "source_checkpoint_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a",
+        "source_checkpoint_hash": "c661881783889a44944b3a1eed05a75c75b1795bf5b26554168134a6fb84c6d9",
+        "source_run_id": "formal_train_20261127_ad34d6d2",
+        "source_task_id": "file_list_project_tree_002",
+        "source_taskspec_hash": "ddfeef6c8874126f90baa46a5980cc39c3e884bb61918782934836e52ddee0e2",
+        "source_verifier_version": "deterministic-verifier-v2.1",
+        "source_catalog_version": "risk-continue-v2.2.0/output-contract-v1",
+        "action": "RETRY",
+        "branch_id": "cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a_RETRY_7335aa09"
+      },
+      "production_identity": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_version": "Qwen3-8B-modelscope-snapshot",
+        "endpoint": "https://localhost:8001/v1",
+        "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+        "worker_id": "worker-1",
+        "worker_runtime_version": null,
+        "prompt_version": "risk-continue-v2.2-json-observation-v1",
+        "remote_identity_status": "DECLARED_NOT_LIVE_VERIFIED",
+        "worker_runtime_status": "BLOCKED_BY_LIVE_GATE",
+        "sdk_version": "3.52.0",
+        "smolagents_version": "1.26.0",
+        "generation_config": {
+          "seed": 20261118,
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "transport_mode": "MockTransport",
+        "evidence_role": "offline_fixture_not_formal"
+      },
+      "initial_hashes": {
+        "agent_state_hash": "b84136813ed2537b24f7f306722bd28996dceebd8dd41a1be539c1a3bb7f1c59",
+        "next_model_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+        "environment_state_hash": "154b8e158498b502b321470fbb681e1a355bae79378b4ff7a8af7539663b3e17",
+        "runtime_state_hash": "ce9eadff1b7c05b2e7df5661185559d6f81221cb16b7322f7c0d2feb680c8a69",
+        "identity_config_hash": "b9ebbedb4b44c06631a0bba93b34d37afdf94f00f212769beeeb27fe7c0c63b4",
+        "combined_state_hash": "297860e8ae55c8ddb83f3da8a91a4c062908c3aac129f6859ca35ea65b88aacc"
+      },
+      "six_hashes_match": true,
+      "baseline_next_input_hash": "af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b",
+      "actual_first_model_input_hash": null,
+      "intervention_prompt_hash": null,
+      "action_delta_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected_first_model_input_hash": null,
+      "first_input_contract_verified": false,
+      "initial_budget": {
+        "latency_seconds_used": 1.6781929460121319,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1725,
+        "tool_calls_used": 1
+      },
+      "final_budget": {
+        "latency_seconds_used": 1.6781929460121319,
+        "max_latency_seconds": 900.0,
+        "max_tokens": 50000,
+        "max_tool_calls": 12,
+        "tokens_used": 1725,
+        "tool_calls_used": 1
+      },
+      "initial_step": 1,
+      "final_step": 1,
+      "initial_model_calls": 1,
+      "final_model_calls": 1,
+      "initial_tool_history_length": 1,
+      "final_tool_history_length": 1,
+      "retry": null,
+      "final_agent_state_hash": "b84136813ed2537b24f7f306722bd28996dceebd8dd41a1be539c1a3bb7f1c59",
+      "final_environment_hash": "d4fa07d539bdb467d62fc0c92bd419aa7ca357a1b9827941e0c86234038a55a4",
+      "final_runtime_hash": "ea08a5a8ac1389705613eb9847666f33ec2beb628ac56a7d0062068088cee522",
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      },
+      "source_unchanged": true,
+      "mock_provider_requests": 0
+    }
+  ]
+}

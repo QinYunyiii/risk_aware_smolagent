@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "evidence_role": "offline_fixture_not_formal",
+  "formal_experiment": false,
+  "research_dataset_eligible": false,
+  "real_execution_authorized": false,
+  "initial_head": "4b309f18b57e2b51d9399f346563b4d7a6ecdf9c",
+  "private_evidence_root": "runs/phase2_p2_d5_day4_1/p2_d5_day4_1_20261129_5e56376c",
+  "real_qwen_calls": 0,
+  "real_network_requests": 0,
+  "source_role": "historical_real_qwen_train",
+  "status": "PASS",
+  "engineering_readiness": "READY_TO_REQUEST_LIVE_GATE_B",
+  "gate_a_taskspec_binding": "PASS",
+  "gate_b_production_adapter_mock_admission": "PASS",
+  "gate_c_identity_lifecycle": "PASS",
+  "gate_d_offline_e2e": "PASS",
+  "gate_e_regression": "PASS",
+  "p0_p1_engineering_blockers": [],
+  "live_gate_b_authorized": false,
+  "live_gate_b_executed": false,
+  "remote_preflight_status": "BLOCKED_BY_LIVE_GATE",
+  "live_approval_rule": "This delivery is not a live execution approval. Future Gate B requires separate explicit authorization, authorization-object verification and fresh TLS/auth/worker/model evidence. The shipped mock admission continues to reject all real transports.",
+  "source_taskspec_binding_count": 12,
+  "continue_completed": 12,
+  "replan_completed": 12,
+  "retry_completed": 3,
+  "retry_na": 9,
+  "final_scope_test_count": 136,
+  "new_production_tests": 82,
+  "lifecycle_tests": 20,
+  "final_full_regression": {
+    "exit_code": 0,
+    "counts": {
+      "passed": 1715
+    },
+    "blocked_events": [
+      {
+        "event": "socket.bind",
+        "blocked": true
+      }
+    ],
+    "argv": [
+      "-q",
+      "--basetemp=/home/three/projects/risk-aware-smolagents/runs/phase2_p2_d5_day4_1/p2_d5_day4_1_20261129_5e56376c/full_regression_delivery_fixtures"
+    ]
+  },
+  "final_scope_regression": {
+    "exit_code": 0,
+    "counts": {
+      "passed": 136
+    },
+    "blocked_events": [
+      {
+        "event": "socket.bind",
+        "blocked": true
+      }
+    ],
+    "argv": [
+      "-q",
+      "tests/test_production_task_binding.py",
+      "tests/test_production_adapter_integration.py",
+      "tests/test_production_client_lifecycle.py",
+      "tests/test_model_backed_intervention.py",
+      "tests/test_model_backed_safety.py",
+      "tests/test_model_backed_branch_isolation.py",
+      "tests/test_model_backed_budget_classification.py",
+      "--basetemp=/home/three/projects/risk-aware-smolagents/runs/phase2_p2_d5_day4_1/p2_d5_day4_1_20261129_5e56376c/closure_scope_final_fixtures"
+    ]
+  },
+  "compileall_exit_code": 0,
+  "all_code_changes_precede_final_full_regression": true,
+  "git_diff_check_exit_code": 0,
+  "historical_integrity": {
+    "initial_head": "4b309f18b57e2b51d9399f346563b4d7a6ecdf9c",
+    "initial_git_status": "",
+    "original_tracked_files_checked": 505,
+    "changed_original_files": [
+      "src/risk_agent/intervention/model_backed_runner.py"
+    ],
+    "unexpected_changes": [],
+    "historical_stable_files_metadata_checked": 156423,
+    "historical_metadata_changes": [],
+    "historical_metadata_check_not_full_byte_hash_scan": true,
+    "symlinks_not_enrolled_as_stable_regular_files": true,
+    "protected_day2_day3_day4_documents_checked": 10,
+    "protected_documents_changed": [],
+    "day2_frozen_dependency_hashes_checked": 34,
+    "day2_frozen_dependency_mismatches": [],
+    "final_e2e_manifest_members_verified": 946,
+    "final_e2e_manifest_mismatches": []
+  },
+  "audit_file_sha256": {
+    "docs/phase2/audits/p2_d5_day4_1_taskspec_verifier_binding_v1.json": "c1fc3c03c6a8b9d10f27b15c6a5658808302b8b6fc46907e48a29bfe36f55fe8",
+    "docs/phase2/audits/p2_d5_day4_1_production_adapter_acceptance_v1.json": "95b3597bd6c489d3245f79eafef26cd555697887aa9926587540ca171720e565",
+    "docs/phase2/audits/p2_d5_day4_1_identity_lineage_acceptance_v1.json": "784ef3ef702362e7fad7726e975908da478b5230b83380f18c920cf621d392cf",
+    "docs/phase2/audits/p2_d5_day4_1_lifecycle_acceptance_v1.json": "bdbe4f2b376d86fc5af20fc58d64e31ec60e43a23c6bf2236b9d32d409b6cd37",
+    "docs/phase2/audits/p2_d5_day4_1_pilot_offline_e2e_v1.json": "6162eece75a63f934c640045a809a90d948c35f5c9d632eaa21f2b93b85754d3"
+  },
+  "access_disclosure": "Historical Validation aggregate/catalog header exposure from Day 1/3 remains disclosed; this stage uses no new Validation/Test task/outcome semantics. The mixed historical Catalog container is hashed/lexically skipped, not semantically loaded wholesale.",
+  "raw_private_evidence_not_committed": true,
+  "next_step": "Review this offline closure, then request a separately scoped real Gate B for the unchanged frozen Pilot. Do not run 48-attempt expansion or formal paired experiments."
+}
