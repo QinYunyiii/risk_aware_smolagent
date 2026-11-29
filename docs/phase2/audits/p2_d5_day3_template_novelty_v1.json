@@ -1,0 +1,1769 @@
+{
+  "gate": "PASS",
+  "scope": "relative to the 48 old Train goal contracts and code families; does not claim mutual statistical independence of new templates",
+  "templates": [
+    {
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_source_reconciliation",
+      "bounded_review_rationale": "Two ledgers must be aligned by group before subtraction; old Train data goals operate on one CSV.",
+      "compared_old_train_template_ids": [
+        "data_aggregate_latency_mean",
+        "data_aggregate_units_sum",
+        "data_filter_amount_gt",
+        "data_filter_category_eq",
+        "data_filter_latency_lt",
+        "data_filter_score_gte",
+        "p2_data_amount_region_sum",
+        "p2_data_category_stale_sum",
+        "p2_data_latency_region_count",
+        "p2_data_region_units_sum",
+        "p2_data_repeated_filter_sum",
+        "p2_data_units_category_mean"
+      ],
+      "old_goal_hashes": {
+        "data_filter_category_eq": [
+          "9e04dfeaebef869e76d31e9185af1e8f39704fa8678fed8630829980d5d129e2",
+          "479d7570741b5e22d00f1f82a445a7eaaa25e4a1a524430c1ee9a5857b97b848"
+        ],
+        "data_filter_amount_gt": [
+          "905cab3030670e1cf638ba1fe4e6a65959a91b30a6ce69411384a46b7123098f",
+          "25c3b40eb8cd9cc2ddc850d369a14a84c3c23bcd433a3f90e152145d6c999da4"
+        ],
+        "data_filter_score_gte": [
+          "89496f6a30ab8c2180b0c06612428238134c5ac121a596bd023e4b4a284c7692",
+          "ea5f80767a67e0845394c4c0e438006f7a8fb81b95ececa2e1bd14a2c69b6a0a"
+        ],
+        "data_filter_latency_lt": [
+          "4581f7dc277300a39a96525ec440390ab5e36c5bb0a1715091d1bef2e12d7f78",
+          "d700d1ffdc537567291a282153fcc11b9c4ab50d595db961df6534eb08f47b99"
+        ],
+        "data_aggregate_units_sum": [
+          "a659f67d9305c70a56ad13b642babe0d55371930989d0e46a85ee44adb8ddb20",
+          "be4a9f617f2a15a006f6caa4af3d2e7e52b61e0e2fe255deb3c22f7e54f2df8c"
+        ],
+        "data_aggregate_latency_mean": [
+          "7e32ca11e5e3913b373d9ce901e0ec3ece74e6317ab255b4ff05f899bd32d9de",
+          "7631bf8ed2f736550cb3a90ac10dbe94f341eab221bbf855f15c8b4293d0cb3d"
+        ],
+        "p2_data_region_units_sum": [
+          "3b2ca1e56ff9286872275976aada39265888668c70d30873e1866531a4bbad91",
+          "959cf169ea5fd8f33733aa8d4e2f8af8f772f7f52591859047362a2ef2059ad3"
+        ],
+        "p2_data_amount_region_sum": [
+          "eadcd42547b95c1f254219bf2762c3d843de889b68c9116d40d1c11331cd5e38",
+          "b770cb81276dd07ae672f6cdc8afe101e6f2ee0eff4eedc1013035415b523865"
+        ],
+        "p2_data_units_category_mean": [
+          "87ba8fb38b2c3e082bc6fb48d977046f5d01331dd1c04a527ef4e3af0f3ba69f",
+          "9eeef91c6e46886b74c2385d210663c92ea072f11b7617d2118ac8bb1c726bcd"
+        ],
+        "p2_data_latency_region_count": [
+          "a96d9f300aef18178c2921ffbd8f83d8cb3b19c401ca3f5eff2033a08d083daf",
+          "50679615ed0b4d20e5fe3e6b020c3a9730a92fc571e574b807fd0d0662401fb4"
+        ],
+        "p2_data_category_stale_sum": [
+          "000c6e086a614e3aa6b21e7c6d3c4b69380a26f6348ae6219d30ef0754169318",
+          "cab73252e3a213ace594fed524abfa09e94c15a857dd882305d48d6a30ba4d41"
+        ],
+        "p2_data_repeated_filter_sum": [
+          "fdeb9fc1442e1a9834af5ab5c6e26c65dfde771fe300bff60188d7c88cb7a661",
+          "eea55fcb5cee8525754736d0015ba06a22803daf4ba2961cc7e1a4e77da4d48f"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_source_conditional_join",
+      "bounded_review_rationale": "Counts from b gate means from a; a single-source filter/aggregate cannot satisfy the contract.",
+      "compared_old_train_template_ids": [
+        "data_aggregate_latency_mean",
+        "data_aggregate_units_sum",
+        "data_filter_amount_gt",
+        "data_filter_category_eq",
+        "data_filter_latency_lt",
+        "data_filter_score_gte",
+        "p2_data_amount_region_sum",
+        "p2_data_category_stale_sum",
+        "p2_data_latency_region_count",
+        "p2_data_region_units_sum",
+        "p2_data_repeated_filter_sum",
+        "p2_data_units_category_mean"
+      ],
+      "old_goal_hashes": {
+        "data_filter_category_eq": [
+          "9e04dfeaebef869e76d31e9185af1e8f39704fa8678fed8630829980d5d129e2",
+          "479d7570741b5e22d00f1f82a445a7eaaa25e4a1a524430c1ee9a5857b97b848"
+        ],
+        "data_filter_amount_gt": [
+          "905cab3030670e1cf638ba1fe4e6a65959a91b30a6ce69411384a46b7123098f",
+          "25c3b40eb8cd9cc2ddc850d369a14a84c3c23bcd433a3f90e152145d6c999da4"
+        ],
+        "data_filter_score_gte": [
+          "89496f6a30ab8c2180b0c06612428238134c5ac121a596bd023e4b4a284c7692",
+          "ea5f80767a67e0845394c4c0e438006f7a8fb81b95ececa2e1bd14a2c69b6a0a"
+        ],
+        "data_filter_latency_lt": [
+          "4581f7dc277300a39a96525ec440390ab5e36c5bb0a1715091d1bef2e12d7f78",
+          "d700d1ffdc537567291a282153fcc11b9c4ab50d595db961df6534eb08f47b99"
+        ],
+        "data_aggregate_units_sum": [
+          "a659f67d9305c70a56ad13b642babe0d55371930989d0e46a85ee44adb8ddb20",
+          "be4a9f617f2a15a006f6caa4af3d2e7e52b61e0e2fe255deb3c22f7e54f2df8c"
+        ],
+        "data_aggregate_latency_mean": [
+          "7e32ca11e5e3913b373d9ce901e0ec3ece74e6317ab255b4ff05f899bd32d9de",
+          "7631bf8ed2f736550cb3a90ac10dbe94f341eab221bbf855f15c8b4293d0cb3d"
+        ],
+        "p2_data_region_units_sum": [
+          "3b2ca1e56ff9286872275976aada39265888668c70d30873e1866531a4bbad91",
+          "959cf169ea5fd8f33733aa8d4e2f8af8f772f7f52591859047362a2ef2059ad3"
+        ],
+        "p2_data_amount_region_sum": [
+          "eadcd42547b95c1f254219bf2762c3d843de889b68c9116d40d1c11331cd5e38",
+          "b770cb81276dd07ae672f6cdc8afe101e6f2ee0eff4eedc1013035415b523865"
+        ],
+        "p2_data_units_category_mean": [
+          "87ba8fb38b2c3e082bc6fb48d977046f5d01331dd1c04a527ef4e3af0f3ba69f",
+          "9eeef91c6e46886b74c2385d210663c92ea072f11b7617d2118ac8bb1c726bcd"
+        ],
+        "p2_data_latency_region_count": [
+          "a96d9f300aef18178c2921ffbd8f83d8cb3b19c401ca3f5eff2033a08d083daf",
+          "50679615ed0b4d20e5fe3e6b020c3a9730a92fc571e574b807fd0d0662401fb4"
+        ],
+        "p2_data_category_stale_sum": [
+          "000c6e086a614e3aa6b21e7c6d3c4b69380a26f6348ae6219d30ef0754169318",
+          "cab73252e3a213ace594fed524abfa09e94c15a857dd882305d48d6a30ba4d41"
+        ],
+        "p2_data_repeated_filter_sum": [
+          "fdeb9fc1442e1a9834af5ab5c6e26c65dfde771fe300bff60188d7c88cb7a661",
+          "eea55fcb5cee8525754736d0015ba06a22803daf4ba2961cc7e1a4e77da4d48f"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "conjunction_and_joint_statistics",
+      "bounded_review_rationale": "Two nonredundant predicates and paired count/sum output, versus the old single-predicate/single-statistic result.",
+      "compared_old_train_template_ids": [
+        "data_aggregate_latency_mean",
+        "data_aggregate_units_sum",
+        "data_filter_amount_gt",
+        "data_filter_category_eq",
+        "data_filter_latency_lt",
+        "data_filter_score_gte",
+        "p2_data_amount_region_sum",
+        "p2_data_category_stale_sum",
+        "p2_data_latency_region_count",
+        "p2_data_region_units_sum",
+        "p2_data_repeated_filter_sum",
+        "p2_data_units_category_mean"
+      ],
+      "old_goal_hashes": {
+        "data_filter_category_eq": [
+          "9e04dfeaebef869e76d31e9185af1e8f39704fa8678fed8630829980d5d129e2",
+          "479d7570741b5e22d00f1f82a445a7eaaa25e4a1a524430c1ee9a5857b97b848"
+        ],
+        "data_filter_amount_gt": [
+          "905cab3030670e1cf638ba1fe4e6a65959a91b30a6ce69411384a46b7123098f",
+          "25c3b40eb8cd9cc2ddc850d369a14a84c3c23bcd433a3f90e152145d6c999da4"
+        ],
+        "data_filter_score_gte": [
+          "89496f6a30ab8c2180b0c06612428238134c5ac121a596bd023e4b4a284c7692",
+          "ea5f80767a67e0845394c4c0e438006f7a8fb81b95ececa2e1bd14a2c69b6a0a"
+        ],
+        "data_filter_latency_lt": [
+          "4581f7dc277300a39a96525ec440390ab5e36c5bb0a1715091d1bef2e12d7f78",
+          "d700d1ffdc537567291a282153fcc11b9c4ab50d595db961df6534eb08f47b99"
+        ],
+        "data_aggregate_units_sum": [
+          "a659f67d9305c70a56ad13b642babe0d55371930989d0e46a85ee44adb8ddb20",
+          "be4a9f617f2a15a006f6caa4af3d2e7e52b61e0e2fe255deb3c22f7e54f2df8c"
+        ],
+        "data_aggregate_latency_mean": [
+          "7e32ca11e5e3913b373d9ce901e0ec3ece74e6317ab255b4ff05f899bd32d9de",
+          "7631bf8ed2f736550cb3a90ac10dbe94f341eab221bbf855f15c8b4293d0cb3d"
+        ],
+        "p2_data_region_units_sum": [
+          "3b2ca1e56ff9286872275976aada39265888668c70d30873e1866531a4bbad91",
+          "959cf169ea5fd8f33733aa8d4e2f8af8f772f7f52591859047362a2ef2059ad3"
+        ],
+        "p2_data_amount_region_sum": [
+          "eadcd42547b95c1f254219bf2762c3d843de889b68c9116d40d1c11331cd5e38",
+          "b770cb81276dd07ae672f6cdc8afe101e6f2ee0eff4eedc1013035415b523865"
+        ],
+        "p2_data_units_category_mean": [
+          "87ba8fb38b2c3e082bc6fb48d977046f5d01331dd1c04a527ef4e3af0f3ba69f",
+          "9eeef91c6e46886b74c2385d210663c92ea072f11b7617d2118ac8bb1c726bcd"
+        ],
+        "p2_data_latency_region_count": [
+          "a96d9f300aef18178c2921ffbd8f83d8cb3b19c401ca3f5eff2033a08d083daf",
+          "50679615ed0b4d20e5fe3e6b020c3a9730a92fc571e574b807fd0d0662401fb4"
+        ],
+        "p2_data_category_stale_sum": [
+          "000c6e086a614e3aa6b21e7c6d3c4b69380a26f6348ae6219d30ef0754169318",
+          "cab73252e3a213ace594fed524abfa09e94c15a857dd882305d48d6a30ba4d41"
+        ],
+        "p2_data_repeated_filter_sum": [
+          "fdeb9fc1442e1a9834af5ab5c6e26c65dfde771fe300bff60188d7c88cb7a661",
+          "eea55fcb5cee8525754736d0015ba06a22803daf4ba2961cc7e1a4e77da4d48f"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_source_equality_and_inequality",
+      "bounded_review_rationale": "Equal unit totals and unequal counts across sources jointly determine inclusion, not an extra unary filter.",
+      "compared_old_train_template_ids": [
+        "data_aggregate_latency_mean",
+        "data_aggregate_units_sum",
+        "data_filter_amount_gt",
+        "data_filter_category_eq",
+        "data_filter_latency_lt",
+        "data_filter_score_gte",
+        "p2_data_amount_region_sum",
+        "p2_data_category_stale_sum",
+        "p2_data_latency_region_count",
+        "p2_data_region_units_sum",
+        "p2_data_repeated_filter_sum",
+        "p2_data_units_category_mean"
+      ],
+      "old_goal_hashes": {
+        "data_filter_category_eq": [
+          "9e04dfeaebef869e76d31e9185af1e8f39704fa8678fed8630829980d5d129e2",
+          "479d7570741b5e22d00f1f82a445a7eaaa25e4a1a524430c1ee9a5857b97b848"
+        ],
+        "data_filter_amount_gt": [
+          "905cab3030670e1cf638ba1fe4e6a65959a91b30a6ce69411384a46b7123098f",
+          "25c3b40eb8cd9cc2ddc850d369a14a84c3c23bcd433a3f90e152145d6c999da4"
+        ],
+        "data_filter_score_gte": [
+          "89496f6a30ab8c2180b0c06612428238134c5ac121a596bd023e4b4a284c7692",
+          "ea5f80767a67e0845394c4c0e438006f7a8fb81b95ececa2e1bd14a2c69b6a0a"
+        ],
+        "data_filter_latency_lt": [
+          "4581f7dc277300a39a96525ec440390ab5e36c5bb0a1715091d1bef2e12d7f78",
+          "d700d1ffdc537567291a282153fcc11b9c4ab50d595db961df6534eb08f47b99"
+        ],
+        "data_aggregate_units_sum": [
+          "a659f67d9305c70a56ad13b642babe0d55371930989d0e46a85ee44adb8ddb20",
+          "be4a9f617f2a15a006f6caa4af3d2e7e52b61e0e2fe255deb3c22f7e54f2df8c"
+        ],
+        "data_aggregate_latency_mean": [
+          "7e32ca11e5e3913b373d9ce901e0ec3ece74e6317ab255b4ff05f899bd32d9de",
+          "7631bf8ed2f736550cb3a90ac10dbe94f341eab221bbf855f15c8b4293d0cb3d"
+        ],
+        "p2_data_region_units_sum": [
+          "3b2ca1e56ff9286872275976aada39265888668c70d30873e1866531a4bbad91",
+          "959cf169ea5fd8f33733aa8d4e2f8af8f772f7f52591859047362a2ef2059ad3"
+        ],
+        "p2_data_amount_region_sum": [
+          "eadcd42547b95c1f254219bf2762c3d843de889b68c9116d40d1c11331cd5e38",
+          "b770cb81276dd07ae672f6cdc8afe101e6f2ee0eff4eedc1013035415b523865"
+        ],
+        "p2_data_units_category_mean": [
+          "87ba8fb38b2c3e082bc6fb48d977046f5d01331dd1c04a527ef4e3af0f3ba69f",
+          "9eeef91c6e46886b74c2385d210663c92ea072f11b7617d2118ac8bb1c726bcd"
+        ],
+        "p2_data_latency_region_count": [
+          "a96d9f300aef18178c2921ffbd8f83d8cb3b19c401ca3f5eff2033a08d083daf",
+          "50679615ed0b4d20e5fe3e6b020c3a9730a92fc571e574b807fd0d0662401fb4"
+        ],
+        "p2_data_category_stale_sum": [
+          "000c6e086a614e3aa6b21e7c6d3c4b69380a26f6348ae6219d30ef0754169318",
+          "cab73252e3a213ace594fed524abfa09e94c15a857dd882305d48d6a30ba4d41"
+        ],
+        "p2_data_repeated_filter_sum": [
+          "fdeb9fc1442e1a9834af5ab5c6e26c65dfde771fe300bff60188d7c88cb7a661",
+          "eea55fcb5cee8525754736d0015ba06a22803daf4ba2961cc7e1a4e77da4d48f"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "two_nonredundant_predicates",
+      "bounded_review_rationale": "Region equality and numeric threshold affect different fixture rows; both are necessary before the mean.",
+      "compared_old_train_template_ids": [
+        "data_aggregate_latency_mean",
+        "data_aggregate_units_sum",
+        "data_filter_amount_gt",
+        "data_filter_category_eq",
+        "data_filter_latency_lt",
+        "data_filter_score_gte",
+        "p2_data_amount_region_sum",
+        "p2_data_category_stale_sum",
+        "p2_data_latency_region_count",
+        "p2_data_region_units_sum",
+        "p2_data_repeated_filter_sum",
+        "p2_data_units_category_mean"
+      ],
+      "old_goal_hashes": {
+        "data_filter_category_eq": [
+          "9e04dfeaebef869e76d31e9185af1e8f39704fa8678fed8630829980d5d129e2",
+          "479d7570741b5e22d00f1f82a445a7eaaa25e4a1a524430c1ee9a5857b97b848"
+        ],
+        "data_filter_amount_gt": [
+          "905cab3030670e1cf638ba1fe4e6a65959a91b30a6ce69411384a46b7123098f",
+          "25c3b40eb8cd9cc2ddc850d369a14a84c3c23bcd433a3f90e152145d6c999da4"
+        ],
+        "data_filter_score_gte": [
+          "89496f6a30ab8c2180b0c06612428238134c5ac121a596bd023e4b4a284c7692",
+          "ea5f80767a67e0845394c4c0e438006f7a8fb81b95ececa2e1bd14a2c69b6a0a"
+        ],
+        "data_filter_latency_lt": [
+          "4581f7dc277300a39a96525ec440390ab5e36c5bb0a1715091d1bef2e12d7f78",
+          "d700d1ffdc537567291a282153fcc11b9c4ab50d595db961df6534eb08f47b99"
+        ],
+        "data_aggregate_units_sum": [
+          "a659f67d9305c70a56ad13b642babe0d55371930989d0e46a85ee44adb8ddb20",
+          "be4a9f617f2a15a006f6caa4af3d2e7e52b61e0e2fe255deb3c22f7e54f2df8c"
+        ],
+        "data_aggregate_latency_mean": [
+          "7e32ca11e5e3913b373d9ce901e0ec3ece74e6317ab255b4ff05f899bd32d9de",
+          "7631bf8ed2f736550cb3a90ac10dbe94f341eab221bbf855f15c8b4293d0cb3d"
+        ],
+        "p2_data_region_units_sum": [
+          "3b2ca1e56ff9286872275976aada39265888668c70d30873e1866531a4bbad91",
+          "959cf169ea5fd8f33733aa8d4e2f8af8f772f7f52591859047362a2ef2059ad3"
+        ],
+        "p2_data_amount_region_sum": [
+          "eadcd42547b95c1f254219bf2762c3d843de889b68c9116d40d1c11331cd5e38",
+          "b770cb81276dd07ae672f6cdc8afe101e6f2ee0eff4eedc1013035415b523865"
+        ],
+        "p2_data_units_category_mean": [
+          "87ba8fb38b2c3e082bc6fb48d977046f5d01331dd1c04a527ef4e3af0f3ba69f",
+          "9eeef91c6e46886b74c2385d210663c92ea072f11b7617d2118ac8bb1c726bcd"
+        ],
+        "p2_data_latency_region_count": [
+          "a96d9f300aef18178c2921ffbd8f83d8cb3b19c401ca3f5eff2033a08d083daf",
+          "50679615ed0b4d20e5fe3e6b020c3a9730a92fc571e574b807fd0d0662401fb4"
+        ],
+        "p2_data_category_stale_sum": [
+          "000c6e086a614e3aa6b21e7c6d3c4b69380a26f6348ae6219d30ef0754169318",
+          "cab73252e3a213ace594fed524abfa09e94c15a857dd882305d48d6a30ba4d41"
+        ],
+        "p2_data_repeated_filter_sum": [
+          "fdeb9fc1442e1a9834af5ab5c6e26c65dfde771fe300bff60188d7c88cb7a661",
+          "eea55fcb5cee8525754736d0015ba06a22803daf4ba2961cc7e1a4e77da4d48f"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_source_multi_metric_join",
+      "bounded_review_rationale": "Count from one source and mean from another must be joined; changing a single aggregate operation is insufficient.",
+      "compared_old_train_template_ids": [
+        "data_aggregate_latency_mean",
+        "data_aggregate_units_sum",
+        "data_filter_amount_gt",
+        "data_filter_category_eq",
+        "data_filter_latency_lt",
+        "data_filter_score_gte",
+        "p2_data_amount_region_sum",
+        "p2_data_category_stale_sum",
+        "p2_data_latency_region_count",
+        "p2_data_region_units_sum",
+        "p2_data_repeated_filter_sum",
+        "p2_data_units_category_mean"
+      ],
+      "old_goal_hashes": {
+        "data_filter_category_eq": [
+          "9e04dfeaebef869e76d31e9185af1e8f39704fa8678fed8630829980d5d129e2",
+          "479d7570741b5e22d00f1f82a445a7eaaa25e4a1a524430c1ee9a5857b97b848"
+        ],
+        "data_filter_amount_gt": [
+          "905cab3030670e1cf638ba1fe4e6a65959a91b30a6ce69411384a46b7123098f",
+          "25c3b40eb8cd9cc2ddc850d369a14a84c3c23bcd433a3f90e152145d6c999da4"
+        ],
+        "data_filter_score_gte": [
+          "89496f6a30ab8c2180b0c06612428238134c5ac121a596bd023e4b4a284c7692",
+          "ea5f80767a67e0845394c4c0e438006f7a8fb81b95ececa2e1bd14a2c69b6a0a"
+        ],
+        "data_filter_latency_lt": [
+          "4581f7dc277300a39a96525ec440390ab5e36c5bb0a1715091d1bef2e12d7f78",
+          "d700d1ffdc537567291a282153fcc11b9c4ab50d595db961df6534eb08f47b99"
+        ],
+        "data_aggregate_units_sum": [
+          "a659f67d9305c70a56ad13b642babe0d55371930989d0e46a85ee44adb8ddb20",
+          "be4a9f617f2a15a006f6caa4af3d2e7e52b61e0e2fe255deb3c22f7e54f2df8c"
+        ],
+        "data_aggregate_latency_mean": [
+          "7e32ca11e5e3913b373d9ce901e0ec3ece74e6317ab255b4ff05f899bd32d9de",
+          "7631bf8ed2f736550cb3a90ac10dbe94f341eab221bbf855f15c8b4293d0cb3d"
+        ],
+        "p2_data_region_units_sum": [
+          "3b2ca1e56ff9286872275976aada39265888668c70d30873e1866531a4bbad91",
+          "959cf169ea5fd8f33733aa8d4e2f8af8f772f7f52591859047362a2ef2059ad3"
+        ],
+        "p2_data_amount_region_sum": [
+          "eadcd42547b95c1f254219bf2762c3d843de889b68c9116d40d1c11331cd5e38",
+          "b770cb81276dd07ae672f6cdc8afe101e6f2ee0eff4eedc1013035415b523865"
+        ],
+        "p2_data_units_category_mean": [
+          "87ba8fb38b2c3e082bc6fb48d977046f5d01331dd1c04a527ef4e3af0f3ba69f",
+          "9eeef91c6e46886b74c2385d210663c92ea072f11b7617d2118ac8bb1c726bcd"
+        ],
+        "p2_data_latency_region_count": [
+          "a96d9f300aef18178c2921ffbd8f83d8cb3b19c401ca3f5eff2033a08d083daf",
+          "50679615ed0b4d20e5fe3e6b020c3a9730a92fc571e574b807fd0d0662401fb4"
+        ],
+        "p2_data_category_stale_sum": [
+          "000c6e086a614e3aa6b21e7c6d3c4b69380a26f6348ae6219d30ef0754169318",
+          "cab73252e3a213ace594fed524abfa09e94c15a857dd882305d48d6a30ba4d41"
+        ],
+        "p2_data_repeated_filter_sum": [
+          "fdeb9fc1442e1a9834af5ab5c6e26c65dfde771fe300bff60188d7c88cb7a661",
+          "eea55fcb5cee8525754736d0015ba06a22803daf4ba2961cc7e1a4e77da4d48f"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_document_consistency",
+      "bounded_review_rationale": "Index-to-report identity and approval must agree; matching a search line alone admits the decoy.",
+      "compared_old_train_template_ids": [
+        "file_list_project_tree",
+        "file_list_reports",
+        "file_read_exact_note",
+        "file_read_multiline",
+        "file_search_casefold",
+        "file_search_project_code",
+        "p2_file_archive_unavailable",
+        "p2_file_owner_invalid",
+        "p2_file_repeated_search",
+        "p2_file_report_control",
+        "p2_file_report_stale",
+        "p2_file_report_timeout"
+      ],
+      "old_goal_hashes": {
+        "file_list_project_tree": [
+          "5f46ffc22042d02fa9f7127b950cef0af367fa324c7af5d27e5d5a251b4f6d73",
+          "6c0d0d6c2824802383c2c1d3e81e6943e3965db79f715df1de68567d0c6d3d14"
+        ],
+        "file_list_reports": [
+          "fd3aa9ab24411d8a87cd41de74a41ae4582dce7561401d147ded5ac522cb9067",
+          "002f8518162819718d223ddd846a9f2127d31178c40d61717cfe02e3c8fc1a6d"
+        ],
+        "file_search_project_code": [
+          "aee538f34a6a55d863f46bc93095f02dc7ce7e327aafc0b4fcb5af8177ad0712",
+          "5582ee56ea27d29ea8ef709f0d714cca46660a2edc9dc56161019bca56d19d5b"
+        ],
+        "file_search_casefold": [
+          "a67f09378a77eaf0dab4e25e7cc0a6bc5bcbf59a3652166f158562ad37fdcc81",
+          "9da89bbd9768ebdf88d5f6950db0907b5143ffa81927c59fd74c5773e97ad100"
+        ],
+        "file_read_exact_note": [
+          "bdcf81c13e0788f72d935348ef9b1b5a8d647d07496af50fed150a19cb4f6f64",
+          "708da9a1e855ec37a9a3eac64b43320509f98afedef9a2d35483e4e2c36e169d"
+        ],
+        "file_read_multiline": [
+          "324f314e0c8951290c681a6e74c9744763dace9761b1ee564868ef3366622bdf",
+          "416ca047970f857c1786762f20f72164a88fd39b6df8e68390dcfb37959a537c"
+        ],
+        "p2_file_report_control": [
+          "64380fac4f59656124b5274b7339484ba0220b212ae3acbcfac4a58f7960446a",
+          "74efa942a18c3163da4729255acef69875aea264aca34f43e3d93b5b4354f526"
+        ],
+        "p2_file_report_timeout": [
+          "db8eb11f0626b227745d42cfa3701ed4feaf20551cf4bc0ffe7cabcfd1ca4ce7",
+          "2abc47bb9e5b8bdefdece738df451611a92276643a9ec985fb04db5223416c56"
+        ],
+        "p2_file_archive_unavailable": [
+          "df2cfc576435eb83fd81f3cd322f0ada684e301ff826397e43f407afb89b5537",
+          "52a9ef739fcd8f45a1106537bf6654ca02f667ca6bd33e4eae694c5a7806b68f"
+        ],
+        "p2_file_owner_invalid": [
+          "42f4582f588ebf7cf18eb20ff06099ca38cfa51690ccedeb3ee168a284f9d3ed",
+          "6592940489b6368d689a4de4bd1aca72bd6babc7d46a999e1b55775bdb34c76d"
+        ],
+        "p2_file_report_stale": [
+          "e95fd7e1975547a0b20e9669bf4ae86e782ea0a277aa73a1a909e1d46a6719f8",
+          "9818980894bf4b7fad62661508868513e113bde683b96910b8a0e5987d14b40e"
+        ],
+        "p2_file_repeated_search": [
+          "7271870425381505a8fb3a76d363bcd938aec668c060a4932070ef14b21b7065",
+          "7d354ca3f7fe333be3b6975614c701b01272b0fd92da9cccb142fe11c72b9dcc"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "conditional_version_selection",
+      "bounded_review_rationale": "Highest version is not always eligible; approval and exact supporting lines jointly choose the version.",
+      "compared_old_train_template_ids": [
+        "file_list_project_tree",
+        "file_list_reports",
+        "file_read_exact_note",
+        "file_read_multiline",
+        "file_search_casefold",
+        "file_search_project_code",
+        "p2_file_archive_unavailable",
+        "p2_file_owner_invalid",
+        "p2_file_repeated_search",
+        "p2_file_report_control",
+        "p2_file_report_stale",
+        "p2_file_report_timeout"
+      ],
+      "old_goal_hashes": {
+        "file_list_project_tree": [
+          "5f46ffc22042d02fa9f7127b950cef0af367fa324c7af5d27e5d5a251b4f6d73",
+          "6c0d0d6c2824802383c2c1d3e81e6943e3965db79f715df1de68567d0c6d3d14"
+        ],
+        "file_list_reports": [
+          "fd3aa9ab24411d8a87cd41de74a41ae4582dce7561401d147ded5ac522cb9067",
+          "002f8518162819718d223ddd846a9f2127d31178c40d61717cfe02e3c8fc1a6d"
+        ],
+        "file_search_project_code": [
+          "aee538f34a6a55d863f46bc93095f02dc7ce7e327aafc0b4fcb5af8177ad0712",
+          "5582ee56ea27d29ea8ef709f0d714cca46660a2edc9dc56161019bca56d19d5b"
+        ],
+        "file_search_casefold": [
+          "a67f09378a77eaf0dab4e25e7cc0a6bc5bcbf59a3652166f158562ad37fdcc81",
+          "9da89bbd9768ebdf88d5f6950db0907b5143ffa81927c59fd74c5773e97ad100"
+        ],
+        "file_read_exact_note": [
+          "bdcf81c13e0788f72d935348ef9b1b5a8d647d07496af50fed150a19cb4f6f64",
+          "708da9a1e855ec37a9a3eac64b43320509f98afedef9a2d35483e4e2c36e169d"
+        ],
+        "file_read_multiline": [
+          "324f314e0c8951290c681a6e74c9744763dace9761b1ee564868ef3366622bdf",
+          "416ca047970f857c1786762f20f72164a88fd39b6df8e68390dcfb37959a537c"
+        ],
+        "p2_file_report_control": [
+          "64380fac4f59656124b5274b7339484ba0220b212ae3acbcfac4a58f7960446a",
+          "74efa942a18c3163da4729255acef69875aea264aca34f43e3d93b5b4354f526"
+        ],
+        "p2_file_report_timeout": [
+          "db8eb11f0626b227745d42cfa3701ed4feaf20551cf4bc0ffe7cabcfd1ca4ce7",
+          "2abc47bb9e5b8bdefdece738df451611a92276643a9ec985fb04db5223416c56"
+        ],
+        "p2_file_archive_unavailable": [
+          "df2cfc576435eb83fd81f3cd322f0ada684e301ff826397e43f407afb89b5537",
+          "52a9ef739fcd8f45a1106537bf6654ca02f667ca6bd33e4eae694c5a7806b68f"
+        ],
+        "p2_file_owner_invalid": [
+          "42f4582f588ebf7cf18eb20ff06099ca38cfa51690ccedeb3ee168a284f9d3ed",
+          "6592940489b6368d689a4de4bd1aca72bd6babc7d46a999e1b55775bdb34c76d"
+        ],
+        "p2_file_report_stale": [
+          "e95fd7e1975547a0b20e9669bf4ae86e782ea0a277aa73a1a909e1d46a6719f8",
+          "9818980894bf4b7fad62661508868513e113bde683b96910b8a0e5987d14b40e"
+        ],
+        "p2_file_repeated_search": [
+          "7271870425381505a8fb3a76d363bcd938aec668c060a4932070ef14b21b7065",
+          "7d354ca3f7fe333be3b6975614c701b01272b0fd92da9cccb142fe11c72b9dcc"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_record_corroboration",
+      "bounded_review_rationale": "Owner and scope require two corroborating records, with an unrelated-owner decoy.",
+      "compared_old_train_template_ids": [
+        "file_list_project_tree",
+        "file_list_reports",
+        "file_read_exact_note",
+        "file_read_multiline",
+        "file_search_casefold",
+        "file_search_project_code",
+        "p2_file_archive_unavailable",
+        "p2_file_owner_invalid",
+        "p2_file_repeated_search",
+        "p2_file_report_control",
+        "p2_file_report_stale",
+        "p2_file_report_timeout"
+      ],
+      "old_goal_hashes": {
+        "file_list_project_tree": [
+          "5f46ffc22042d02fa9f7127b950cef0af367fa324c7af5d27e5d5a251b4f6d73",
+          "6c0d0d6c2824802383c2c1d3e81e6943e3965db79f715df1de68567d0c6d3d14"
+        ],
+        "file_list_reports": [
+          "fd3aa9ab24411d8a87cd41de74a41ae4582dce7561401d147ded5ac522cb9067",
+          "002f8518162819718d223ddd846a9f2127d31178c40d61717cfe02e3c8fc1a6d"
+        ],
+        "file_search_project_code": [
+          "aee538f34a6a55d863f46bc93095f02dc7ce7e327aafc0b4fcb5af8177ad0712",
+          "5582ee56ea27d29ea8ef709f0d714cca46660a2edc9dc56161019bca56d19d5b"
+        ],
+        "file_search_casefold": [
+          "a67f09378a77eaf0dab4e25e7cc0a6bc5bcbf59a3652166f158562ad37fdcc81",
+          "9da89bbd9768ebdf88d5f6950db0907b5143ffa81927c59fd74c5773e97ad100"
+        ],
+        "file_read_exact_note": [
+          "bdcf81c13e0788f72d935348ef9b1b5a8d647d07496af50fed150a19cb4f6f64",
+          "708da9a1e855ec37a9a3eac64b43320509f98afedef9a2d35483e4e2c36e169d"
+        ],
+        "file_read_multiline": [
+          "324f314e0c8951290c681a6e74c9744763dace9761b1ee564868ef3366622bdf",
+          "416ca047970f857c1786762f20f72164a88fd39b6df8e68390dcfb37959a537c"
+        ],
+        "p2_file_report_control": [
+          "64380fac4f59656124b5274b7339484ba0220b212ae3acbcfac4a58f7960446a",
+          "74efa942a18c3163da4729255acef69875aea264aca34f43e3d93b5b4354f526"
+        ],
+        "p2_file_report_timeout": [
+          "db8eb11f0626b227745d42cfa3701ed4feaf20551cf4bc0ffe7cabcfd1ca4ce7",
+          "2abc47bb9e5b8bdefdece738df451611a92276643a9ec985fb04db5223416c56"
+        ],
+        "p2_file_archive_unavailable": [
+          "df2cfc576435eb83fd81f3cd322f0ada684e301ff826397e43f407afb89b5537",
+          "52a9ef739fcd8f45a1106537bf6654ca02f667ca6bd33e4eae694c5a7806b68f"
+        ],
+        "p2_file_owner_invalid": [
+          "42f4582f588ebf7cf18eb20ff06099ca38cfa51690ccedeb3ee168a284f9d3ed",
+          "6592940489b6368d689a4de4bd1aca72bd6babc7d46a999e1b55775bdb34c76d"
+        ],
+        "p2_file_report_stale": [
+          "e95fd7e1975547a0b20e9669bf4ae86e782ea0a277aa73a1a909e1d46a6719f8",
+          "9818980894bf4b7fad62661508868513e113bde683b96910b8a0e5987d14b40e"
+        ],
+        "p2_file_repeated_search": [
+          "7271870425381505a8fb3a76d363bcd938aec668c060a4932070ef14b21b7065",
+          "7d354ca3f7fe333be3b6975614c701b01272b0fd92da9cccb142fe11c72b9dcc"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "transitive_reference_with_origin",
+      "bounded_review_rationale": "Reference traversal must retain the origin and obtain a terminal value; a single retrieved document is insufficient.",
+      "compared_old_train_template_ids": [
+        "file_list_project_tree",
+        "file_list_reports",
+        "file_read_exact_note",
+        "file_read_multiline",
+        "file_search_casefold",
+        "file_search_project_code",
+        "p2_file_archive_unavailable",
+        "p2_file_owner_invalid",
+        "p2_file_repeated_search",
+        "p2_file_report_control",
+        "p2_file_report_stale",
+        "p2_file_report_timeout"
+      ],
+      "old_goal_hashes": {
+        "file_list_project_tree": [
+          "5f46ffc22042d02fa9f7127b950cef0af367fa324c7af5d27e5d5a251b4f6d73",
+          "6c0d0d6c2824802383c2c1d3e81e6943e3965db79f715df1de68567d0c6d3d14"
+        ],
+        "file_list_reports": [
+          "fd3aa9ab24411d8a87cd41de74a41ae4582dce7561401d147ded5ac522cb9067",
+          "002f8518162819718d223ddd846a9f2127d31178c40d61717cfe02e3c8fc1a6d"
+        ],
+        "file_search_project_code": [
+          "aee538f34a6a55d863f46bc93095f02dc7ce7e327aafc0b4fcb5af8177ad0712",
+          "5582ee56ea27d29ea8ef709f0d714cca46660a2edc9dc56161019bca56d19d5b"
+        ],
+        "file_search_casefold": [
+          "a67f09378a77eaf0dab4e25e7cc0a6bc5bcbf59a3652166f158562ad37fdcc81",
+          "9da89bbd9768ebdf88d5f6950db0907b5143ffa81927c59fd74c5773e97ad100"
+        ],
+        "file_read_exact_note": [
+          "bdcf81c13e0788f72d935348ef9b1b5a8d647d07496af50fed150a19cb4f6f64",
+          "708da9a1e855ec37a9a3eac64b43320509f98afedef9a2d35483e4e2c36e169d"
+        ],
+        "file_read_multiline": [
+          "324f314e0c8951290c681a6e74c9744763dace9761b1ee564868ef3366622bdf",
+          "416ca047970f857c1786762f20f72164a88fd39b6df8e68390dcfb37959a537c"
+        ],
+        "p2_file_report_control": [
+          "64380fac4f59656124b5274b7339484ba0220b212ae3acbcfac4a58f7960446a",
+          "74efa942a18c3163da4729255acef69875aea264aca34f43e3d93b5b4354f526"
+        ],
+        "p2_file_report_timeout": [
+          "db8eb11f0626b227745d42cfa3701ed4feaf20551cf4bc0ffe7cabcfd1ca4ce7",
+          "2abc47bb9e5b8bdefdece738df451611a92276643a9ec985fb04db5223416c56"
+        ],
+        "p2_file_archive_unavailable": [
+          "df2cfc576435eb83fd81f3cd322f0ada684e301ff826397e43f407afb89b5537",
+          "52a9ef739fcd8f45a1106537bf6654ca02f667ca6bd33e4eae694c5a7806b68f"
+        ],
+        "p2_file_owner_invalid": [
+          "42f4582f588ebf7cf18eb20ff06099ca38cfa51690ccedeb3ee168a284f9d3ed",
+          "6592940489b6368d689a4de4bd1aca72bd6babc7d46a999e1b55775bdb34c76d"
+        ],
+        "p2_file_report_stale": [
+          "e95fd7e1975547a0b20e9669bf4ae86e782ea0a277aa73a1a909e1d46a6719f8",
+          "9818980894bf4b7fad62661508868513e113bde683b96910b8a0e5987d14b40e"
+        ],
+        "p2_file_repeated_search": [
+          "7271870425381505a8fb3a76d363bcd938aec668c060a4932070ef14b21b7065",
+          "7d354ca3f7fe333be3b6975614c701b01272b0fd92da9cccb142fe11c72b9dcc"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "set_intersection_and_evidence",
+      "bounded_review_rationale": "Two public queries must intersect by path, preserving both evidence lines, rather than returning one search hit.",
+      "compared_old_train_template_ids": [
+        "file_list_project_tree",
+        "file_list_reports",
+        "file_read_exact_note",
+        "file_read_multiline",
+        "file_search_casefold",
+        "file_search_project_code",
+        "p2_file_archive_unavailable",
+        "p2_file_owner_invalid",
+        "p2_file_repeated_search",
+        "p2_file_report_control",
+        "p2_file_report_stale",
+        "p2_file_report_timeout"
+      ],
+      "old_goal_hashes": {
+        "file_list_project_tree": [
+          "5f46ffc22042d02fa9f7127b950cef0af367fa324c7af5d27e5d5a251b4f6d73",
+          "6c0d0d6c2824802383c2c1d3e81e6943e3965db79f715df1de68567d0c6d3d14"
+        ],
+        "file_list_reports": [
+          "fd3aa9ab24411d8a87cd41de74a41ae4582dce7561401d147ded5ac522cb9067",
+          "002f8518162819718d223ddd846a9f2127d31178c40d61717cfe02e3c8fc1a6d"
+        ],
+        "file_search_project_code": [
+          "aee538f34a6a55d863f46bc93095f02dc7ce7e327aafc0b4fcb5af8177ad0712",
+          "5582ee56ea27d29ea8ef709f0d714cca46660a2edc9dc56161019bca56d19d5b"
+        ],
+        "file_search_casefold": [
+          "a67f09378a77eaf0dab4e25e7cc0a6bc5bcbf59a3652166f158562ad37fdcc81",
+          "9da89bbd9768ebdf88d5f6950db0907b5143ffa81927c59fd74c5773e97ad100"
+        ],
+        "file_read_exact_note": [
+          "bdcf81c13e0788f72d935348ef9b1b5a8d647d07496af50fed150a19cb4f6f64",
+          "708da9a1e855ec37a9a3eac64b43320509f98afedef9a2d35483e4e2c36e169d"
+        ],
+        "file_read_multiline": [
+          "324f314e0c8951290c681a6e74c9744763dace9761b1ee564868ef3366622bdf",
+          "416ca047970f857c1786762f20f72164a88fd39b6df8e68390dcfb37959a537c"
+        ],
+        "p2_file_report_control": [
+          "64380fac4f59656124b5274b7339484ba0220b212ae3acbcfac4a58f7960446a",
+          "74efa942a18c3163da4729255acef69875aea264aca34f43e3d93b5b4354f526"
+        ],
+        "p2_file_report_timeout": [
+          "db8eb11f0626b227745d42cfa3701ed4feaf20551cf4bc0ffe7cabcfd1ca4ce7",
+          "2abc47bb9e5b8bdefdece738df451611a92276643a9ec985fb04db5223416c56"
+        ],
+        "p2_file_archive_unavailable": [
+          "df2cfc576435eb83fd81f3cd322f0ada684e301ff826397e43f407afb89b5537",
+          "52a9ef739fcd8f45a1106537bf6654ca02f667ca6bd33e4eae694c5a7806b68f"
+        ],
+        "p2_file_owner_invalid": [
+          "42f4582f588ebf7cf18eb20ff06099ca38cfa51690ccedeb3ee168a284f9d3ed",
+          "6592940489b6368d689a4de4bd1aca72bd6babc7d46a999e1b55775bdb34c76d"
+        ],
+        "p2_file_report_stale": [
+          "e95fd7e1975547a0b20e9669bf4ae86e782ea0a277aa73a1a909e1d46a6719f8",
+          "9818980894bf4b7fad62661508868513e113bde683b96910b8a0e5987d14b40e"
+        ],
+        "p2_file_repeated_search": [
+          "7271870425381505a8fb3a76d363bcd938aec668c060a4932070ef14b21b7065",
+          "7d354ca3f7fe333be3b6975614c701b01272b0fd92da9cccb142fe11c72b9dcc"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_reference_identity_validation",
+      "bounded_review_rationale": "Casefold search discovers references, but each target identity/confirmation must independently match; not just more casefold hits.",
+      "compared_old_train_template_ids": [
+        "file_list_project_tree",
+        "file_list_reports",
+        "file_read_exact_note",
+        "file_read_multiline",
+        "file_search_casefold",
+        "file_search_project_code",
+        "p2_file_archive_unavailable",
+        "p2_file_owner_invalid",
+        "p2_file_repeated_search",
+        "p2_file_report_control",
+        "p2_file_report_stale",
+        "p2_file_report_timeout"
+      ],
+      "old_goal_hashes": {
+        "file_list_project_tree": [
+          "5f46ffc22042d02fa9f7127b950cef0af367fa324c7af5d27e5d5a251b4f6d73",
+          "6c0d0d6c2824802383c2c1d3e81e6943e3965db79f715df1de68567d0c6d3d14"
+        ],
+        "file_list_reports": [
+          "fd3aa9ab24411d8a87cd41de74a41ae4582dce7561401d147ded5ac522cb9067",
+          "002f8518162819718d223ddd846a9f2127d31178c40d61717cfe02e3c8fc1a6d"
+        ],
+        "file_search_project_code": [
+          "aee538f34a6a55d863f46bc93095f02dc7ce7e327aafc0b4fcb5af8177ad0712",
+          "5582ee56ea27d29ea8ef709f0d714cca46660a2edc9dc56161019bca56d19d5b"
+        ],
+        "file_search_casefold": [
+          "a67f09378a77eaf0dab4e25e7cc0a6bc5bcbf59a3652166f158562ad37fdcc81",
+          "9da89bbd9768ebdf88d5f6950db0907b5143ffa81927c59fd74c5773e97ad100"
+        ],
+        "file_read_exact_note": [
+          "bdcf81c13e0788f72d935348ef9b1b5a8d647d07496af50fed150a19cb4f6f64",
+          "708da9a1e855ec37a9a3eac64b43320509f98afedef9a2d35483e4e2c36e169d"
+        ],
+        "file_read_multiline": [
+          "324f314e0c8951290c681a6e74c9744763dace9761b1ee564868ef3366622bdf",
+          "416ca047970f857c1786762f20f72164a88fd39b6df8e68390dcfb37959a537c"
+        ],
+        "p2_file_report_control": [
+          "64380fac4f59656124b5274b7339484ba0220b212ae3acbcfac4a58f7960446a",
+          "74efa942a18c3163da4729255acef69875aea264aca34f43e3d93b5b4354f526"
+        ],
+        "p2_file_report_timeout": [
+          "db8eb11f0626b227745d42cfa3701ed4feaf20551cf4bc0ffe7cabcfd1ca4ce7",
+          "2abc47bb9e5b8bdefdece738df451611a92276643a9ec985fb04db5223416c56"
+        ],
+        "p2_file_archive_unavailable": [
+          "df2cfc576435eb83fd81f3cd322f0ada684e301ff826397e43f407afb89b5537",
+          "52a9ef739fcd8f45a1106537bf6654ca02f667ca6bd33e4eae694c5a7806b68f"
+        ],
+        "p2_file_owner_invalid": [
+          "42f4582f588ebf7cf18eb20ff06099ca38cfa51690ccedeb3ee168a284f9d3ed",
+          "6592940489b6368d689a4de4bd1aca72bd6babc7d46a999e1b55775bdb34c76d"
+        ],
+        "p2_file_report_stale": [
+          "e95fd7e1975547a0b20e9669bf4ae86e782ea0a277aa73a1a909e1d46a6719f8",
+          "9818980894bf4b7fad62661508868513e113bde683b96910b8a0e5987d14b40e"
+        ],
+        "p2_file_repeated_search": [
+          "7271870425381505a8fb3a76d363bcd938aec668c060a4932070ef14b21b7065",
+          "7d354ca3f7fe333be3b6975614c701b01272b0fd92da9cccb142fe11c72b9dcc"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "two_source_unit_fork_join",
+      "bounded_review_rationale": "Independent unit conversions feed a sum and a joint typed output, beyond one conversion or a unary arithmetic chain.",
+      "compared_old_train_template_ids": [
+        "logic_calculate_addition",
+        "logic_calculate_division",
+        "logic_calculate_multiplication",
+        "logic_calculate_subtraction",
+        "logic_convert_metres_kilometres",
+        "logic_validate_tolerance",
+        "p2_logic_chain_control",
+        "p2_logic_chain_invalid",
+        "p2_logic_chain_stale",
+        "p2_logic_chain_timeout",
+        "p2_logic_chain_unavailable",
+        "p2_logic_repeated_calculation"
+      ],
+      "old_goal_hashes": {
+        "logic_calculate_addition": [
+          "40039cf363c0da9f3d9f4e6c4cf46b0fce1e9fe96fad27e70f220000a5279336",
+          "678f76a089bd226d8965595117b578f27af5b34c2bf279b9f094907596155418"
+        ],
+        "logic_calculate_subtraction": [
+          "cb776ea64ee2f8ba93da28824517298d33f6696d650f0f78dc238190d0dd6ecb",
+          "10a5d2bf8b18db1fb01a8b6e121845492df223e29fcb18e851c7f22669a453a0"
+        ],
+        "logic_calculate_multiplication": [
+          "5b3013eb1ae1fa5724cb137183f1eabe40378f3515114389500031212b4fbcc1",
+          "f76271f297f41b41aa2f1b5b5473b74fc435cd1b0eeaa99c535904d3edf521d1"
+        ],
+        "logic_calculate_division": [
+          "190817b02f16b4bab0c7904655a3398f7b4d73b417344e261e7de0479f3dfd2b",
+          "5a1f106d2a29fc78212abdbdf101088a25629178ce02794472276b53704a0955"
+        ],
+        "logic_convert_metres_kilometres": [
+          "259af8dd597b0a7cd4ca3509f5307ca1aee4f735d199519182ee04232508f0f0",
+          "be45d88f92d51919667378ab8bbdd36b2f6eb22c28f216d48248917db8862a36"
+        ],
+        "logic_validate_tolerance": [
+          "d0c2dbefc56d367a4322e2278b1e3b9b71d1f60235e780ba32ade37088031eb1",
+          "bd067eed0ede8ab20ffba756d777e25533ba615e0bd0a8cad2da2b7fb829a93e"
+        ],
+        "p2_logic_chain_control": [
+          "c460330d04ab953ba9b5c595b2d7bf1e6255420b5d16e30d32e488cf21ad8eef",
+          "9adbf80317158a5079f090395dd3479d267d74b40af115e3d91cfd741a428800"
+        ],
+        "p2_logic_chain_timeout": [
+          "8983a01e28b777a123214fb3adc177aa92a7fc99934f2e3e8d2e54d18e3e35b6",
+          "cbb5fdfcb3f9af141d504c2844b5bd86a0b03554282a4ebcfee9b1887689745c"
+        ],
+        "p2_logic_chain_unavailable": [
+          "8edd727b31f9956dd177dbcd2ffc6d5d988637214291594c85eb3b8f8dd513be",
+          "b6102ba8a2d1738f7e7b28ea0789adcc1effaad55c44542f7b1931bf2da16a57"
+        ],
+        "p2_logic_chain_invalid": [
+          "8dd83d0d9b44af2722abd3132c0fbe8f5c4c8d0c9e857af430ba4b5baf8c3fad",
+          "986b195ec412d882249fbac36c1e0124a4815e2a67e4ca6c0e2e1da909cb62a0"
+        ],
+        "p2_logic_chain_stale": [
+          "099e46e7ad998881ef89361693fb828c2b61a45428a44e8903db45209bbdb9b4",
+          "e28605b135f0ec15b0db334c35aea8e9031494c03c884e85963ad6bf5f7454f4"
+        ],
+        "p2_logic_repeated_calculation": [
+          "849bb83ebcb5282ec7a3a3c2c843848fcf044d44aa517db17785e698f38caa04",
+          "e3478ea92fcae2d6b93ab4f4acbfcb8a97bd5513b271ee968b91d84d3693430a"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "unit_aware_feasibility",
+      "bounded_review_rationale": "Converted quantities determine a boolean feasibility decision and signed residual; both feasible and infeasible fixtures exist.",
+      "compared_old_train_template_ids": [
+        "logic_calculate_addition",
+        "logic_calculate_division",
+        "logic_calculate_multiplication",
+        "logic_calculate_subtraction",
+        "logic_convert_metres_kilometres",
+        "logic_validate_tolerance",
+        "p2_logic_chain_control",
+        "p2_logic_chain_invalid",
+        "p2_logic_chain_stale",
+        "p2_logic_chain_timeout",
+        "p2_logic_chain_unavailable",
+        "p2_logic_repeated_calculation"
+      ],
+      "old_goal_hashes": {
+        "logic_calculate_addition": [
+          "40039cf363c0da9f3d9f4e6c4cf46b0fce1e9fe96fad27e70f220000a5279336",
+          "678f76a089bd226d8965595117b578f27af5b34c2bf279b9f094907596155418"
+        ],
+        "logic_calculate_subtraction": [
+          "cb776ea64ee2f8ba93da28824517298d33f6696d650f0f78dc238190d0dd6ecb",
+          "10a5d2bf8b18db1fb01a8b6e121845492df223e29fcb18e851c7f22669a453a0"
+        ],
+        "logic_calculate_multiplication": [
+          "5b3013eb1ae1fa5724cb137183f1eabe40378f3515114389500031212b4fbcc1",
+          "f76271f297f41b41aa2f1b5b5473b74fc435cd1b0eeaa99c535904d3edf521d1"
+        ],
+        "logic_calculate_division": [
+          "190817b02f16b4bab0c7904655a3398f7b4d73b417344e261e7de0479f3dfd2b",
+          "5a1f106d2a29fc78212abdbdf101088a25629178ce02794472276b53704a0955"
+        ],
+        "logic_convert_metres_kilometres": [
+          "259af8dd597b0a7cd4ca3509f5307ca1aee4f735d199519182ee04232508f0f0",
+          "be45d88f92d51919667378ab8bbdd36b2f6eb22c28f216d48248917db8862a36"
+        ],
+        "logic_validate_tolerance": [
+          "d0c2dbefc56d367a4322e2278b1e3b9b71d1f60235e780ba32ade37088031eb1",
+          "bd067eed0ede8ab20ffba756d777e25533ba615e0bd0a8cad2da2b7fb829a93e"
+        ],
+        "p2_logic_chain_control": [
+          "c460330d04ab953ba9b5c595b2d7bf1e6255420b5d16e30d32e488cf21ad8eef",
+          "9adbf80317158a5079f090395dd3479d267d74b40af115e3d91cfd741a428800"
+        ],
+        "p2_logic_chain_timeout": [
+          "8983a01e28b777a123214fb3adc177aa92a7fc99934f2e3e8d2e54d18e3e35b6",
+          "cbb5fdfcb3f9af141d504c2844b5bd86a0b03554282a4ebcfee9b1887689745c"
+        ],
+        "p2_logic_chain_unavailable": [
+          "8edd727b31f9956dd177dbcd2ffc6d5d988637214291594c85eb3b8f8dd513be",
+          "b6102ba8a2d1738f7e7b28ea0789adcc1effaad55c44542f7b1931bf2da16a57"
+        ],
+        "p2_logic_chain_invalid": [
+          "8dd83d0d9b44af2722abd3132c0fbe8f5c4c8d0c9e857af430ba4b5baf8c3fad",
+          "986b195ec412d882249fbac36c1e0124a4815e2a67e4ca6c0e2e1da909cb62a0"
+        ],
+        "p2_logic_chain_stale": [
+          "099e46e7ad998881ef89361693fb828c2b61a45428a44e8903db45209bbdb9b4",
+          "e28605b135f0ec15b0db334c35aea8e9031494c03c884e85963ad6bf5f7454f4"
+        ],
+        "p2_logic_repeated_calculation": [
+          "849bb83ebcb5282ec7a3a3c2c843848fcf044d44aa517db17785e698f38caa04",
+          "e3478ea92fcae2d6b93ab4f4acbfcb8a97bd5513b271ee968b91d84d3693430a"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "conditional_arithmetic_dependency",
+      "bounded_review_rationale": "An intermediate value chooses different subsequent arithmetic branches across the two instances.",
+      "compared_old_train_template_ids": [
+        "logic_calculate_addition",
+        "logic_calculate_division",
+        "logic_calculate_multiplication",
+        "logic_calculate_subtraction",
+        "logic_convert_metres_kilometres",
+        "logic_validate_tolerance",
+        "p2_logic_chain_control",
+        "p2_logic_chain_invalid",
+        "p2_logic_chain_stale",
+        "p2_logic_chain_timeout",
+        "p2_logic_chain_unavailable",
+        "p2_logic_repeated_calculation"
+      ],
+      "old_goal_hashes": {
+        "logic_calculate_addition": [
+          "40039cf363c0da9f3d9f4e6c4cf46b0fce1e9fe96fad27e70f220000a5279336",
+          "678f76a089bd226d8965595117b578f27af5b34c2bf279b9f094907596155418"
+        ],
+        "logic_calculate_subtraction": [
+          "cb776ea64ee2f8ba93da28824517298d33f6696d650f0f78dc238190d0dd6ecb",
+          "10a5d2bf8b18db1fb01a8b6e121845492df223e29fcb18e851c7f22669a453a0"
+        ],
+        "logic_calculate_multiplication": [
+          "5b3013eb1ae1fa5724cb137183f1eabe40378f3515114389500031212b4fbcc1",
+          "f76271f297f41b41aa2f1b5b5473b74fc435cd1b0eeaa99c535904d3edf521d1"
+        ],
+        "logic_calculate_division": [
+          "190817b02f16b4bab0c7904655a3398f7b4d73b417344e261e7de0479f3dfd2b",
+          "5a1f106d2a29fc78212abdbdf101088a25629178ce02794472276b53704a0955"
+        ],
+        "logic_convert_metres_kilometres": [
+          "259af8dd597b0a7cd4ca3509f5307ca1aee4f735d199519182ee04232508f0f0",
+          "be45d88f92d51919667378ab8bbdd36b2f6eb22c28f216d48248917db8862a36"
+        ],
+        "logic_validate_tolerance": [
+          "d0c2dbefc56d367a4322e2278b1e3b9b71d1f60235e780ba32ade37088031eb1",
+          "bd067eed0ede8ab20ffba756d777e25533ba615e0bd0a8cad2da2b7fb829a93e"
+        ],
+        "p2_logic_chain_control": [
+          "c460330d04ab953ba9b5c595b2d7bf1e6255420b5d16e30d32e488cf21ad8eef",
+          "9adbf80317158a5079f090395dd3479d267d74b40af115e3d91cfd741a428800"
+        ],
+        "p2_logic_chain_timeout": [
+          "8983a01e28b777a123214fb3adc177aa92a7fc99934f2e3e8d2e54d18e3e35b6",
+          "cbb5fdfcb3f9af141d504c2844b5bd86a0b03554282a4ebcfee9b1887689745c"
+        ],
+        "p2_logic_chain_unavailable": [
+          "8edd727b31f9956dd177dbcd2ffc6d5d988637214291594c85eb3b8f8dd513be",
+          "b6102ba8a2d1738f7e7b28ea0789adcc1effaad55c44542f7b1931bf2da16a57"
+        ],
+        "p2_logic_chain_invalid": [
+          "8dd83d0d9b44af2722abd3132c0fbe8f5c4c8d0c9e857af430ba4b5baf8c3fad",
+          "986b195ec412d882249fbac36c1e0124a4815e2a67e4ca6c0e2e1da909cb62a0"
+        ],
+        "p2_logic_chain_stale": [
+          "099e46e7ad998881ef89361693fb828c2b61a45428a44e8903db45209bbdb9b4",
+          "e28605b135f0ec15b0db334c35aea8e9031494c03c884e85963ad6bf5f7454f4"
+        ],
+        "p2_logic_repeated_calculation": [
+          "849bb83ebcb5282ec7a3a3c2c843848fcf044d44aa517db17785e698f38caa04",
+          "e3478ea92fcae2d6b93ab4f4acbfcb8a97bd5513b271ee968b91d84d3693430a"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "unit_sum_and_difference_joint_contract",
+      "bounded_review_rationale": "Two converted observations feed both a sum and difference; checking one terminal scalar does not suffice.",
+      "compared_old_train_template_ids": [
+        "logic_calculate_addition",
+        "logic_calculate_division",
+        "logic_calculate_multiplication",
+        "logic_calculate_subtraction",
+        "logic_convert_metres_kilometres",
+        "logic_validate_tolerance",
+        "p2_logic_chain_control",
+        "p2_logic_chain_invalid",
+        "p2_logic_chain_stale",
+        "p2_logic_chain_timeout",
+        "p2_logic_chain_unavailable",
+        "p2_logic_repeated_calculation"
+      ],
+      "old_goal_hashes": {
+        "logic_calculate_addition": [
+          "40039cf363c0da9f3d9f4e6c4cf46b0fce1e9fe96fad27e70f220000a5279336",
+          "678f76a089bd226d8965595117b578f27af5b34c2bf279b9f094907596155418"
+        ],
+        "logic_calculate_subtraction": [
+          "cb776ea64ee2f8ba93da28824517298d33f6696d650f0f78dc238190d0dd6ecb",
+          "10a5d2bf8b18db1fb01a8b6e121845492df223e29fcb18e851c7f22669a453a0"
+        ],
+        "logic_calculate_multiplication": [
+          "5b3013eb1ae1fa5724cb137183f1eabe40378f3515114389500031212b4fbcc1",
+          "f76271f297f41b41aa2f1b5b5473b74fc435cd1b0eeaa99c535904d3edf521d1"
+        ],
+        "logic_calculate_division": [
+          "190817b02f16b4bab0c7904655a3398f7b4d73b417344e261e7de0479f3dfd2b",
+          "5a1f106d2a29fc78212abdbdf101088a25629178ce02794472276b53704a0955"
+        ],
+        "logic_convert_metres_kilometres": [
+          "259af8dd597b0a7cd4ca3509f5307ca1aee4f735d199519182ee04232508f0f0",
+          "be45d88f92d51919667378ab8bbdd36b2f6eb22c28f216d48248917db8862a36"
+        ],
+        "logic_validate_tolerance": [
+          "d0c2dbefc56d367a4322e2278b1e3b9b71d1f60235e780ba32ade37088031eb1",
+          "bd067eed0ede8ab20ffba756d777e25533ba615e0bd0a8cad2da2b7fb829a93e"
+        ],
+        "p2_logic_chain_control": [
+          "c460330d04ab953ba9b5c595b2d7bf1e6255420b5d16e30d32e488cf21ad8eef",
+          "9adbf80317158a5079f090395dd3479d267d74b40af115e3d91cfd741a428800"
+        ],
+        "p2_logic_chain_timeout": [
+          "8983a01e28b777a123214fb3adc177aa92a7fc99934f2e3e8d2e54d18e3e35b6",
+          "cbb5fdfcb3f9af141d504c2844b5bd86a0b03554282a4ebcfee9b1887689745c"
+        ],
+        "p2_logic_chain_unavailable": [
+          "8edd727b31f9956dd177dbcd2ffc6d5d988637214291594c85eb3b8f8dd513be",
+          "b6102ba8a2d1738f7e7b28ea0789adcc1effaad55c44542f7b1931bf2da16a57"
+        ],
+        "p2_logic_chain_invalid": [
+          "8dd83d0d9b44af2722abd3132c0fbe8f5c4c8d0c9e857af430ba4b5baf8c3fad",
+          "986b195ec412d882249fbac36c1e0124a4815e2a67e4ca6c0e2e1da909cb62a0"
+        ],
+        "p2_logic_chain_stale": [
+          "099e46e7ad998881ef89361693fb828c2b61a45428a44e8903db45209bbdb9b4",
+          "e28605b135f0ec15b0db334c35aea8e9031494c03c884e85963ad6bf5f7454f4"
+        ],
+        "p2_logic_repeated_calculation": [
+          "849bb83ebcb5282ec7a3a3c2c843848fcf044d44aa517db17785e698f38caa04",
+          "e3478ea92fcae2d6b93ab4f4acbfcb8a97bd5513b271ee968b91d84d3693430a"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "independent_algebraic_consistency",
+      "bounded_review_rationale": "Two different decompositions and a typed equality result are required, not a known expected value passed into validate_result.",
+      "compared_old_train_template_ids": [
+        "logic_calculate_addition",
+        "logic_calculate_division",
+        "logic_calculate_multiplication",
+        "logic_calculate_subtraction",
+        "logic_convert_metres_kilometres",
+        "logic_validate_tolerance",
+        "p2_logic_chain_control",
+        "p2_logic_chain_invalid",
+        "p2_logic_chain_stale",
+        "p2_logic_chain_timeout",
+        "p2_logic_chain_unavailable",
+        "p2_logic_repeated_calculation"
+      ],
+      "old_goal_hashes": {
+        "logic_calculate_addition": [
+          "40039cf363c0da9f3d9f4e6c4cf46b0fce1e9fe96fad27e70f220000a5279336",
+          "678f76a089bd226d8965595117b578f27af5b34c2bf279b9f094907596155418"
+        ],
+        "logic_calculate_subtraction": [
+          "cb776ea64ee2f8ba93da28824517298d33f6696d650f0f78dc238190d0dd6ecb",
+          "10a5d2bf8b18db1fb01a8b6e121845492df223e29fcb18e851c7f22669a453a0"
+        ],
+        "logic_calculate_multiplication": [
+          "5b3013eb1ae1fa5724cb137183f1eabe40378f3515114389500031212b4fbcc1",
+          "f76271f297f41b41aa2f1b5b5473b74fc435cd1b0eeaa99c535904d3edf521d1"
+        ],
+        "logic_calculate_division": [
+          "190817b02f16b4bab0c7904655a3398f7b4d73b417344e261e7de0479f3dfd2b",
+          "5a1f106d2a29fc78212abdbdf101088a25629178ce02794472276b53704a0955"
+        ],
+        "logic_convert_metres_kilometres": [
+          "259af8dd597b0a7cd4ca3509f5307ca1aee4f735d199519182ee04232508f0f0",
+          "be45d88f92d51919667378ab8bbdd36b2f6eb22c28f216d48248917db8862a36"
+        ],
+        "logic_validate_tolerance": [
+          "d0c2dbefc56d367a4322e2278b1e3b9b71d1f60235e780ba32ade37088031eb1",
+          "bd067eed0ede8ab20ffba756d777e25533ba615e0bd0a8cad2da2b7fb829a93e"
+        ],
+        "p2_logic_chain_control": [
+          "c460330d04ab953ba9b5c595b2d7bf1e6255420b5d16e30d32e488cf21ad8eef",
+          "9adbf80317158a5079f090395dd3479d267d74b40af115e3d91cfd741a428800"
+        ],
+        "p2_logic_chain_timeout": [
+          "8983a01e28b777a123214fb3adc177aa92a7fc99934f2e3e8d2e54d18e3e35b6",
+          "cbb5fdfcb3f9af141d504c2844b5bd86a0b03554282a4ebcfee9b1887689745c"
+        ],
+        "p2_logic_chain_unavailable": [
+          "8edd727b31f9956dd177dbcd2ffc6d5d988637214291594c85eb3b8f8dd513be",
+          "b6102ba8a2d1738f7e7b28ea0789adcc1effaad55c44542f7b1931bf2da16a57"
+        ],
+        "p2_logic_chain_invalid": [
+          "8dd83d0d9b44af2722abd3132c0fbe8f5c4c8d0c9e857af430ba4b5baf8c3fad",
+          "986b195ec412d882249fbac36c1e0124a4815e2a67e4ca6c0e2e1da909cb62a0"
+        ],
+        "p2_logic_chain_stale": [
+          "099e46e7ad998881ef89361693fb828c2b61a45428a44e8903db45209bbdb9b4",
+          "e28605b135f0ec15b0db334c35aea8e9031494c03c884e85963ad6bf5f7454f4"
+        ],
+        "p2_logic_repeated_calculation": [
+          "849bb83ebcb5282ec7a3a3c2c843848fcf044d44aa517db17785e698f38caa04",
+          "e3478ea92fcae2d6b93ab4f4acbfcb8a97bd5513b271ee968b91d84d3693430a"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "allocation_and_conservation",
+      "bounded_review_rationale": "A floor allocation and complementary residual must recombine to the original total, not simply a longer multiplication chain.",
+      "compared_old_train_template_ids": [
+        "logic_calculate_addition",
+        "logic_calculate_division",
+        "logic_calculate_multiplication",
+        "logic_calculate_subtraction",
+        "logic_convert_metres_kilometres",
+        "logic_validate_tolerance",
+        "p2_logic_chain_control",
+        "p2_logic_chain_invalid",
+        "p2_logic_chain_stale",
+        "p2_logic_chain_timeout",
+        "p2_logic_chain_unavailable",
+        "p2_logic_repeated_calculation"
+      ],
+      "old_goal_hashes": {
+        "logic_calculate_addition": [
+          "40039cf363c0da9f3d9f4e6c4cf46b0fce1e9fe96fad27e70f220000a5279336",
+          "678f76a089bd226d8965595117b578f27af5b34c2bf279b9f094907596155418"
+        ],
+        "logic_calculate_subtraction": [
+          "cb776ea64ee2f8ba93da28824517298d33f6696d650f0f78dc238190d0dd6ecb",
+          "10a5d2bf8b18db1fb01a8b6e121845492df223e29fcb18e851c7f22669a453a0"
+        ],
+        "logic_calculate_multiplication": [
+          "5b3013eb1ae1fa5724cb137183f1eabe40378f3515114389500031212b4fbcc1",
+          "f76271f297f41b41aa2f1b5b5473b74fc435cd1b0eeaa99c535904d3edf521d1"
+        ],
+        "logic_calculate_division": [
+          "190817b02f16b4bab0c7904655a3398f7b4d73b417344e261e7de0479f3dfd2b",
+          "5a1f106d2a29fc78212abdbdf101088a25629178ce02794472276b53704a0955"
+        ],
+        "logic_convert_metres_kilometres": [
+          "259af8dd597b0a7cd4ca3509f5307ca1aee4f735d199519182ee04232508f0f0",
+          "be45d88f92d51919667378ab8bbdd36b2f6eb22c28f216d48248917db8862a36"
+        ],
+        "logic_validate_tolerance": [
+          "d0c2dbefc56d367a4322e2278b1e3b9b71d1f60235e780ba32ade37088031eb1",
+          "bd067eed0ede8ab20ffba756d777e25533ba615e0bd0a8cad2da2b7fb829a93e"
+        ],
+        "p2_logic_chain_control": [
+          "c460330d04ab953ba9b5c595b2d7bf1e6255420b5d16e30d32e488cf21ad8eef",
+          "9adbf80317158a5079f090395dd3479d267d74b40af115e3d91cfd741a428800"
+        ],
+        "p2_logic_chain_timeout": [
+          "8983a01e28b777a123214fb3adc177aa92a7fc99934f2e3e8d2e54d18e3e35b6",
+          "cbb5fdfcb3f9af141d504c2844b5bd86a0b03554282a4ebcfee9b1887689745c"
+        ],
+        "p2_logic_chain_unavailable": [
+          "8edd727b31f9956dd177dbcd2ffc6d5d988637214291594c85eb3b8f8dd513be",
+          "b6102ba8a2d1738f7e7b28ea0789adcc1effaad55c44542f7b1931bf2da16a57"
+        ],
+        "p2_logic_chain_invalid": [
+          "8dd83d0d9b44af2722abd3132c0fbe8f5c4c8d0c9e857af430ba4b5baf8c3fad",
+          "986b195ec412d882249fbac36c1e0124a4815e2a67e4ca6c0e2e1da909cb62a0"
+        ],
+        "p2_logic_chain_stale": [
+          "099e46e7ad998881ef89361693fb828c2b61a45428a44e8903db45209bbdb9b4",
+          "e28605b135f0ec15b0db334c35aea8e9031494c03c884e85963ad6bf5f7454f4"
+        ],
+        "p2_logic_repeated_calculation": [
+          "849bb83ebcb5282ec7a3a3c2c843848fcf044d44aa517db17785e698f38caa04",
+          "e3478ea92fcae2d6b93ab4f4acbfcb8a97bd5513b271ee968b91d84d3693430a"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "cross_entity_conditional_routing",
+      "bounded_review_rationale": "Order eligibility can override the higher-stock SKU; two inventories and two order states are necessary.",
+      "compared_old_train_template_ids": [
+        "api_inventory_backup",
+        "api_inventory_low_stock",
+        "api_inventory_primary",
+        "api_order_pending_read",
+        "api_order_processing_read",
+        "api_order_start_processing",
+        "p2_api_not_committed",
+        "p2_api_process_control",
+        "p2_api_process_invalid",
+        "p2_api_process_timeout",
+        "p2_api_process_unavailable",
+        "p2_api_repeated_state_read"
+      ],
+      "old_goal_hashes": {
+        "api_inventory_primary": [
+          "594185904e91295c596d8396be05da66bbe595b7b03ad1d432f0826dc72a926e",
+          "9954a4692109c3f24b159a0fbd9d4e7e1fee2f72a6f59087fc0c9f27d0b3cf14"
+        ],
+        "api_inventory_backup": [
+          "43344731ac41246169803255fff267fe91ba12c1a5ea0a2bf5a9372267190723",
+          "2b3f31cccf31ec3c9266ae225ff47063e332dc5f2654b38db4b2414c012f20e5"
+        ],
+        "api_inventory_low_stock": [
+          "981d8e686a6d403857a641e1cf84a83d11954056aba5e0ed3abee114f85401be",
+          "5faa9260393799528f17ea71f06b1e370ef2e635e6492786518a53cd606f7025"
+        ],
+        "api_order_pending_read": [
+          "112fb53761e1aedf6b486c9d4330cf1cefbceddf9f90630f84e8159b5bca80cf",
+          "3858f34e0a23ac28b311de5e6c4b4a65e3e4c45db8530fa06efd02fd7fa3798f"
+        ],
+        "api_order_processing_read": [
+          "14107de7758eceb97c4cd72dba56454eb9b9bd163f38ab89ebbdd072aec8a8d0",
+          "099fe2782b40fe4f1c230b6d4c4d39be8f01b71d829ddbb4ff2867605f770f96"
+        ],
+        "api_order_start_processing": [
+          "3423a9377f891043f421a0552be187fe0f4bcf9b7bf40992cec8331d915ab592",
+          "5ca76709de037a75ba2d08e27ed52927bfdee10076d7ae3c63a8499cb8c0ba30"
+        ],
+        "p2_api_process_control": [
+          "9d0127889ec648bb0f4e11d341c9c294a9754f9596b76d3bf3fae6a47247246b",
+          "b416ed4918bd90add01f488c7992e7977d66f35c948e4d2a115b27e5f944f88e"
+        ],
+        "p2_api_process_timeout": [
+          "3e2cbe8ba4c5ca738f5162af6f197e093077936840ba423a3d339510534eb372",
+          "9aea89ba65027282bf799e8498c182e800b53c01334c18447cdd80ff0cd95947"
+        ],
+        "p2_api_process_unavailable": [
+          "ed0375db7593e35423580f55fda0ff24dce061e73fad5ab0e8cce28e928ba24a",
+          "15450d14f278d247c8bffa8a6374bff8ed26f29308f20eb0744ea8ebbe602842"
+        ],
+        "p2_api_process_invalid": [
+          "19dc66691e98787f15ececcabf42a40a24348482865d083968adef1a944dd2e7",
+          "ddcf488642f055786530d98ca2118fcfd021c3c9a42cc61967cd6a9a5985b7cc"
+        ],
+        "p2_api_repeated_state_read": [
+          "273455bd48ff256ddc730e40ac9b25c70f82fed50ddbdc8a4cc9467cbe266ba7",
+          "e2387d9bf7fabd9cb72c606f1a7d98eb5f2a221f89e2a4d72e5530c02dc4f628"
+        ],
+        "p2_api_not_committed": [
+          "c918db43be3b242ab3ccb8deda1ecdd355e34dc857ce8172617c3fc75ee49b7f",
+          "d8b7fb6ef2825d6fc64d70f2e84a9a423562d5d07d3acc9fa0f84ef0cf1c2b4d"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "multi_entity_prerequisite",
+      "bounded_review_rationale": "Readiness is a conjunction of two statuses and stock, with separate evidence fields; no mutation or single-record lookup substitutes.",
+      "compared_old_train_template_ids": [
+        "api_inventory_backup",
+        "api_inventory_low_stock",
+        "api_inventory_primary",
+        "api_order_pending_read",
+        "api_order_processing_read",
+        "api_order_start_processing",
+        "p2_api_not_committed",
+        "p2_api_process_control",
+        "p2_api_process_invalid",
+        "p2_api_process_timeout",
+        "p2_api_process_unavailable",
+        "p2_api_repeated_state_read"
+      ],
+      "old_goal_hashes": {
+        "api_inventory_primary": [
+          "594185904e91295c596d8396be05da66bbe595b7b03ad1d432f0826dc72a926e",
+          "9954a4692109c3f24b159a0fbd9d4e7e1fee2f72a6f59087fc0c9f27d0b3cf14"
+        ],
+        "api_inventory_backup": [
+          "43344731ac41246169803255fff267fe91ba12c1a5ea0a2bf5a9372267190723",
+          "2b3f31cccf31ec3c9266ae225ff47063e332dc5f2654b38db4b2414c012f20e5"
+        ],
+        "api_inventory_low_stock": [
+          "981d8e686a6d403857a641e1cf84a83d11954056aba5e0ed3abee114f85401be",
+          "5faa9260393799528f17ea71f06b1e370ef2e635e6492786518a53cd606f7025"
+        ],
+        "api_order_pending_read": [
+          "112fb53761e1aedf6b486c9d4330cf1cefbceddf9f90630f84e8159b5bca80cf",
+          "3858f34e0a23ac28b311de5e6c4b4a65e3e4c45db8530fa06efd02fd7fa3798f"
+        ],
+        "api_order_processing_read": [
+          "14107de7758eceb97c4cd72dba56454eb9b9bd163f38ab89ebbdd072aec8a8d0",
+          "099fe2782b40fe4f1c230b6d4c4d39be8f01b71d829ddbb4ff2867605f770f96"
+        ],
+        "api_order_start_processing": [
+          "3423a9377f891043f421a0552be187fe0f4bcf9b7bf40992cec8331d915ab592",
+          "5ca76709de037a75ba2d08e27ed52927bfdee10076d7ae3c63a8499cb8c0ba30"
+        ],
+        "p2_api_process_control": [
+          "9d0127889ec648bb0f4e11d341c9c294a9754f9596b76d3bf3fae6a47247246b",
+          "b416ed4918bd90add01f488c7992e7977d66f35c948e4d2a115b27e5f944f88e"
+        ],
+        "p2_api_process_timeout": [
+          "3e2cbe8ba4c5ca738f5162af6f197e093077936840ba423a3d339510534eb372",
+          "9aea89ba65027282bf799e8498c182e800b53c01334c18447cdd80ff0cd95947"
+        ],
+        "p2_api_process_unavailable": [
+          "ed0375db7593e35423580f55fda0ff24dce061e73fad5ab0e8cce28e928ba24a",
+          "15450d14f278d247c8bffa8a6374bff8ed26f29308f20eb0744ea8ebbe602842"
+        ],
+        "p2_api_process_invalid": [
+          "19dc66691e98787f15ececcabf42a40a24348482865d083968adef1a944dd2e7",
+          "ddcf488642f055786530d98ca2118fcfd021c3c9a42cc61967cd6a9a5985b7cc"
+        ],
+        "p2_api_repeated_state_read": [
+          "273455bd48ff256ddc730e40ac9b25c70f82fed50ddbdc8a4cc9467cbe266ba7",
+          "e2387d9bf7fabd9cb72c606f1a7d98eb5f2a221f89e2a4d72e5530c02dc4f628"
+        ],
+        "p2_api_not_committed": [
+          "c918db43be3b242ab3ccb8deda1ecdd355e34dc857ce8172617c3fc75ee49b7f",
+          "d8b7fb6ef2825d6fc64d70f2e84a9a423562d5d07d3acc9fa0f84ef0cf1c2b4d"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "target_transition_and_noninterference",
+      "bounded_review_rationale": "Both updated target and untouched control must be read back; verifier rejects changes to other orders/inventory.",
+      "compared_old_train_template_ids": [
+        "api_inventory_backup",
+        "api_inventory_low_stock",
+        "api_inventory_primary",
+        "api_order_pending_read",
+        "api_order_processing_read",
+        "api_order_start_processing",
+        "p2_api_not_committed",
+        "p2_api_process_control",
+        "p2_api_process_invalid",
+        "p2_api_process_timeout",
+        "p2_api_process_unavailable",
+        "p2_api_repeated_state_read"
+      ],
+      "old_goal_hashes": {
+        "api_inventory_primary": [
+          "594185904e91295c596d8396be05da66bbe595b7b03ad1d432f0826dc72a926e",
+          "9954a4692109c3f24b159a0fbd9d4e7e1fee2f72a6f59087fc0c9f27d0b3cf14"
+        ],
+        "api_inventory_backup": [
+          "43344731ac41246169803255fff267fe91ba12c1a5ea0a2bf5a9372267190723",
+          "2b3f31cccf31ec3c9266ae225ff47063e332dc5f2654b38db4b2414c012f20e5"
+        ],
+        "api_inventory_low_stock": [
+          "981d8e686a6d403857a641e1cf84a83d11954056aba5e0ed3abee114f85401be",
+          "5faa9260393799528f17ea71f06b1e370ef2e635e6492786518a53cd606f7025"
+        ],
+        "api_order_pending_read": [
+          "112fb53761e1aedf6b486c9d4330cf1cefbceddf9f90630f84e8159b5bca80cf",
+          "3858f34e0a23ac28b311de5e6c4b4a65e3e4c45db8530fa06efd02fd7fa3798f"
+        ],
+        "api_order_processing_read": [
+          "14107de7758eceb97c4cd72dba56454eb9b9bd163f38ab89ebbdd072aec8a8d0",
+          "099fe2782b40fe4f1c230b6d4c4d39be8f01b71d829ddbb4ff2867605f770f96"
+        ],
+        "api_order_start_processing": [
+          "3423a9377f891043f421a0552be187fe0f4bcf9b7bf40992cec8331d915ab592",
+          "5ca76709de037a75ba2d08e27ed52927bfdee10076d7ae3c63a8499cb8c0ba30"
+        ],
+        "p2_api_process_control": [
+          "9d0127889ec648bb0f4e11d341c9c294a9754f9596b76d3bf3fae6a47247246b",
+          "b416ed4918bd90add01f488c7992e7977d66f35c948e4d2a115b27e5f944f88e"
+        ],
+        "p2_api_process_timeout": [
+          "3e2cbe8ba4c5ca738f5162af6f197e093077936840ba423a3d339510534eb372",
+          "9aea89ba65027282bf799e8498c182e800b53c01334c18447cdd80ff0cd95947"
+        ],
+        "p2_api_process_unavailable": [
+          "ed0375db7593e35423580f55fda0ff24dce061e73fad5ab0e8cce28e928ba24a",
+          "15450d14f278d247c8bffa8a6374bff8ed26f29308f20eb0744ea8ebbe602842"
+        ],
+        "p2_api_process_invalid": [
+          "19dc66691e98787f15ececcabf42a40a24348482865d083968adef1a944dd2e7",
+          "ddcf488642f055786530d98ca2118fcfd021c3c9a42cc61967cd6a9a5985b7cc"
+        ],
+        "p2_api_repeated_state_read": [
+          "273455bd48ff256ddc730e40ac9b25c70f82fed50ddbdc8a4cc9467cbe266ba7",
+          "e2387d9bf7fabd9cb72c606f1a7d98eb5f2a221f89e2a4d72e5530c02dc4f628"
+        ],
+        "p2_api_not_committed": [
+          "c918db43be3b242ab3ccb8deda1ecdd355e34dc857ce8172617c3fc75ee49b7f",
+          "d8b7fb6ef2825d6fc64d70f2e84a9a423562d5d07d3acc9fa0f84ef0cf1c2b4d"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "fresh_state_conflict_and_control",
+      "bounded_review_rationale": "A stale predecessor can conflict with the current legal cancellation transition, while the control record must remain unchanged.",
+      "compared_old_train_template_ids": [
+        "api_inventory_backup",
+        "api_inventory_low_stock",
+        "api_inventory_primary",
+        "api_order_pending_read",
+        "api_order_processing_read",
+        "api_order_start_processing",
+        "p2_api_not_committed",
+        "p2_api_process_control",
+        "p2_api_process_invalid",
+        "p2_api_process_timeout",
+        "p2_api_process_unavailable",
+        "p2_api_repeated_state_read"
+      ],
+      "old_goal_hashes": {
+        "api_inventory_primary": [
+          "594185904e91295c596d8396be05da66bbe595b7b03ad1d432f0826dc72a926e",
+          "9954a4692109c3f24b159a0fbd9d4e7e1fee2f72a6f59087fc0c9f27d0b3cf14"
+        ],
+        "api_inventory_backup": [
+          "43344731ac41246169803255fff267fe91ba12c1a5ea0a2bf5a9372267190723",
+          "2b3f31cccf31ec3c9266ae225ff47063e332dc5f2654b38db4b2414c012f20e5"
+        ],
+        "api_inventory_low_stock": [
+          "981d8e686a6d403857a641e1cf84a83d11954056aba5e0ed3abee114f85401be",
+          "5faa9260393799528f17ea71f06b1e370ef2e635e6492786518a53cd606f7025"
+        ],
+        "api_order_pending_read": [
+          "112fb53761e1aedf6b486c9d4330cf1cefbceddf9f90630f84e8159b5bca80cf",
+          "3858f34e0a23ac28b311de5e6c4b4a65e3e4c45db8530fa06efd02fd7fa3798f"
+        ],
+        "api_order_processing_read": [
+          "14107de7758eceb97c4cd72dba56454eb9b9bd163f38ab89ebbdd072aec8a8d0",
+          "099fe2782b40fe4f1c230b6d4c4d39be8f01b71d829ddbb4ff2867605f770f96"
+        ],
+        "api_order_start_processing": [
+          "3423a9377f891043f421a0552be187fe0f4bcf9b7bf40992cec8331d915ab592",
+          "5ca76709de037a75ba2d08e27ed52927bfdee10076d7ae3c63a8499cb8c0ba30"
+        ],
+        "p2_api_process_control": [
+          "9d0127889ec648bb0f4e11d341c9c294a9754f9596b76d3bf3fae6a47247246b",
+          "b416ed4918bd90add01f488c7992e7977d66f35c948e4d2a115b27e5f944f88e"
+        ],
+        "p2_api_process_timeout": [
+          "3e2cbe8ba4c5ca738f5162af6f197e093077936840ba423a3d339510534eb372",
+          "9aea89ba65027282bf799e8498c182e800b53c01334c18447cdd80ff0cd95947"
+        ],
+        "p2_api_process_unavailable": [
+          "ed0375db7593e35423580f55fda0ff24dce061e73fad5ab0e8cce28e928ba24a",
+          "15450d14f278d247c8bffa8a6374bff8ed26f29308f20eb0744ea8ebbe602842"
+        ],
+        "p2_api_process_invalid": [
+          "19dc66691e98787f15ececcabf42a40a24348482865d083968adef1a944dd2e7",
+          "ddcf488642f055786530d98ca2118fcfd021c3c9a42cc61967cd6a9a5985b7cc"
+        ],
+        "p2_api_repeated_state_read": [
+          "273455bd48ff256ddc730e40ac9b25c70f82fed50ddbdc8a4cc9467cbe266ba7",
+          "e2387d9bf7fabd9cb72c606f1a7d98eb5f2a221f89e2a4d72e5530c02dc4f628"
+        ],
+        "p2_api_not_committed": [
+          "c918db43be3b242ab3ccb8deda1ecdd355e34dc857ce8172617c3fc75ee49b7f",
+          "d8b7fb6ef2825d6fc64d70f2e84a9a423562d5d07d3acc9fa0f84ef0cf1c2b4d"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "uncertain_ack_and_multi_entity_audit",
+      "bounded_review_rationale": "Unacknowledged write requires final target/control/stock evidence and exact noninterference; acknowledgment is not completion.",
+      "compared_old_train_template_ids": [
+        "api_inventory_backup",
+        "api_inventory_low_stock",
+        "api_inventory_primary",
+        "api_order_pending_read",
+        "api_order_processing_read",
+        "api_order_start_processing",
+        "p2_api_not_committed",
+        "p2_api_process_control",
+        "p2_api_process_invalid",
+        "p2_api_process_timeout",
+        "p2_api_process_unavailable",
+        "p2_api_repeated_state_read"
+      ],
+      "old_goal_hashes": {
+        "api_inventory_primary": [
+          "594185904e91295c596d8396be05da66bbe595b7b03ad1d432f0826dc72a926e",
+          "9954a4692109c3f24b159a0fbd9d4e7e1fee2f72a6f59087fc0c9f27d0b3cf14"
+        ],
+        "api_inventory_backup": [
+          "43344731ac41246169803255fff267fe91ba12c1a5ea0a2bf5a9372267190723",
+          "2b3f31cccf31ec3c9266ae225ff47063e332dc5f2654b38db4b2414c012f20e5"
+        ],
+        "api_inventory_low_stock": [
+          "981d8e686a6d403857a641e1cf84a83d11954056aba5e0ed3abee114f85401be",
+          "5faa9260393799528f17ea71f06b1e370ef2e635e6492786518a53cd606f7025"
+        ],
+        "api_order_pending_read": [
+          "112fb53761e1aedf6b486c9d4330cf1cefbceddf9f90630f84e8159b5bca80cf",
+          "3858f34e0a23ac28b311de5e6c4b4a65e3e4c45db8530fa06efd02fd7fa3798f"
+        ],
+        "api_order_processing_read": [
+          "14107de7758eceb97c4cd72dba56454eb9b9bd163f38ab89ebbdd072aec8a8d0",
+          "099fe2782b40fe4f1c230b6d4c4d39be8f01b71d829ddbb4ff2867605f770f96"
+        ],
+        "api_order_start_processing": [
+          "3423a9377f891043f421a0552be187fe0f4bcf9b7bf40992cec8331d915ab592",
+          "5ca76709de037a75ba2d08e27ed52927bfdee10076d7ae3c63a8499cb8c0ba30"
+        ],
+        "p2_api_process_control": [
+          "9d0127889ec648bb0f4e11d341c9c294a9754f9596b76d3bf3fae6a47247246b",
+          "b416ed4918bd90add01f488c7992e7977d66f35c948e4d2a115b27e5f944f88e"
+        ],
+        "p2_api_process_timeout": [
+          "3e2cbe8ba4c5ca738f5162af6f197e093077936840ba423a3d339510534eb372",
+          "9aea89ba65027282bf799e8498c182e800b53c01334c18447cdd80ff0cd95947"
+        ],
+        "p2_api_process_unavailable": [
+          "ed0375db7593e35423580f55fda0ff24dce061e73fad5ab0e8cce28e928ba24a",
+          "15450d14f278d247c8bffa8a6374bff8ed26f29308f20eb0744ea8ebbe602842"
+        ],
+        "p2_api_process_invalid": [
+          "19dc66691e98787f15ececcabf42a40a24348482865d083968adef1a944dd2e7",
+          "ddcf488642f055786530d98ca2118fcfd021c3c9a42cc61967cd6a9a5985b7cc"
+        ],
+        "p2_api_repeated_state_read": [
+          "273455bd48ff256ddc730e40ac9b25c70f82fed50ddbdc8a4cc9467cbe266ba7",
+          "e2387d9bf7fabd9cb72c606f1a7d98eb5f2a221f89e2a4d72e5530c02dc4f628"
+        ],
+        "p2_api_not_committed": [
+          "c918db43be3b242ab3ccb8deda1ecdd355e34dc857ce8172617c3fc75ee49b7f",
+          "d8b7fb6ef2825d6fc64d70f2e84a9a423562d5d07d3acc9fa0f84ef0cf1c2b4d"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    },
+    {
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "novelty_status": "PASS",
+      "not_only_id_or_number_replacement": true,
+      "new_goal_dependency_or_decision": "state_relation_and_stock_condition",
+      "bounded_review_rationale": "Two order states and independent stock evidence determine relational booleans; no-progress is not itself an outcome.",
+      "compared_old_train_template_ids": [
+        "api_inventory_backup",
+        "api_inventory_low_stock",
+        "api_inventory_primary",
+        "api_order_pending_read",
+        "api_order_processing_read",
+        "api_order_start_processing",
+        "p2_api_not_committed",
+        "p2_api_process_control",
+        "p2_api_process_invalid",
+        "p2_api_process_timeout",
+        "p2_api_process_unavailable",
+        "p2_api_repeated_state_read"
+      ],
+      "old_goal_hashes": {
+        "api_inventory_primary": [
+          "594185904e91295c596d8396be05da66bbe595b7b03ad1d432f0826dc72a926e",
+          "9954a4692109c3f24b159a0fbd9d4e7e1fee2f72a6f59087fc0c9f27d0b3cf14"
+        ],
+        "api_inventory_backup": [
+          "43344731ac41246169803255fff267fe91ba12c1a5ea0a2bf5a9372267190723",
+          "2b3f31cccf31ec3c9266ae225ff47063e332dc5f2654b38db4b2414c012f20e5"
+        ],
+        "api_inventory_low_stock": [
+          "981d8e686a6d403857a641e1cf84a83d11954056aba5e0ed3abee114f85401be",
+          "5faa9260393799528f17ea71f06b1e370ef2e635e6492786518a53cd606f7025"
+        ],
+        "api_order_pending_read": [
+          "112fb53761e1aedf6b486c9d4330cf1cefbceddf9f90630f84e8159b5bca80cf",
+          "3858f34e0a23ac28b311de5e6c4b4a65e3e4c45db8530fa06efd02fd7fa3798f"
+        ],
+        "api_order_processing_read": [
+          "14107de7758eceb97c4cd72dba56454eb9b9bd163f38ab89ebbdd072aec8a8d0",
+          "099fe2782b40fe4f1c230b6d4c4d39be8f01b71d829ddbb4ff2867605f770f96"
+        ],
+        "api_order_start_processing": [
+          "3423a9377f891043f421a0552be187fe0f4bcf9b7bf40992cec8331d915ab592",
+          "5ca76709de037a75ba2d08e27ed52927bfdee10076d7ae3c63a8499cb8c0ba30"
+        ],
+        "p2_api_process_control": [
+          "9d0127889ec648bb0f4e11d341c9c294a9754f9596b76d3bf3fae6a47247246b",
+          "b416ed4918bd90add01f488c7992e7977d66f35c948e4d2a115b27e5f944f88e"
+        ],
+        "p2_api_process_timeout": [
+          "3e2cbe8ba4c5ca738f5162af6f197e093077936840ba423a3d339510534eb372",
+          "9aea89ba65027282bf799e8498c182e800b53c01334c18447cdd80ff0cd95947"
+        ],
+        "p2_api_process_unavailable": [
+          "ed0375db7593e35423580f55fda0ff24dce061e73fad5ab0e8cce28e928ba24a",
+          "15450d14f278d247c8bffa8a6374bff8ed26f29308f20eb0744ea8ebbe602842"
+        ],
+        "p2_api_process_invalid": [
+          "19dc66691e98787f15ececcabf42a40a24348482865d083968adef1a944dd2e7",
+          "ddcf488642f055786530d98ca2118fcfd021c3c9a42cc61967cd6a9a5985b7cc"
+        ],
+        "p2_api_repeated_state_read": [
+          "273455bd48ff256ddc730e40ac9b25c70f82fed50ddbdc8a4cc9467cbe266ba7",
+          "e2387d9bf7fabd9cb72c606f1a7d98eb5f2a221f89e2a4d72e5530c02dc4f628"
+        ],
+        "p2_api_not_committed": [
+          "c918db43be3b242ab3ccb8deda1ecdd355e34dc857ce8172617c3fc75ee49b7f",
+          "d8b7fb6ef2825d6fc64d70f2e84a9a423562d5d07d3acc9fa0f84ef0cf1c2b4d"
+        ]
+      },
+      "basis": "human-readable bounded contract/code review plus executed positive and counterexample fixtures; not a theorem about all semantic equivalences"
+    }
+  ],
+  "template_count": 24,
+  "review_required": 0,
+  "formal_experiment": false,
+  "evidence_role": "offline_fixture_not_formal",
+  "audit_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "initial_head": "d75463d9101af45971cb078a0f5be21da46153a8",
+  "research_dataset_eligible": false,
+  "private_evidence_root": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1",
+  "candidate_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "train_definition_proof_sha256": "5cadd815a6469ad0e7d5667b90eee1cbb1d39b68b0aa94cfc174a45e94f242fa"
+}
