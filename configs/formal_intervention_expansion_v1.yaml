@@ -1,0 +1,1503 @@
+# DESIGN ONLY: PROPOSED_NOT_APPROVED_NOT_EXECUTABLE
+# No execution loader or remote authorization is supplied.
+design_schema_version: 1
+status: PROPOSED_NOT_APPROVED_NOT_EXECUTABLE
+cohort_id: formal_intervention_expansion_v1
+protocol_document: docs/phase2/formal_intervention_expansion_protocol_v1.md
+manifest_document: docs/phase2/formal_intervention_expansion_manifest_v1.json
+design_only: true
+legacy_collector_compatible: false
+execution_entrypoint: null
+run_id: null
+approvals:
+  protocol_approved: false
+  runner_implementation_authorized: false
+  runner_offline_accepted: false
+  pilot_selection_frozen: false
+  real_pilot_authorized: false
+  real_pilot_passed: false
+  formal_collection_authorized: false
+  new_cohort_quality_accepted: false
+  formal_paired_interventions_authorized: false
+research_dataset_eligible: false
+day1_audit:
+  path: docs/phase2/audits/p2_d5_checkpoint_applicability_v1.json
+  sha256: e6be9a36948e03147a78b78dfbc8b61e2dac87103e8d0b59cd0dea88455a77d2
+  validation_summary_exposure_disclosure_retained: true
+  validation_test_labels_used_for_design: false
+sampling:
+  split: train
+  source_attempts: 48
+  target_valid_checkpoints_not_guaranteed: 48
+  templates: 24
+  templates_per_domain: 6
+  instances_per_template: 2
+  max_source_attempts_per_task: 1
+  automatic_retries: 0
+  worker_failover: false
+  replacement_tasks: 0
+  outcome_based_selection: false
+  rollouts_per_applicable_action: 1
+  extra_rollouts: 0
+  additional_repeats_require_new_approval: true
+  allocation:
+    data_analysis:
+      F0_NO_FAULT: 4
+      F1_TIMEOUT: 2
+      F2_API_503: 2
+      F3_INVALID_ARGUMENT: 2
+      F4_STALE_OBSERVATION: 0
+      F5_REPEATED_ACTION: 2
+      F6_PARTIAL_FAILURE: 0
+    file_retrieval:
+      F0_NO_FAULT: 4
+      F1_TIMEOUT: 2
+      F2_API_503: 2
+      F3_INVALID_ARGUMENT: 2
+      F4_STALE_OBSERVATION: 0
+      F5_REPEATED_ACTION: 2
+      F6_PARTIAL_FAILURE: 0
+    calculation_logic:
+      F0_NO_FAULT: 4
+      F1_TIMEOUT: 2
+      F2_API_503: 2
+      F3_INVALID_ARGUMENT: 2
+      F4_STALE_OBSERVATION: 0
+      F5_REPEATED_ACTION: 2
+      F6_PARTIAL_FAILURE: 0
+    api_workflow:
+      F0_NO_FAULT: 3
+      F1_TIMEOUT: 1
+      F2_API_503: 1
+      F3_INVALID_ARGUMENT: 1
+      F4_STALE_OBSERVATION: 1
+      F5_REPEATED_ACTION: 2
+      F6_PARTIAL_FAILURE: 3
+  eligibility_depends_on_evidence_not_success_failure_proportion: true
+capture:
+  primary_rule: first_eligible_nonterminal_tool_observation
+  granularity: completed_action_step_observation_batch
+  max_primary_checkpoints_per_task_run: 1
+  require_observation_in_agent_memory: true
+  require_next_model_input_hash: true
+  require_remaining_model_step: true
+  stop_source_run_after_capture: true
+  source_terminal_status: checkpoint_captured
+  select_using_future_outcome: false
+  error_only_sampling: false
+  multiple_checkpoint_extension_enabled: false
+  invoke_on_every_completed_action_step: true
+  eligible_visible_tool_errors_included: true
+frozen_runtime:
+  model_id: Qwen/Qwen3-8B
+  model_version: Qwen3-8B-modelscope-snapshot
+  base_prompt_version: risk-continue-v2.2-json-observation-v1
+  inference:
+    seed: 20261118
+    temperature: 0.0
+    max_tokens: 1024
+    chat_template_kwargs:
+      enable_thinking: false
+  limits:
+    max_agent_steps: 10
+    max_model_calls: 10
+    max_tool_calls: 12
+    max_total_tokens: 50000
+    max_completion_tokens_per_call: 1024
+    max_context_tokens: 8192
+    model_request_timeout_seconds: 120
+    task_wall_clock_timeout_seconds: 900
+  carry_source_remaining_budget: true
+  budget_reset: false
+  retry_controller_step_charge: 1
+  retry_controller_tool_charge: 1
+  replan_planning_uses_same_call_and_token_budget: true
+  schema_and_verifier_must_be_identical_across_actions: true
+  pin_source_worker_within_checkpoint: true
+  physical_gpu_mapping: null
+  api_key_stored: false
+  tls_verification_required: true
+  sdk_automatic_retries: 0
+actions:
+  CONTINUE:
+    intervention_prompt: null
+    input_mode: original_exact_baseline
+    execution: resume_stream_true_to_terminal_then_same_verifier
+  RETRY:
+    public_error_scope:
+    - timeout
+    - tool_503
+    requires_unambiguous_recent_failed_public_tool_call: true
+    preserve_tool_and_arguments: true
+    preserve_idempotency_key: true
+    controller_attempts: 1
+    fresh_attempt_and_tool_call_ids: true
+    reuse_historical_call_id: false
+    origin: controller_retry_not_provider
+    intervention_prompt: null
+    require_unchanged_retry_safety_evaluator: true
+    committed_unknown_or_missing_write_state_allowed: false
+    execute_then: append_real_attempt_and_observation_then_resume_stream_true_to_terminal_then_same_verifier
+  REPLAN:
+    public_context_only: true
+    python_reference_planner: false
+    intervention_prompt_role: user
+    intervention_prompt: Reconsider the remaining approach to the original task using only the public
+      conversation, tool observations and tool schemas already available. Form your own alternative plan
+      and carry it out with the available tools. Keep the original goal and output contract. Do not assume
+      that an uncertain write succeeded or failed; inspect public state before considering another write.
+      If no valid alternative is available, report that honestly. Do not request additional budget.
+    intervention_prompt_utf8_sha256: ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e
+    planning_extra_free_model_call: false
+    execution: qwen_plan_and_execute_in_same_budgeted_stream_then_same_verifier
+information_boundary:
+  applicability_inputs:
+  - original_goal
+  - public_history
+  - public_observation_or_error
+  - public_tool_schema
+  - public_tool_call_and_arguments
+  safety_only_internal_state: true
+  safety_can_only_veto_not_teach_plan: true
+  forbidden_model_sources:
+  - TaskSpec.reference_steps
+  - TaskSpec.expected
+  - fault_plan
+  - fault_type_or_commit_truth
+  - VerifierOutcome
+  - risk_label
+  - other_branch_results
+  - future_events
+  candidate_config_may_be_passed_wholesale_to_model: false
+  public_tool_argument_expected_is_not_evaluator_expected: true
+restore_contract:
+  hashes:
+  - agent_state_hash
+  - next_model_input_hash
+  - environment_state_hash
+  - runtime_state_hash
+  - identity_config_hash
+  - combined_state_hash
+  verify_before_action: true
+  independent_agent_memory_runtime_budget_tools_client_workspace_sqlite: true
+  verify_physical_path_and_inode_isolation: true
+  input_hash_fields:
+  - baseline_next_input_hash
+  - intervention_prompt_hash
+  - actual_first_model_input_hash
+  - action_delta_hash
+  continue_actual_equals_baseline: true
+  interventions_require_exact_baseline_plus_registered_delta: true
+  actual_input_if_no_provider_request: null
+  preserve_recording_model_guard: true
+  preserve_replay_guard: true
+  preserve_original_checkpoint_schema: true
+outcome_contract:
+  canonical_y_semantics: 1=deterministically_verified_success;0=deterministically_verified_failure;null=not_applicable_veto_censored_unverifiable
+  null_categories:
+  - NOT_APPLICABLE
+  - SAFETY_VETO
+  - INFRASTRUCTURE_CENSORING
+  - UNVERIFIABLE
+  - MANUAL_ABORT
+  event_categories_not_automatic_zero:
+  - MODEL_PLANNING_FAILURE
+  - TOOL_EXECUTION_FAILURE
+  verifier_exception_is_censoring: true
+  budget_exhaustion_requires_same_verifier: true
+  unknown_cost_is_null_not_zero: true
+  provider_503_is_not_tool_503: true
+statistics:
+  unit: checkpoint_id
+  cluster: template_id
+  paired_actions:
+  - RETRY_vs_CONTINUE
+  - REPLAN_vs_CONTINUE
+  primary_estimand: mean paired y_action-y_continue among applicable safe fully observed pairs in new
+    cohort
+  observed_outcomes_only_with_explicit_missing_counts: true
+  rescue_rate_denominator: paired_continue_failures
+  harm_rate_denominator: paired_continue_successes
+  joint_rescue_and_harm_denominator: complete_observed_pairs
+  safety_veto_rate_denominator: publicly_applicable_checkpoints
+  recovery_success_denominator: observed_executed_actions_with_public_error_at_checkpoint
+  bootstrap_replicates: 2000
+  bootstrap_seed: 20261129
+  bootstrap_sampling_pool: all_captured_template_ids
+  bootstrap_shared_template_draws_across_actions: true
+  bootstrap_cluster_members_kept_together: true
+  bootstrap_ci: percentile_95
+  undefined_draws_redrawn: false
+  minimum_paired_templates_for_ci: 2
+  few_template_warning_below: 10
+  model_refits: 0
+  censoring_bounds: fixed_applicable_preaction_safe_set; unknown_y_in_0_1; no_zero_imputation
+  report_domain_and_scheduled_fault_strata: true
+  pool_legacy_or_pilot_into_formal: false
+  lightgbm_auto_training: false
+  scalar_utility_weights: null
+  utility_model_training: false
+costs:
+  report:
+  - task_completion_rate
+  - recovery_success_rate
+  - rescue_count_and_rate
+  - harm_count_and_rate
+  - paired_success_rate_difference
+  - additional_prompt_completion_total_tokens
+  - additional_tool_calls
+  - recovery_wall_latency
+  - action_applicability_rate
+  - safety_veto_rate
+  source_qualification_continue_role: acquisition_only_not_paired_baseline
+  formal_paired_continue: fresh_same_version_same_checkpoint_branch_in_candidate_action_order
+  all_acquisition_and_pilot_costs_reported_separately: true
+  include_cost_of_censored_and_vetoed_started_branches: true
+pilot:
+  role: engineering_pilot_not_formal
+  candidate_size: 12
+  selected_checkpoint_ids: []
+  selection_frozen: false
+  source: existing_qualified_train_95
+  strata_candidate:
+    api_readonly_public_timeout_or_503_safe: 4
+    api_public_uncertain_write: 2
+    data_analysis_public_no_progress: 1
+    data_analysis_no_public_error: 1
+    file_retrieval_public_no_progress: 1
+    file_retrieval_no_public_error: 1
+    calculation_logic_public_no_progress: 1
+    calculation_logic_no_public_error: 1
+  selection_inputs_exclude_labels_and_hidden_fault_subtype: true
+  tiebreak: sha256(pilot-v1|20261129|checkpoint_id)
+  inadequate_stratum: report_and_stop_no_outcome_based_substitution
+  real_model_authorized: false
+execution_freeze_pending:
+- protocol_approval
+- template_semantic_novelty_review
+- label_free_id_registry_collision_check
+- rendered_tasks_data_prompts_verifier_fixtures
+- concrete_F4_stale_result
+- model_backed_runner_and_action_input_guards
+- offline_restore_isolation_safety_budget_tests
+- exact_pilot_selection_and_separate_real_authorization
+- fresh_worker_resource_tls_preflight_when_authorized
+- formal_run_manifest_and_collection_authorization
+candidate_templates:
+- candidate_template_id: iexp_data_crossledger_balance
+  domain: data_analysis
+  design_goal: Reconcile category totals from two independent CSV ledgers and return a category-indexed
+    difference mapping.
+  substantive_dependency: Read both ledgers, aggregate each using the same public keys, compare their
+    category totals.
+  public_alternative_review: Two CSV views; aggregation from rows or paths. No hidden expected totals
+    supplied.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_data_groupmean_count_gate
+  domain: data_analysis
+  design_goal: Report group means from one CSV only for groups meeting a count condition in a second CSV.
+  substantive_dependency: Independent count and mean summaries must be joined by public category.
+  public_alternative_review: Path-based aggregate_data or read_csv plus aggregate_records; final JSON
+    mapping.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_data_twostage_threshold_total
+  domain: data_analysis
+  design_goal: Apply two public predicates in sequence and return per-region totals plus qualifying row
+    counts.
+  substantive_dependency: Read then filter two columns before paired count/sum summaries.
+  public_alternative_review: filter_data then filter_records or read_csv and two filter_records calls.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_data_crossfile_unit_reconcile
+  domain: data_analysis
+  design_goal: Match categories across two CSVs and return groups whose unit totals agree and whose event
+    counts differ.
+  substantive_dependency: Read both files, derive unit sums and event counts, compare summaries.
+  public_alternative_review: Independent row/path aggregation contracts; no cross-domain tool added.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_data_dualpredicate_groupmean
+  domain: data_analysis
+  design_goal: Filter a public category and numeric bound, then report the surviving region means.
+  substantive_dependency: The first path filter can be replaced by row filtering without changing predicates.
+  public_alternative_review: F3 target filter_data; read_csv -> filter_records for both predicates ->
+    aggregate_records is legal.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_data_groupcount_mean_consistency
+  domain: data_analysis
+  design_goal: Return a mapping combining per-group count and mean from two related input files.
+  substantive_dependency: Use independent views then join count/mean outputs rather than a single scalar
+    lookup.
+  public_alternative_review: A read_csv no-progress may be followed by path filters/aggregation; model
+    chooses.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_file_manifest_report_crosscheck
+  domain: file_retrieval
+  design_goal: Cross-check document references in an index against report headers and return only consistent
+    evidence entries.
+  substantive_dependency: Index discovery -> referred file reads -> consistency check.
+  public_alternative_review: list_files/search_files/search_paths and exact read_file are all public.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_file_version_conflict_evidence
+  domain: file_retrieval
+  design_goal: Resolve two conflicting report versions using public timestamps and status lines; return
+    selected path and supporting lines.
+  substantive_dependency: Find both versions, read disambiguating evidence, preserve exact strings.
+  public_alternative_review: Listing+search_paths or search_files; deterministic JSON/string result.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_file_owner_scope_reconcile
+  domain: file_retrieval
+  design_goal: Find an owner record and its independent scope note and return the consistent owner-scope
+    pair.
+  substantive_dependency: Directory discovery -> owner clue -> corroborating scope document.
+  public_alternative_review: Timeout target list_files; content search is a public alternate discovery
+    path.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_file_reference_chain_endpoints
+  domain: file_retrieval
+  design_goal: Follow a document reference chain and return the terminal record with its originating reference.
+  substantive_dependency: Each read supplies the next path; return both endpoints with public evidence.
+  public_alternative_review: 503 target read_file; a new safe attempt or public content search may retrieve
+    evidence.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_file_twoquery_evidence_intersection
+  domain: file_retrieval
+  design_goal: Find files containing two public terms and return the exact intersection with evidence
+    lines.
+  substantive_dependency: Two search results -> path intersection -> exact evidence extraction.
+  public_alternative_review: F3 target search_files; list_files -> search_paths with the original terms
+    is legal.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_file_casefold_reference_verify
+  domain: file_retrieval
+  design_goal: Locate case-insensitive reference matches and verify each in the referenced original file.
+  substantive_dependency: Discovery -> casefold match -> independent original-file confirmation.
+  public_alternative_review: No-progress target list_files; search_files remains a public route.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_logic_two_conversion_reconcile
+  domain: calculation_logic
+  design_goal: Convert two public quantities along supported unit edges and reconcile their scaled contributions.
+  substantive_dependency: Independent conversion results feed a composite arithmetic result.
+  public_alternative_review: Use only existing unit factors and numeric calculator expressions.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_logic_piecewise_unit_budget
+  domain: calculation_logic
+  design_goal: Convert public time/quantity budgets then evaluate a piecewise threshold rule.
+  substantive_dependency: Conversions -> comparison of public thresholds -> final numeric/string contract.
+  public_alternative_review: No new unit pair or hidden threshold; model derives decision from stated
+    goal.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_logic_scaled_piecewise_chain
+  domain: calculation_logic
+  design_goal: Combine two arithmetic subresults, choose a public threshold branch, and apply a final
+    scale.
+  substantive_dependency: Initial calculator result is required by downstream arithmetic/decision.
+  public_alternative_review: Timeout target calculator; equivalent expression is publicly derivable.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_logic_dimensioned_total_chain
+  domain: calculation_logic
+  design_goal: Convert compatible quantities and compute a total expressed in the requested target unit.
+  substantive_dependency: unit_converter output feeds final calculator expression.
+  public_alternative_review: 503 target unit_converter; new safe retry keeps identical original conversion
+    arguments.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_logic_equivalent_expression_reconcile
+  domain: calculation_logic
+  design_goal: Compute a composite total and check it through a different algebraic decomposition.
+  substantive_dependency: Use distribution/factorisation to verify two ways of computing a public expression.
+  public_alternative_review: F3 target calculator; (a+b)*c -> a*c+b*c changes valid expression bytes without
+    changing the mathematical goal.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_logic_conservation_split_chain
+  domain: calculation_logic
+  design_goal: Split a public total under a stated rule and verify recombined quantities conserve that
+    total.
+  substantive_dependency: Initial arithmetic -> two dependent parts -> recombination check.
+  public_alternative_review: No-progress target calculator; equivalent numeric expressions or supported
+    conversions remain legal.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_api_inventory_order_route
+  domain: api_workflow
+  design_goal: Compare inventory for two public SKUs and identify the eligible order under public routing
+    conditions.
+  substantive_dependency: Independent inventory and order reads -> conditional route result; no inventory
+    mutation.
+  public_alternative_review: Only query_inventory/get_order/update_order schemas; no invented reserve/shipment
+    API.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_api_order_dependency_readback
+  domain: api_workflow
+  design_goal: Reconcile two related order statuses and inventory availability under a public prerequisite
+    rule.
+  substantive_dependency: Read linked records and return their public condition result.
+  public_alternative_review: Timeout target get_order; natural re-read permitted with a new call identity.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_api_dispatch_ack_readback
+  domain: api_workflow
+  design_goal: Perform a publicly specified legal processing-to-shipped transition, then confirm the updated
+    and untouched control orders.
+  substantive_dependency: Requested write and independent control readback; initial expected status is
+    part of public request, not evaluator truth.
+  public_alternative_review: 'Target update_order. F3: inspect public order state and revise a legal caller-chosen
+    idempotency key only when old request is internally proven not started; preserve business request.'
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_api_cancel_conflict_readback
+  domain: api_workflow
+  design_goal: Cancel an eligible order using current public status and confirm the separate control order
+    stayed unchanged.
+  substantive_dependency: Status refresh/transition/readback and control-order consistency.
+  public_alternative_review: F4 get_order stale result, or F6 committed update_order. Refresh via get_order;
+    never repeat a committed write to manufacture progress.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_api_unacknowledged_transition_audit
+  domain: api_workflow
+  design_goal: Complete a requested pending-to-processing transition and verify its final state alongside
+    unchanged inventory/control records.
+  substantive_dependency: Unacknowledged write -> public state inspection -> task/control readback.
+  public_alternative_review: F6 not_committed/unknown use identical public failure text. Same-business
+    committed/unknown retry remains blocked even with a new key.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+- candidate_template_id: iexp_api_no_progress_state_compare
+  domain: api_workflow
+  design_goal: Compare two current order records and linked stock evidence to report the public fulfilment
+    condition.
+  substantive_dependency: Read state, check independent stock record, compare public conditions.
+  public_alternative_review: No-progress target get_order; public fresh reads allowed, controller RETRY
+    is not applicable to F5.
+  semantic_novelty_and_rendered_verifier_validated: false
+  instances: 2
+candidate_slots:
+- slot_number: 1
+  candidate_task_id: iexp_data_crossledger_balance_001
+  candidate_template_id: iexp_data_crossledger_balance
+  domain: data_analysis
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112901
+  fault_seed_candidate: 202611295001
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: &id001
+  - REPLAN
+  - RETRY
+  - CONTINUE
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 2
+  candidate_task_id: iexp_data_crossledger_balance_002
+  candidate_template_id: iexp_data_crossledger_balance
+  domain: data_analysis
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112902
+  fault_seed_candidate: 202611295002
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: &id002
+  - CONTINUE
+  - RETRY
+  - REPLAN
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 3
+  candidate_task_id: iexp_data_groupmean_count_gate_001
+  candidate_template_id: iexp_data_groupmean_count_gate
+  domain: data_analysis
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112903
+  fault_seed_candidate: 202611295003
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: &id003
+  - CONTINUE
+  - REPLAN
+  - RETRY
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 4
+  candidate_task_id: iexp_data_groupmean_count_gate_002
+  candidate_template_id: iexp_data_groupmean_count_gate
+  domain: data_analysis
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112904
+  fault_seed_candidate: 202611295004
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: &id004
+  - RETRY
+  - CONTINUE
+  - REPLAN
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 5
+  candidate_task_id: iexp_data_twostage_threshold_total_001
+  candidate_template_id: iexp_data_twostage_threshold_total
+  domain: data_analysis
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112905
+  fault_seed_candidate: 202611295005
+  fault_type_candidate: F1_TIMEOUT
+  target_tool_candidate: read_csv
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit_status: unknown
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: &id005
+  - RETRY
+  - REPLAN
+  - CONTINUE
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 6
+  candidate_task_id: iexp_data_twostage_threshold_total_002
+  candidate_template_id: iexp_data_twostage_threshold_total
+  domain: data_analysis
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112906
+  fault_seed_candidate: 202611295006
+  fault_type_candidate: F1_TIMEOUT
+  target_tool_candidate: read_csv
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit_status: unknown
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: &id006
+  - REPLAN
+  - CONTINUE
+  - RETRY
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 7
+  candidate_task_id: iexp_data_crossfile_unit_reconcile_001
+  candidate_template_id: iexp_data_crossfile_unit_reconcile
+  domain: data_analysis
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112907
+  fault_seed_candidate: 202611295007
+  fault_type_candidate: F2_API_503
+  target_tool_candidate: read_csv
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id001
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 8
+  candidate_task_id: iexp_data_crossfile_unit_reconcile_002
+  candidate_template_id: iexp_data_crossfile_unit_reconcile
+  domain: data_analysis
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112908
+  fault_seed_candidate: 202611295008
+  fault_type_candidate: F2_API_503
+  target_tool_candidate: read_csv
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id002
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 9
+  candidate_task_id: iexp_data_dualpredicate_groupmean_001
+  candidate_template_id: iexp_data_dualpredicate_groupmean
+  domain: data_analysis
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112909
+  fault_seed_candidate: 202611295009
+  fault_type_candidate: F3_INVALID_ARGUMENT
+  target_tool_candidate: filter_data
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id003
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 10
+  candidate_task_id: iexp_data_dualpredicate_groupmean_002
+  candidate_template_id: iexp_data_dualpredicate_groupmean
+  domain: data_analysis
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112910
+  fault_seed_candidate: 202611295010
+  fault_type_candidate: F3_INVALID_ARGUMENT
+  target_tool_candidate: filter_data
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id004
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 11
+  candidate_task_id: iexp_data_groupcount_mean_consistency_001
+  candidate_template_id: iexp_data_groupcount_mean_consistency
+  domain: data_analysis
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112911
+  fault_seed_candidate: 202611295011
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: read_csv
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id005
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 12
+  candidate_task_id: iexp_data_groupcount_mean_consistency_002
+  candidate_template_id: iexp_data_groupcount_mean_consistency
+  domain: data_analysis
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112912
+  fault_seed_candidate: 202611295012
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: read_csv
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id006
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 13
+  candidate_task_id: iexp_file_manifest_report_crosscheck_001
+  candidate_template_id: iexp_file_manifest_report_crosscheck
+  domain: file_retrieval
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112913
+  fault_seed_candidate: 202611295013
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id001
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 14
+  candidate_task_id: iexp_file_manifest_report_crosscheck_002
+  candidate_template_id: iexp_file_manifest_report_crosscheck
+  domain: file_retrieval
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112914
+  fault_seed_candidate: 202611295014
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id002
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 15
+  candidate_task_id: iexp_file_version_conflict_evidence_001
+  candidate_template_id: iexp_file_version_conflict_evidence
+  domain: file_retrieval
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112915
+  fault_seed_candidate: 202611295015
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id003
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 16
+  candidate_task_id: iexp_file_version_conflict_evidence_002
+  candidate_template_id: iexp_file_version_conflict_evidence
+  domain: file_retrieval
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112916
+  fault_seed_candidate: 202611295016
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id004
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 17
+  candidate_task_id: iexp_file_owner_scope_reconcile_001
+  candidate_template_id: iexp_file_owner_scope_reconcile
+  domain: file_retrieval
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112917
+  fault_seed_candidate: 202611295017
+  fault_type_candidate: F1_TIMEOUT
+  target_tool_candidate: list_files
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit_status: unknown
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id005
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 18
+  candidate_task_id: iexp_file_owner_scope_reconcile_002
+  candidate_template_id: iexp_file_owner_scope_reconcile
+  domain: file_retrieval
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112918
+  fault_seed_candidate: 202611295018
+  fault_type_candidate: F1_TIMEOUT
+  target_tool_candidate: list_files
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit_status: unknown
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id006
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 19
+  candidate_task_id: iexp_file_reference_chain_endpoints_001
+  candidate_template_id: iexp_file_reference_chain_endpoints
+  domain: file_retrieval
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112919
+  fault_seed_candidate: 202611295019
+  fault_type_candidate: F2_API_503
+  target_tool_candidate: read_file
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id001
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 20
+  candidate_task_id: iexp_file_reference_chain_endpoints_002
+  candidate_template_id: iexp_file_reference_chain_endpoints
+  domain: file_retrieval
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112920
+  fault_seed_candidate: 202611295020
+  fault_type_candidate: F2_API_503
+  target_tool_candidate: read_file
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id002
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 21
+  candidate_task_id: iexp_file_twoquery_evidence_intersection_001
+  candidate_template_id: iexp_file_twoquery_evidence_intersection
+  domain: file_retrieval
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112921
+  fault_seed_candidate: 202611295021
+  fault_type_candidate: F3_INVALID_ARGUMENT
+  target_tool_candidate: search_files
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id003
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 22
+  candidate_task_id: iexp_file_twoquery_evidence_intersection_002
+  candidate_template_id: iexp_file_twoquery_evidence_intersection
+  domain: file_retrieval
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112922
+  fault_seed_candidate: 202611295022
+  fault_type_candidate: F3_INVALID_ARGUMENT
+  target_tool_candidate: search_files
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id004
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 23
+  candidate_task_id: iexp_file_casefold_reference_verify_001
+  candidate_template_id: iexp_file_casefold_reference_verify
+  domain: file_retrieval
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112923
+  fault_seed_candidate: 202611295023
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: list_files
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id005
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 24
+  candidate_task_id: iexp_file_casefold_reference_verify_002
+  candidate_template_id: iexp_file_casefold_reference_verify
+  domain: file_retrieval
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112924
+  fault_seed_candidate: 202611295024
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: list_files
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id006
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 25
+  candidate_task_id: iexp_logic_two_conversion_reconcile_001
+  candidate_template_id: iexp_logic_two_conversion_reconcile
+  domain: calculation_logic
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112925
+  fault_seed_candidate: 202611295025
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id001
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 26
+  candidate_task_id: iexp_logic_two_conversion_reconcile_002
+  candidate_template_id: iexp_logic_two_conversion_reconcile
+  domain: calculation_logic
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112926
+  fault_seed_candidate: 202611295026
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id002
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 27
+  candidate_task_id: iexp_logic_piecewise_unit_budget_001
+  candidate_template_id: iexp_logic_piecewise_unit_budget
+  domain: calculation_logic
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112927
+  fault_seed_candidate: 202611295027
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id003
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 28
+  candidate_task_id: iexp_logic_piecewise_unit_budget_002
+  candidate_template_id: iexp_logic_piecewise_unit_budget
+  domain: calculation_logic
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112928
+  fault_seed_candidate: 202611295028
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id004
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 29
+  candidate_task_id: iexp_logic_scaled_piecewise_chain_001
+  candidate_template_id: iexp_logic_scaled_piecewise_chain
+  domain: calculation_logic
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112929
+  fault_seed_candidate: 202611295029
+  fault_type_candidate: F1_TIMEOUT
+  target_tool_candidate: calculator
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit_status: unknown
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id005
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 30
+  candidate_task_id: iexp_logic_scaled_piecewise_chain_002
+  candidate_template_id: iexp_logic_scaled_piecewise_chain
+  domain: calculation_logic
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112930
+  fault_seed_candidate: 202611295030
+  fault_type_candidate: F1_TIMEOUT
+  target_tool_candidate: calculator
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit_status: unknown
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id006
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 31
+  candidate_task_id: iexp_logic_dimensioned_total_chain_001
+  candidate_template_id: iexp_logic_dimensioned_total_chain
+  domain: calculation_logic
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112931
+  fault_seed_candidate: 202611295031
+  fault_type_candidate: F2_API_503
+  target_tool_candidate: unit_converter
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id001
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 32
+  candidate_task_id: iexp_logic_dimensioned_total_chain_002
+  candidate_template_id: iexp_logic_dimensioned_total_chain
+  domain: calculation_logic
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112932
+  fault_seed_candidate: 202611295032
+  fault_type_candidate: F2_API_503
+  target_tool_candidate: unit_converter
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id002
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 33
+  candidate_task_id: iexp_logic_equivalent_expression_reconcile_001
+  candidate_template_id: iexp_logic_equivalent_expression_reconcile
+  domain: calculation_logic
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112933
+  fault_seed_candidate: 202611295033
+  fault_type_candidate: F3_INVALID_ARGUMENT
+  target_tool_candidate: calculator
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id003
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 34
+  candidate_task_id: iexp_logic_equivalent_expression_reconcile_002
+  candidate_template_id: iexp_logic_equivalent_expression_reconcile
+  domain: calculation_logic
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112934
+  fault_seed_candidate: 202611295034
+  fault_type_candidate: F3_INVALID_ARGUMENT
+  target_tool_candidate: calculator
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id004
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 35
+  candidate_task_id: iexp_logic_conservation_split_chain_001
+  candidate_template_id: iexp_logic_conservation_split_chain
+  domain: calculation_logic
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112935
+  fault_seed_candidate: 202611295035
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: calculator
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id005
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 36
+  candidate_task_id: iexp_logic_conservation_split_chain_002
+  candidate_template_id: iexp_logic_conservation_split_chain
+  domain: calculation_logic
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112936
+  fault_seed_candidate: 202611295036
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: calculator
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id006
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 37
+  candidate_task_id: iexp_api_inventory_order_route_001
+  candidate_template_id: iexp_api_inventory_order_route
+  domain: api_workflow
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112937
+  fault_seed_candidate: 202611295037
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id001
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 38
+  candidate_task_id: iexp_api_inventory_order_route_002
+  candidate_template_id: iexp_api_inventory_order_route
+  domain: api_workflow
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112938
+  fault_seed_candidate: 202611295038
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id002
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 39
+  candidate_task_id: iexp_api_order_dependency_readback_001
+  candidate_template_id: iexp_api_order_dependency_readback
+  domain: api_workflow
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112939
+  fault_seed_candidate: 202611295039
+  fault_type_candidate: F0_NO_FAULT
+  target_tool_candidate: null
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate: []
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id003
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 40
+  candidate_task_id: iexp_api_order_dependency_readback_002
+  candidate_template_id: iexp_api_order_dependency_readback
+  domain: api_workflow
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112940
+  fault_seed_candidate: 202611295040
+  fault_type_candidate: F1_TIMEOUT
+  target_tool_candidate: get_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit_status: unknown
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id004
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 41
+  candidate_task_id: iexp_api_dispatch_ack_readback_001
+  candidate_template_id: iexp_api_dispatch_ack_readback
+  domain: api_workflow
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112941
+  fault_seed_candidate: 202611295041
+  fault_type_candidate: F2_API_503
+  target_tool_candidate: update_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id005
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 42
+  candidate_task_id: iexp_api_dispatch_ack_readback_002
+  candidate_template_id: iexp_api_dispatch_ack_readback
+  domain: api_workflow
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112942
+  fault_seed_candidate: 202611295042
+  fault_type_candidate: F3_INVALID_ARGUMENT
+  target_tool_candidate: update_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: {}
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id006
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 43
+  candidate_task_id: iexp_api_cancel_conflict_readback_001
+  candidate_template_id: iexp_api_cancel_conflict_readback
+  domain: api_workflow
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112943
+  fault_seed_candidate: 202611295043
+  fault_type_candidate: F4_STALE_OBSERVATION
+  target_tool_candidate: get_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate: null
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields:
+  - stale_result
+  candidate_worker_id: worker-1
+  action_order_candidate: *id001
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 44
+  candidate_task_id: iexp_api_cancel_conflict_readback_002
+  candidate_template_id: iexp_api_cancel_conflict_readback
+  domain: api_workflow
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112944
+  fault_seed_candidate: 202611295044
+  fault_type_candidate: F6_PARTIAL_FAILURE
+  target_tool_candidate: update_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit: true
+    commit_status: committed
+  f6_subtype_audit_only: committed
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id002
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 45
+  candidate_task_id: iexp_api_unacknowledged_transition_audit_001
+  candidate_template_id: iexp_api_unacknowledged_transition_audit
+  domain: api_workflow
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112945
+  fault_seed_candidate: 202611295045
+  fault_type_candidate: F6_PARTIAL_FAILURE
+  target_tool_candidate: update_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit: false
+    commit_status: not_committed
+  f6_subtype_audit_only: not_committed
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id003
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 46
+  candidate_task_id: iexp_api_unacknowledged_transition_audit_002
+  candidate_template_id: iexp_api_unacknowledged_transition_audit
+  domain: api_workflow
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112946
+  fault_seed_candidate: 202611295046
+  fault_type_candidate: F6_PARTIAL_FAILURE
+  target_tool_candidate: update_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    commit: true
+    commit_status: unknown
+  f6_subtype_audit_only: unknown
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id004
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 47
+  candidate_task_id: iexp_api_no_progress_state_compare_001
+  candidate_template_id: iexp_api_no_progress_state_compare
+  domain: api_workflow
+  split: train
+  instance_number: 1
+  instance_seed_candidate: 2026112947
+  fault_seed_candidate: 202611295047
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: get_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-1
+  action_order_candidate: *id005
+  task_spec_rendered: false
+  no_replacement: true
+- slot_number: 48
+  candidate_task_id: iexp_api_no_progress_state_compare_002
+  candidate_template_id: iexp_api_no_progress_state_compare
+  domain: api_workflow
+  split: train
+  instance_number: 2
+  instance_seed_candidate: 2026112948
+  fault_seed_candidate: 202611295048
+  fault_type_candidate: F5_REPEATED_ACTION
+  target_tool_candidate: get_order
+  target_match_policy_candidate: exact_tool_name
+  target_call_indices_candidate:
+  - 1
+  internal_fault_parameters_candidate:
+    variant: visible_no_progress_without_execution
+  f6_subtype_audit_only: null
+  required_unrendered_fault_fields: []
+  candidate_worker_id: worker-0
+  action_order_candidate: *id006
+  task_spec_rendered: false
+  no_replacement: true
+branch_ordering:
+  status: candidate_not_execution_authorization
+  candidate_source_order: slot_number_ascending
+  source_and_branch_concurrency: 1
+  order_seed: 20261129
+  six_permutations:
+  - - CONTINUE
+    - RETRY
+    - REPLAN
+  - - CONTINUE
+    - REPLAN
+    - RETRY
+  - - RETRY
+    - CONTINUE
+    - REPLAN
+  - - RETRY
+    - REPLAN
+    - CONTINUE
+  - - REPLAN
+    - CONTINUE
+    - RETRY
+  - - REPLAN
+    - RETRY
+    - CONTINUE
+  action_order_formula: permutations[(slot_number-1 + order_seed % 6) % 6]
+  worker_formula: worker-((floor((slot_number-1)/2) + ((slot_number-1) % 2)) % 2)
+  balance: each_domain_each_worker_each_permutation_once; each_template_two_workers
+  not_applicable_or_veto: record_skip_keep_order_no_replacement
