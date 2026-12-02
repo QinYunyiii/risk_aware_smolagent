@@ -116,7 +116,8 @@ def build_agent(*, client: Any, runtime: Any, tools: list, directory: Path, task
     if production_identity is not None:
         context = ProviderAuditContext(run_id=directory.name,task_id=task.task_id,attempt_index=1,
             worker_id=production_identity['worker_id'],model_id=production_identity['model_id'],
-            model_version=production_identity['model_version'],endpoint=production_identity['endpoint'],phase='production_adapter_offline')
+            model_version=production_identity['model_version'],endpoint=production_identity['endpoint'],
+            phase='intervention_live_pilot' if production_identity.get('transport_mode')=='LiveHTTPTransport' else 'production_adapter_offline')
     kwargs = dict(runtime_state=runtime) if model_class is RecordingModel else dict(
         runtime=runtime, started=time.monotonic()-runtime.budget.latency_seconds_used,
         clock=time.monotonic, max_context=8192)
@@ -155,11 +156,12 @@ def build_agent(*, client: Any, runtime: Any, tools: list, directory: Path, task
 def make_monitor(task: Any, runtime: Any, directory: Path, production_identity: dict | None = None) -> ExecutionMonitor:
     identity=production_identity or {}
     return ExecutionMonitor(writer=StrictToolWriter(directory / "tools.jsonl"), runtime_state=runtime,
-        experiment_id="p2_d5_day4_1_offline" if production_identity else "p2_d5_day3_offline", run_id=directory.name, task_id=task.task_id,
+        experiment_id=("p2_d5_day4_2_live" if identity.get('transport_mode')=='LiveHTTPTransport' else
+                       "p2_d5_day4_1_offline" if production_identity else "p2_d5_day3_offline"), run_id=directory.name, task_id=task.task_id,
         template_id=task.template_id, instance_id=task.instance_id, worker_id=identity.get('worker_id','worker-0'),
         model_id=identity.get('model_id','Qwen/Qwen3-8B'), model_version=identity.get('model_version','offline-fixture-v1'), prompt_version=identity.get('prompt_version','day3-offline'),
         tool_version="b2-day5-local-tools-v1", environment_id=directory.name,
-        additional_context={"evidence_role": ROLE, "formal_experiment": False,
+        additional_context={"evidence_role": identity.get('evidence_role',ROLE), "formal_experiment": False,
                             "tool_invocation_origin": "model_agent"})
 
 
@@ -248,7 +250,7 @@ class ModelBackedInterventionRunner:
         reason = None
         outcome = None
         production_identity=adapter.identity() if adapter is not None else None
-        result: dict = {"evidence_role": ROLE, "formal_experiment": False,
+        result: dict = {"evidence_role": (production_identity or {}).get('evidence_role',ROLE), "formal_experiment": False,
             "research_dataset_eligible": False, "action": action.value,
             "checkpoint_id": checkpoint.checkpoint_id, "directory": str(directory),
             "real_network_requests": 0, "real_qwen_calls": 0}
@@ -490,6 +492,11 @@ class ModelBackedInterventionRunner:
             result['final_environment_hash']=environment.state_hash()
             result['final_runtime_hash']=canonical_hash(runtime.to_dict())
         if adapter is not None and model is not None:
+            if hasattr(adapter,'session'):
+                result['authorization_receipt']=adapter.session.receipt()
+            if production_identity.get('transport_mode')=='LiveHTTPTransport':
+                result['real_network_requests']=len(adapter.wire_records)
+                result['real_qwen_calls']=len(adapter.wire_records)
             write_json(directory/'production_wire_audit.json',adapter.wire_records)
             provider_path=directory/'provider_audit/provider_response_audit.jsonl'
             provider_rows=[json.loads(line) for line in provider_path.read_text().splitlines()] if provider_path.exists() else []

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "evidence_role": "offline_readiness_not_execution",
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "real_execution_authorized": false,
+  "live_gate_b_authorized": false,
+  "candidate_id": "pilot_day4_01",
+  "checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+  "source_run_id": "formal_train_20261127_ad34d6d2",
+  "selection_basis": "first RETRY-applicable candidate in unchanged public Manifest order; no labels",
+  "task_binding": {
+    "taskspec_hash": "c7ec87987df2ca70529c96c814a5b352d72dac47617244b81c1c389b8c85cac8",
+    "source_checkpoint_hash": "88416474c2e345fdd2f931cc6f385e6e5bea37a29d2f11472530480437a0b162",
+    "verifier_id": "deterministic-verifier-v2.1",
+    "verifier_version": "deterministic-verifier-v2.1",
+    "verifier_content_hash": "283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7",
+    "catalog_hash": "66ac8a5d56aaed2f7aafeac57dab918cc46d4cc3d3c8287ec60686594f16682a",
+    "tool_catalog_content_hash": "c59a5e6fd71cdf1bad8849c8ac8513173688ff4d18af015334c753780d949d35"
+  },
+  "binding_hash": "cef30b63ea1fcc2fea5521a1afd84279f05fe87a13252babbd655d4cc26f8cfc",
+  "identity_configuration": {
+    "model_id": "Qwen/Qwen3-8B",
+    "model_version": "Qwen3-8B-modelscope-snapshot",
+    "endpoint": "https://localhost:8001/v1",
+    "worker_id": "worker-1",
+    "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+    "prompt_version": "risk-continue-v2.2-json-observation-v1",
+    "generation_config": {
+      "seed": 20261118,
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "generation_config_hash": "355df2b53c6d53dc947fa5132a01a85dacb09b60d25e2104634b81ff774992bf",
+    "sdk_version": "3.52.0",
+    "smolagents_version": "1.26.0"
+  },
+  "source_remaining_budget": {
+    "maximum_model_requests": 9,
+    "maximum_prompt_tokens": 48283,
+    "maximum_completion_tokens": 9216,
+    "maximum_total_tokens": 48283,
+    "maximum_wall_seconds": 898.326021609013,
+    "maximum_provider_wall_seconds": 898.326021609013,
+    "per_request_completion_cap": 1024,
+    "context_window": 8192
+  },
+  "branch_order": [
+    "CONTINUE",
+    "REPLAN",
+    "RETRY"
+  ],
+  "branches": [
+    {
+      "branch": "B1-C",
+      "action": "CONTINUE",
+      "independent_restore": true,
+      "independent_workspace_memory_sqlite_budget_client": true,
+      "limits": {
+        "maximum_model_requests": 9,
+        "maximum_prompt_tokens": 48283,
+        "maximum_completion_tokens": 9216,
+        "maximum_total_tokens": 48283,
+        "maximum_wall_seconds": 898.326021609013,
+        "maximum_provider_wall_seconds": 898.326021609013,
+        "per_request_completion_cap": 1024,
+        "context_window": 8192
+      }
+    },
+    {
+      "branch": "B1-RP",
+      "action": "REPLAN",
+      "independent_restore": true,
+      "independent_workspace_memory_sqlite_budget_client": true,
+      "limits": {
+        "maximum_model_requests": 9,
+        "maximum_prompt_tokens": 48283,
+        "maximum_completion_tokens": 9216,
+        "maximum_total_tokens": 48283,
+        "maximum_wall_seconds": 898.326021609013,
+        "maximum_provider_wall_seconds": 898.326021609013,
+        "per_request_completion_cap": 1024,
+        "context_window": 8192
+      }
+    },
+    {
+      "branch": "B1-RT",
+      "action": "RETRY",
+      "independent_restore": true,
+      "independent_workspace_memory_sqlite_budget_client": true,
+      "limits": {
+        "maximum_model_requests": 9,
+        "maximum_prompt_tokens": 48283,
+        "maximum_completion_tokens": 9216,
+        "maximum_total_tokens": 48283,
+        "maximum_wall_seconds": 898.326021609013,
+        "maximum_provider_wall_seconds": 898.326021609013,
+        "per_request_completion_cap": 1024,
+        "context_window": 8192
+      }
+    }
+  ],
+  "combined_upper_bounds": {
+    "branches": 3,
+    "model_requests": 27,
+    "prompt_tokens": 144849,
+    "completion_tokens": 27648,
+    "joint_prompt_plus_completion_tokens": 144849,
+    "wall_seconds_sequential": 2694.978064827039,
+    "provider_wall_seconds": 2694.978064827039
+  },
+  "component_token_bounds_not_additive": true,
+  "retry_semantics": "one controller retry, same original arguments, new identity, safety/replay checks; distinct from model tool repetition; consumes one original step/tool call",
+  "replan_semantics": "only frozen public REPLAN suffix; no evaluator plans or hidden controls",
+  "continue_semantics": "original exact next model input; resume until termination then bound Verifier",
+  "operator_budget_status": "BLOCKED_BY_OPERATOR_BUDGET",
+  "proposed_authorization_validity_seconds": 3600,
+  "actual_issued_at": null,
+  "actual_expires_at": null,
+  "approved_compute_budget": null,
+  "compute_budget_unit": "provider_wall_seconds",
+  "resource_note": "one specified existing Worker, no GPU operations; provider wall seconds is an operational resource proxy, not measured GPU kernel time or money",
+  "stop_rule": "stop on infrastructure, identity, audit, cleanup or authorization failure; retain all results; no automatic retries/failover/replacement",
+  "pilot_manifest_sha256": "de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5",
+  "implementation_base_commit": "ef9ecdb8d6b111b47f1da4e5afd679644b95abac",
+  "execution_repository_commit": null,
+  "commit_binding_rule": "Independent operator must bind the final reviewed clean commit; this draft is not an authorization."
+}

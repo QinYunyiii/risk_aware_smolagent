@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "NOT_APPROVED_PENDING_OPERATOR_REVIEW",
+  "approved": false,
+  "real_execution_authorized": false,
+  "live_gate_b_authorized": false,
+  "approval_id": null,
+  "approved_by": null,
+  "issued_at": null,
+  "expires_at": null,
+  "authorization_nonce": null,
+  "proof": null,
+  "repository_commit": null,
+  "implementation_base_commit": "ef9ecdb8d6b111b47f1da4e5afd679644b95abac",
+  "repository_commit_binding_rule": "Independent operator must bind the final reviewed clean commit; this draft is not an authorization.",
+  "pilot_manifest_sha256": "de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5",
+  "candidate_ids": [
+    "pilot_day4_01"
+  ],
+  "checkpoint_ids": [
+    "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91"
+  ],
+  "binding_hash": "cef30b63ea1fcc2fea5521a1afd84279f05fe87a13252babbd655d4cc26f8cfc",
+  "requested_identity": {
+    "model_id": "Qwen/Qwen3-8B",
+    "model_version": "Qwen3-8B-modelscope-snapshot",
+    "endpoint": "https://localhost:8001/v1",
+    "worker_id": "worker-1",
+    "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+    "prompt_version": "risk-continue-v2.2-json-observation-v1",
+    "generation_config": {
+      "seed": 20261118,
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "generation_config_hash": "355df2b53c6d53dc947fa5132a01a85dacb09b60d25e2104634b81ff774992bf",
+    "sdk_version": "3.52.0",
+    "smolagents_version": "1.26.0"
+  },
+  "requested_scopes_must_be_approved_separately": [
+    {
+      "scope": "GATE_B0_MODELS_PREFLIGHT",
+      "actions": [],
+      "maximum_branch_count": 0,
+      "maximum_model_requests": 0,
+      "maximum_network_requests": 1,
+      "method": "GET",
+      "url": "https://localhost:8001/v1/models",
+      "maximum_prompt_tokens": 0,
+      "maximum_completion_tokens": 0,
+      "proposed_maximum_wall_seconds": 30,
+      "proposed_maximum_compute_or_cost_budget": 30,
+      "compute_budget_unit": "provider_wall_seconds",
+      "proposed_validity_seconds": 600
+    },
+    {
+      "scope": "GATE_B1_SINGLE_CHECKPOINT",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "maximum_branch_count": 3,
+      "maximum_model_requests": 27,
+      "maximum_network_requests": 27,
+      "maximum_prompt_tokens": 144849,
+      "maximum_completion_tokens": 27648,
+      "joint_source_total_token_ceiling": 144849,
+      "proposed_maximum_wall_seconds": 2694.978064827039,
+      "proposed_maximum_compute_or_cost_budget": 2694.978064827039,
+      "compute_budget_unit": "provider_wall_seconds",
+      "proposed_validity_seconds": 3600
+    }
+  ],
+  "allowed_network_destinations": [
+    "https://localhost:8001"
+  ],
+  "budget_status": "PROPOSED_NOT_APPROVED_BLOCKED_BY_OPERATOR_BUDGET",
+  "trust_source_status": "BLOCKED_BY_OPERATOR_APPROVAL",
+  "production_approval_verifier_shipped": false,
+  "production_server_identity_verifier_shipped": false,
+  "blocking_reasons": [
+    "Independent operator approval and an operator-provisioned trusted offline verifier are missing.",
+    "Explicit aggregate budget approval is missing. Proposed ceilings are not approval.",
+    "No fresh server model-version/weights/Worker ownership evidence was collected in Day 4.2.",
+    "A successful B0 models GET cannot prove model revision or Worker ownership and cannot promote itself to B1.",
+    "The final reviewed repository commit must be supplied after delivery; this request does not sign or autoapprove it."
+  ],
+  "operator_workflow": [
+    "Review this delivery, its final commit, scope and resource ceilings.",
+    "Provision an independent trust anchor/verifier and one durable operator-owned nonce ledger; never select the verifier from a data file.",
+    "Approve B0 separately with an explicit validity window, nonce and one-GET budget.",
+    "Provide independently authenticated server weight-revision and Worker evidence, or separately authorize its read-only collection.",
+    "Only after reviewing B0 and server evidence, approve B1 separately for this one candidate and three actions."
+  ],
+  "cannot_be_loaded_as_a_valid_approval": true,
+  "automatic_approval_issuance": false
+}

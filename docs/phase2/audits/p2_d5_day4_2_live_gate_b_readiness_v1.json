@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "status": "CONDITIONAL PASS",
+  "engineering_readiness": "READY_FOR_OPERATOR_REVIEW",
+  "evidence_role": "offline_readiness_not_execution",
+  "formal_experiment": false,
+  "research_dataset_eligible": false,
+  "real_execution_authorized": false,
+  "live_gate_b_authorized": false,
+  "live_gate_b_executed": false,
+  "requested_baseline": "aae84c72efa9574aa9c0a912af12c7037646b1e8",
+  "initial_head": "ef9ecdb8d6b111b47f1da4e5afd679644b95abac",
+  "initial_worktree_clean": true,
+  "baseline_drift": "one preserved docs-only deployment commit; no initial research code or frozen artifact changes",
+  "execution_repository_commit": null,
+  "commit_binding_rule": "Operator must bind the final reviewed clean commit after delivery; no autoissued approval.",
+  "gates": {
+    "A_authorization_contract": "PASS_OFFLINE_INTERFACE_DEFAULT_DENY",
+    "B_live_adapter": "PASS_OFFLINE_FAKE_AUTH_MOCK_TRANSPORT",
+    "C_dry_run": "PASS_OFFLINE",
+    "D_B1_plan": "PASS_PROPOSED_NOT_APPROVED",
+    "E_regression": "PASS"
+  },
+  "authorization_trust_status": "BLOCKED_BY_OPERATOR_APPROVAL",
+  "trusted_operator_verifier_configured": false,
+  "trusted_server_identity_verifier_configured": false,
+  "budget_status": "BLOCKED_BY_OPERATOR_BUDGET",
+  "local_model_identity": {
+    "model_id": "Qwen/Qwen3-8B",
+    "model_version": "Qwen3-8B-modelscope-snapshot",
+    "endpoint": "https://localhost:8001/v1",
+    "worker_id": "worker-1",
+    "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+    "prompt_version": "risk-continue-v2.2-json-observation-v1",
+    "generation_config": {
+      "seed": 20261118,
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "generation_config_hash": "355df2b53c6d53dc947fa5132a01a85dacb09b60d25e2104634b81ff774992bf",
+    "sdk_version": "3.52.0",
+    "smolagents_version": "1.26.0"
+  },
+  "local_tls_metadata": {
+    "ca_readable": true,
+    "ca_sha256": "97e07749f90c2d418a8dce22148c2e1fc77a14adbf913d6c74665e477c4b5bef",
+    "certificate_verification": true,
+    "hostname_verification": true,
+    "api_key_readable": true,
+    "trust_env": false
+  },
+  "remote_model_version_status": "NOT_VERIFIED_THIS_STAGE_REQUIRES_INDEPENDENT_SERVER_EVIDENCE",
+  "remote_worker_identity_status": "NOT_VERIFIED_THIS_STAGE_REQUIRES_INDEPENDENT_SERVER_EVIDENCE",
+  "remote_tls_status": "NOT_REQUESTED_THIS_STAGE",
+  "remote_preflight_executed": false,
+  "SDK_client_created_by_dry_run": false,
+  "dry_run": "PASS",
+  "dry_run_binding_count": 12,
+  "nonce_consumed_by_dry_run": false,
+  "real_network_requests": 0,
+  "real_qwen_calls": 0,
+  "DNS_requests": 0,
+  "SSH_attempts": 0,
+  "new_tunnels": 0,
+  "GPU_vllm_operations": 0,
+  "Docker_operations": 0,
+  "existing_deployment_resources_queried_or_modified": false,
+  "GitHub_delivery_network_is_separate": true,
+  "mock_adapter_unchanged": true,
+  "mock_adapter_sha256": "1b00180a8366967724dd8890e8305123dab12d08fa0a1c8752e2224b0e9b6475",
+  "SDK_max_retries": 0,
+  "smolagents_max_attempts": 1,
+  "HTTP_transport_retries": 0,
+  "recording_boundary": "verified RecordingModel input contract plus single-use send permit for each delegation; direct and nested SDK bypass rejected",
+  "nonce_replay_boundary": "atomic persistent operator-owned SQLite ledger; one claim even across controller/process restarts; failed execution remains consumed",
+  "nonce_ledger_operator_must_keep_fixed_and_persistent": true,
+  "no_approval_issuer_or_signing_key_generated": true,
+  "B0_scope": "independent approval; one GET /v1/models, zero generations; cannot promote itself to B1",
+  "B1_candidate_id": "pilot_day4_01",
+  "B1_checkpoint_id": "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91",
+  "B1_branch_order": [
+    "CONTINUE",
+    "REPLAN",
+    "RETRY"
+  ],
+  "B1_budget_upper_bounds_proposed_not_approved": {
+    "branches": 3,
+    "model_requests": 27,
+    "prompt_tokens": 144849,
+    "completion_tokens": 27648,
+    "joint_prompt_plus_completion_tokens": 144849,
+    "wall_seconds_sequential": 2694.978064827039,
+    "provider_wall_seconds": 2694.978064827039
+  },
+  "token_reservation_policy": "reserve full attested context before send; settle actual provider usage; unknown/excess usage aborts; conservative refusal is censoring, not y=0",
+  "wall_budget_enforcement": "admission/response checkpoints and finite HTTP I/O timeouts; no claim of OS-level preemptive cutoff or real server cancellation validation",
+  "B1_actual_execution_conditions_met": false,
+  "ready_to_execute_live_pilot": false,
+  "test_results": {
+    "new_scope": {
+      "passed": 91,
+      "failed": 0,
+      "skipped": 0
+    },
+    "original_scope": {
+      "passed": 136,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_repository": {
+      "passed": 1806,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compileall_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "test_receipt_sha256": {
+    "live_scope_delivery.json": "c651ebddcd669a127d058b02ebf9c346229c2d3efbf4c497b0518afd5e272e23",
+    "original_136_regression.json": "e43505a9439ae38e238009a23cd8e9e964df661876e6beef7b83e1e13eefe6d5",
+    "full_regression_delivery.json": "4ee108496ca18af658be196c965e1663a8a2a244017c01e5a14da0ae0543f5e2"
+  },
+  "offline_guard_blocked_events": [
+    {
+      "event": "socket.bind",
+      "blocked": true
+    }
+  ],
+  "protected_historical_files_checked": 2796,
+  "protected_historical_file_mismatches": [],
+  "historical_source_and_protocol_integrity": {
+    "verified_original_source_inventories": 96,
+    "source_mismatches": [],
+    "frozen_day2_dependencies_checked": 32,
+    "frozen_dependency_mismatches": []
+  },
+  "day4_1_six_audits_unchanged": true,
+  "pilot_manifest_sha256": "de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5",
+  "protected_history_not_relabelled": true,
+  "original_splits_budgets_actions_verifier_and_schemas_unchanged": true,
+  "access_disclosure": "Day 1 Validation summary exposure, Day 3 Catalog header exposure and Day 4.1 mixed Catalog hash/lexical traversal disclosure retained; no new Validation/Test labels read.",
+  "public_artifact_sha256": {
+    "docs/phase2/audits/p2_d5_day4_2_live_pilot_execution_plan_v1.json": "de04e1561029005a06725b571581cf003f36f8e5d7c696081eccd5f644bf15c3",
+    "docs/phase2/audits/p2_d5_day4_2_operator_approval_request_v1.json": "2f53599caf2c64497ad8ee8ce0fca1956deee70e57ebd8a9333ab69c23a91f82"
+  },
+  "private_evidence_root": "runs/phase2_p2_d5_day4_2/day4_2_20261202_183349",
+  "remaining_operator_decisions": [
+    "Approve and bind the final reviewed clean commit, trust source and durable nonce ledger.",
+    "Approve independent B0 one-GET scope/budget/validity; no model generation.",
+    "Provide authenticated server model-revision/weights/Worker evidence; models GET alone is insufficient.",
+    "Review conservative token reservation and wall-time/cancellation boundaries, then explicitly approve B1 budgets and three branches."
+  ],
+  "next_step": "Stop for operator review; no automatic B0, B1, full Pilot or expansion."
+}
