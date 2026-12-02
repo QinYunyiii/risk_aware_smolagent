@@ -67,7 +67,7 @@ Checkpoint/Restore、隔离 Branch Runner、风险/效用模型、自适应策�
 执行工具；远程模型不会因此自动获得本地 Docker 或文件系统访问权限。两个
 Worker 是独立模型实例，不是 Tensor Parallel。每次运行必须记录 Worker 与物理 GPU ID 的映射；不得抢占、终止或影响其他实验室用户的任务。
 
-当前时间受限的 GPU 0/1 常驻部署状态和安全停止步骤见 [远程部署状态](docs/remote_deployment.md)。该记录不把临时租约改成永久资源分配。
+最新核验的 GPU 0/2 部署与连接状态见 [远程部署状态](docs/remote_deployment.md)。该映射仅属于本次部署，不是永久资源分配。
 
 ## 3. 研究问题
 
