@@ -64,10 +64,12 @@ def open_b1_operator_session(*,root:Path,binding,settings,envelope:ApprovalEnvel
 def require_b1_production_session(session,evidence,server_verifier,*,claim_action=None)->None:
     from .trusted_operator_verifier import TrustedB1OperatorApprovalVerifier
     from .server_identity_attestation import TrustedServerIdentityVerifier
+    from .user_confirmed_admission import UserConfirmedApprovalVerifier, UserReviewedSSHIdentityVerifier
     with _B1_LOCK:
         seal=_B1_SESSIONS.get(session)
-        if (seal is None or type(seal.verifier) is not TrustedB1OperatorApprovalVerifier
-                or type(server_verifier) is not TrustedServerIdentityVerifier):
+        if (seal is None or (type(seal.verifier), type(server_verifier)) not in (
+                (TrustedB1OperatorApprovalVerifier, TrustedServerIdentityVerifier),
+                (UserConfirmedApprovalVerifier, UserReviewedSSHIdentityVerifier))):
             raise LiveAdmissionDenied('trusted_B1_production_admission_required')
         session.check();seal.verifier.assert_current();seal.ledger.validate_storage()
         if (session.authorization.digest!=seal.digest or session.maximum_total_tokens!=seal.joint_limit
@@ -78,6 +80,21 @@ def require_b1_production_session(session,evidence,server_verifier,*,claim_actio
             if seal.branch_index>=3 or claim_action!=order[seal.branch_index]:
                 raise LiveAdmissionDenied('B1_branch_order_or_replay_rejected')
             seal.branch_index+=1
+
+
+def open_b1_user_session(*, root: Path, binding, settings, envelope: ApprovalEnvelope,
+                         approval_reference: str, b0_receipt: bytes, server_evidence: bytes) -> AuthorizationSession:
+    from .user_confirmed_admission import open_user_session, validate_user_b1_prerequisites
+    if envelope.authorization.approval_scope != 'GATE_B1_SINGLE_CHECKPOINT':
+        raise LiveAdmissionDenied('separate_B1_user_confirmation_required')
+    validate_user_b1_prerequisites(root=root, binding=binding, settings=settings, envelope=envelope,
+        b0_receipt=b0_receipt, server_evidence=server_evidence)
+    session, verifier, ledger = open_user_session(root=root, binding=binding, settings=settings,
+        envelope=envelope, approval_reference=approval_reference)
+    with _B1_LOCK:
+        _B1_SESSIONS[session] = _B1Seal(verifier, ledger, envelope.authorization.digest,
+            hashlib.sha256(server_evidence).hexdigest(), session.maximum_total_tokens)
+    return session
 
 
 def open_live_session(*, root: Path, binding, settings, envelope: ApprovalEnvelope,

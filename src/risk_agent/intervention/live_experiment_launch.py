@@ -28,15 +28,24 @@ def paired_outcomes(rows:list[dict])->dict:
     return result
 
 
-def execute_b0(*,root:Path,binding,settings,approval:bytes,output:Path,approval_reference:str)->dict:
+def execute_b0(*,root:Path,binding,settings,approval:bytes,output:Path,approval_reference:str,
+               approval_mode:str='operator')->dict:
     if not approval_reference.strip():raise LiveAdmissionDenied('explicit_B0_user_approval_reference_required')
-    session=open_b0_operator_session(root=root,binding=binding,settings=settings,envelope=decode_signed_approval(approval))
+    envelope=decode_signed_approval(approval)
+    if approval_mode=='user-confirmed':
+        from .b0_operator_admission import open_b0_user_session
+        session=open_b0_user_session(root=root,binding=binding,settings=settings,envelope=envelope,approval_reference=approval_reference)
+    elif approval_mode=='operator':
+        session=open_b0_operator_session(root=root,binding=binding,settings=settings,envelope=envelope)
+    else:raise LiveAdmissionDenied('unknown_approval_mode')
     expected=admission_expectations(root,binding,settings)
     try:
         result=models_preflight(session,settings,root=root,binding=binding)
+        session.close()
         receipt={'evidence_role':'live_b0_preflight','status':'PASS','repository_commit':expected['repository_commit'],
             'pilot_manifest_sha256':expected['pilot_manifest_sha256'],'endpoint':expected['endpoint'],'worker_id':expected['worker_id'],
             'completed_at':datetime.now(timezone.utc).isoformat(),'approval_reference':approval_reference,
+            'approval_mode':approval_mode,'independent_signature_required':approval_mode=='operator',
             'approval_sha256':hashlib.sha256(approval).hexdigest(),'result':result,'session':session.receipt()}
         write_json(output/'b0_live_preflight.json',receipt);return receipt
     except BaseException as exc:
@@ -82,13 +91,23 @@ def branch_summary(result:dict,binding)->dict:
 
 
 def execute_b1(*,root:Path,binding,settings,approval:bytes,b0_attestation:bytes,server_attestation:bytes,
-               output:Path,approval_reference:str)->dict:
+               output:Path,approval_reference:str,approval_mode:str='operator')->dict:
     if not approval_reference.strip():raise LiveAdmissionDenied('explicit_B1_user_approval_reference_required')
-    session=open_b1_operator_session(root=root,binding=binding,settings=settings,envelope=decode_signed_approval(approval),
-                                    b0_attestation=b0_attestation,server_attestation=server_attestation)
+    envelope=decode_signed_approval(approval)
+    if approval_mode=='user-confirmed':
+        from .live_pilot_admission import open_b1_user_session
+        from .user_confirmed_admission import decode_user_server_evidence,UserReviewedSSHIdentityVerifier
+        session=open_b1_user_session(root=root,binding=binding,settings=settings,envelope=envelope,
+            approval_reference=approval_reference,b0_receipt=b0_attestation,server_evidence=server_attestation)
+        evidence=decode_user_server_evidence(server_attestation)
+        server=UserReviewedSSHIdentityVerifier(root,settings,binding.record['worker_id'])
+    elif approval_mode=='operator':
+        session=open_b1_operator_session(root=root,binding=binding,settings=settings,envelope=envelope,
+                                        b0_attestation=b0_attestation,server_attestation=server_attestation)
+        evidence=decode_server_evidence(server_attestation);server=TrustedServerIdentityVerifier(root,settings,binding.record['worker_id'])
+    else:raise LiveAdmissionDenied('unknown_approval_mode')
     rows=[];stop=None;execution_mode=None
     try:
-        evidence=decode_server_evidence(server_attestation);server=TrustedServerIdentityVerifier(root,settings,binding.record['worker_id'])
         runner=ModelBackedInterventionRunner(root=root,output_directory=output/'branches')
         for action in (Action.CONTINUE,Action.REPLAN,Action.RETRY):
             started=time.monotonic();started_at=datetime.now(timezone.utc).isoformat()
@@ -109,6 +128,7 @@ def execute_b1(*,root:Path,binding,settings,approval:bytes,b0_attestation:bytes,
         report={'evidence_role':'live_engineering_pilot_not_formal' if execution_mode=='LiveHTTPTransport' else 'offline_or_admission_failure_not_formal','formal_experiment':False,'research_dataset_eligible':False,
             'status':'ENGINEERING_COMPLETED' if len(rows)==3 and stop is None else 'BLOCKED_OR_PARTIAL',
             'approval_reference':approval_reference,'branches':rows,'paired_outcomes':paired_outcomes(rows),
+            'approval_mode':approval_mode,'independent_signature_required':approval_mode=='operator',
             'stop_reason':stop,'session':session.receipt(),'B2_authorized':False,'statistical_significance_claim':False}
         write_json(output/'b1_live_pilot_results.json',report)
         if len(rows)==3 and stop is None and execution_mode=='LiveHTTPTransport':

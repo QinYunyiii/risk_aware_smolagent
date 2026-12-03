@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Single launch entry. Default plan is offline; B0 and B1 require separate signatures and user confirmation."""
+"""Single launch entry. Offline by default; real B0/B1 each need explicit user approval."""
 import argparse,json,os
 from pathlib import Path
 
 
 def main():
     os.umask(0o077)
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=['plan','verify-b0','prepare-server-attestation','prepare-b0-attestation','b0','b1'],default='plan')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=['plan','verify-b0','prepare-server-attestation','prepare-user-server-evidence','prepare-b0-attestation','b0','b1'],default='plan')
+    p.add_argument('--approval-mode',choices=['operator','user-confirmed'],default='operator')
     p.add_argument('--output',type=Path,required=True);p.add_argument('--approval',type=Path)
     p.add_argument('--b0-attestation',type=Path);p.add_argument('--server-attestation',type=Path)
     p.add_argument('--raw-metadata',type=Path);p.add_argument('--b0-receipt',type=Path)
+    p.add_argument('--ssh-audit',type=Path);p.add_argument('--budget',type=Path)
     p.add_argument('--user-approval-reference');p.add_argument('--confirm-b0',action='store_true');p.add_argument('--confirm-b1',action='store_true')
     args=p.parse_args();root=Path(__file__).resolve().parents[1]
     if args.mode=='b0' and (not args.confirm_b0 or not args.user_approval_reference):p.error('Separate explicit B0 user approval required')
@@ -29,6 +31,8 @@ def main():
             except Exception:trust='BLOCKED_BY_OPERATOR_TRUST_ANCHOR'
             tls,_=tls_metadata(settings)
             result={'mode':'OFFLINE_PLAN','repository_commit':git_head(root),'real_requests':0,'trust':trust,'local_TLS':tls,
+                'selected_approval_mode':args.approval_mode,'independent_Operator_setup_required':args.approval_mode=='operator',
+                'selected_mode_readiness':'READY_FOR_SEPARATE_USER_APPROVAL' if args.approval_mode=='user-confirmed' else trust,
                 'B0_approved':False,'B1_approved':False,'plan':build_b1_plan(root,bindings,settings),
                 'minimum_single_request_prompt_reservation':8192,'minimum_single_request_completion_reservation':1024,
                 'minimum_single_request_joint_reservation':9216,'conservative_reservation_censoring_must_not_be_y0':True}
@@ -43,6 +47,15 @@ def main():
                 'maximum_compute_or_cost_budget':result['plan']['combined_upper_bounds']['provider_wall_seconds']}
             write_json(out/'b1_unsigned_request.json',{'approved':False,'domain_separation':DOMAIN_B1,'authorization_payload_draft':b1,
                 'b1_prerequisites':{'b0_receipt_sha256':None,'server_attestation_sha256':None,'maximum_total_tokens':144849}})
+            write_json(out/'b1_user_budget_candidate.json',{**{k:v for k,v in b1.items() if k.startswith('maximum_')},'maximum_total_tokens':144849,
+                'status':'PROPOSED_NOT_APPROVED','approval_required':'Separate explicit B1 user approval of actions and actual budget'})
+        elif args.mode=='prepare-user-server-evidence':
+            if args.raw_metadata is None or args.ssh_audit is None:p.error('--raw-metadata and --ssh-audit required')
+            from risk_agent.intervention.user_confirmed_admission import make_user_server_evidence
+            raw=make_user_server_evidence(root=root,settings=settings,raw_metadata=args.raw_metadata.read_bytes(),ssh_audit=json.loads(args.ssh_audit.read_text()))
+            with (out/'user_reviewed_server_evidence.json').open('xb') as f:f.write(raw)
+            result={'status':'LOCAL_SSH_EVIDENCE_PREPARED_NOT_SIGNED','real_requests':0,'B1_approved':False}
+            write_json(out/'preparation_status.json',result)
         elif args.mode in ('prepare-server-attestation','prepare-b0-attestation'):
             from risk_agent.intervention.server_identity_attestation import (attestation_document,validate_metadata,SERVER_DOMAIN,B0_RECEIPT_DOMAIN)
             from risk_agent.intervention.live_preflight import configuration_identity
@@ -73,14 +86,32 @@ def main():
             result={'status':'SIGNATURE_VERIFIED_NO_NONCE_CONSUMED','real_requests':0}
             write_json(out/'signature_check.json',result)
         else:
-            if args.approval is None:p.error('--approval is required')
             from risk_agent.intervention.live_experiment_launch import execute_b0,execute_b1
-            common=dict(root=root,binding=binding,settings=settings,approval=args.approval.read_bytes(),output=out,
-                        approval_reference=args.user_approval_reference)
+            if args.approval_mode=='user-confirmed':
+                from risk_agent.intervention.user_confirmed_admission import make_user_envelope
+                import hashlib
+                budget=prerequisites=None
+                if args.mode=='b1':
+                    if args.budget is None or args.b0_receipt is None or args.server_attestation is None:
+                        p.error('User-confirmed B1 requires explicit --budget, --b0-receipt and --server-attestation')
+                    budget=json.loads(args.budget.read_text())
+                    prerequisites={'b0_receipt_sha256':hashlib.sha256(args.b0_receipt.read_bytes()).hexdigest(),
+                        'server_attestation_sha256':hashlib.sha256(args.server_attestation.read_bytes()).hexdigest(),'maximum_total_tokens':budget['maximum_total_tokens']}
+                envelope=make_user_envelope(root=root,binding=binding,settings=settings,
+                    scope='GATE_B0_MODELS_PREFLIGHT' if args.mode=='b0' else 'GATE_B1_SINGLE_CHECKPOINT',
+                    approval_reference=args.user_approval_reference,budget=budget,prerequisites=prerequisites)
+                approval=envelope.proof
+                with (out/'user_confirmation_record.json').open('xb') as f:f.write(approval)
+            else:
+                if args.approval is None:p.error('--approval is required for Operator mode')
+                approval=args.approval.read_bytes()
+            common=dict(root=root,binding=binding,settings=settings,approval=approval,output=out,
+                        approval_reference=args.user_approval_reference,approval_mode=args.approval_mode)
             if args.mode=='b0':result=execute_b0(**common)
             else:
-                if args.b0_attestation is None or args.server_attestation is None:p.error('B1 requires independent B0 and server attestations')
-                result=execute_b1(**common,b0_attestation=args.b0_attestation.read_bytes(),server_attestation=args.server_attestation.read_bytes())
+                b0=args.b0_receipt if args.approval_mode=='user-confirmed' else args.b0_attestation
+                if b0 is None or args.server_attestation is None:p.error('B1 requires actual B0 and server evidence')
+                result=execute_b1(**common,b0_attestation=b0.read_bytes(),server_attestation=args.server_attestation.read_bytes())
         print(json.dumps({'mode':args.mode,'status':result.get('status',result.get('mode')),'output':str(out)}));return 0
     except BaseException as exc:
         if isinstance(exc,KeyboardInterrupt):raise

@@ -174,27 +174,32 @@ class Ed25519B1ApprovalVerifier(Ed25519B0ApprovalVerifier):
         self.source_ceilings = dict(source_ceilings)
 
     def validate_scope(self, a: LiveGateAuthorization) -> None:
-        a.validate()
-        if (a.approval_scope != 'GATE_B1_SINGLE_CHECKPOINT' or a.candidate_ids != ('pilot_day4_01',)
-                or a.worker_id != 'worker-1' or a.endpoint != 'https://localhost:8001/v1'
-                or a.permitted_actions != ('CONTINUE','REPLAN','RETRY') or a.maximum_branch_count != 3
-                or (_date(a.expires_at)-_date(a.issued_at)).total_seconds() > 3600):
-            raise LiveAdmissionDenied('B1_frozen_scope_or_validity_mismatch')
-        for name, ceiling in self.source_ceilings.items():
-            if name != 'maximum_total_tokens' and getattr(a,name) > ceiling:
-                raise LiveAdmissionDenied('B1_budget_exceeds_Source:'+name)
-        if set(self.prerequisites) != {'b0_receipt_sha256','server_attestation_sha256','maximum_total_tokens'}:
-            raise LiveAdmissionDenied('B1_signed_prerequisites_incomplete')
-        for name in ('b0_receipt_sha256','server_attestation_sha256'):
-            value=self.prerequisites[name]
-            if len(value)!=64 or any(c not in '0123456789abcdef' for c in value):
-                raise LiveAdmissionDenied('B1_invalid_prerequisite_digest')
-        maximum=self.prerequisites['maximum_total_tokens']
-        if type(maximum) is not int or not 0 < maximum <= min(self.source_ceilings['maximum_total_tokens'],a.maximum_prompt_tokens+a.maximum_completion_tokens):
-            raise LiveAdmissionDenied('B1_invalid_joint_token_budget')
+        validate_b1_caps(a, self.source_ceilings, self.prerequisites)
 
     def document(self,a:LiveGateAuthorization)->dict:
         return signing_document_b1(a,self.key_id,self.ledger_id,self.prerequisites)
+
+
+def validate_b1_caps(a: LiveGateAuthorization, source_ceilings: dict, prerequisites: dict) -> None:
+    """Shared scope/budget validation, independent of how the user approves."""
+    a.validate()
+    if (a.approval_scope != 'GATE_B1_SINGLE_CHECKPOINT' or a.candidate_ids != ('pilot_day4_01',)
+            or a.worker_id != 'worker-1' or a.endpoint != 'https://localhost:8001/v1'
+            or a.permitted_actions != ('CONTINUE','REPLAN','RETRY') or a.maximum_branch_count != 3
+            or (_date(a.expires_at)-_date(a.issued_at)).total_seconds() > 3600):
+        raise LiveAdmissionDenied('B1_frozen_scope_or_validity_mismatch')
+    for name, ceiling in source_ceilings.items():
+        if name != 'maximum_total_tokens' and getattr(a,name) > ceiling:
+            raise LiveAdmissionDenied('B1_budget_exceeds_Source:'+name)
+    if set(prerequisites) != {'b0_receipt_sha256','server_attestation_sha256','maximum_total_tokens'}:
+        raise LiveAdmissionDenied('B1_signed_prerequisites_incomplete')
+    for name in ('b0_receipt_sha256','server_attestation_sha256'):
+        value=prerequisites[name]
+        if len(value)!=64 or any(c not in '0123456789abcdef' for c in value):
+            raise LiveAdmissionDenied('B1_invalid_prerequisite_digest')
+    maximum=prerequisites['maximum_total_tokens']
+    if type(maximum) is not int or not 0 < maximum <= min(source_ceilings['maximum_total_tokens'],a.maximum_prompt_tokens+a.maximum_completion_tokens):
+        raise LiveAdmissionDenied('B1_invalid_joint_token_budget')
 
 
 class TrustedB1OperatorApprovalVerifier(TrustedOperatorApprovalVerifier):

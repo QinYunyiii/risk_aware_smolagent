@@ -2,7 +2,133 @@
 
 日期：2026-12-03，Asia/Shanghai。
 
-**离线启动工程验收：PASS。真实实验启动：BLOCKED，等待独立 Operator 操作及分阶段批准。**
+## 当前修订：用户直接确认，取消独立签名安装
+
+后续用户明确指示：“不想弄这些麻烦的东西，跳过吧”。该指示覆盖原任务中要求独立私钥、
+Operator 签名和管理员安装的审批部署要求。本修订只简化审批方式，不改变研究问题、
+Checkpoint、三动作语义、Prompt/Schema、预算、Split、Verifier、标签或本地/远端职责。
+
+当前使用 **USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED**。原签名模式保留可选，
+本次选择直接确认方式无需公钥、私钥、sudo、/etc 信任配置或管理员 Ledger。
+批准记录明确标注直接用户确认，不声称独立签名或外部 Operator 认证。
+原五份审计 JSON 保留为上一提交的真实状态快照，不把历史未安装/未执行记录改成 PASS。
+
+### 现在用户需要做什么
+
+本次“跳过”仅批准上述审批方式变更，真实 SSH/HTTP/Qwen 均未因此获得执行授权。
+后续只需在聊天中分别明确批准；运行命令、证据保存和本地文件准备由 Codex 完成。
+
+1. **先单独批准 B0**：固定 pilot_day4_01，worker-1，https://localhost:8001/v1，最多
+   一次 GET /v1/models，30 秒，0 模型生成/Token，0 重试/Failover。失败即停。
+2. **B0 真实成功后**，另行批准一次只读 SSH 服务端身份检查。检查既有 Worker、实际权重摘要、
+   TLS 公共证书、GPU UUID、进程/端口与生成配置，不重启服务、不改变 GPU 或隧道。
+3. **身份检查通过后再单独批准 B1**：同一固定 Checkpoint 的 CONTINUE → REPLAN → RETRY，
+   明确实际预算。候选最大为 27 次模型请求、联合 144849 Token、Completion 分量 27648、
+   Prompt 分量 144849、顺序壁钟/Provider wall 各 2694.978064827039 秒。所有分支继续各受 Source 剩余预算约束。
+
+B0 批准不能升级为 B1；“继续”或本次“跳过”不当作这三个网络步骤的一揽子授权。
+原始 B0 收据、新鲜 SSH 身份证据与 B1 实际预算仍然必须存在，取消的是外部签名要求。
+
+### 入口与保留的检查
+
+新增 `user_confirmed_admission.py` 只处理直接确认记录、原有 NonceLedger 的单用户持久存储、
+原始 B0/SSH 证据校验。仍复用原 AuthorizationSession、LiveProductionAdapter、
+RecordingModel 和 `_run_checkpoint_engine()`，不新增 Agent 执行链或网络管理框架。
+
+- 固定用户状态目录 `~/.local/state/risk-agent/user-confirmed-pilot/`，无需管理员权限。
+  只有真实执行获批准后才创建；本轮生产目录未创建。
+- 目录 0700、DB/存储身份文件 0600；既有文件丢失/损坏/权限异常/符号链接/替换时停止，
+  不自动修复或重置 Ledger。同一 Scope 下同一批准引用派生相同 Nonce，重启/更新时间不能自动重试。
+- 本地账户是新的信任边界。直接确认引用不能由密码学验证为聊天消息，
+  也不能防御同一账户故意伪造收据、回滚数据库或删除整个状态目录。
+  这是此次明确放弃独立签名隔离后的限制，不宣称与原独立 Operator 机制有同等抗篡改能力。
+- 真实 HTTP 仍必须由指定工厂产生并登记的 Session 放行；普通 Fake Verifier/Mock Session
+  不能转入真实传输。原独立签名入口的负向测试继续保留。
+- 原冻结 Commit/Manifest/Binding、CA/hostname、鉴权、零重试、联合及分量预算、Source 不变性、
+  六类 Hash、分支隔离、Client 关闭检查全部保留。
+- 真实服务端身份改由严格 known_hosts 的实际 SSH 采集及本地审阅提供来源，显式标为
+  `USER_REVIEWED_STRICT_SSH_EVIDENCE`，不标为独立签名证明。原始 stdout SHA、SSH 退出码、
+  单次连接/命令、BatchMode、StrictHostKeyChecking、ClearAllForwardings 和 0 Tunnel 都必须记录。
+  Mock、失败、替换后的原始输出和过期证据仍拒绝；B1 开始采集年龄仍 <=600 秒。
+
+离线查看计划（不授予执行权限）：
+
+```bash
+.venv/bin/python scripts/run_live_pilot.py --mode plan --approval-mode user-confirmed \
+  --output runs/phase2_live_launch/<唯一离线计划目录>
+```
+
+**只有用户在聊天中明确批准 B0 后**，Codex 使用：
+
+```bash
+.venv/bin/python scripts/run_live_pilot.py --mode b0 --approval-mode user-confirmed \
+  --confirm-b0 --user-approval-reference '<本次明确 B0 批准引用>' \
+  --output runs/phase2_live_launch/<唯一 B0 目录>
+```
+
+无需 --approval 签名文件。原始 B0 结果记录 approval_mode=user-confirmed，
+independent_signature_required=false；真实严格 TLS 才能作为 B1 前置条件。
+
+后续单独获批的 SSH 原始采集由现有只读采集程序完成；形成带实际 stdout_sha256 的 ssh_audit.json，
+保留原始 stdout/stderr/退出状态，不创建虚假采集记录。只离线打包身份：
+
+```bash
+.venv/bin/python scripts/run_live_pilot.py --mode prepare-user-server-evidence \
+  --raw-metadata '<真实 SSH stdout JSON>' --ssh-audit '<对应真实 SSH 审计 JSON>' \
+  --output runs/phase2_live_launch/<唯一身份整理目录>
+```
+
+**只有另行明确批准 B1 及实际预算后**，Codex 使用原 B0 结果、上述身份和审核后的预算：
+
+```bash
+.venv/bin/python scripts/run_live_pilot.py --mode b1 --approval-mode user-confirmed \
+  --confirm-b1 --user-approval-reference '<本次明确 B1 动作及预算批准引用>' \
+  --budget '<审核后的 B1 预算 JSON>' --b0-receipt '<真实 B0 结果 JSON>' \
+  --server-attestation '<上述目录>/user_reviewed_server_evidence.json' \
+  --output runs/phase2_live_launch/<唯一 B1 目录>
+```
+
+预算模板由离线 plan 的 b1_user_budget_candidate.json 提供，标记 PROPOSED_NOT_APPROVED；
+不能将生成模板本身当成批准。CLI 确认参数仅记录已取得的聊天批准，不自动授予权限。
+所有真实分支继续独立 Restore、执行至终止后 Verifier；普通任务失败继续其他配对动作，
+基础设施/身份/预算审计/清理异常立即停止。B2 仍需后续独立批准。
+
+### 本轮验证与交付
+
+审批变更基线：`778926eec24c1483d7e0147036725eb78a130e27`。
+私有离线审计：`runs/phase2_live_launch/user_confirmation_20261203_211230/`。
+新增 37 项测试，包含无需 Operator 文件的 B0 单次发送许可、重复批准拒绝、Scope/预算变更拒绝、
+持久 Ledger 不自动重置、严格 SSH/新鲜度要求、Mock B0 不能升级、B1 顺序/Source 上限、
+直接确认方式的三动作完整引擎 Mock E2E，以及缺少明确批准时 CLI 在创建输出/网络资源前拒绝。
+相关回归 160 passed；全仓结果见下方最终验收补记。
+开发首次检查发现共享预算校验提取时缩进错误，已修复并重新通过相关测试；该失败收据保留在私有目录。
+本轮不运行真实实验，全部网络测试由离线审计钩子拦截。
+
+最终验收补记：全仓 **1954 passed，0 failed / skipped**，耗时 346.01 秒；compileall、
+`git diff --check` 通过。3003 个历史文件 SHA-256 全部匹配；受测源码与回归开始后保存的字节摘要一致。
+本轮真实 SSH/HTTP/Qwen/GPU/vLLM/Docker 操作均为 0，生产用户 Ledger 未创建。
+完整机器可读状态见 `docs/phase2/audits/live_experiment_launch/user_confirmation_acceptance.json`，
+原五份 JSON 和历史 Run 未修改。新增实现、专项测试、该验收 JSON 及本报告修订按仓库授权提交推送。
+
+实际全仓测试命令（目录为上文私有审计目录）：
+
+```bash
+PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 \
+  OFFLINE_RECEIPT=user_confirmation_full.json .venv/bin/python -B \
+  runs/phase2_live_launch/user_confirmation_20261203_211230/offline_tests.py -q --tb=short --basetemp=runs/phase2_live_launch/user_confirmation_20261203_211230/full_fixtures
+.venv/bin/python -m compileall -q src scripts tests
+git diff --check
+```
+
+**停止点：READY_FOR_EXPLICIT_B0_USER_APPROVAL。真实 B0/B1 未执行，B2 不可申请。**
+
+---
+
+## 原独立签名方案交付快照（执行方式已由上述修订替代）
+
+以下内容保留上一提交的验收事实和原方案说明；其中独立 Operator 安装/签署操作不再是当前直接确认方式的前置条件。
+
+**原离线启动工程验收：PASS。原真实实验启动：BLOCKED，等待独立 Operator 操作及分阶段批准。**
 本次真实 B0、服务端身份采集、B1 均未执行；没有三动作真实结果，目前不能申请 B2。
 这份任务说明明确不构成 B0/B1 的签署批准。后续沿以下同一清单推进，不再增加准备日。
 

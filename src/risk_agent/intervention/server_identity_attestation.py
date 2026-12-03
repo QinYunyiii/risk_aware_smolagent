@@ -97,7 +97,16 @@ def validate_b0_result_attestation(raw:bytes,expected:dict,now:datetime)->dict:
     if (set(p)!= {'receipt','observed_at','expires_at'} or not _date(p['observed_at'])<=now<_date(p['expires_at'])
             or not 0<(_date(p['expires_at'])-_date(p['observed_at'])).total_seconds()<=3600):
         raise LiveAdmissionDenied('B0_result_attestation_stale')
-    receipt=p['receipt'];result=receipt.get('result',{})
+    receipt=p['receipt']
+    validate_b0_receipt(receipt,expected)
+    if receipt.get('completed_at')!=p['observed_at']:
+        raise LiveAdmissionDenied('B0_result_observation_time_mismatch')
+    return receipt
+
+
+def validate_b0_receipt(receipt:dict,expected:dict)->None:
+    """Validate actual B0 result content; caller determines its trust source."""
+    result=receipt.get('result',{})
     if (receipt.get('evidence_role')!='live_b0_preflight' or receipt.get('repository_commit')!=expected['repository_commit']
             or receipt.get('endpoint')!=expected['endpoint'] or receipt.get('worker_id')!=expected['worker_id']
             or receipt.get('pilot_manifest_sha256')!=expected['pilot_manifest_sha256']
@@ -106,7 +115,5 @@ def validate_b0_result_attestation(raw:bytes,expected:dict,now:datetime)->dict:
             or result.get('model_generations')!=0 or expected['model_id'] not in result.get('model_ids',[])
             or receipt.get('session',{}).get('failed') is not False
             or receipt.get('session',{}).get('network_requests')!=1
-            or any(receipt.get('session',{}).get(k)!=0 for k in ('model_requests','prompt_tokens','completion_tokens'))
-            or receipt.get('completed_at')!=p['observed_at']):
+            or any(receipt.get('session',{}).get(k)!=0 for k in ('model_requests','prompt_tokens','completion_tokens'))):
         raise LiveAdmissionDenied('B0_success_receipt_not_trusted_or_incomplete')
-    return receipt

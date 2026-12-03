@@ -101,7 +101,8 @@ class LiveProductionAdapter:
         self._validate()
 
     def identity(self) -> dict:
-        return {**self._identity, "remote_identity_status": "INDEPENDENT_SERVER_EVIDENCE_VERIFIED",
+        local = self.server_evidence.evidence_source == 'USER_REVIEWED_STRICT_SSH_NOT_INDEPENDENTLY_SIGNED'
+        return {**self._identity, "remote_identity_status": "USER_REVIEWED_STRICT_SSH_EVIDENCE" if local else "INDEPENDENT_SERVER_EVIDENCE_VERIFIED",
                 "worker_runtime_version": self.server_evidence.evidence_source,
                 "transport_mode": "MockTransport" if self._is_mock else "LiveHTTPTransport",
                 "evidence_role": "offline_fixture_not_formal" if self._is_mock else "live_engineering_pilot_not_formal"}

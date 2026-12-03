@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "implementation_base_commit": "778926eec24c1483d7e0147036725eb78a130e27",
+  "policy_change_reference": "User explicitly requested skipping independent keys, signatures and administrator setup.",
+  "approval_policy_change_authorized": true,
+  "approval_mode": "USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED",
+  "independent_Operator_setup_required": false,
+  "root_installation_required": false,
+  "status": "READY_FOR_EXPLICIT_B0_USER_APPROVAL",
+  "offline_engineering": "PASS",
+  "B0_approved": false,
+  "B1_approved": false,
+  "real_execution_authorized": false,
+  "B0_executed": false,
+  "B1_executed": false,
+  "real_SSH_HTTP_Qwen_requests": 0,
+  "B2_request_allowed": false,
+  "retained_controls": [
+    "separate explicit B0/B1 approval",
+    "clean frozen Commit and binding",
+    "TLS CA and hostname",
+    "API authentication",
+    "zero provider retry and failover",
+    "single-use local consent reference",
+    "Source and joint authorization budgets",
+    "real B0 receipt",
+    "fresh strict SSH identity evidence",
+    "independent branch Restore and six hashes",
+    "RecordingModel and tool safety",
+    "client cleanup and source immutability"
+  ],
+  "trust_boundary": "Local user account; no independent signature and no defense against deliberate same-account receipt fabrication, ledger rollback or full state-directory deletion.",
+  "tests": {
+    "new_tests": 37,
+    "related_passed": 160,
+    "full": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 1954
+      },
+      "blocked_events": [
+        {
+          "event": "socket.bind",
+          "blocked": true
+        }
+      ],
+      "argv": [
+        "-q",
+        "--tb=short",
+        "--basetemp=/home/three/projects/risk-aware-smolagents/runs/phase2_live_launch/user_confirmation_20261203_211230/full_fixtures"
+      ]
+    },
+    "compileall": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "historical_integrity": {
+    "files": 3003,
+    "mismatches": 0
+  },
+  "private_evidence_root": "runs/phase2_live_launch/user_confirmation_20261203_211230",
+  "prior_five_audit_JSON_files_preserved": true
+}
