@@ -301,6 +301,7 @@ class AuthorizationSession:
 
     def __init__(self, envelope: ApprovalEnvelope, *, verifier: OperatorApprovalVerifier | None,
                  ledger: NonceLedger, expected: dict[str, Any],
+                 maximum_total_tokens: int | None = None,
                  utc_clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
                  clock: Callable[[], float] = time.monotonic) -> None:
         if type(envelope) is not ApprovalEnvelope or type(envelope.authorization) is not LiveGateAuthorization:
@@ -314,6 +315,9 @@ class AuthorizationSession:
         self.branches: set[str] = set()
         self.requests = self.model_requests = self.prompt_tokens = self.completion_tokens = 0
         self.compute_seconds = 0.0
+        if maximum_total_tokens is not None and (type(maximum_total_tokens) is not int or maximum_total_tokens <= 0):
+            raise LiveAdmissionDenied('invalid_joint_authorization_token_limit')
+        self.maximum_total_tokens = maximum_total_tokens
         self.lock = threading.RLock()
         self._digest = self.authorization.digest
         try:
@@ -371,6 +375,7 @@ class AuthorizationSession:
             timeout = min(timeout, remaining)
             _positive(timeout, "remaining_request_timeout")
             if (self.requests + 1 > a.maximum_network_requests or
+                    (self.maximum_total_tokens is not None and self.prompt_tokens+self.completion_tokens+prompt+completion > self.maximum_total_tokens) or
                     self.model_requests + int(model) > a.maximum_model_requests or
                     self.prompt_tokens + prompt > a.maximum_prompt_tokens or
                     self.completion_tokens + completion > a.maximum_completion_tokens or

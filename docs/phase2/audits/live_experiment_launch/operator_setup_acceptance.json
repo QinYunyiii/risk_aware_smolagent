@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "approved": false,
+  "B0_approved": false,
+  "B1_approved": false,
+  "real_execution_authorized": false,
+  "live_gate_b_authorized": false,
+  "real_model_network_requests": 0,
+  "real_Qwen_calls": 0,
+  "implementation_base_commit": "4e93ccb4b25d8317cbd15061364e01b0c317dd90",
+  "final_approved_commit": null,
+  "private_evidence_root": "runs/phase2_live_launch/launch_20261203_111723",
+  "status": "BLOCKED_AWAITING_INDEPENDENT_OPERATOR",
+  "software_implemented": true,
+  "current_local_user": {
+    "uid": 1000,
+    "user": "three",
+    "group_ids": [
+      4,
+      24,
+      27,
+      30,
+      46,
+      100,
+      1000,
+      1001
+    ],
+    "groups": [
+      "adm",
+      "cdrom",
+      "sudo",
+      "dip",
+      "plugdev",
+      "users",
+      "three",
+      "docker"
+    ],
+    "noninteractive_sudo": false,
+    "sudo_result": "PASSWORD_REQUIRED",
+    "local_worker1_listener_present": true,
+    "local_worker1_listeners": [
+      {
+        "address": "0100007F:1F41",
+        "inode": "82211"
+      }
+    ],
+    "network_probes": 0
+  },
+  "production_installer_executed": false,
+  "trust_anchor_status": "BLOCKED_BY_OPERATOR_TRUST_ANCHOR",
+  "production_private_key_created": false,
+  "production_approval_signed": false,
+  "production_ledger_provisioned": false,
+  "installer": "scripts/install_operator_environment.py",
+  "installation_no_overwrite_no_reset": true,
+  "signature_domains": {
+    "B0": "risk-agent-live-gate-b0-approval-v1",
+    "B1": "risk-agent-live-gate-b1-approval-v1",
+    "server_evidence": "risk-agent-worker-identity-attestation-v1",
+    "B0_result": "risk-agent-b0-result-attestation-v1"
+  },
+  "offline_software_acceptance": "PASS"
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "approved": false,
+  "B0_approved": false,
+  "B1_approved": false,
+  "real_execution_authorized": false,
+  "live_gate_b_authorized": false,
+  "real_model_network_requests": 0,
+  "real_Qwen_calls": 0,
+  "implementation_base_commit": "4e93ccb4b25d8317cbd15061364e01b0c317dd90",
+  "final_approved_commit": null,
+  "private_evidence_root": "runs/phase2_live_launch/launch_20261203_111723",
+  "status": "BLOCKED_AWAITING_OPERATOR_ACTIONS",
+  "offline_engineering": "PASS",
+  "actual_B1_goal_achieved": false,
+  "B2_request_allowed": false,
+  "no_new_preparation_days_planned": true,
+  "one_time_actions": [
+    "Independently create/retain signing private key; supply raw public key and independently checked fingerprint.",
+    "User runs the reviewed one-time root installer interactively in local WSL; never send sudo password to Codex.",
+    "After final commit, regenerate unsigned B0 request, independently sign it, then explicitly approve one B0 GET."
+  ],
+  "following_conditional_actions": [
+    "Only after B0 PASS, approve one read-only SSH metadata audit without modifying Workers/tunnels.",
+    "Operator signs actual B0 receipt, fresh server evidence and bounded B1 authorization; explicitly approve three B1 branches/budget."
+  ],
+  "B1_proposed_source_ceilings": {
+    "branches": 3,
+    "model_requests": 27,
+    "prompt_tokens": 144849,
+    "completion_tokens": 27648,
+    "joint_prompt_plus_completion_tokens": 144849,
+    "wall_seconds_sequential": 2694.978064827039,
+    "provider_wall_seconds": 2694.978064827039
+  },
+  "conservative_reservation": {
+    "prompt": 8192,
+    "completion": 1024,
+    "joint": 9216,
+    "early_refusal_possible": true,
+    "refusal_label": "infrastructure/authorization censoring, not Agent failure"
+  },
+  "frozen_policy_and_tasks_changed": false,
+  "tests": {
+    "new_tests": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_regression": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 1917
+      },
+      "blocked_events": [
+        {
+          "event": "socket.bind",
+          "blocked": true
+        }
+      ],
+      "argv": [
+        "-q",
+        "--tb=short",
+        "--basetemp=runs/phase2_live_launch/launch_20261203_111723/full_regression_delivery_fixtures"
+      ]
+    },
+    "compileall": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "historical_integrity": {
+    "protected_files": 3003,
+    "mismatches": [],
+    "historical_evidence_unchanged": true,
+    "initial_tracked_files_changed": [
+      "src/risk_agent/intervention/live_gate_authorization.py",
+      "src/risk_agent/intervention/live_pilot_admission.py",
+      "src/risk_agent/intervention/live_preflight.py",
+      "src/risk_agent/intervention/live_production_adapter.py",
+      "src/risk_agent/intervention/trusted_operator_verifier.py"
+    ],
+    "pilot_manifest_sha256": "de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5"
+  }
+}

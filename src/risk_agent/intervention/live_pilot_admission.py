@@ -2,12 +2,82 @@
 from __future__ import annotations
 
 from pathlib import Path
+from dataclasses import dataclass
+from datetime import datetime,timezone
+import hashlib
+import threading
+from weakref import WeakKeyDictionary
 
 from .live_gate_authorization import (ApprovalEnvelope, AuthorizationSession, NonceLedger,
                                      OperatorApprovalVerifier, LiveAdmissionDenied)
 from .live_preflight import admission_expectations, require_clean_worktree
 from .live_production_adapter import LiveProductionAdapter
 from .model_backed_schema import Action, InputContractViolation
+
+
+@dataclass
+class _B1Seal:
+    verifier: object
+    ledger: NonceLedger
+    digest: str
+    server_digest: str
+    joint_limit: int
+    branch_index: int=0
+
+
+_B1_SESSIONS=WeakKeyDictionary()
+_B1_LOCK=threading.RLock()
+
+
+def open_b1_operator_session(*,root:Path,binding,settings,envelope:ApprovalEnvelope,
+                             b0_attestation:bytes,server_attestation:bytes)->AuthorizationSession:
+    from .trusted_operator_verifier import TrustedB1OperatorApprovalVerifier
+    from .server_identity_attestation import (TrustedServerIdentityVerifier,decode_server_evidence,
+                                               validate_b0_result_attestation)
+    from .live_preflight import verify_server_identity,tls_metadata,configuration_identity
+    from .operator_trust_store import strict_json
+    require_clean_worktree(root)
+    expected=admission_expectations(root,binding,settings);now=datetime.now(timezone.utc)
+    validate_b0_result_attestation(b0_attestation,expected,now)
+    evidence=decode_server_evidence(server_attestation)
+    verifier=TrustedServerIdentityVerifier(root,settings,expected['worker_id'])
+    tls,_=tls_metadata(settings)
+    verify_server_identity(evidence,verifier,configuration_identity(settings,expected['worker_id']),tls['ca_sha256'],now)
+    from .live_gate_authorization import _date
+    if not 0<=(now-_date(evidence.observed_at)).total_seconds()<=600:
+        raise LiveAdmissionDenied('B1_requires_fresh_server_identity')
+    proof=strict_json(envelope.proof)
+    prerequisites=proof.get('b1_prerequisites',{})
+    if (prerequisites.get('b0_receipt_sha256')!=hashlib.sha256(b0_attestation).hexdigest()
+            or prerequisites.get('server_attestation_sha256')!=hashlib.sha256(server_attestation).hexdigest()):
+        raise LiveAdmissionDenied('B1_signed_evidence_digest_mismatch')
+    trusted=TrustedB1OperatorApprovalVerifier.from_operator_config(root=root,binding=binding,settings=settings,prerequisites=prerequisites)
+    if type(trusted) is not TrustedB1OperatorApprovalVerifier:raise LiveAdmissionDenied('B1_test_verifier_rejected')
+    trusted.verify(envelope);ledger=trusted.open_ledger()
+    session=AuthorizationSession(envelope,verifier=trusted,ledger=ledger,expected=expected,
+        maximum_total_tokens=prerequisites['maximum_total_tokens'])
+    with _B1_LOCK:_B1_SESSIONS[session]=_B1Seal(trusted,ledger,envelope.authorization.digest,
+        hashlib.sha256(server_attestation).hexdigest(),prerequisites['maximum_total_tokens'])
+    return session
+
+
+def require_b1_production_session(session,evidence,server_verifier,*,claim_action=None)->None:
+    from .trusted_operator_verifier import TrustedB1OperatorApprovalVerifier
+    from .server_identity_attestation import TrustedServerIdentityVerifier
+    with _B1_LOCK:
+        seal=_B1_SESSIONS.get(session)
+        if (seal is None or type(seal.verifier) is not TrustedB1OperatorApprovalVerifier
+                or type(server_verifier) is not TrustedServerIdentityVerifier):
+            raise LiveAdmissionDenied('trusted_B1_production_admission_required')
+        session.check();seal.verifier.assert_current();seal.ledger.validate_storage()
+        if (session.authorization.digest!=seal.digest or session.maximum_total_tokens!=seal.joint_limit
+                or hashlib.sha256(evidence.proof).hexdigest()!=seal.server_digest):
+            raise LiveAdmissionDenied('B1_admission_state_changed')
+        if claim_action is not None:
+            order=('CONTINUE','REPLAN','RETRY')
+            if seal.branch_index>=3 or claim_action!=order[seal.branch_index]:
+                raise LiveAdmissionDenied('B1_branch_order_or_replay_rejected')
+            seal.branch_index+=1
 
 
 def open_live_session(*, root: Path, binding, settings, envelope: ApprovalEnvelope,

@@ -241,6 +241,7 @@ def models_preflight(session: AuthorizationSession, settings: RemoteModelSetting
             raise LiveAdmissionDenied("server_model_id_mismatch")
         session.settle(ticket, prompt=0, completion=0, elapsed=session.clock() - start)
         result = {"http_status": response.status_code, "model_ids": ids,
+                  "TLS_verified": transport is None,
                   "latency_seconds": session.clock() - start, "models_get_count": 1,
                   "model_generations": 0, "model_version_status": "REQUIRES_INDEPENDENT_SERVER_EVIDENCE",
                   "worker_identity_status": "REQUIRES_INDEPENDENT_SERVER_EVIDENCE",

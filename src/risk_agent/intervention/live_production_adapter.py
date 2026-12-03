@@ -65,10 +65,16 @@ class LiveProductionAdapter:
         self._source = json.loads((binding.checkpoint.checkpoint_path / "manifest.json").read_text())["runtime_state"]["budget_state"]
         self._branch_started = session.clock()
         self._validate()
+        if not self._is_mock:
+            from .live_pilot_admission import require_b1_production_session
+            require_b1_production_session(session,server_evidence,server_verifier,claim_action=self.action)
         session.begin_branch(binding.record["pilot_candidate_id"], binding.checkpoint.checkpoint_id, self.action)
 
     def _validate(self) -> tuple[dict, ssl.SSLContext]:
         self.session.check()
+        if not self._is_mock:
+            from .live_pilot_admission import require_b1_production_session
+            require_b1_production_session(self.session,self.server_evidence,self.server_verifier)
         expected = admission_expectations(self.root, self.binding, self.settings)
         for key, value in expected.items():
             if getattr(self.session.authorization, key) != value:
