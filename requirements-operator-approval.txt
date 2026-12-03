@@ -1,0 +1,3 @@
+# Optional local B0 signature verification dependency; does not replace frozen requirements.lock.
+# Offline acceptance used the existing system cryptography 41.0.7 package.
+cryptography>=41.0.7

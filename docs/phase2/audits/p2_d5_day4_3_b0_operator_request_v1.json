@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "approved": false,
+  "real_execution_authorized": false,
+  "live_gate_b_authorized": false,
+  "B0_approved": false,
+  "B0_executed": false,
+  "implementation_base_commit": "8fcf3ee437c33df2fc2560ff9a200b7a1d17f061",
+  "final_repository_commit": null,
+  "commit_binding_rule": "Operator fills the exact final clean reviewed commit after this delivery; the implementation-start SHA is not an approval.",
+  "authorization_payload_draft": {
+    "approval_id": null,
+    "approval_scope": "GATE_B0_MODELS_PREFLIGHT",
+    "approved_by": null,
+    "issued_at": null,
+    "expires_at": null,
+    "repository_commit": null,
+    "pilot_manifest_sha256": "de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5",
+    "candidate_ids": [
+      "pilot_day4_01"
+    ],
+    "checkpoint_ids": [
+      "cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91"
+    ],
+    "permitted_actions": [],
+    "binding_hash": "cef30b63ea1fcc2fea5521a1afd84279f05fe87a13252babbd655d4cc26f8cfc",
+    "model_id": "Qwen/Qwen3-8B",
+    "model_version": "Qwen3-8B-modelscope-snapshot",
+    "endpoint": "https://localhost:8001/v1",
+    "endpoint_id": "8c680dc6ba39db5178dd8aebc0371f35fb54d72e2a1dd3be387eae8846d7ede9",
+    "worker_id": "worker-1",
+    "prompt_version": "risk-continue-v2.2-json-observation-v1",
+    "generation_config_hash": "355df2b53c6d53dc947fa5132a01a85dacb09b60d25e2104634b81ff774992bf",
+    "sdk_version": "3.52.0",
+    "smolagents_version": "1.26.0",
+    "maximum_branch_count": 0,
+    "maximum_model_requests": 0,
+    "maximum_network_requests": 1,
+    "maximum_completion_tokens": 0,
+    "maximum_prompt_tokens": 0,
+    "maximum_wall_time": 30,
+    "maximum_compute_or_cost_budget": 30,
+    "compute_budget_unit": "provider_wall_seconds",
+    "allowed_network_destinations": [
+      "https://localhost:8001"
+    ],
+    "authorization_nonce": null
+  },
+  "requested_approval_validity_seconds": 600,
+  "method": "GET",
+  "path": "/v1/models",
+  "maximum_automatic_retries": 0,
+  "maximum_generations": 0,
+  "key_id": null,
+  "trusted_public_key_fingerprint": null,
+  "trust_anchor_source": null,
+  "ledger_id": null,
+  "authorization_digest": null,
+  "signature": null,
+  "signature_algorithm": "Ed25519",
+  "domain_separation": "risk-agent-live-gate-b0-approval-v1",
+  "trusted_policy_location_design": "/etc/risk-agent/operator/b0-trust.json",
+  "persistent_ledger_location_design": "/var/lib/risk-agent/operator/nonces.sqlite3",
+  "operator_files_created_this_stage": false,
+  "B0_can_establish": [
+    "HTTPS connection",
+    "TLS certificate and hostname validation",
+    "API-key authentication",
+    "HTTP status",
+    "returned Model ID"
+  ],
+  "B0_cannot_establish": [
+    "actual weight revision",
+    "physical GPU identity",
+    "current Worker process ownership",
+    "whether weight files were replaced",
+    "continuity of the historical vLLM process"
+  ],
+  "B1_requires_independent_fresh_server_audit": true,
+  "historical_GPU_mapping_is_not_current_evidence": true,
+  "blocked_by": [
+    "BLOCKED_BY_OPERATOR_TRUST_ANCHOR",
+    "Operator-owned persistent ledger not provisioned",
+    "No independent signed B0 approval or budget/validity decision"
+  ],
+  "next_step": "Independent operator review, provision protected public trust configuration and ledger, then sign this bounded B0 scope. No automatic execution."
+}

@@ -1,12 +1,14 @@
 """Operator-owned trust boundary. This module validates approvals; it cannot issue them.
 
 A verifier is an explicit, trusted application dependency, never selected from YAML,
-an environment variable, or an approval's contents. No production verifier is shipped.
+an environment variable, or an approval's contents. The default verifier denies;
+the separate B0 production verifier requires an independently installed trust root.
 Python code execution itself is outside this boundary (this is not an OS sandbox).
 """
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -14,10 +16,12 @@ import math
 import os
 from pathlib import Path
 import sqlite3
+import stat
 import threading
 import time
 from typing import Any, Callable, Protocol
 from urllib.parse import urlsplit
+from urllib.parse import quote
 
 from risk_agent.agent.agent_state_adapter import canonical_hash
 
@@ -152,21 +156,138 @@ class NonceLedger:
     """
 
     def __init__(self, path: Path) -> None:
-        self.path = Path(path)
-        if self.path.is_symlink() or not self.path.parent.is_dir():
-            raise LiveAdmissionDenied("invalid_nonce_ledger_location")
+        # Development/Mock initialization only. Production uses open_operator_owned
+        # and can never create or initialize a missing database.
+        self.path = Path(path).absolute()
+        self._no_symlinks(self.path)
+        self._operator_guard = None
+        self._operator_ledger_id = None
+        self._journal_identity = None
+        self.timeout = 5.0
         try:
-            fd = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
-            os.fchmod(fd, 0o600)
-            os.close(fd)
-            with sqlite3.connect(self.path) as db:
-                db.execute("CREATE TABLE IF NOT EXISTS claims (nonce TEXT PRIMARY KEY, digest TEXT NOT NULL)")
+            fd = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+            try:
+                if not stat.S_ISREG(os.fstat(fd).st_mode):
+                    raise LiveAdmissionDenied('nonce_ledger_must_be_regular_file')
+                os.fchmod(fd, 0o600)
+            finally:
+                os.close(fd)
+            db = sqlite3.connect(self.path)
+            try:
+                with db:
+                    db.execute("CREATE TABLE IF NOT EXISTS claims (nonce TEXT PRIMARY KEY, digest TEXT NOT NULL)")
+            finally:
+                db.close()
+            self._pin_storage()
         except Exception as exc:
             raise LiveAdmissionDenied("nonce_ledger_unavailable") from exc
 
+    @staticmethod
+    def _no_symlinks(path: Path) -> None:
+        for component in (path, *path.parents):
+            if component.is_symlink():
+                raise LiveAdmissionDenied('nonce_ledger_symlink_forbidden')
+        if not path.parent.is_dir():
+            raise LiveAdmissionDenied('nonce_ledger_directory_missing')
+
+    def _pin_storage(self) -> None:
+        self._original_path = self.path
+        self._file_identity = (self.path.stat().st_dev, self.path.stat().st_ino)
+        self._parents = {p: (p.stat().st_dev, p.stat().st_ino) for p in self.path.parents}
+
+    @classmethod
+    def open_operator_owned(cls, path: Path, *, file_identity: tuple[int, int],
+                            journal_identity: tuple[int, int], ledger_id: str,
+                            storage_guard: Callable[[], None]) -> NonceLedger:
+        """Existing-only production mode; pins come from independent Operator policy.
+
+        The directory is not writable by the Agent. Operator precreates a persistent
+        rollback journal so SQLite can commit without gaining unlink/create rights.
+        The same claims table and atomic INSERT are reused, not a second ledger.
+        """
+        obj = cls.__new__(cls)
+        obj.path = Path(path).absolute()
+        obj._operator_guard = storage_guard
+        obj._operator_ledger_id = ledger_id
+        obj._journal_identity = journal_identity
+        obj.timeout = 5.0
+        try:
+            storage_guard()
+            obj._no_symlinks(obj.path)
+            if (obj.path.stat().st_dev, obj.path.stat().st_ino) != file_identity:
+                raise LiveAdmissionDenied('operator_nonce_file_replaced')
+            obj._pin_storage()
+            with obj._connect() as db:
+                obj._validate_schema(db)
+            return obj
+        except LiveAdmissionDenied:
+            raise
+        except Exception as exc:
+            raise LiveAdmissionDenied('operator_nonce_ledger_unavailable') from exc
+
+    def validate_storage(self) -> None:
+        self._no_symlinks(self.path)
+        if self.path != self._original_path:
+            raise LiveAdmissionDenied('nonce_ledger_path_changed')
+        for path, identity in self._parents.items():
+            st = path.stat()
+            if (st.st_dev, st.st_ino) != identity:
+                raise LiveAdmissionDenied('nonce_ledger_parent_replaced')
+        st = self.path.stat()
+        if (not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or
+                (st.st_dev, st.st_ino) != self._file_identity or
+                not os.access(self.path, os.R_OK | os.W_OK)):
+            raise LiveAdmissionDenied('nonce_ledger_replaced_or_inaccessible')
+        if self._operator_guard is not None:
+            self._operator_guard()
+            journal = Path(str(self.path) + '-journal')
+            self._no_symlinks(journal)
+            st = journal.stat()
+            if (not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or
+                    (st.st_dev, st.st_ino) != self._journal_identity):
+                raise LiveAdmissionDenied('operator_nonce_journal_replaced')
+
+    def _validate_schema(self, db: sqlite3.Connection) -> None:
+        columns = [(r[1], r[2], r[3], r[5]) for r in db.execute('PRAGMA table_info(claims)')]
+        if columns != [('nonce', 'TEXT', 0, 1), ('digest', 'TEXT', 1, 0)]:
+            raise LiveAdmissionDenied('nonce_ledger_schema_corrupt')
+        if db.execute('PRAGMA quick_check').fetchall() != [('ok',)]:
+            raise LiveAdmissionDenied('nonce_ledger_integrity_failure')
+        if self._operator_ledger_id is not None:
+            if db.execute('SELECT ledger_id FROM operator_ledger_identity').fetchall() != [(self._operator_ledger_id,)]:
+                raise LiveAdmissionDenied('operator_nonce_generation_mismatch')
+            if db.execute("SELECT name FROM sqlite_master WHERE type IN ('view','trigger')").fetchall():
+                raise LiveAdmissionDenied('operator_nonce_unexpected_schema_code')
+
+    @contextmanager
+    def _connect(self):
+        self.validate_storage()
+        fd = os.open(self.path, os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK)
+        db = None
+        try:
+            st = os.fstat(fd)
+            if (st.st_dev, st.st_ino) != self._file_identity or os.read(fd, 16) != b'SQLite format 3\x00':
+                raise LiveAdmissionDenied('nonce_ledger_header_or_identity_corrupt')
+            db = sqlite3.connect('file:' + quote(str(self.path), safe='/') + '?mode=rw',
+                                 uri=True, timeout=self.timeout)
+            db.execute('PRAGMA trusted_schema=OFF')
+            self._validate_schema(db)
+            if self._operator_ledger_id is not None:
+                if db.execute('PRAGMA journal_mode=PERSIST').fetchone() != ('persist',):
+                    raise LiveAdmissionDenied('operator_nonce_journal_mode_mismatch')
+                db.execute('PRAGMA synchronous=FULL')
+            self.validate_storage()
+            with db:
+                yield db
+            self.validate_storage()
+        finally:
+            if db is not None:
+                db.close()
+            os.close(fd)
+
     def claim(self, authorization: LiveGateAuthorization) -> None:
         try:
-            with sqlite3.connect(self.path, timeout=5) as db:
+            with self._connect() as db:
                 db.execute("INSERT INTO claims VALUES (?, ?)", (
                     hashlib.sha256(authorization.authorization_nonce.encode()).hexdigest(), authorization.digest))
         except sqlite3.IntegrityError as exc:

@@ -12,6 +12,8 @@ from .model_backed_schema import Action, InputContractViolation
 
 def open_live_session(*, root: Path, binding, settings, envelope: ApprovalEnvelope,
                       ledger: NonceLedger, verifier: OperatorApprovalVerifier | None = None) -> AuthorizationSession:
+    if envelope.authorization.approval_scope == 'GATE_B0_MODELS_PREFLIGHT':
+        raise LiveAdmissionDenied('B0_requires_open_b0_operator_session_not_injected_verifier_or_ledger')
     require_clean_worktree(root)
     return AuthorizationSession(envelope, verifier=verifier, ledger=ledger,
                                 expected=admission_expectations(root, binding, settings))

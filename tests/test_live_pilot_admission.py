@@ -56,7 +56,7 @@ def test_one_consumed_authorization_covers_exactly_three_isolated_branches(tmp_p
     rows.append(run_live_branch(runner,b,Action.CONTINUE,first))
     for action in [Action.REPLAN,Action.RETRY]:
         adapter=LiveProductionAdapter(root=ROOT,binding=b,settings=first.settings,session=first.session,action=action,
-            server_evidence=evidence(first.settings,b.record['worker_id']),server_verifier=FakeIdentityVerifier(),
+            server_evidence=evidence(first.settings,b.record['worker_id'],now=first.session._utc_clock()),server_verifier=FakeIdentityVerifier(),
             transport=httpx2.MockTransport(PublicPilotMockProvider()))
         adapters.append(adapter);rows.append(run_live_branch(runner,b,action,adapter))
     assert all(r['status']=='VERIFIED' and r['y']==1 for r in rows)
@@ -66,7 +66,7 @@ def test_one_consumed_authorization_covers_exactly_three_isolated_branches(tmp_p
     assert all(r['initial_hashes']==rows[0]['initial_hashes'] for r in rows)
     with pytest.raises(LiveAdmissionDenied):
         LiveProductionAdapter(root=ROOT,binding=b,settings=first.settings,session=first.session,action='CONTINUE',
-            server_evidence=evidence(first.settings,b.record['worker_id']),server_verifier=FakeIdentityVerifier(),
+            server_evidence=evidence(first.settings,b.record['worker_id'],now=first.session._utc_clock()),server_verifier=FakeIdentityVerifier(),
             transport=httpx2.MockTransport(PublicPilotMockProvider()))
 
 

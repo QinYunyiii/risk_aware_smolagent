@@ -202,7 +202,7 @@ def models_preflight(session: AuthorizationSession, settings: RemoteModelSetting
                      transport: httpx2.BaseTransport | None = None) -> dict:
     """Future B0: independently approved, one GET only; no automatic B1 promotion.
 
-    A trusted caller must provision the session through admission_expectations.
+    Real transport requires open_b0_operator_session and its single-use admission seal.
     Injection of MockTransport exercises the same SDK-free GET path offline.
     """
     a = session.authorization
@@ -210,6 +210,8 @@ def models_preflight(session: AuthorizationSession, settings: RemoteModelSetting
     if transport is not None and type(transport) is not httpx2.MockTransport:
         raise LiveAdmissionDenied("unapproved_preflight_transport")
     if transport is None:
+        from .b0_operator_admission import consume_b0_send_permit
+        consume_b0_send_permit(session)
         require_clean_worktree(root)
     for key, value in admission_expectations(root, binding, settings).items():
         if getattr(a, key) != value:
