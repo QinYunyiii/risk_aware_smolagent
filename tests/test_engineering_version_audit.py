@@ -95,3 +95,39 @@ def test_full_original_engine_reports_unknown_runtime_but_preserves_model_snapsh
         assert row['model_version']==b.record['model_version']
         assert row['y']==1 and row['source_unchanged'] and row['client_closed']
     assert not (out/'b2_execution_plan.json').exists()
+
+
+@pytest.mark.parametrize('matching_certificate',[True,False])
+def test_real_peer_pin_path_accepts_positional_only_SSL_API_and_rejects_mismatch(binding,tmp_path,matching_certificate):
+    from dataclasses import replace
+    from live_gate_helpers import setup_live
+    from risk_agent.intervention.live_pilot_admission import run_live_branch
+    from risk_agent.intervention.pilot_mock_provider import PublicPilotMockProvider
+    provider=PublicPilotMockProvider();holder={};der=b'offline-certificate-DER'
+    class TLS:
+        def getpeercert(self,der_flag=False,/):
+            assert der_flag is True
+            holder['adapter']._is_mock=True
+            return der
+    class Stream:
+        def get_extra_info(self,name):
+            assert name=='ssl_object'
+            return TLS()
+    def handler(request):
+        response=provider(request)
+        response.extensions['network_stream']=Stream()
+        # Enter the exact post-response peer-pin code path without creating a
+        # real transport or bypassing production session admission in the app.
+        holder['adapter']._is_mock=False
+        return response
+    b,adapter,runner,_=setup_live(tmp_path,binding,handler=handler)
+    holder['adapter']=adapter
+    adapter.server_evidence=replace(adapter.server_evidence,
+        peer_certificate_sha256=hashlib.sha256(der if matching_certificate else b'wrong-cert').hexdigest())
+    result=run_live_branch(runner,b,'CONTINUE',adapter)
+    assert result['source_unchanged'] and result['client_closed']
+    assert result['real_network_requests']==0
+    if matching_certificate:
+        assert result['status']=='VERIFIED' and result['y']==1
+    else:
+        assert result['status']=='INFRASTRUCTURE_CENSORING' and result['y'] is None

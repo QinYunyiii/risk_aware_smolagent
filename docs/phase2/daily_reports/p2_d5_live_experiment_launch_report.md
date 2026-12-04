@@ -2,7 +2,62 @@
 
 更新：2026-12-04，Asia/Shanghai；原启动记录日期为 2026-12-03。
 
-## 当前执行：最小修正后进入单 Checkpoint 真实工程 Pilot
+## 最新真实结果：已进入 Pilot，首个请求 HTTP200 后发生本地 Client 删失；兼容修复已验收
+
+执行 Commit：`88bc16a`；私有 Run：`runs/phase2_live_launch/real_pilot_closure_20261204_151313/`。
+本轮已按用户要求完成版本审计调整并真正调用 Qwen；**三动作 Pilot 尚未完成，不能报告通过或生成 B2 计划**。
+
+| 阶段 | 本次真实结果 |
+| --- | --- |
+| 刷新 B0 | 一次 GET，HTTP200，Qwen/Qwen3-8B，严格 TLS，Client/Session 关闭 |
+| 当前服务器身份 | 一次 SSH 成功；七个权重/配置 SHA-256 与可信清单全部匹配，Worker 1 在物理 GPU 2，所有权/端口/CA/配置校验通过 |
+| vLLM 安装元数据 | UNKNOWN；实际匹配到 2 个 METADATA 文件，作为工程限制保留，不修改服务器 |
+| CONTINUE | 六类初始 Hash、首次模型输入精确匹配均通过；已发送一次真实模型请求并获得 HTTP200，随后本地 TLS 证书接口 TypeError 导致 Infrastructure Censoring，y=null |
+| REPLAN / RETRY | 因基础设施异常停止，未执行 |
+| Source / Client | 源未改变，Client/Session 关闭，无 cleanup_errors；本次 SSH/Windows Proxy 已退出，既有隧道未修改 |
+
+原始首次输入 Hash 与实际首次输入 Hash 均为
+`7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e`。
+这证明真实恢复与输入边界已经执行到模型请求，但没有完成任务终止/Verifier，不能据此声称动作成功。
+没有 Rescue/Harm/Both Success/Both Failure；未将删失记成 y=0。
+
+### 已定位并修复的本地兼容缺陷
+
+当前 httpcore2 的普通 SyncStream 返回底层 `_ssl._SSLSocket`；本地运行时检查的方法签名为
+`getpeercert(der=False, /)`，不接受关键字参数。旧代码使用 `getpeercert(binary_form=True)`，
+因此在 HTTP200 后、读取 Provider JSON 之前抛出 TypeError。
+该路径在纯 MockTransport 中不经过，首次真实 Pilot 暴露了它。
+
+现已最小修正为 `getpeercert(True)`，同时兼容底层 C SSL 对象和标准 SSLObject。
+CA、hostname、真实对端证书 SHA-256 精确匹配、零重试和预算检查均未放宽。
+新增两项原始执行引擎回归，实际进入对端证书分支：位置参数接口+匹配摘要应通过，错误摘要必须删失拒绝。
+测试辅助时钟统一为固定 UTC，避免无关系统时钟变化引起偶发授权新鲜度错误；生产时钟逻辑未改。
+
+版本审计修改已运行全仓 **1974 passed**；随后证书接口修复运行影响范围 **182 passed**，
+加 Adapter/预算/资源集成 **115 passed**（共 297），compileall、git diff --check 通过。
+没有将修复后的 297 项声称为再次运行全仓，也没有自动重发真实请求。
+开发中测试时钟失败及后续通过收据均保留。
+
+### 原始证据与成本解释
+
+当前请求在对端证书读取阶段失败，响应正文、Finish Reason、Provider ID 和实际 Usage 未能持久化，
+因此实测 Prompt/Completion Tokens 均为 null，不能写成零成本。
+Session 保留的 Prompt 8192、Completion 1024、Provider wall 120 秒是**最坏情况预留**，不是实测消费。
+Wire 路径实测耗时约 5.799 秒。原始 HTTP200、错误类型、输入 Hash、异常链、Client 释放和 Raw Audit Hash 均保留。
+
+B0、B1 Nonce 均确认已持久消费，无重置、无复用。当前会话 failed=true/closed=true；
+按本次冻结的“基础设施失败即停、零自动重试”规则，不使用剩余额度偷偷创建新授权重跑。
+三个实际 Manifest（B0、B1 汇总、CONTINUE 分支）全部匹配；3003 个历史文件 SHA-256 不变。
+原始 Run 不覆盖，脱敏摘要见
+`docs/phase2/audits/live_experiment_launch/real_pilot_attempt_20261204_001.json`。
+
+**当前停止点：客户端修复已完成并本地验收，等待一次新的同范围 Pilot 尝试确认。**
+无需再做部署或签名安装。新尝试继续固定原 Checkpoint、Worker 1、三动作和原预算上限；
+必要预检必须匹配修复后的冻结 Commit，原失败尝试保留为独立删失记录，不成为正式研究标签。
+
+---
+
+## 本轮执行计划与版本审计修正记录（以下为运行前记录）
 
 用户明确要求：“尽快帮我完成修改 然后进入真实pilot”。本轮执行固定 pilot_day4_01，
 不再要求单独进行 vLLM 安装路径诊断。该授权包括刷新已过期的单次 B0、一次严格 SSH 只读身份检查，

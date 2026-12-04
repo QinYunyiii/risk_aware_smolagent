@@ -218,7 +218,9 @@ class LiveProductionAdapter:
             if not self._is_mock:
                 stream = response.extensions.get("network_stream")
                 tls = stream.get_extra_info("ssl_object") if stream else None
-                if tls is None or hashlib.sha256(tls.getpeercert(binary_form=True)).hexdigest() != self.server_evidence.peer_certificate_sha256:
+                # httpcore2 exposes _ssl._SSLSocket, whose getpeercert accepts
+                # the DER flag positionally only. SSLObject accepts this too.
+                if tls is None or hashlib.sha256(tls.getpeercert(True)).hexdigest() != self.server_evidence.peer_certificate_sha256:
                     raise LiveAdmissionDenied("server_peer_certificate_evidence_mismatch")
             response.read()
             snapshot = response.json()

@@ -27,6 +27,17 @@ def binding(tmp_path_factory):
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch, binding):
+    # Keep synthetic approvals, receipts and Session UTC on the same clock.
+    # Host clock corrections are unrelated to the admission logic under test.
+    import sys
+    from risk_agent.intervention import live_gate_authorization
+    fixed=datetime.now(timezone.utc)
+    class FixedUTC(datetime):
+        @classmethod
+        def now(cls,tz=None):return fixed.astimezone(tz) if tz else fixed.replace(tzinfo=None)
+    monkeypatch.setattr(sys.modules[__name__],'datetime',FixedUTC)
+    monkeypatch.setattr(user,'datetime',FixedUTC)
+    monkeypatch.setattr(live_gate_authorization,'datetime',FixedUTC)
     monkeypatch.setattr(user, 'state_directory', lambda: tmp_path/'user_state')
     monkeypatch.setattr(user, 'require_clean_worktree', lambda root: None)
     settings = RemoteModelSettings.from_yaml(ROOT/'configs/remote_model_continue_v2_2.yaml')
