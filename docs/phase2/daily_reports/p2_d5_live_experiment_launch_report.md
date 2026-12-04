@@ -1,6 +1,73 @@
 # P2-D5 Live Experiment Launch Report
 
-日期：2026-12-03，Asia/Shanghai。
+更新：2026-12-04，Asia/Shanghai；原启动记录日期为 2026-12-03。
+
+## 最新真实进度：vLLM 版本取证门禁触发点已定位，身份准入仍 BLOCKED
+
+本节覆盖下方历史准备阶段的停止点，保留旧阶段事实，不覆盖任何原始 Run。
+
+- 2026-12-03 的真实 B0：PASS。worker-1 单次 GET /v1/models 返回 HTTP200 和
+  Qwen/Qwen3-8B，严格 TLS 校验，请求约 0.6435 秒；0 Generation/Token/Retry，Client/Session 关闭，Nonce 持久消费。
+  原始 Run 为 `b0_user_confirmed_20261203T142505Z_8b972a1d`。
+- 随后一次真实 SSH 身份采集：SSH 认证成功，但远端程序退出 2，仅报告 RuntimeError，未生成身份收据。
+  原始 Run 为 `server_identity_20261203T142750Z_ff4db036`。
+- 2026-12-04 用户对上一条明确的一次只读错误码诊断提案回复“继续”；本轮只执行该范围，未推断为 B1 授权。
+  本次 Run：`server_identity_guard_diag_20261204_145606_9a133bcf`，执行 Commit
+  `8ab778f5dfba15630e9db455757a0595595bce69`。
+- 专用公钥、严格 known_hosts、BatchMode、ClearAllForwardings；SSH Transport 成功、
+  Remote Command COMPLETED_NONZERO、SSH/Remote Exit Status=2，耗时 88.3835 秒。
+  一次 SSH、一个 Remote Command、0 自动重试/HTTP/TLS 握手/Qwen/新 Tunnel/GPU 或 vLLM 修改。
+- 观察层只输出预先列出的固定 RuntimeError 代码。原 collector bytes 与 SHA-256 完全不变。
+  实际捕获：`running_vllm_version_not_unambiguously_attestable`，
+  `scripts/collect_worker1_identity.py:44`。
+
+### 已知与未知
+
+已经直接证明是第 41–44 行的 vLLM distribution METADATA 门禁抛出异常。
+该逻辑将 Worker argv[0] 的上两级目录视为 Python 环境，在
+`lib/python*/site-packages/vllm-*.dist-info/METADATA` 搜索版本文件，然后要求唯一匹配且
+mtime/ctime 均不晚于 Worker 启动时间。
+
+触发条件仍有两种可能，现有输出不能进一步区分：
+
+1. 预设路径下匹配数量不是 1：包括路径布局不适配、没有匹配或多个匹配。
+2. 唯一匹配文件的 mtime 或 ctime 晚于 Worker 进程启动时间。
+
+不能据此宣称 Qwen 推理失败、权重错误、GPU 故障、TLS 失败，也不能预先断言采集器存在路径 Bug。
+没有有效 stdout 身份数据，不能将当前版本/权重/Worker 身份标成 PASS。
+本轮到达门禁的错误码是新鲜事实；部署文档中的历史 vLLM 版本仅用于比对，不能替代当前证据。
+
+### 证据、检查及资源
+
+私有目录：`runs/phase2_live_launch/server_identity_guard_diag_20261204_145606_9a133bcf/`。
+保存原始 stdout、stderr、SSH Client Log、实际 argv、PID/起止时间/退出码、固定错误码、
+资源释放与最终审计。原始 stdout 为空；SSH Log 明确记录 publickey 认证和 Exit status 2。
+SSH 客户端已回收，按 PID/启动时间收据核验本次 Windows TCP Proxy 已退出；未触及既有模型隧道。
+3003 个受保护历史文件 SHA-256 全部保持一致。
+
+本轮没有修改生产代码、TLS 参数、冻结模型配置或原始 Run；未重复运行全仓测试。
+当前生产代码的最近全仓结果仍为 1954 passed；本轮验证是原 collector/观察层 SHA-256、
+原始证据 Hash/Manifest、错误码与源行映射、连接退出和历史完整性校验。
+代码未变，compileall/影响范围单元回归对本次文档交付不适用；JSON 解析和 git diff --check 须通过。
+完整脱敏摘要见 `docs/phase2/audits/live_experiment_launch/server_identity_guard_diagnostic_20261204.json`。
+
+### 下一次最小验证与停止点
+
+已在私有目录准备 `proposed_version_metadata_only.py`，只读取该 Worker 的解释器路径、
+版本文件匹配数量、版本/时间戳与进程启动时间，并通过实际解释器的 stdlib importlib.metadata
+查询 distribution 路径；不 import vLLM、不读取模型权重、不查询 GPU、不发 HTTP、不改服务或远端文件。
+沿用原所有权检查；子进程只接收过滤后的非凭据环境。程序已编译检查，但**未在远端执行**。
+下一次仅需单独批准这一次轻量只读 SSH，即可区分上述两项条件；本轮不自动执行。
+
+B0 的历史 PASS 保留，但截至本轮其 3600 秒收据有效期已过；后续申请 B1 时须有新鲜 B0、
+新鲜有效身份检查和明确 B1 三动作/实际预算批准。本轮未重跑 B0，未启动 B1/B2。
+后续仍不需要独立签名、公钥或管理员安装。
+
+**状态：GUARD_TRIGGER_IDENTIFIED_SERVER_IDENTITY_BLOCKED。**
+本次更新仅提交脱敏报告与摘要 JSON，私有原始证据不上传。
+
+---
+
 
 ## 当前修订：用户直接确认，取消独立签名安装
 
