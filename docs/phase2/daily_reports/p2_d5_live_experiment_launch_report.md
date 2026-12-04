@@ -2,7 +2,113 @@
 
 更新：2026-12-04，Asia/Shanghai；原启动记录日期为 2026-12-03。
 
-## 最新真实结果：已进入 Pilot，首个请求 HTTP200 后发生本地 Client 删失；兼容修复已验收
+## 最新验收：真实 Qwen Engineering Pilot — PASS
+
+本节为最新独立尝试的真实结果。以下旧尝试保留原始删失状态，不覆盖、不复用、不混入本次配对。
+
+- 授权引用：`USER_CONFIRMED_NEW_PILOT_ATTEMPT_20261204`。
+- 执行冻结 Commit：`73fe3157eb6a6b458040c9ad19b1efba80668dff`，运行全程工作区干净，未修改生产代码。
+- Run：`engineering_pilot_attempt2_20261204_201432_222740d2`。
+- Candidate：`pilot_day4_01`；Checkpoint：`cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91`。
+- Source：`formal_train_20261127_ad34d6d2`；API Workflow；worker-1；Qwen/Qwen3-8B。
+- 本地 Agent 执行原 `resume(stream=True)` 至终止，再执行绑定的确定性 Verifier；无参考计划替代模型执行。
+
+### 三动作、Verifier 和成本
+
+| 动作 | 终止 / Verifier | y | 真实模型请求 | Prompt | Completion | 联合 Token | 本次工具调用 | 控制器 RETRY | 模型自主工具重试 | 分支壁钟秒 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CONTINUE | final_answer / verified_success | 1 | 4 | 8092 | 152 | 8244 | 3 | 0 | 1 | 9.0645 |
+| REPLAN | final_answer / verified_success | 1 | 4 | 8430 | 152 | 8582 | 3 | 0 | 1 | 5.0454 |
+| RETRY | final_answer / verified_success | 1 | 3 | 6274 | 125 | 6399 | 3 | 1 | 0 | 3.9106 |
+| 合计 | 三分支均通过 | — | 11 | 22796 | 429 | 23225 | 9 | 1 | 2 | 18.0204 |
+
+每个 Verifier 的结果契约检查和目标订单状态检查均为 true（每分支 2 项），verifier_error=null。
+原 Outcome Schema 中的 failure_category=tool_failure_observed 表示 Source 公开历史确有工具故障，
+不是终局失败；三分支实际 outcome_status 均为 verified_success。
+Model Snapshot Version 仍是经七文件权重摘要验证的 Qwen3-8B-modelscope-snapshot；
+vLLM 安装元数据另行记录 UNKNOWN，不将二者混为一谈。
+
+11 次 Wire 总耗时约 17.2591 秒；授权记账的 Provider wall 为 17.2580 秒；
+完整 B1 CLI 进程壁钟约 18.9243 秒。不同计时范围各自保留，未把它们当成 GPU 计算时间或货币成本。
+所有实际量均低于本次批准的 27 模型请求、144849 联合 Token、2694.978 秒上限；
+该壁钟上限按用户数值精确设置为 2694.978，没有向 Source 理论上界上取整。
+单请求 Completion <=1024；各分支初始 Source 预算完全相同，未增加干预分支额度。
+
+本表只统计本次新授权的成功尝试。前次 Client 删失尝试的实际 Usage 仍未知，
+保留其原始最坏情况预留记录，未把该未知费用写成零，也未计入当前配对成本。
+
+### Rescue / Harm 配对
+
+| 比较（同一 Checkpoint） | Both Success | Rescue | Harm | Both Failure | 成功率差 | 相对 CONTINUE 的联合 Token 差 | 模型请求差 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| REPLAN vs CONTINUE | 1 | 0 | 0 | 0 | 0 | +338 | 0 |
+| RETRY vs CONTINUE | 1 | 0 | 0 | 0 | 0 | -1845 | -1 |
+
+两组各只有一个配对 Checkpoint；不是三条独立样本，更不是两个独立 Checkpoint。
+CONTINUE 本身已经成功，因此本例没有 Rescue。RETRY 本例少一次模型请求/1845 Token，
+只是工程个例，不能声称干预普遍更优、统计显著或跨领域有效。
+分支按固定顺序执行，缓存/预热也会影响延迟；不以本次延迟差作性能结论。
+
+### 预检、隔离、输入和安全审计
+
+1. 新 B0 仅一次 GET /v1/models，HTTP200，返回 Qwen/Qwen3-8B；CA/hostname 校验开启，
+   latency 约 0.4693 秒，0 生成/Token/Retry；Client 与 Session 关闭。
+2. 新 SSH 身份检查仅一次连接/Remote Command，BatchMode、专用公钥、严格 known_hosts、
+   ClearAllForwardings，SSH Exit=0，约 85.8156 秒。
+   七个模型/配置文件 SHA-256 与可信清单完全一致，Worker 1 当前物理 GPU 2，
+   GPU UUID 与本项目部署收据一致，进程/端口/Context/工具解析器/CA 核验通过。
+   无 GPU/vLLM 修改或新 Tunnel；本次 SSH 已回收，Windows TCP Proxy 已退出，既有隧道未触及。
+3. 按 CONTINUE → REPLAN → RETRY 执行，每动作独立 Restore 一次。
+   三次初始 Agent、Next Input、Environment、Runtime、Identity Config、Combined 六类 Hash 全部匹配原 Checkpoint，
+   初始预算相同；三个 Workspace 路径、SQLite 路径及 dev/inode 均不同，SQLite 无额外硬链接。
+   Memory 与 Runtime 对齐，源 Checkpoint 不变，三个独立 SDK Client 均关闭，无 cleanup_errors。
+4. 干预前共同 baseline_next_input_hash 为
+   `7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e`。
+   CONTINUE 首次实际输入等于该 baseline；REPLAN/RETRY 的首次实际输入分别精确匹配各自动作契约，
+   不错误要求干预后的输入仍等于 CONTINUE。三个 first_input_contract_verified 均为 true。
+5. RETRY 控制器仅执行一次原 get_order，原参数/重试参数 Hash 相同，使用新 attempt identity，
+   未复用源调用身份；调用成功并消耗一个 Source step/tool-call。模型自主工具重试与控制器 RETRY 分开统计。
+   实际 API 自动重试/Failover 为 0；本次无 Safety Veto、Infrastructure Censoring 或预算异常。
+6. 两个 Scope 的单次授权记录均使用用户指定引用，Nonce 分别持久消费恰好一次；B1 Session
+   closed=true、failed=false，没有复用上一次授权。
+
+### Provider、Parsing、Hash 与历史保护
+
+- 11 条真实 POST 均 HTTP200；全部 Provider Response ID 非空且各有本地 audit_request_id。
+  全部保留 SDK-visible Provider Snapshot、原始 Wire JSON 审计、Usage、起止时间/延迟和 SHA-256。
+- 11 条 finish_reason 均为 tool_calls（final_answer 本身也是 Agent 工具协议），
+  11 条对应 parsing_outcome 均 success；实际 Usage 与请求契约/分支汇总/Session 记账逐项一致。
+- 服务端未返回原生 Provider Request ID/X-Request-ID，保留 null，没有伪造；由本地请求 ID、
+  Provider Response ID、分支/Checkpoint/输入 Hash 建立唯一关联。
+  原 Verifier Lineage 的 model_event_ids/tool_event_ids 数组为空；不改写原收据，
+  通过私有 `derived_request_lineage.json` 补充可复核的日志关联引用。
+- 五份原始 Manifest（B0、B1 总体及三分支）逐项 size/SHA-256 全部匹配。
+  3003 个受保护历史文件不变；上次删失 Run 的 110 个受审计文件不变，原 CONTINUE y=null 原样保留。
+- 本次没有修改生产代码，不重跑此前 1974 全仓及 297 影响范围回归；验收使用以上真实产物一致性、
+  预算、隔离、身份、授权消费及资源释放检查。文档交付执行 JSON 解析、敏感信息扫描和 git diff --check；
+  compileall/单元回归对本次纯报告变更不适用。
+
+原始私有目录：
+`runs/phase2_live_launch/engineering_pilot_attempt2_20261204_201432_222740d2/`。
+包括两项前置检查、三分支结果、Provider/Parsing 审计、工具日志、独立工作区/SQLite、最终环境/Agent/Runtime、
+授权记录、资源释放、原始 Manifest、derived_request_lineage.json 和 engineering_pilot_final_audit.json。
+脱敏机器可读摘要：`docs/phase2/audits/live_experiment_launch/real_pilot_attempt_20261204_002.json`。
+原始轨迹、业务数据、凭据和大产物不上传 GitHub；仅提交本综合报告和摘要 JSON。
+
+### 限制与强制停止
+
+**Gate：ENGINEERING_PILOT_PASS。** 这是一次固定 Train Checkpoint 的真实工程链路验证，
+不是正式训练/效用数据，不自动纳入 LightGBM 或正式研究集合。
+vLLM 安装版本仍为 UNKNOWN（匹配到两个 METADATA 文件），按已批准工程策略记录限制。
+权重、身份、TLS、安全和预算硬门禁均未放宽。
+
+冻结 Runner 在完成后写出了 B2 的 PROPOSED_NOT_APPROVED 草案，execute=false；
+该草案仅为产物，**B2 未执行、未获授权**。没有启动后续批量实验或额外模型请求。
+本次授权已完成，到此停止。
+
+---
+
+## 上次真实尝试记录：首个请求 HTTP200 后发生本地 Client 删失；兼容修复已验收
 
 执行 Commit：`88bc16a`；私有 Run：`runs/phase2_live_launch/real_pilot_closure_20261204_151313/`。
 本轮已按用户要求完成版本审计调整并真正调用 Qwen；**三动作 Pilot 尚未完成，不能报告通过或生成 B2 计划**。
