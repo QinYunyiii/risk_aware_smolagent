@@ -76,6 +76,9 @@ def branch_summary(result:dict,binding)->dict:
     return {'candidate_id':binding.record['pilot_candidate_id'],'checkpoint_id':binding.checkpoint.checkpoint_id,
         'action':result['action'],'source_state_hash':result.get('initial_hashes',{}).get('combined_state_hash'),
         'model_id':result.get('production_identity',{}).get('model_id'),'model_version':binding.record['model_version'],
+        'vllm_runtime_version':result.get('production_identity',{}).get('vllm_runtime_version'),
+        'vllm_runtime_version_status':result.get('production_identity',{}).get('vllm_runtime_version_status'),
+        'environment_limitations':result.get('production_identity',{}).get('environment_limitations',[]),
         'worker_id':binding.record['worker_id'],'status':result['status'],'termination':result['termination'],
         'verifier_outcome':result.get('outcome'),'y':result['y'],'model_requests':result.get('real_network_requests',0),
         'prompt_tokens':sum(r.get('prompt_tokens') or 0 for r in items) if usage_complete else None,
@@ -129,6 +132,7 @@ def execute_b1(*,root:Path,binding,settings,approval:bytes,b0_attestation:bytes,
             'status':'ENGINEERING_COMPLETED' if len(rows)==3 and stop is None else 'BLOCKED_OR_PARTIAL',
             'approval_reference':approval_reference,'branches':rows,'paired_outcomes':paired_outcomes(rows),
             'approval_mode':approval_mode,'independent_signature_required':approval_mode=='operator',
+            'environment_limitations':sorted({limit for row in rows for limit in row.get('environment_limitations',[])}),
             'stop_reason':stop,'session':session.receipt(),'B2_authorized':False,'statistical_significance_claim':False}
         write_json(output/'b1_live_pilot_results.json',report)
         if len(rows)==3 and stop is None and execution_mode=='LiveHTTPTransport':

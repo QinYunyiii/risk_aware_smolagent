@@ -2,7 +2,43 @@
 
 更新：2026-12-04，Asia/Shanghai；原启动记录日期为 2026-12-03。
 
-## 最新真实进度：vLLM 版本取证门禁触发点已定位，身份准入仍 BLOCKED
+## 当前执行：最小修正后进入单 Checkpoint 真实工程 Pilot
+
+用户明确要求：“尽快帮我完成修改 然后进入真实pilot”。本轮执行固定 pilot_day4_01，
+不再要求单独进行 vLLM 安装路径诊断。该授权包括刷新已过期的单次 B0、一次严格 SSH 只读身份检查，
+以及在必要前置检查通过后执行 CONTINUE → REPLAN → RETRY；不授权 B2 或正式采集。
+原签名安装已由先前直接确认方式替代，不重新要求用户配置密钥。
+
+修正只影响运行库安装元数据审计：
+
+- `collect_worker1_identity.py --engineering-pilot` 在无法确认 vLLM METADATA 时输出
+  vllm_version/status=UNKNOWN、固定 reason、匹配数量或时间戳；其他字段继续返回。
+- 严格默认采集方式仍拒绝 UNKNOWN；独立签名/正式验证入口也保持严格。
+  仅明确标为 engineering_pilot_only=true 且 research_dataset_eligible=false 的用户确认工程身份可接受 UNKNOWN。
+- 完整模型权重七文件 SHA-256、Worker/进程/端口/GPU UUID、源文件时间、CA/hostname、
+  Context/生成配置、六类 Restore Hash、RecordingModel、安全/ReplayGuard、预算和资源清理全部保留。
+- model_version 仍表示有可信权重摘要的 Qwen Snapshot；vllm_runtime_version 是独立审计字段。
+  每分支和总报告保留 VLLM_RUNTIME_VERSION_UNKNOWN 限制，不以字符串 UNKNOWN 冒充已核验版本。
+
+固定预算沿用 Source 剩余上界，不增加资源：3 分支；最多 27 次模型请求；Prompt 分量 144849、
+Completion 分量 27648、联合 Token 144849；顺序壁钟和 Provider wall 各最多 2694.978064827039 秒。
+每分支仍独立受 9 次请求、联合 48283 Token、约 898.326 秒及单请求 Completion 1024 的 Source 限制。
+8192 Prompt 保守预留策略不变；授权/基础设施拒绝仍为 Censoring，不能编码为任务 y=0。
+仅使用现有 worker-1；不重启 vLLM、不更改 GPU/模型参数/冻结配置，不重试或切 Worker。
+
+代码修改仅五处：远端只读 collector、metadata 校验、用户确认身份验证、Adapter 审计身份、结果汇总；
+增加 20 项专项测试。相关回归 180 passed；全仓 **1974 passed，0 failed / skipped**，耗时 371.24 秒。
+compileall、git diff --check 通过，3003 个历史文件 SHA-256 全部匹配。
+开发首轮新增 Mock E2E 因测试收据与 Session 时钟未固定而触发新鲜度断言，已统一测试时钟后通过；
+生产新鲜度约束未放宽。原失败收据保留。
+
+全部使用新 Run：私有工作目录 `runs/phase2_live_launch/real_pilot_closure_20261204_151313/`。
+先完成离线验收并冻结提交，再按同一提交运行预检和三动作，运行期间不写 tracked 文件。
+真实结果尚未填写；本节不是提前报告 Pilot 成功。结果完成后仅更新脱敏报告，原始 Run 保留。
+
+---
+
+## 前次诊断记录：vLLM 版本取证门禁触发点已定位，身份准入仍 BLOCKED
 
 本节覆盖下方历史准备阶段的停止点，保留旧阶段事实，不覆盖任何原始 Run。
 

@@ -102,7 +102,15 @@ class LiveProductionAdapter:
 
     def identity(self) -> dict:
         local = self.server_evidence.evidence_source == 'USER_REVIEWED_STRICT_SSH_NOT_INDEPENDENTLY_SIGNED'
+        try:proof=json.loads(self.server_evidence.proof)
+        except (ValueError,UnicodeError):
+            if not self._is_mock:raise LiveAdmissionDenied('server_identity_evidence_not_JSON') from None
+            proof={}
+        metadata=proof.get('metadata',proof.get('payload',{}).get('metadata',{}))
         return {**self._identity, "remote_identity_status": "USER_REVIEWED_STRICT_SSH_EVIDENCE" if local else "INDEPENDENT_SERVER_EVIDENCE_VERIFIED",
+                "vllm_runtime_version":metadata.get('vllm_version','NOT_RECORDED'),
+                "vllm_runtime_version_status":metadata.get('vllm_version_status','LEGACY_EVIDENCE'),
+                "environment_limitations":["VLLM_RUNTIME_VERSION_UNKNOWN"] if metadata.get('vllm_version')=='UNKNOWN' else [],
                 "worker_runtime_version": self.server_evidence.evidence_source,
                 "transport_mode": "MockTransport" if self._is_mock else "LiveHTTPTransport",
                 "evidence_role": "offline_fixture_not_formal" if self._is_mock else "live_engineering_pilot_not_formal"}

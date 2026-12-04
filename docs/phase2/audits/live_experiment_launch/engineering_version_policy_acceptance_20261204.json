@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "implementation_base_commit": "4b8ff76f4135d0ea433036e836fdc6f809cbcb87",
+  "user_authorization_quote": "尽快帮我完成修改 然后进入真实pilot",
+  "status": "LOCAL_ACCEPTANCE_PASS_REAL_EXECUTION_NEXT",
+  "scope": "Single engineering pilot pilot_day4_01, fresh one-GET B0 and one read-only Worker-1 identity SSH, then CONTINUE REPLAN RETRY after core checks pass.",
+  "unknown_vllm_package_metadata_policy": "Audit UNKNOWN explicitly for user-confirmed engineering pilot only; strict default and signed/formal identity validation continue to reject UNKNOWN.",
+  "core_identity_and_safety_relaxed": false,
+  "model_configuration_changed": false,
+  "historical_experiment_protocol_changed": false,
+  "maximum_branch_count": 3,
+  "maximum_model_requests": 27,
+  "maximum_prompt_tokens": 144849,
+  "maximum_completion_tokens": 27648,
+  "maximum_total_tokens": 144849,
+  "maximum_wall_time": 2694.978064827039,
+  "maximum_compute_or_cost_budget": 2694.978064827039,
+  "per_request_completion_tokens": 1024,
+  "automatic_retries": 0,
+  "worker_failover": 0,
+  "formal_experiment": false,
+  "research_dataset_eligible": false,
+  "B2_authorized": false,
+  "tests": {
+    "new_tests": 20,
+    "related_passed": 180,
+    "full": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 1974
+      },
+      "blocked_events": [
+        {
+          "event": "socket.bind",
+          "blocked": true
+        }
+      ],
+      "argv": [
+        "-q",
+        "--tb=short",
+        "--basetemp=/home/three/projects/risk-aware-smolagents/runs/phase2_live_launch/real_pilot_closure_20261204_151313/full_fixtures"
+      ]
+    },
+    "compileall": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "protected_historical_files_verified": 3003,
+  "historical_mismatches": 0,
+  "collector_sha256": "8ea9c9278cd44bbf5d3708f0ee4325b5063630337df91dd32a76ca2d883699fe",
+  "private_evidence_root": "runs/phase2_live_launch/real_pilot_closure_20261204_151313"
+}

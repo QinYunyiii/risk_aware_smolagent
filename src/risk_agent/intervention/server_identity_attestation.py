@@ -47,7 +47,7 @@ def expected_weights(root:Path)->dict:
     raise LiveAdmissionDenied('frozen_weight_inventory_missing')
 
 
-def validate_metadata(metadata:dict,root:Path)->None:
+def validate_metadata(metadata:dict,root:Path,*,allow_unknown_vllm_version:bool=False)->None:
     if (metadata.get('hostname')!='36f825bcc5da' or metadata.get('uid')!=0
             or metadata.get('worker_id')!='worker-1' or metadata.get('port')!=8001
             or metadata.get('model_id')!='Qwen/Qwen3-8B' or metadata.get('context_window')!=8192
@@ -61,6 +61,14 @@ def validate_metadata(metadata:dict,root:Path)->None:
             or metadata.get('dtype')!='bfloat16' or not metadata.get('gpu_uuid')
             or not metadata.get('process_start_time') or not metadata.get('vllm_version')):
         raise LiveAdmissionDenied('server_metadata_identity_or_weight_mismatch')
+    if metadata['vllm_version']=='UNKNOWN' or metadata.get('vllm_version_status')=='UNKNOWN':
+        audit=metadata.get('vllm_version_audit',{})
+        if (not allow_unknown_vllm_version or metadata.get('engineering_pilot_only') is not True
+                or metadata.get('research_dataset_eligible') is not False
+                or metadata['vllm_version']!='UNKNOWN' or metadata.get('vllm_version_status')!='UNKNOWN'
+                or audit.get('status')!='UNKNOWN' or audit.get('version')!='UNKNOWN'
+                or audit.get('reason') not in ('METADATA_MATCH_COUNT_NOT_ONE','METADATA_NEWER_THAN_PROCESS','METADATA_VERSION_MISSING','METADATA_UNREADABLE')):
+            raise LiveAdmissionDenied('unknown_vllm_version_allowed_only_in_explicit_engineering_pilot')
     for k in ('peer_certificate_sha256','ca_sha256','worker_process_identity_sha256'):
         value=metadata.get(k,'')
         if len(value)!=64 or any(c not in '0123456789abcdef' for c in value):raise LiveAdmissionDenied('server_metadata_digest_missing')

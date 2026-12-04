@@ -3,7 +3,28 @@
 import datetime,hashlib,json,os,pathlib,socket,subprocess
 
 
-def collect(state_path):
+def inspect_vllm_metadata(executable, start_seconds):
+    """Package metadata is useful audit evidence, not proof of loaded code."""
+    environment=pathlib.Path(executable).parent.parent
+    files=list(environment.glob('lib/python*/site-packages/vllm-*.dist-info/METADATA'))
+    audit={'status':'UNKNOWN','version':'UNKNOWN','reason':'METADATA_MATCH_COUNT_NOT_ONE',
+           'guessed_environment':str(environment),'match_count':len(files)}
+    if len(files)!=1:return audit
+    try:
+        path=files[0];s=path.stat()
+        audit.update(metadata_path=str(path),mtime=s.st_mtime,ctime=s.st_ctime)
+        if max(s.st_mtime,s.st_ctime)>start_seconds:
+            audit['reason']='METADATA_NEWER_THAN_PROCESS';return audit
+        version=next((x.split(': ',1)[1].strip() for x in path.read_text().splitlines() if x.startswith('Version: ')),None)
+        if not version or version=='UNKNOWN':
+            audit['reason']='METADATA_VERSION_MISSING';return audit
+        audit.update(status='VERIFIED_METADATA_PREDATES_PROCESS',version=version,reason=None)
+        return audit
+    except (OSError,UnicodeError):
+        audit['reason']='METADATA_UNREADABLE';return audit
+
+
+def collect(state_path, *, engineering_pilot=False):
     if socket.gethostname()!='36f825bcc5da' or os.getuid()!=0:raise RuntimeError('wrong_remote_container_or_user')
     state=json.loads(pathlib.Path(state_path).read_text());pid=state['pid'];proc=pathlib.Path('/proc')/str(pid)
     def identity():
@@ -38,17 +59,17 @@ def collect(state_path):
     before=(ticks,args,env);after=identity()
     if before!=after:raise RuntimeError('worker_changed_during_audit')
     started=datetime.datetime.fromtimestamp(start_seconds,datetime.timezone.utc).isoformat()
-    exe=pathlib.Path(args[0]);environment=exe.parent.parent
-    versions=list(environment.glob('lib/python*/site-packages/vllm-*.dist-info/METADATA'))
-    if len(versions)!=1 or max(versions[0].stat().st_mtime,versions[0].stat().st_ctime)>start_seconds:
+    version_audit=inspect_vllm_metadata(args[0],start_seconds)
+    if version_audit['status']=='UNKNOWN' and not engineering_pilot:
         raise RuntimeError('running_vllm_version_not_unambiguously_attestable')
-    version=next(x.split(': ',1)[1] for x in versions[0].read_text().splitlines() if x.startswith('Version: '))
     defaults=model/'generation_config.json'
     return {'hostname':socket.gethostname(),'uid':os.getuid(),'worker_id':'worker-1','host':arg('--host'),'port':8001,
         'pid':pid,'process_start_ticks':ticks,'process_start_time':started,'deployment_id':state['deployment_id'],
         'deployment_ownership_verified':True,'listener_owned_by_process':listener,'process_alive_before_after':True,
         'worker_process_identity_sha256':hashlib.sha256(json.dumps(before,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
-        'physical_gpu_id':state['physical_gpu_id'],'gpu_uuid':gpu[1].strip(),'gpu_memory_used_MiB':int(gpu[2]),'gpu_utilization_percent':int(gpu[3]),'vllm_version':version,
+        'physical_gpu_id':state['physical_gpu_id'],'gpu_uuid':gpu[1].strip(),'gpu_memory_used_MiB':int(gpu[2]),'gpu_utilization_percent':int(gpu[3]),
+        'vllm_version':version_audit['version'],'vllm_version_status':version_audit['status'],'vllm_version_audit':version_audit,
+        'engineering_pilot_only':engineering_pilot,'research_dataset_eligible':False,
         'model_id':arg('--served-model-name'),'model_path':str(model),'weights':weights,
         'weight_file_times':weight_times,'weight_files_predate_process_start':all(max(v.values())<=start_seconds for v in weight_times.values()),
         'context_window':int(arg('--max-model-len')),'dtype':arg('--dtype'),'tool_call_parser':arg('--tool-call-parser'),
@@ -59,9 +80,12 @@ def collect(state_path):
 
 
 if __name__=='__main__':
-    import sys
+    import sys,argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--engineering-pilot',action='store_true',help='Record unresolved package metadata as UNKNOWN for an engineering pilot only')
+    options=parser.parse_args()
     # Ownership record was created by the reviewed deployment; absence/mismatch stops, no discovery/failover.
     path='/mnt/risk-aware-smolagents/logs/vllm/qwen_gpu0_gpu2_20261202_371c187e/worker-1.json'
-    try:print(json.dumps(collect(path),sort_keys=True))
+    try:print(json.dumps(collect(path,engineering_pilot=options.engineering_pilot),sort_keys=True))
     except Exception as exc:
         print(json.dumps({'status':'BLOCKED','error_type':type(exc).__name__}),file=sys.stderr);raise SystemExit(2)

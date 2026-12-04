@@ -170,7 +170,7 @@ def open_user_session(*, root: Path, binding, settings, envelope: ApprovalEnvelo
 
 def make_user_server_evidence(*, root: Path, settings, raw_metadata: bytes, ssh_audit: dict) -> bytes:
     metadata = strict_json(raw_metadata)
-    validate_metadata(metadata, root)
+    validate_metadata(metadata, root, allow_unknown_vllm_version=True)
     evidence = {'identity': configuration_identity(settings, 'worker-1'), 'ca_sha256': metadata['ca_sha256'],
         'peer_certificate_sha256': metadata['peer_certificate_sha256'],
         'model_weights_sha256': hashlib.sha256(canonical_bytes(metadata['weights'])).hexdigest(),
@@ -207,7 +207,7 @@ class UserReviewedSSHIdentityVerifier:
                 or audit.get('clear_all_forwardings') is not True or not audit.get('user_approval_reference')
                 or audit.get('stdout_sha256') != hashlib.sha256(d['raw_metadata_utf8'].encode()).hexdigest()):
             raise LiveAdmissionDenied('real_strict_SSH_collection_and_user_review_required')
-        validate_metadata(m, self.root)
+        validate_metadata(m, self.root, allow_unknown_vllm_version=True)
         if (evidence.ca_sha256 != m['ca_sha256'] or evidence.peer_certificate_sha256 != m['peer_certificate_sha256']
                 or evidence.worker_process_identity_sha256 != m['worker_process_identity_sha256']
                 or evidence.model_weights_sha256 != hashlib.sha256(canonical_bytes(m['weights'])).hexdigest()
