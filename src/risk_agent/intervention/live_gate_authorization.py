@@ -118,7 +118,7 @@ class LiveGateAuthorization:
         if self.approval_scope == "GATE_B0_MODELS_PREFLIGHT":
             if self.permitted_actions or self.maximum_branch_count or self.maximum_model_requests or self.maximum_completion_tokens or self.maximum_prompt_tokens or self.maximum_network_requests != 1:
                 raise LiveAdmissionDenied("B0_must_be_one_GET_and_no_generation")
-        elif self.approval_scope == "GATE_B1_SINGLE_CHECKPOINT":
+        elif self.approval_scope in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT"}:
             if (not self.permitted_actions or not 1 <= self.maximum_branch_count <= len(self.permitted_actions)
                     or self.maximum_model_requests < 1 or self.maximum_network_requests != self.maximum_model_requests
                     or min(self.maximum_prompt_tokens, self.maximum_completion_tokens) < 1):
@@ -286,10 +286,17 @@ class NonceLedger:
             os.close(fd)
 
     def claim(self, authorization: LiveGateAuthorization) -> None:
+        self.claim_record(authorization.authorization_nonce, authorization.digest)
+
+    def claim_record(self, nonce: str, digest: str) -> None:
+        """Same durable claim store for a batch and its individually spent CPs."""
+        if (not isinstance(nonce, str) or not nonce.strip() or not isinstance(digest, str)
+                or len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest)):
+            raise LiveAdmissionDenied('invalid_nonce_claim_record')
         try:
             with self._connect() as db:
                 db.execute("INSERT INTO claims VALUES (?, ?)", (
-                    hashlib.sha256(authorization.authorization_nonce.encode()).hexdigest(), authorization.digest))
+                    hashlib.sha256(nonce.encode()).hexdigest(), digest))
         except sqlite3.IntegrityError as exc:
             raise LiveAdmissionDenied("authorization_nonce_replayed") from exc
         except Exception as exc:
@@ -318,6 +325,14 @@ class AuthorizationSession:
         if maximum_total_tokens is not None and (type(maximum_total_tokens) is not int or maximum_total_tokens <= 0):
             raise LiveAdmissionDenied('invalid_joint_authorization_token_limit')
         self.maximum_total_tokens = maximum_total_tokens
+        self._parent_check = None
+        self._parent_abort = None
+        if self.authorization.approval_scope == 'GATE_B2_FROZEN_CHECKPOINT':
+            from .frozen_batch_admission import BatchCheckpointVerifier
+            if type(verifier) is not BatchCheckpointVerifier:
+                raise LiveAdmissionDenied('B2_consumed_parent_verifier_required')
+            self._parent_check = verifier.assert_current
+            self._parent_abort = verifier.batch.abort
         self.lock = threading.RLock()
         self._digest = self.authorization.digest
         try:
@@ -340,25 +355,37 @@ class AuthorizationSession:
             raise LiveAdmissionDenied("authorization_verification_failed_closed") from exc
 
     def check(self) -> None:
+        if self._parent_check is not None:
+            try:self._parent_check()
+            except BaseException:
+                self.abort()
+                raise
         a = self.authorization
         if self.closed or self.failed or a.digest != self._digest:
             raise LiveAdmissionDenied("authorization_session_closed_or_changed")
         now = self._utc_clock()
         if now.tzinfo is None or not _date(a.issued_at) <= now < _date(a.expires_at):
+            if self._parent_abort is not None:self.abort()
             raise LiveAdmissionDenied("approval_expired_or_not_yet_valid")
         if self.clock() - self.started >= a.maximum_wall_time:
-            self.failed = True
+            self.abort()
             raise LiveAdmissionDenied("authorization_wall_budget_exhausted")
 
     def begin_branch(self, candidate_id: str, checkpoint_id: str, action: str) -> None:
         with self.lock:
             self.check()
             a = self.authorization
-            if (a.approval_scope != "GATE_B1_SINGLE_CHECKPOINT" or candidate_id not in a.candidate_ids
+            if (a.approval_scope not in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT"} or candidate_id not in a.candidate_ids
                     or checkpoint_id not in a.checkpoint_ids or action not in a.permitted_actions):
+                if self._parent_abort is not None:self.abort()
                 raise LiveAdmissionDenied("branch_outside_authorization_scope")
             if action in self.branches or len(self.branches) >= a.maximum_branch_count:
+                if self._parent_abort is not None:self.abort()
                 raise LiveAdmissionDenied("branch_replay_or_branch_budget")
+            if (a.approval_scope == 'GATE_B2_FROZEN_CHECKPOINT'
+                    and action != a.permitted_actions[len(self.branches)]):
+                self.abort()
+                raise LiveAdmissionDenied('B2_branch_order_or_replay_rejected')
             self.branches.add(action)
 
     def reserve_request(self, *, prompt: int, completion: int, timeout: float, model: bool) -> dict:
@@ -380,6 +407,7 @@ class AuthorizationSession:
                     self.prompt_tokens + prompt > a.maximum_prompt_tokens or
                     self.completion_tokens + completion > a.maximum_completion_tokens or
                     self.compute_seconds + timeout > a.maximum_compute_or_cost_budget):
+                if self._parent_abort is not None:self.abort()
                 raise LiveAdmissionDenied("authorization_request_or_token_or_compute_budget_exhausted")
             self.requests += 1
             self.model_requests += int(model)
@@ -394,7 +422,7 @@ class AuthorizationSession:
                     or min(prompt, completion) < 0 or prompt > reservation["prompt"]
                     or completion > reservation["completion"] or not math.isfinite(elapsed)
                     or elapsed < 0 or elapsed > reservation["timeout"]):
-                self.failed = True
+                self.abort()
                 raise LiveAdmissionDenied("provider_usage_or_time_exceeds_reservation")
             reservation["settled"] = True
             self.prompt_tokens -= reservation["prompt"] - prompt
@@ -405,6 +433,7 @@ class AuthorizationSession:
     def abort(self) -> None:
         # Unknown response/usage retains worst-case reservation and stops all branches.
         self.failed = True
+        if self._parent_abort is not None:self._parent_abort()
 
     def close(self) -> None:
         self.closed = True

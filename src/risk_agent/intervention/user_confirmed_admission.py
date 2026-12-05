@@ -145,7 +145,9 @@ class UserConfirmedApprovalVerifier:
             if getattr(a, k) != v:
                 raise LiveAdmissionDenied('user_approval_binding_mismatch:' + k)
         if a.approval_scope == 'GATE_B0_MODELS_PREFLIGHT':
-            validate_b0_caps(a)
+            # Separate one-GET approvals for the two frozen representative CPs.
+            # admission_expectations above still binds the full original CP.
+            validate_b0_caps(a, allow_frozen_worker0=True)
             if d['prerequisites'] or d['maximum_total_tokens'] != 0:
                 raise LiveAdmissionDenied('B0_cannot_upgrade_to_B1')
         else:
@@ -168,10 +170,11 @@ def open_user_session(*, root: Path, binding, settings, envelope: ApprovalEnvelo
         maximum_total_tokens=proof['maximum_total_tokens'] or None), verifier, ledger
 
 
-def make_user_server_evidence(*, root: Path, settings, raw_metadata: bytes, ssh_audit: dict) -> bytes:
+def make_user_server_evidence(*, root: Path, settings, raw_metadata: bytes, ssh_audit: dict,
+                              worker_id: str = 'worker-1', allow_unknown_vllm_version: bool = True) -> bytes:
     metadata = strict_json(raw_metadata)
-    validate_metadata(metadata, root, allow_unknown_vllm_version=True)
-    evidence = {'identity': configuration_identity(settings, 'worker-1'), 'ca_sha256': metadata['ca_sha256'],
+    validate_metadata(metadata, root, allow_unknown_vllm_version=allow_unknown_vllm_version, worker_id=worker_id)
+    evidence = {'identity': configuration_identity(settings, worker_id), 'ca_sha256': metadata['ca_sha256'],
         'peer_certificate_sha256': metadata['peer_certificate_sha256'],
         'model_weights_sha256': hashlib.sha256(canonical_bytes(metadata['weights'])).hexdigest(),
         'worker_process_identity_sha256': metadata['worker_process_identity_sha256'], 'context_window': 8192,
@@ -180,7 +183,8 @@ def make_user_server_evidence(*, root: Path, settings, raw_metadata: bytes, ssh_
         'evidence_source': 'USER_REVIEWED_STRICT_SSH_NOT_INDEPENDENTLY_SIGNED'}
     raw = canonical_bytes({'approval_mode': MODE, 'evidence': evidence, 'metadata': metadata,
         'raw_metadata_utf8': raw_metadata.decode('utf-8'), 'ssh_audit': ssh_audit})
-    verifier = UserReviewedSSHIdentityVerifier(root, settings, 'worker-1')
+    verifier = UserReviewedSSHIdentityVerifier(root, settings, worker_id,
+        allow_unknown_vllm_version=allow_unknown_vllm_version)
     verifier.verify(decode_user_server_evidence(raw))
     return raw
 
@@ -192,8 +196,9 @@ def decode_user_server_evidence(raw: bytes) -> ServerIdentityEvidence:
 
 class UserReviewedSSHIdentityVerifier:
     """Local review of real SSH evidence; explicitly not an Operator attestation."""
-    def __init__(self, root: Path, settings, worker_id: str) -> None:
+    def __init__(self, root: Path, settings, worker_id: str, *, allow_unknown_vllm_version: bool = True) -> None:
         self.root, self.expected = root, configuration_identity(settings, worker_id)
+        self.worker_id, self.allow_unknown_vllm_version = worker_id, allow_unknown_vllm_version
 
     def verify(self, evidence: ServerIdentityEvidence) -> bool:
         d = strict_json(evidence.proof)
@@ -207,7 +212,8 @@ class UserReviewedSSHIdentityVerifier:
                 or audit.get('clear_all_forwardings') is not True or not audit.get('user_approval_reference')
                 or audit.get('stdout_sha256') != hashlib.sha256(d['raw_metadata_utf8'].encode()).hexdigest()):
             raise LiveAdmissionDenied('real_strict_SSH_collection_and_user_review_required')
-        validate_metadata(m, self.root, allow_unknown_vllm_version=True)
+        validate_metadata(m, self.root, allow_unknown_vllm_version=self.allow_unknown_vllm_version,
+            worker_id=self.worker_id)
         if (evidence.ca_sha256 != m['ca_sha256'] or evidence.peer_certificate_sha256 != m['peer_certificate_sha256']
                 or evidence.worker_process_identity_sha256 != m['worker_process_identity_sha256']
                 or evidence.model_weights_sha256 != hashlib.sha256(canonical_bytes(m['weights'])).hexdigest()

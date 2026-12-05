@@ -13,16 +13,21 @@ def main():
     p.add_argument('--raw-metadata',type=Path);p.add_argument('--b0-receipt',type=Path)
     p.add_argument('--ssh-audit',type=Path);p.add_argument('--budget',type=Path)
     p.add_argument('--user-approval-reference');p.add_argument('--confirm-b0',action='store_true');p.add_argument('--confirm-b1',action='store_true')
+    p.add_argument('--candidate-id',choices=('pilot_day4_01','pilot_day4_02'),default='pilot_day4_01',
+        help='Only the two frozen Worker preflight representatives; B1 stays candidate 01')
     args=p.parse_args();root=Path(__file__).resolve().parents[1]
     if args.mode=='b0' and (not args.confirm_b0 or not args.user_approval_reference):p.error('Separate explicit B0 user approval required')
     if args.mode=='b1' and (not args.confirm_b1 or not args.user_approval_reference):p.error('Separate explicit B1 user approval and budget required')
+    if args.candidate_id!='pilot_day4_01' and args.mode not in ('b0','prepare-user-server-evidence'):
+        p.error('Worker-0 selection is limited to separate B0/evidence preparation; B1 remains candidate 01')
     from risk_agent.agent.worker_router import RemoteModelSettings
     from risk_agent.intervention.train_task_binding import load_pilot_bindings
     from risk_agent.intervention.live_preflight import build_b1_plan
     from risk_agent.intervention.model_backed_runner import write_json
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False,mode=0o700)
     try:
-        bindings=load_pilot_bindings(root,out/'private_task_bindings');binding=bindings[0]
+        bindings=load_pilot_bindings(root,out/'private_task_bindings')
+        binding=next(b for b in bindings if b.record['pilot_candidate_id']==args.candidate_id)
         settings=RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
         if args.mode=='plan':
             from risk_agent.intervention.operator_trust_store import load_operator_policy
@@ -52,7 +57,8 @@ def main():
         elif args.mode=='prepare-user-server-evidence':
             if args.raw_metadata is None or args.ssh_audit is None:p.error('--raw-metadata and --ssh-audit required')
             from risk_agent.intervention.user_confirmed_admission import make_user_server_evidence
-            raw=make_user_server_evidence(root=root,settings=settings,raw_metadata=args.raw_metadata.read_bytes(),ssh_audit=json.loads(args.ssh_audit.read_text()))
+            raw=make_user_server_evidence(root=root,settings=settings,raw_metadata=args.raw_metadata.read_bytes(),
+                ssh_audit=json.loads(args.ssh_audit.read_text()),worker_id=binding.record['worker_id'])
             with (out/'user_reviewed_server_evidence.json').open('xb') as f:f.write(raw)
             result={'status':'LOCAL_SSH_EVIDENCE_PREPARED_NOT_SIGNED','real_requests':0,'B1_approved':False}
             write_json(out/'preparation_status.json',result)

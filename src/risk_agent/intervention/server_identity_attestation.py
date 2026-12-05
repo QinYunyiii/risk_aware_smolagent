@@ -47,9 +47,12 @@ def expected_weights(root:Path)->dict:
     raise LiveAdmissionDenied('frozen_weight_inventory_missing')
 
 
-def validate_metadata(metadata:dict,root:Path,*,allow_unknown_vllm_version:bool=False)->None:
+def validate_metadata(metadata:dict,root:Path,*,allow_unknown_vllm_version:bool=False,
+                      worker_id:str='worker-1')->None:
+    if worker_id not in ('worker-0','worker-1'):
+        raise LiveAdmissionDenied('unregistered_worker_identity')
     if (metadata.get('hostname')!='36f825bcc5da' or metadata.get('uid')!=0
-            or metadata.get('worker_id')!='worker-1' or metadata.get('port')!=8001
+            or metadata.get('worker_id')!=worker_id or metadata.get('port')!={'worker-0':8000,'worker-1':8001}[worker_id]
             or metadata.get('model_id')!='Qwen/Qwen3-8B' or metadata.get('context_window')!=8192
             or metadata.get('weights')!=expected_weights(root)
             or metadata.get('process_alive_before_after') is not True

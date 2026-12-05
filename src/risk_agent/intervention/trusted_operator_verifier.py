@@ -55,11 +55,13 @@ def decode_signed_approval(raw: bytes) -> ApprovalEnvelope:
         raise LiveAdmissionDenied('invalid_signed_authorization') from exc
 
 
-def validate_b0_caps(a: LiveGateAuthorization) -> None:
+def validate_b0_caps(a: LiveGateAuthorization, *, allow_frozen_worker0: bool = False) -> None:
     a.validate()
-    if (a.approval_scope != 'GATE_B0_MODELS_PREFLIGHT' or a.worker_id != 'worker-1'
-            or a.endpoint != 'https://localhost:8001/v1' or a.model_id != 'Qwen/Qwen3-8B'
-            or a.candidate_ids != ('pilot_day4_01',)
+    targets = {(('pilot_day4_01',), 'worker-1', 'https://localhost:8001/v1')}
+    if allow_frozen_worker0:
+        targets.add((('pilot_day4_02',), 'worker-0', 'https://localhost:8000/v1'))
+    if (a.approval_scope != 'GATE_B0_MODELS_PREFLIGHT'
+            or (a.candidate_ids, a.worker_id, a.endpoint) not in targets or a.model_id != 'Qwen/Qwen3-8B'
             or a.maximum_wall_time > 30 or a.maximum_compute_or_cost_budget > 30
             or (_date(a.expires_at) - _date(a.issued_at)).total_seconds() > 600):
         raise LiveAdmissionDenied('B0_frozen_scope_budget_or_validity_exceeded')

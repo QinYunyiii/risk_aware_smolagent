@@ -24,7 +24,15 @@ def inspect_vllm_metadata(executable, start_seconds):
         audit['reason']='METADATA_UNREADABLE';return audit
 
 
-def collect(state_path, *, engineering_pilot=False):
+def ownership_path(worker_id):
+    """Exact existing per-Worker records from the reviewed 2026-12-02 launch."""
+    if worker_id not in ('worker-0','worker-1'):raise ValueError('unregistered_worker')
+    return '/mnt/risk-aware-smolagents/logs/vllm/qwen_gpu0_gpu2_20261202_371c187e/'+worker_id+'.json'
+
+
+def collect(state_path, *, engineering_pilot=False, worker_id='worker-1'):
+    if worker_id not in ('worker-0','worker-1'):raise ValueError('unregistered_worker')
+    port={'worker-0':8000,'worker-1':8001}[worker_id]
     if socket.gethostname()!='36f825bcc5da' or os.getuid()!=0:raise RuntimeError('wrong_remote_container_or_user')
     state=json.loads(pathlib.Path(state_path).read_text());pid=state['pid'];proc=pathlib.Path('/proc')/str(pid)
     def identity():
@@ -33,12 +41,12 @@ def collect(state_path, *, engineering_pilot=False):
         env=dict(x.split('=',1) for x in proc.joinpath('environ').read_bytes().decode().split('\0') if '=' in x)
         return ticks,args,{k:env.get(k) for k in ('CUDA_VISIBLE_DEVICES','RISK_AGENT_DEPLOYMENT_ID')}
     ticks,args,env=identity()
-    if (state['worker_id']!='worker-1' or state['port']!=8001 or ticks!=state['proc_start_ticks']
+    if (state['worker_id']!=worker_id or state['port']!=port or ticks!=state['proc_start_ticks']
         or env['CUDA_VISIBLE_DEVICES']!=str(state['physical_gpu_id']) or env['RISK_AGENT_DEPLOYMENT_ID']!=state['deployment_id']):raise RuntimeError('worker_ownership_changed')
     def arg(name):return args[args.index(name)+1]
     if any(a=='--api-key' or a.startswith('--api-key=') for a in args):raise RuntimeError('credential_in_argv_refuse_capture')
     model=pathlib.Path(state['model_path'])
-    if str(model) not in args or arg('--port')!='8001' or arg('--host')!='127.0.0.1':raise RuntimeError('model_endpoint_changed')
+    if str(model) not in args or arg('--port')!=str(port) or arg('--host')!='127.0.0.1':raise RuntimeError('model_endpoint_changed')
     btime=int(next(x.split()[1] for x in pathlib.Path('/proc/stat').read_text().splitlines() if x.startswith('btime ')))
     start_seconds=btime+int(ticks)/os.sysconf('SC_CLK_TCK')
     weights={};weight_times={}
@@ -51,7 +59,7 @@ def collect(state_path, *, engineering_pilot=False):
     listener=False
     for line in pathlib.Path('/proc/net/tcp').read_text().splitlines()[1:]:
         f=line.split()
-        if f[1]=='0100007F:1F41' and f[3]=='0A':listener=any(str(p.readlink())=='socket:['+f[9]+']' for p in proc.joinpath('fd').iterdir())
+        if f[1]==f'0100007F:{port:04X}' and f[3]=='0A':listener=any(str(p.readlink())=='socket:['+f[9]+']' for p in proc.joinpath('fd').iterdir())
     gpu=subprocess.run(['nvidia-smi','--id='+str(state['physical_gpu_id']),'--query-gpu=index,uuid,memory.used,utilization.gpu','--format=csv,noheader,nounits'],check=True,capture_output=True,text=True,timeout=10).stdout.strip().split(',')
     if gpu[1].strip()!=state['gpu_uuid']:raise RuntimeError('GPU_UUID_changed')
     cert=arg('--ssl-certfile');ca=pathlib.Path('/root/.config/risk-agent/tls/ca.crt')
@@ -63,7 +71,7 @@ def collect(state_path, *, engineering_pilot=False):
     if version_audit['status']=='UNKNOWN' and not engineering_pilot:
         raise RuntimeError('running_vllm_version_not_unambiguously_attestable')
     defaults=model/'generation_config.json'
-    return {'hostname':socket.gethostname(),'uid':os.getuid(),'worker_id':'worker-1','host':arg('--host'),'port':8001,
+    return {'hostname':socket.gethostname(),'uid':os.getuid(),'worker_id':worker_id,'host':arg('--host'),'port':port,
         'pid':pid,'process_start_ticks':ticks,'process_start_time':started,'deployment_id':state['deployment_id'],
         'deployment_ownership_verified':True,'listener_owned_by_process':listener,'process_alive_before_after':True,
         'worker_process_identity_sha256':hashlib.sha256(json.dumps(before,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
@@ -82,10 +90,11 @@ def collect(state_path, *, engineering_pilot=False):
 if __name__=='__main__':
     import sys,argparse
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--worker-id',choices=('worker-0','worker-1'),default='worker-1')
     parser.add_argument('--engineering-pilot',action='store_true',help='Record unresolved package metadata as UNKNOWN for an engineering pilot only')
     options=parser.parse_args()
     # Ownership record was created by the reviewed deployment; absence/mismatch stops, no discovery/failover.
-    path='/mnt/risk-aware-smolagents/logs/vllm/qwen_gpu0_gpu2_20261202_371c187e/worker-1.json'
-    try:print(json.dumps(collect(path,engineering_pilot=options.engineering_pilot),sort_keys=True))
+    path=ownership_path(options.worker_id)
+    try:print(json.dumps(collect(path,engineering_pilot=options.engineering_pilot,worker_id=options.worker_id),sort_keys=True))
     except Exception as exc:
         print(json.dumps({'status':'BLOCKED','error_type':type(exc).__name__}),file=sys.stderr);raise SystemExit(2)

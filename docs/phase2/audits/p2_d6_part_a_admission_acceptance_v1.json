@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "gate": "PASS_OFFLINE_PART_A",
+  "base_commit": "655be09ca81e6f267ed8299af20b34662fb12c62",
+  "actual_execution_commit": null,
+  "real_B0_authorized": false,
+  "real_B1_authorized": false,
+  "real_B2_authorized": false,
+  "real_B2_executed": false,
+  "candidate_manifest_sha256": "de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5",
+  "execution_plan_sha256": "0f4c1d78df818fa4ce5ba67996cfc5123093b33d4e37956786db2987ea98e30f",
+  "candidates": 12,
+  "applicable_branches": 27,
+  "action_counts": {
+    "CONTINUE": 12,
+    "REPLAN": 12,
+    "RETRY": 3
+  },
+  "RETRY_NA": 9,
+  "source_worker_branch_counts": {
+    "worker-0": 12,
+    "worker-1": 15
+  },
+  "implementation": {
+    "batch_scope": "GATE_B2_FROZEN_PILOT_BATCH",
+    "CP_scope": "GATE_B2_FROZEN_CHECKPOINT",
+    "approval_mode": "USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED",
+    "new_signature_or_ledger_schema": false,
+    "durable_claims": [
+      "batch_reference",
+      "unique_run_id",
+      "each_started_CP"
+    ],
+    "fixed_order": "frozen manifest order; CONTINUE, REPLAN, RETRY only where applicable",
+    "whole_CP_reservation_before_branch": true,
+    "child_maximum_validity_seconds": 3600,
+    "identity_maximum_age_at_CP_start_seconds": 600,
+    "automatic_renew_or_resume": false,
+    "source_runner_unchanged": true,
+    "original_Adapter_transport_unchanged": true,
+    "Restore_Safety_Replay_Verifier_unchanged": true,
+    "production_ledger_modified": false
+  },
+  "maximum_source_ceilings": {
+    "branches": 27,
+    "model_requests": 243,
+    "prompt_tokens": 1299770,
+    "completion_tokens": 248832,
+    "joint_tokens": 1299770,
+    "tool_calls": 297,
+    "sequential_branch_wall_seconds": 24255.12668404577,
+    "component_token_caps_are_not_additive": true
+  },
+  "tests": {
+    "exit_code": 0,
+    "collected": 357,
+    "passed": 357,
+    "failed": 0,
+    "skipped": 0,
+    "events": [
+      {
+        "event": "socket.bind",
+        "blocked": true
+      },
+      {
+        "event": "subprocess.Popen",
+        "program": "uname",
+        "blocked": true
+      }
+    ],
+    "external_experiment_requests": 0,
+    "new_cases": 73,
+    "existing_cases": 284,
+    "full_repository_suite": "NOT_RUN: selected admission/Adapter/Agent-engine regressions only",
+    "compileall": "PASS",
+    "diff_check": "PASS",
+    "sensitive_scan": {
+      "status": "PASS",
+      "files": 14,
+      "hits": 0
+    },
+    "Mock_manifest_validation": {
+      "manifests": 28,
+      "members_with_nested_overlap": 725,
+      "mismatches": 0
+    }
+  },
+  "mock_E2E": {
+    "evidence_role": "offline_fixture_not_formal",
+    "formal_experiment": false,
+    "research_dataset_eligible": false,
+    "checkpoints": 12,
+    "branches": 27,
+    "NA": 9,
+    "SDK_Mock_requests": 102,
+    "synthetic_prompt_tokens": 6528,
+    "synthetic_completion_tokens": 2448,
+    "synthetic_total_tokens": 8976,
+    "tool_calls_in_isolated_fixtures": 78,
+    "controller_retries": 3,
+    "all_clients_closed": true,
+    "six_hash_matches": 27,
+    "source_unchanged": true,
+    "verifier_synthetic_y1": 27,
+    "completed_CP_sessions": 12,
+    "session_failed": false,
+    "real_requests": 0,
+    "statistical_results": false,
+    "raw_fixture_path": "runs/phase2_p2_d6_part_a/part_a_20261205_151303/final_delivery_fixtures/test_all_12_CP_27_branches_use0/fake_batch/batch_results.json"
+  },
+  "historical_integrity": {
+    "initial_protected_files": 1125,
+    "expected_modified_source_files": [
+      "src/risk_agent/intervention/server_identity_attestation.py",
+      "src/risk_agent/intervention/user_confirmed_admission.py",
+      "scripts/collect_worker1_identity.py",
+      "src/risk_agent/intervention/trusted_operator_verifier.py",
+      "src/risk_agent/intervention/live_pilot_admission.py",
+      "scripts/run_live_pilot.py",
+      "src/risk_agent/intervention/live_gate_authorization.py"
+    ],
+    "immutable_files_matching": 1118,
+    "unexpected_changes": []
+  },
+  "code_and_test_sha256": {
+    "scripts/collect_worker1_identity.py": "8e96056e8157f661a31864058ea54f4eb506fc52ea01e2164e23363f8c124201",
+    "scripts/run_live_pilot.py": "0c45bde1c1da87eb1dbdc8556bdf24758de8f4fad0318afe0a7c3a71a3f91afa",
+    "src/risk_agent/intervention/live_gate_authorization.py": "e661b94a6ebb5859e6bc2363b6665f04397161cce8a3e3ec83f4133ee801cff3",
+    "src/risk_agent/intervention/live_pilot_admission.py": "0ba96dfffbfede784f30700d8ad2693bb01c2f08af614c3d03fbedd3c5401930",
+    "src/risk_agent/intervention/server_identity_attestation.py": "7fa4a1f21b2dfc041c09603aa361acd9b3fc567e962cc0c0640c491348d359b4",
+    "src/risk_agent/intervention/trusted_operator_verifier.py": "5798ac2efbafe46279058c9503b36580d1d7ee848d274388e3b905ab17680fa6",
+    "src/risk_agent/intervention/user_confirmed_admission.py": "4d2476be53a23dd56318af34ff11bd14aa376e662c3b4ad8799f6b2da878ba28",
+    "scripts/run_frozen_pilot_batch.py": "3e9ececcedc2dbcb45954c5b92831c154d0c18441225899a481795c0ad6edfb5",
+    "src/risk_agent/intervention/frozen_batch_admission.py": "ba436ca2e2a9f62b4a01913ee028696dc1d73932180b30e3a48a79cea1411cd3",
+    "src/risk_agent/intervention/frozen_batch_launch.py": "3df0ddbacc73d67f2ee5b81b5d2aad88b7f59b35d820608c4aab2e9e62030a30",
+    "tests/test_frozen_batch_admission.py": "0ee918b5b4b3cabc0df570e20b04536e667733b4edb285f30d8ed4a32979b0d7",
+    "tests/test_frozen_batch_launch.py": "cc4fd071e340b90c9018c301137d7ec81604777ef3cb5fef0767e5cc1b26b1b6"
+  },
+  "experiment_operations": {
+    "SSH": 0,
+    "HTTP": 0,
+    "TLS_handshakes": 0,
+    "Qwen": 0,
+    "GPU": 0,
+    "vLLM_mutations": 0,
+    "Docker": 0,
+    "new_Source_attempts": 0
+  },
+  "Part_B_proposed_only": {
+    "status": "PROPOSED_NOT_APPROVED",
+    "execute": false,
+    "SSH_connections": 2,
+    "remote_commands": 2,
+    "GET_models_requests": 2,
+    "generations": 0,
+    "SSH_command_timeout_seconds_each": 120,
+    "GET_timeout_seconds_each": 30,
+    "readonly_GPU_queries_in_existing_collector": 2,
+    "GPU_mutations": 0,
+    "new_tunnels": 0,
+    "retry": 0,
+    "scope_note": "two separately captured one-Worker stdout receipts; unlike old one-SSH suggestion, these exact counts require separate user approval",
+    "vllm_unique_version_current_status": "UNKNOWN_NOT_RESOLVED_OFFLINE"
+  },
+  "private_evidence_root": "runs/phase2_p2_d6_part_a/part_a_20261205_151303",
+  "Git_delivery": "AGENTS.md section 15; final commit/push recorded privately after checks"
+}

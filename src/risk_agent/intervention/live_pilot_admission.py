@@ -23,6 +23,7 @@ class _B1Seal:
     server_digest: str
     joint_limit: int
     branch_index: int=0
+    action_order: tuple[str, ...]=('CONTINUE','REPLAN','RETRY')
 
 
 _B1_SESSIONS=WeakKeyDictionary()
@@ -65,21 +66,39 @@ def require_b1_production_session(session,evidence,server_verifier,*,claim_actio
     from .trusted_operator_verifier import TrustedB1OperatorApprovalVerifier
     from .server_identity_attestation import TrustedServerIdentityVerifier
     from .user_confirmed_admission import UserConfirmedApprovalVerifier, UserReviewedSSHIdentityVerifier
+    from .frozen_batch_admission import BatchCheckpointVerifier
     with _B1_LOCK:
         seal=_B1_SESSIONS.get(session)
         if (seal is None or (type(seal.verifier), type(server_verifier)) not in (
                 (TrustedB1OperatorApprovalVerifier, TrustedServerIdentityVerifier),
-                (UserConfirmedApprovalVerifier, UserReviewedSSHIdentityVerifier))):
+                (UserConfirmedApprovalVerifier, UserReviewedSSHIdentityVerifier),
+                (BatchCheckpointVerifier, UserReviewedSSHIdentityVerifier))):
             raise LiveAdmissionDenied('trusted_B1_production_admission_required')
         session.check();seal.verifier.assert_current();seal.ledger.validate_storage()
+        if type(seal.verifier) is BatchCheckpointVerifier and server_verifier.allow_unknown_vllm_version is not False:
+            raise LiveAdmissionDenied('B2_requires_strict_runtime_identity')
         if (session.authorization.digest!=seal.digest or session.maximum_total_tokens!=seal.joint_limit
                 or hashlib.sha256(evidence.proof).hexdigest()!=seal.server_digest):
             raise LiveAdmissionDenied('B1_admission_state_changed')
         if claim_action is not None:
-            order=('CONTINUE','REPLAN','RETRY')
-            if seal.branch_index>=3 or claim_action!=order[seal.branch_index]:
+            order=seal.action_order
+            if seal.branch_index>=len(order) or claim_action!=order[seal.branch_index]:
                 raise LiveAdmissionDenied('B1_branch_order_or_replay_rejected')
             seal.branch_index+=1
+
+
+def _register_frozen_batch_session(session, verifier, ledger, evidence, action_order) -> None:
+    """Only a consumed-parent CP factory may seal the unchanged live adapter."""
+    from .frozen_batch_admission import BatchCheckpointVerifier, CP_SCOPE
+    if type(verifier) is not BatchCheckpointVerifier or session.authorization.approval_scope != CP_SCOPE:
+        raise LiveAdmissionDenied('B2_parent_factory_required')
+    verifier.assert_current()
+    if (verifier.batch.active.get('session') is not session
+            or tuple(session.authorization.permitted_actions) != action_order):
+        raise LiveAdmissionDenied('B2_unregistered_child_or_action_set')
+    with _B1_LOCK:
+        _B1_SESSIONS[session]=_B1Seal(verifier,ledger,session.authorization.digest,
+            hashlib.sha256(evidence.proof).hexdigest(),session.maximum_total_tokens,action_order=action_order)
 
 
 def open_b1_user_session(*, root: Path, binding, settings, envelope: ApprovalEnvelope,
