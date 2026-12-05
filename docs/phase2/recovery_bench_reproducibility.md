@@ -1,0 +1,66 @@
+# Recovery-Bench reproducibility
+
+Date: 2026-12-05. Local Python 3.12, existing project `.venv` and fixed SDKs.
+
+## Offline evaluation
+
+Optional plots: install `requirements-plotting.lock` inside the project venv.
+This delivery preserved openai 3.52.0, smolagents 1.26.0, numpy 2.5.5,
+scikit-learn 1.9.1 and joblib 1.6.0; no system or remote dependency changed.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python scripts/analyze_recovery_bench.py \
+  --output runs/phase2_autonomous/new_unique_analysis \
+  --batch <private-production-b2-directory>/batch_results.json --plots
+```
+
+This script never creates an API client. Without `--batch`, all action outcomes
+are explicitly missing. Mock or earlier Pilot outcomes cannot substitute for a
+new real batch. Outputs are exclusive. The evidence holder needs original Train
+proof/manifests, Day 3 saved cases and Day 4 folds. The Git clone alone does not
+reconstruct private observations; missing evidence fails closed.
+
+## Fixed inputs and methods
+
+- Dedicated Train proof:
+  `runs/phase2_validation_stage_a/validation_stage_a_20261128_32d73e67/train_proof.json`,
+  SHA `04c30487e661cd378c3375efd995ae71a6f6a9dc14f287944b1097eb0a350472`.
+  Its historical directory name does not authorize reading Validation labels.
+- Original 95 primary rows only. The existing qualified reader verifies source
+  manifests, chains and decision-time provenance while loading data; it does not
+  rerun the historical semantic 95/96-Checkpoint applicability/Restore audit.
+- Old fold file SHA
+  `50f77f15d6b5f924b1cec33a0e4655226dc4e2be7a8c9d6ab9055f2946a3d3b3`.
+  New 24-template memberships are published before any expansion labels exist.
+- Existing FormalPreprocessor: fit-fold constants, median imputation, scaling and
+  fixed category encoding; exactly 18 original features.
+- Fixed LR C=.1/L2/lbfgs/2000 iterations; RF 300/depth4/leaf5/balanced; GB
+  100/depth2/leaf5/learning_rate=.05. Seed 20261128; numerical threads 1.
+- Failure-positive metrics, .5 threshold, five uniform calibration bins;
+  2,000 template bootstrap draws, seed 20261129, no refit or undefined redraw.
+- Final LR all-Train artifact is separate from OOF performance and policy proof.
+
+Outputs: summary, predictions, folds, fold_manifest, Train lineage, final LR
+joblib, paired results, policy results, track-B state, nine SVG/PNG charts, CSVs
+and Artifact Manifest. Raw data and model artifacts remain private.
+
+## Production and saved expansion boundaries
+
+Live B2 uses the original production B0, consumed batch, single-CP Session,
+LiveProductionAdapter and existing Agent engine. No temporary loop bypasses
+single-CP admission. Standing preflight enforces durable 62 SSH/62 GET caps;
+UNKNOWN is a sealed engineering exception, not a global identity bypass.
+
+The December 5 batch is failed/closed after CP 01. Repaired code is not a new
+live success; its consumed authorization cannot be reused.
+
+`load_saved_cases` verifies the original 48 saved TaskSpecs and fault commitments.
+It renders no replacement and supplies no Python reference plan to Qwen. This is
+offline loader readiness, not an accepted Source producer. Source + independent
+CONTINUE must share 10 requests / 50,000 tokens / 12 tools / 900 seconds per task.
+
+The analysis audit hook denies sockets and restricts child commands to local
+read-only Git/font/platform inspection. Tests and integrity receipts are in the
+latest daily report. Public charts summarize data; individual feature rows and
+trajectories are not uploaded.

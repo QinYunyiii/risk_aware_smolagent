@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -59,7 +60,13 @@ class StandingPreflight:
         self.ledger.validate_storage()
         if self.quota.receipt()['stopped']:
             raise LiveAdmissionDenied('preflight_already_stopped_no_retry')
-        if worker not in self.bindings or not 0 <= required_seconds <= 2695:
+        # The CP duration comes from the exact frozen contract, not the rounded
+        # first-Pilot value. CP 02 legitimately reserves 2695.734703824157 s.
+        # Evidence has a separate frozen 3600 s lifetime; refresh below accounts
+        # for its current age before admitting the complete CP reservation.
+        if (worker not in self.bindings or isinstance(required_seconds, bool)
+                or not isinstance(required_seconds, (int,float))
+                or not math.isfinite(required_seconds) or not 0 <= required_seconds < 3600):
             raise LiveAdmissionDenied('preflight_worker_or_required_validity_out_of_scope')
         cache = self.cache.setdefault(worker, {})
         now = datetime.now(timezone.utc)

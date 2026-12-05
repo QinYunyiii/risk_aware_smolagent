@@ -168,3 +168,45 @@ def test_preflight_nonce_not_renewed_by_new_directory(ctx):
     with pytest.raises(LiveAdmissionDenied):
         preflight.StandingPreflight(root=ROOT, output=ctx.tmp/'other_preflight', settings=ctx.settings,
             bindings=ctx.bindings, approval_reference=REFERENCE)
+
+
+def test_all_exact_frozen_CP_validity_reservations_are_supported(ctx):
+    m = manager(ctx)
+    ctx.monkeypatch.setattr(m, '_ssh', lambda worker: {
+        'metadata': {'observed_at':datetime.now(timezone.utc).isoformat()}, 'server_evidence':b'offline'})
+    ctx.monkeypatch.setattr(m, '_get', lambda worker: {
+        'b0': {'completed_at':datetime.now(timezone.utc).isoformat()}, 'b0_bytes':b'offline'})
+    assert ctx.contracts[1]['limits']['maximum_wall_time'] > 2695
+    for binding, contract in zip(ctx.bindings,ctx.contracts):
+        assert m(binding,contract) == {'b0_receipt':b'offline','server_evidence':b'offline'}
+
+
+@pytest.mark.parametrize('bad',[3600, float('nan'), float('inf'), True, -1])
+def test_invalid_validity_cannot_reach_network(ctx,bad):
+    m = manager(ctx)
+    ctx.monkeypatch.setattr(m,'_ssh',lambda worker: pytest.fail('network boundary reached'))
+    with pytest.raises(LiveAdmissionDenied): m.ensure('worker-0',required_seconds=bad)
+
+
+def test_whole_batch_with_scheduled_checks_uses_original_production_entry(ctx):
+    from test_frozen_batch_launch import transports
+    from risk_agent.intervention.frozen_batch_launch import execute_frozen_batch
+    m = manager(ctx)
+    def evidence(worker):
+        binding = next(b for b in ctx.bindings if b.record['worker_id']==worker)
+        p = prerequisites(ctx,binding)
+        return {'metadata':json.loads(p['server_evidence'])['metadata'], 'server_evidence':p['server_evidence']}
+    def b0(worker):
+        binding = next(b for b in ctx.bindings if b.record['worker_id']==worker)
+        raw = prerequisites(ctx,binding)['b0_receipt']
+        return {'b0':json.loads(raw),'b0_bytes':raw}
+    ctx.monkeypatch.setattr(m,'_ssh',evidence);ctx.monkeypatch.setattr(m,'_get',b0)
+    proof = batch.make_batch_approval(root=ROOT,bindings=ctx.bindings,settings=ctx.settings,
+        approval_reference=REFERENCE,run_id='offline_scheduled_batch',limits=ctx.caps,
+        confirm_b2=True,allow_unknown_engineering=True)
+    result = execute_frozen_batch(root=ROOT,bindings=ctx.bindings,settings=ctx.settings,approval=proof,
+        approval_reference=REFERENCE,run_id='offline_scheduled_batch',prerequisites=m,
+        output=ctx.tmp/'scheduled_batch',_offline_transports=transports(ctx))
+    assert result['status']=='ENGINEERING_COMPLETED',result['stop_detail']
+    assert result['batch']['completed_CP_count']==12 and len(result['branches'])==27
+    assert result['real_model_requests']==0

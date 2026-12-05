@@ -57,6 +57,8 @@ def main() -> int:
         report = execute_frozen_batch(root=root, bindings=bindings, settings=settings, approval=approval,
             approval_reference=args.approval_reference, run_id=output.name,
             prerequisites=preflight, output=output/'b2')
+        if report['status'] != 'ENGINEERING_COMPLETED':
+            preflight.quota.stop()
         write_json(output/'state.json', {'status':report['status'], 'stage':'b2',
             'real_model_requests':report['real_model_requests'], 'research_dataset_eligible':False})
         return 0 if report['status'] == 'ENGINEERING_COMPLETED' else 2

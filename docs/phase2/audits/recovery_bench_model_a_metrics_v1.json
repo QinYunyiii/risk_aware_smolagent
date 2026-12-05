@@ -1,0 +1,1485 @@
+{
+  "status": "EXPLORATORY_TRAIN_OOF_ONLY",
+  "n": 95,
+  "failures": 10,
+  "templates": 48,
+  "model_metrics": {
+    "majority": {
+      "n": 95,
+      "failures": 10,
+      "auroc": 0.4629411764705883,
+      "auprc": 0.09880169172932331,
+      "brier_score": 0.09443515097163377,
+      "log_loss": 0.33786767654641786,
+      "precision": null,
+      "recall": 0.0,
+      "predicted_failures": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision_denominator": 0,
+      "recall_denominator": 10,
+      "threshold": 0.5,
+      "evaluated_rows": 95,
+      "excluded_rows": 0,
+      "positive_label": "continue_failure",
+      "calibration": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "n": 95,
+          "mean_predicted": 0.10519789055973264,
+          "observed_failure_rate": 0.10526315789473684
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        }
+      ],
+      "confusion": {
+        "TN": 85,
+        "FP": 0,
+        "FN": 10,
+        "TP": 0
+      }
+    },
+    "logistic_regression": {
+      "n": 95,
+      "failures": 10,
+      "auroc": 0.6658823529411765,
+      "auprc": 0.5367473502567768,
+      "brier_score": 0.08036764057238226,
+      "log_loss": 0.30476153069392514,
+      "precision": null,
+      "recall": 0.0,
+      "predicted_failures": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision_denominator": 0,
+      "recall_denominator": 10,
+      "threshold": 0.5,
+      "evaluated_rows": 95,
+      "excluded_rows": 0,
+      "positive_label": "continue_failure",
+      "calibration": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "n": 81,
+          "mean_predicted": 0.06416567015749551,
+          "observed_failure_rate": 0.04938271604938271
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "n": 14,
+          "mean_predicted": 0.2694742663467753,
+          "observed_failure_rate": 0.42857142857142855
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        }
+      ],
+      "confusion": {
+        "TN": 85,
+        "FP": 0,
+        "FN": 10,
+        "TP": 0
+      }
+    },
+    "random_forest": {
+      "n": 95,
+      "failures": 10,
+      "auroc": 0.8400000000000001,
+      "auprc": 0.5501774042950512,
+      "brier_score": 0.12989869197944184,
+      "log_loss": 0.41440882448935445,
+      "precision": 0.36363636363636365,
+      "recall": 0.8,
+      "predicted_failures": 22,
+      "true_positives": 8,
+      "false_positives": 14,
+      "precision_denominator": 22,
+      "recall_denominator": 10,
+      "threshold": 0.5,
+      "evaluated_rows": 95,
+      "excluded_rows": 0,
+      "positive_label": "continue_failure",
+      "calibration": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "n": 40,
+          "mean_predicted": 0.11765551337283282,
+          "observed_failure_rate": 0.025
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "n": 19,
+          "mean_predicted": 0.30585390200958823,
+          "observed_failure_rate": 0.0
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "n": 25,
+          "mean_predicted": 0.4949954425923667,
+          "observed_failure_rate": 0.2
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "n": 11,
+          "mean_predicted": 0.6759357468076724,
+          "observed_failure_rate": 0.36363636363636365
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_failure_rate": null
+        }
+      ],
+      "confusion": {
+        "TN": 71,
+        "FP": 14,
+        "FN": 2,
+        "TP": 8
+      }
+    },
+    "gradient_boosting": {
+      "n": 95,
+      "failures": 10,
+      "auroc": 0.9276470588235295,
+      "auprc": 0.7355050505050504,
+      "brier_score": 0.05717122803657813,
+      "log_loss": 0.19535035813411655,
+      "precision": 0.7,
+      "recall": 0.7,
+      "predicted_failures": 10,
+      "true_positives": 7,
+      "false_positives": 3,
+      "precision_denominator": 10,
+      "recall_denominator": 10,
+      "threshold": 0.5,
+      "evaluated_rows": 95,
+      "excluded_rows": 0,
+      "positive_label": "continue_failure",
+      "calibration": [
+        {
+          "left": 0.0,
+          "right": 0.2,
+          "n": 81,
+          "mean_predicted": 0.02261525867090828,
+          "observed_failure_rate": 0.037037037037037035
+        },
+        {
+          "left": 0.2,
+          "right": 0.4,
+          "n": 1,
+          "mean_predicted": 0.28005836088104974,
+          "observed_failure_rate": 0.0
+        },
+        {
+          "left": 0.4,
+          "right": 0.6,
+          "n": 6,
+          "mean_predicted": 0.5052479794434116,
+          "observed_failure_rate": 0.3333333333333333
+        },
+        {
+          "left": 0.6,
+          "right": 0.8,
+          "n": 4,
+          "mean_predicted": 0.7269505307106896,
+          "observed_failure_rate": 0.5
+        },
+        {
+          "left": 0.8,
+          "right": 1.0,
+          "n": 3,
+          "mean_predicted": 0.8837826453960599,
+          "observed_failure_rate": 1.0
+        }
+      ],
+      "confusion": {
+        "TN": 82,
+        "FP": 3,
+        "FN": 3,
+        "TP": 7
+      }
+    }
+  },
+  "domain_metrics": {
+    "api_workflow": {
+      "majority": {
+        "n": 23,
+        "failures": 7,
+        "auroc": 0.5892857142857143,
+        "auprc": 0.3470297818123905,
+        "brier_score": 0.2507334969955675,
+        "log_loss": 0.7596193715258417,
+        "precision": null,
+        "recall": 0.0,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 7,
+        "threshold": 0.5,
+        "evaluated_rows": 23,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 23,
+            "mean_predicted": 0.10368141821946172,
+            "observed_failure_rate": 0.30434782608695654
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 16,
+          "FP": 0,
+          "FN": 7,
+          "TP": 0
+        }
+      },
+      "logistic_regression": {
+        "n": 23,
+        "failures": 7,
+        "auroc": 0.6964285714285714,
+        "auprc": 0.7184782608695652,
+        "brier_score": 0.20474103252226108,
+        "log_loss": 0.6998843787410103,
+        "precision": null,
+        "recall": 0.0,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 7,
+        "threshold": 0.5,
+        "evaluated_rows": 23,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 12,
+            "mean_predicted": 0.05725038186276534,
+            "observed_failure_rate": 0.16666666666666666
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 11,
+            "mean_predicted": 0.27972545694727313,
+            "observed_failure_rate": 0.45454545454545453
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 16,
+          "FP": 0,
+          "FN": 7,
+          "TP": 0
+        }
+      },
+      "random_forest": {
+        "n": 23,
+        "failures": 7,
+        "auroc": 0.7857142857142857,
+        "auprc": 0.7815734989648033,
+        "brier_score": 0.1955125903141556,
+        "log_loss": 0.5956407760079053,
+        "precision": 0.5555555555555556,
+        "recall": 0.7142857142857143,
+        "predicted_failures": 9,
+        "true_positives": 5,
+        "false_positives": 4,
+        "precision_denominator": 9,
+        "recall_denominator": 7,
+        "threshold": 0.5,
+        "evaluated_rows": 23,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 1,
+            "mean_predicted": 0.10327182367670984,
+            "observed_failure_rate": 1.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 10,
+            "mean_predicted": 0.31551530094794267,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 8,
+            "mean_predicted": 0.5373162002816585,
+            "observed_failure_rate": 0.375
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 4,
+            "mean_predicted": 0.6915380672967207,
+            "observed_failure_rate": 0.75
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 12,
+          "FP": 4,
+          "FN": 2,
+          "TP": 5
+        }
+      },
+      "gradient_boosting": {
+        "n": 23,
+        "failures": 7,
+        "auroc": 0.8928571428571429,
+        "auprc": 0.8802521008403361,
+        "brier_score": 0.10232017718309129,
+        "log_loss": 0.39532100799010367,
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "predicted_failures": 5,
+        "true_positives": 5,
+        "false_positives": 0,
+        "precision_denominator": 5,
+        "recall_denominator": 7,
+        "threshold": 0.5,
+        "evaluated_rows": 23,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 18,
+            "mean_predicted": 0.04446792191922149,
+            "observed_failure_rate": 0.1111111111111111
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 2,
+            "mean_predicted": 0.5272539097469333,
+            "observed_failure_rate": 1.0
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 1,
+            "mean_predicted": 0.7970710655960505,
+            "observed_failure_rate": 1.0
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 2,
+            "mean_predicted": 0.8712828658204399,
+            "observed_failure_rate": 1.0
+          }
+        ],
+        "confusion": {
+          "TN": 16,
+          "FP": 0,
+          "FN": 2,
+          "TP": 5
+        }
+      }
+    },
+    "calculation_logic": {
+      "majority": {
+        "n": 24,
+        "failures": 3,
+        "auroc": 0.38888888888888884,
+        "auprc": 0.1388888888888889,
+        "brier_score": 0.11096211397608813,
+        "log_loss": 0.3853212156890919,
+        "precision": null,
+        "recall": 0.0,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 3,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 24,
+            "mean_predicted": 0.10509672619047618,
+            "observed_failure_rate": 0.125
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 21,
+          "FP": 0,
+          "FN": 3,
+          "TP": 0
+        }
+      },
+      "logistic_regression": {
+        "n": 24,
+        "failures": 3,
+        "auroc": 0.3492063492063492,
+        "auprc": 0.24044795783926218,
+        "brier_score": 0.10788044383063833,
+        "log_loss": 0.3918640731950343,
+        "precision": null,
+        "recall": 0.0,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 3,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 22,
+            "mean_predicted": 0.0677939055312836,
+            "observed_failure_rate": 0.09090909090909091
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 2,
+            "mean_predicted": 0.2260607770632539,
+            "observed_failure_rate": 0.5
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 21,
+          "FP": 0,
+          "FN": 3,
+          "TP": 0
+        }
+      },
+      "random_forest": {
+        "n": 24,
+        "failures": 3,
+        "auroc": 0.7619047619047619,
+        "auprc": 0.49831649831649827,
+        "brier_score": 0.2611005834328462,
+        "log_loss": 0.7173598331998567,
+        "precision": 0.23076923076923078,
+        "recall": 1.0,
+        "predicted_failures": 13,
+        "true_positives": 3,
+        "false_positives": 10,
+        "precision_denominator": 13,
+        "recall_denominator": 3,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 2,
+            "mean_predicted": 0.35200441134538185,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 15,
+            "mean_predicted": 0.47828838673206303,
+            "observed_failure_rate": 0.13333333333333333
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 7,
+            "mean_predicted": 0.667020135099645,
+            "observed_failure_rate": 0.14285714285714285
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 11,
+          "FP": 10,
+          "FN": 0,
+          "TP": 3
+        }
+      },
+      "gradient_boosting": {
+        "n": 24,
+        "failures": 3,
+        "auroc": 0.8412698412698412,
+        "auprc": 0.6388888888888888,
+        "brier_score": 0.1275671653195736,
+        "log_loss": 0.37859051982541675,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "predicted_failures": 5,
+        "true_positives": 2,
+        "false_positives": 3,
+        "precision_denominator": 5,
+        "recall_denominator": 3,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 15,
+            "mean_predicted": 0.04401930939242737,
+            "observed_failure_rate": 0.06666666666666667
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 1,
+            "mean_predicted": 0.28005836088104974,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 4,
+            "mean_predicted": 0.4942450142916508,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 3,
+            "mean_predicted": 0.703577019082236,
+            "observed_failure_rate": 0.3333333333333333
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 1,
+            "mean_predicted": 0.9087822045472999,
+            "observed_failure_rate": 1.0
+          }
+        ],
+        "confusion": {
+          "TN": 18,
+          "FP": 3,
+          "FN": 1,
+          "TP": 2
+        }
+      }
+    },
+    "data_analysis": {
+      "majority": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 0.010885238487273767,
+        "log_loss": 0.10992040683215099,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 24,
+            "mean_predicted": 0.1040633267195767,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      },
+      "logistic_regression": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 0.004199884618491068,
+        "log_loss": 0.05149742166766338,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 24,
+            "mean_predicted": 0.04916854375307261,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      },
+      "random_forest": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 0.03874056173627936,
+        "log_loss": 0.1941677358362608,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 18,
+            "mean_predicted": 0.12287558589093339,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 4,
+            "mean_predicted": 0.23711413813225513,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 2,
+            "mean_predicted": 0.45101533078747674,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      },
+      "gradient_boosting": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 0.0006664393764287546,
+        "log_loss": 0.012513245580271462,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 24,
+            "mean_predicted": 0.012160904568882662,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      }
+    },
+    "file_retrieval": {
+      "majority": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 0.011672185511936254,
+        "log_loss": 0.11418269942939609,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 24,
+            "mean_predicted": 0.10788690476190477,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      },
+      "logistic_regression": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 0.009831425982716822,
+        "log_loss": 0.09226370117395422,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 23,
+            "mean_predicted": 0.07995233602791174,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 1,
+            "mean_predicted": 0.24353814830834236,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      },
+      "random_forest": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 0.026974944865099326,
+        "log_loss": 0.15801828422666797,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 21,
+            "mean_predicted": 0.11386610310475247,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 3,
+            "mean_predicted": 0.33453525116098826,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      },
+      "gradient_boosting": {
+        "n": 24,
+        "failures": 0,
+        "auroc": null,
+        "auprc": null,
+        "brier_score": 1.2336481656957533e-05,
+        "log_loss": 0.0033087695513402938,
+        "precision": null,
+        "recall": null,
+        "predicted_failures": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "precision_denominator": 0,
+        "recall_denominator": 0,
+        "threshold": 0.5,
+        "evaluated_rows": 24,
+        "excluded_rows": 0,
+        "positive_label": "continue_failure",
+        "calibration": [
+          {
+            "left": 0.0,
+            "right": 0.2,
+            "n": 24,
+            "mean_predicted": 0.0033025836357495515,
+            "observed_failure_rate": 0.0
+          },
+          {
+            "left": 0.2,
+            "right": 0.4,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.4,
+            "right": 0.6,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.6,
+            "right": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          },
+          {
+            "left": 0.8,
+            "right": 1.0,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_failure_rate": null
+          }
+        ],
+        "confusion": {
+          "TN": 24,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "majority": {
+      "unit": "template_id",
+      "template_count": 48,
+      "resamples": 2000,
+      "seed": 20261129,
+      "paired_draws_across_models": true,
+      "models_refitted": false,
+      "intervals_conditional_on_fixed_predictions": true,
+      "models": {
+        "majority": {
+          "auroc": {
+            "lower": 0.20919722678343367,
+            "upper": 0.7516963685503011,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "auprc": {
+            "lower": 0.031875,
+            "upper": 0.219581865004066,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "brier_score": {
+            "lower": 0.035726630337883813,
+            "upper": 0.16245404807995814,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "log_loss": {
+            "lower": 0.17724137386917846,
+            "upper": 0.5251511059166352,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "precision": {
+            "lower": null,
+            "upper": null,
+            "valid_resamples": 0,
+            "undefined_resamples": 2000
+          },
+          "recall": {
+            "lower": 0.0,
+            "upper": 0.0,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "unit": "template_id",
+      "template_count": 48,
+      "resamples": 2000,
+      "seed": 20261129,
+      "paired_draws_across_models": true,
+      "models_refitted": false,
+      "intervals_conditional_on_fixed_predictions": true,
+      "models": {
+        "logistic_regression": {
+          "auroc": {
+            "lower": 0.30737889983579636,
+            "upper": 0.9785175017158545,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "auprc": {
+            "lower": 0.06939347172230853,
+            "upper": 0.8677098729730308,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "brier_score": {
+            "lower": 0.029743940662372518,
+            "upper": 0.13993349143231174,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "log_loss": {
+            "lower": 0.13925969761015722,
+            "upper": 0.5104556603529372,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "precision": {
+            "lower": null,
+            "upper": null,
+            "valid_resamples": 0,
+            "undefined_resamples": 2000
+          },
+          "recall": {
+            "lower": 0.0,
+            "upper": 0.0,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          }
+        }
+      }
+    },
+    "random_forest": {
+      "unit": "template_id",
+      "template_count": 48,
+      "resamples": 2000,
+      "seed": 20261129,
+      "paired_draws_across_models": true,
+      "models_refitted": false,
+      "intervals_conditional_on_fixed_predictions": true,
+      "models": {
+        "random_forest": {
+          "auroc": {
+            "lower": 0.5805516596540439,
+            "upper": 0.971622111923836,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "auprc": {
+            "lower": 0.17993144626271562,
+            "upper": 0.8232554220408471,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "brier_score": {
+            "lower": 0.09430785476742501,
+            "upper": 0.16962988414912286,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "log_loss": {
+            "lower": 0.32781279003213404,
+            "upper": 0.5100547821824555,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "precision": {
+            "lower": 0.10526315789473684,
+            "upper": 0.625,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "recall": {
+            "lower": 0.5,
+            "upper": 1.0,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          }
+        }
+      }
+    },
+    "gradient_boosting": {
+      "unit": "template_id",
+      "template_count": 48,
+      "resamples": 2000,
+      "seed": 20261129,
+      "paired_draws_across_models": true,
+      "models_refitted": false,
+      "intervals_conditional_on_fixed_predictions": true,
+      "models": {
+        "gradient_boosting": {
+          "auroc": {
+            "lower": 0.8008333333333333,
+            "upper": 0.9923371647509579,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "auprc": {
+            "lower": 0.43948140792232154,
+            "upper": 0.9386689541519083,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          },
+          "brier_score": {
+            "lower": 0.022683012586590307,
+            "upper": 0.0978972838453846,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "log_loss": {
+            "lower": 0.08151584166898176,
+            "upper": 0.33599626054220133,
+            "valid_resamples": 2000,
+            "undefined_resamples": 0
+          },
+          "precision": {
+            "lower": 0.3333333333333333,
+            "upper": 1.0,
+            "valid_resamples": 1999,
+            "undefined_resamples": 1
+          },
+          "recall": {
+            "lower": 0.375,
+            "upper": 1.0,
+            "valid_resamples": 1997,
+            "undefined_resamples": 3
+          }
+        }
+      }
+    }
+  },
+  "feature_names": [
+    "step_index",
+    "tool_call_count",
+    "observed_history_count",
+    "remaining_step_budget",
+    "unique_tool_count",
+    "repeated_action_count",
+    "repeated_action_ratio",
+    "tool_sequence_length",
+    "observed_error_count",
+    "latest_observed_error_type",
+    "historical_tool_success_rate",
+    "consecutive_error_count",
+    "token_budget_fraction",
+    "tool_budget_fraction",
+    "elapsed_time_fraction",
+    "recent_tool_latency",
+    "recent_model_latency",
+    "average_tool_latency"
+  ],
+  "threshold": 0.5,
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 20261129,
+  "validation_test_used": false,
+  "hyperparameter_or_threshold_search": false,
+  "new_features": false,
+  "formal_research_promotion": false,
+  "exploratory_new_data_included": false,
+  "fold_manifest_sha256": "e5580d6d309dbf7ad923fd1ebbf8f5ff0f2baf65cbb03685f32f9be4d5c5692a"
+}

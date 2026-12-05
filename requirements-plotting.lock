@@ -1,0 +1,9 @@
+# Optional plotting dependencies added without upgrading the frozen model SDK stack.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.10.8
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6

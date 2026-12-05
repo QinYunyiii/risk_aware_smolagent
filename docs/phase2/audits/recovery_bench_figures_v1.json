@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-05",
+  "evidence_role": "derived_train_oof_and_partial_engineering_b2_only",
+  "private_plot_source": "runs/phase2_autonomous/autonomous_20261205_fce132c5/charts_final_20261205_002",
+  "files": {
+    "docs/phase2/figures/recovery_bench_20261205/policies.svg": {
+      "sha256": "c4681c0a99f03a0f064c41c736f047926228665459d7845929bdcd19c116f2d1",
+      "size_bytes": 40479
+    },
+    "docs/phase2/figures/recovery_bench_20261205/branch_costs.csv": {
+      "sha256": "3336769ea0bbadd6b1b626ae033bb62e9731e2c196cbd91f752c58498ddd8acc",
+      "size_bytes": 298
+    },
+    "docs/phase2/figures/recovery_bench_20261205/risk_model.svg": {
+      "sha256": "5d41eabdec0eb5c977c30cddd78e111427297f5f5dcd4a60a6cc0ac61622c759",
+      "size_bytes": 31298
+    },
+    "docs/phase2/figures/recovery_bench_20261205/calibration.svg": {
+      "sha256": "da686297fb3dee89f851a64c61d72b8b0cf38dc3620300b6ab5f77b5a223001d",
+      "size_bytes": 39717
+    },
+    "docs/phase2/figures/recovery_bench_20261205/rescue_harm.svg": {
+      "sha256": "f988361ec57ccaea587edde5b416fcdc30510e3228aa98786a42cb49799e7f75",
+      "size_bytes": 31111
+    },
+    "docs/phase2/figures/recovery_bench_20261205/three_actions.svg": {
+      "sha256": "459d6d57bb26b79323fcab7e6ae5c9abc0ec7d1d8ea0deb37974bfb3183abb60",
+      "size_bytes": 34606
+    },
+    "docs/phase2/figures/recovery_bench_20261205/architecture.svg": {
+      "sha256": "6d6912577cd2b363710463ef939d501f46decd4f3c94cf4c63fae299e2e97769",
+      "size_bytes": 34365
+    },
+    "docs/phase2/figures/recovery_bench_20261205/action_costs.svg": {
+      "sha256": "f1fbde6842bb6d9e2df121a426f6c14f3631c4fbd6f5c11a443c40ecf46777f0",
+      "size_bytes": 39906
+    },
+    "docs/phase2/figures/recovery_bench_20261205/roc_pr.svg": {
+      "sha256": "b80e717108879afe835e9609ef4db4cfd98ef7c875327494bc4b6f0052386f07",
+      "size_bytes": 66537
+    },
+    "docs/phase2/figures/recovery_bench_20261205/model_metrics.csv": {
+      "sha256": "93f83fe5e32b9a4b29aa664bc30cee31f8d81afd72b76ec78bd589cf0368a00c",
+      "size_bytes": 453
+    },
+    "docs/phase2/figures/recovery_bench_20261205/data_distribution.svg": {
+      "sha256": "fad0c8bf25dcac8638fdbcb17fda9ed1921dee3eece4254ffa414e225ba8840a",
+      "size_bytes": 32090
+    }
+  }
+}

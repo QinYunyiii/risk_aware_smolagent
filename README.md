@@ -1,279 +1,103 @@
-# Risk-Aware Tool-Using Agent
+# Recovery-Bench / Risk-Aware smolagents
 
-> **项目代号：MiniToolBench-R**\
-> 基于 smolagents 和 Qwen3-8B 的工具调用 Agent
-> 失败风险预测、干预效用估计与自适应干预研究。
+研究工具调用 Agent 在执行中的失败风险，以及同一状态下 CONTINUE、REPLAN、RETRY
+的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
+远端现有 vLLM Worker 只负责推理。
 
-**项目状态：** 14 日工程原型完成；Day 14 验收通过，研究结论仍需独立 Validation/Test\
-**实施周期：** 14 天\
-**Agent 框架：** smolagents\
-**基础模型：** Qwen3-8B\
-**推理服务：** 远程 vLLM HTTPS API\
-**实验控制端：** 本地 Windows + WSL Ubuntu 24.04\
-**模型推理端：** 共享实验室服务器；当前 SSH 容器可见 8 × RTX 4090 24GB，每次动态选择两张空闲卡\
-**已有环境：** 本地 Recovery-Bench / Docker；Harbor 位置以审计结果为准
+**2026-12-05：真实 B2 批次 BLOCKED；离线四模型评估完成。**
+工程 Pilot、历史确定性参考实验与 Train OOF 均不能当作独立 Test 结论。
 
-## 1. 项目简介
+## 当前可核查进度
 
-Tool-Using Agent
-通过多步工具调用完成复杂任务。工具超时、参数错误、状态过期、重复操作和部分成功可能导致任务失败。固定重试规则难以判断何时需要干预，也难以判断当前状态下哪种干预更有效。
+| 项目 | 进度 |
+|---|---|
+| 历史正式 Train | 95 有效主 Checkpoint、48 模板；CONTINUE 成功 85、失败 10 |
+| 风险特征 | 原有 18 个公开决策时刻特征，不含隐藏故障、未来或最终状态 |
+| 模型比较 | 3 折 template OOF：Majority、LR、Random Forest、Gradient Boosting |
+| 最新真实三动作 | 1 CP 独立恢复 3 分支，均通过 Verifier；11 请求、23,240 Tokens |
+| 冻结 B2 | 12 CP、27 适用分支、9 RETRY NA；本轮仅完成首个 CP |
+| 轨迹扩充 | 原 24 模板 / 48 实例已校验保存内容和预算；真实 Source attempts 为 0 |
+| 风险策略 | 固定规则与 OOF 风险的离线观测回放已实现，尚无有效收益结论 |
 
-本项目构建 Risk-Aware Tool-Using
-Agent：利用执行轨迹预测失败风险，估计 Continue、Retry、Replan
-的条件成功概率和额外成本，并在安全约束下选择动作。
+本轮第二个候选前被新增预检的错误整数时限拦截，没有第二 CP 的模型请求。
+修复已增加全部冻结时限和生产入口 Fake E2E 测试，未重跑已消耗的真实授权。
+两 Worker 身份、权重和 TLS 通过；vLLM 版本 UNKNOWN，新结果仅为
+Engineering/Exploratory，`research_dataset_eligible=false`。
+详见[结果与限制](docs/phase2/recovery_bench_results_20261205.md)和
+[机器可读状态](docs/phase2/audits/recovery_bench_execution_state_v1.json)。
 
-项目重点是建立可复现的同状态分支实验，比较不同动作在相同执行状态下的实际结果。
+## 架构与边界
 
-当前工程交付已包含四领域 40 个模板/200 个实例、F0–F6 故障、任务级
-Checkpoint/Restore、隔离 Branch Runner、风险/效用模型、自适应策略、基线与消融，以及只读 Recovery-Bench/Harbor Adapter。当前学习和策略指标来自 20 个受控 Train Checkpoint，不能解释为独立 Test 泛化结果。
+![架构](docs/phase2/figures/recovery_bench_20261205/architecture.svg)
 
-## 2. 系统架构：本地实验控制 + 远程模型推理
+Windows/WSL 本地运行 smolagents、四领域工具、故障、轨迹、Checkpoint v2、Restore、
+Verifier、风险模型和调度。远端共享服务器上两个独立 Worker 提供经严格 TLS 与鉴权的
+OpenAI-compatible API；模型不能直接访问本地文件或 Docker。现有 Recovery-Bench/Harbor
+Adapter 保持只读，不迁移环境。Worker 固定到源绑定，不重试网络、不自动切换 Worker、
+不重启 vLLM、不调整共享 GPU。API Key 来自已有环境，不需要 OpenAI 云端 Key。
 
-``` text
-本地电脑（Windows + WSL Ubuntu 24.04）
-├── Recovery-Bench
-├── Docker 任务环境
-├── MiniToolBench-R
-├── smolagents
-├── 本地工具执行
-├── 轨迹采集 / 故障注入
-├── Checkpoint / Restore / Branch Runner
-├── 风险预测 / 效用估计 / 策略
-└── 实验日志
-          |
-          | HTTPS API
-          v
-远程共享实验室服务器（当前 SSH 入口为 Ubuntu 22.04 Docker 容器）
-├── 空闲 RTX 4090 A：Qwen3-8B / vLLM Worker 0 / Port 8000
-└── 空闲 RTX 4090 B：Qwen3-8B / vLLM Worker 1 / Port 8001
-```
+## 同状态三动作
 
-### 本地职责
+![三动作](docs/phase2/figures/recovery_bench_20261205/three_actions.svg)
 
--   保留现有 Recovery-Bench；
--   运行 MiniToolBench-R 和 smolagents；
--   执行本地工具和 Docker 任务；
--   采集轨迹、故障注入、保存状态和运行分支；
--   训练和评估风险模型、效用模型与策略。
+- CONTINUE：精确原输入，真实 `resume(stream=True)` 至终止后运行原 Verifier。
+- REPLAN：Qwen 只用公开目标、历史、Observation/Error 和工具 Schema，不用参考步骤。
+- RETRY：绑定真实失败调用，保留参数、生成新身份，保留安全门禁和 ReplayGuard。
 
-### 远程职责
+各分支独立恢复 Agent/Environment/Runtime、工作目录与 SQLite，校验六类 Hash 和首次输入。
+同 CP 分支按配对观测分析。NA、Safety Veto、Unverifiable、基础设施删失与任务失败分开保留。
+干预不能获得额外总预算。
 
--   保存 Qwen3-8B 权重；
--   从 8 张共享 GPU 中动态选择两张当时无人使用的卡；
--   在选定空闲卡上部署两个独立 vLLM 实例；
--   提供 TLS 保护的 HTTPS OpenAI-compatible API。
+## 风险模型与策略
 
-模型权重不需要下载到本地。模型返回 Tool Call 后，由本地 smolagents
-执行工具；远程模型不会因此自动获得本地 Docker 或文件系统访问权限。两个
-Worker 是独立模型实例，不是 Tensor Parallel。每次运行必须记录 Worker 与物理 GPU ID 的映射；不得抢占、终止或影响其他实验室用户的任务。
+目标：`P(CONTINUE failure | public history)`，`p_success = 1 - p_failure`。
+模板隔离，预处理只拟合训练折，固定模型参数和 .5 阈值。
 
-最新核验的 GPU 0/2 部署与连接状态见 [远程部署状态](docs/remote_deployment.md)。该映射仅属于本次部署，不是永久资源分配。
+| 历史 Train OOF，失败为正类 | AUROC | AUPRC | Brier |
+|---|---:|---:|---:|
+| Majority fold prior | .4629 | .0988 | .0944 |
+| Logistic Regression | .6659 | .5367 | .0804 |
+| Random Forest | .8400 | .5502 | .1299 |
+| Gradient Boosting | .9276 | .7355 | .0572 |
 
-## 3. 研究问题
+![ROC/PR](docs/phase2/figures/recovery_bench_20261205/roc_pr.svg)
 
--   **RQ1：** 当前及历史执行轨迹能否预测 Agent 后续任务失败风险？
--   **RQ2：** 相同执行状态下，Continue、Retry 和 Replan 的结果是否不同？
--   **RQ3：** 能否预测不同动作的条件成功概率和执行成本？
--   **RQ4：** 风险与效用联合决策能否改善可靠性与成本权衡？
+这些是 **95 历史 Train 样本的探索性 OOF**，既知特征捷径和仅 10 个失败仍限制结论。
+LR 在固定 .5 阈值下失败召回率为 0，排序能力不等于策略有效。模板 Bootstrap 为
+2,000 次、seed 20261129；完整区间、分领域、校准和混淆矩阵见报告。
+旧 AUROC=1.0 不作为有效研究结果引用。
 
-## 4. 方法概览
+策略包括 Always CONTINUE、Always REPLAN、Static Rule、固定 LR OOF 风险和仅观测
+Oracle 上界。没有填造未观测反事实。本轮共同支持仅 1/12 CP，Rescue/Harm 均为 0，
+不能声称自适应干预提高可靠性或节省成本。
 
-系统模块： 1. Agent Execution Engine：本地 smolagents 调用远程
-Qwen3-8B，并在本地执行工具。 2. Trajectory
-Monitor：记录工具调用、参数、结果、异常、Token 和延迟。 3. Failure Risk
-Predictor：预测当前执行状态的失败风险。 4. Intervention Utility
-Estimator：估计 Continue、Retry、Replan 的条件成功概率和成本。 5.
-Adaptive Intervention Policy：结合风险、效用和安全约束选择动作。 6. Task
-Evaluator：通过确定性验证器判断任务是否完成。
+## 复现
 
-  动作       含义
-  ---------- --------------------------------
-  CONTINUE   沿当前计划继续
-  RETRY      满足安全条件时重试当前工具操作
-  REPLAN     根据当前状态和错误信息重新规划
-  STOP       触发安全约束或预算上限时终止
-
-写操作、部分成功和状态不确定时不允许盲目 Retry。
-
-## 5. MiniToolBench-R 任务环境
-
-  领域                  任务示例                       环境
-  --------------------- ------------------------------ -------------------
-  Data Analysis         CSV 过滤、统计、聚合           Python / CSV
-  File Retrieval        文件查找、文档信息提取         本地隔离目录
-  API Workflow          订单、库存、状态查询与更新     Mock API / SQLite
-  Calculation & Logic   多步计算、单位转换、条件判断   Python 工具
-
-所有任务必须有确定性验证器，不能只用 LLM 自评判断成功。
-
-## 6. 故障类型
-
-计划覆盖 No Fault、Timeout、API 503、Invalid Argument、Stale
-Observation、Repeated Action / No Progress、Partial Failure。Partial
-Failure 必须区分操作是否提交和客户端是否收到成功响应。
-
-## 7. 数据采集与分支实验
-
-``` text
-Task Execution
-      |
-      v
-Checkpoint
-      |
-      +------ Restore ------ CONTINUE
-      |
-      +------ Restore ------ RETRY
-      |
-      +------ Restore ------ REPLAN
-      |
-      v
-Compare Outcomes and Costs
-```
-
-每个分支记录任务结果、验证结果、额外
-Token、额外工具调用、额外延迟、动作适用性、终止原因和状态哈希。同一
-Checkpoint 的分支必须处于同一 Split，且不得共享可变状态。
-
-## 8. 数据划分与防泄漏
-
-按任务模板分组划分 Train / Validation / Test。同一模板实例和同一
-Checkpoint 的全部分支不得跨
-Split。风险预测特征只能使用决策时刻已知的信息。测试集只用于最终评估。
-
-## 9. 评价指标
-
--   风险：AUROC、AUPRC、Brier Score、Precision、Recall、Calibration；
--   可靠性：Task Success Rate、Recovery Rate、Failure Rate、Validation
-    Pass Rate；
--   干预：Intervention Rate、Unnecessary Intervention Rate、Retry /
-    Replan / Stop Rate；
--   成本：Average Tokens、Average Latency、Average Tool Calls、Recovery
-    Cost；
--   效用：Outcome Prediction Error、Cost Prediction Error、Utility
-    Prediction Error、Policy Regret。
-
-所有指标说明分母和口径，并按领域和故障类型分层报告。
-
-## 10. 基线与消融
-
-基线：Vanilla Agent、Always
-Retry（仅安全适用）、Rule-based、Risk-based、Risk + Utility。
-
-消融：Full、w/o Risk、w/o Utility、w/o Cost。
-
-不预设方法在所有指标上都优于基线，应如实分析可靠性与成本权衡。
-
-## 11. Recovery-Bench 复用策略
-
-Recovery-Bench 已在本地，默认不迁移、不重建、不直接修改原仓库。Day 1
-审计 Agent 执行入口、工具调用轨迹、Docker 资源、任务
-reset、验证器、Checkpoint / Restore 和分支能力。
-
-Harbor
-的部署位置和接口以实际审计为准。普通失败日志不能自动替代同状态分支效用数据。若
-Recovery-Bench 不支持完整状态恢复和分支执行，在新项目中实现 Adapter
-和独立模块。
-
-## 12. 项目目录
-
-``` text
-risk-aware-smolagents/
-├── AGENTS.md
-├── PROJECT_GUIDE.md
-├── README.md
-├── configs/
-│   ├── local.yaml
-│   ├── remote_model.yaml
-│   └── experiment.yaml
-├── src/risk_agent/
-│   ├── agent/
-│   ├── tools/
-│   ├── monitoring/
-│   ├── prediction/
-│   ├── controller/
-│   ├── recovery_bench/
-│   ├── benchmark/
-│   └── evaluation/
-├── data/
-├── models/       # 风险模型和效用模型，不存 Qwen 权重
-├── scripts/
-├── tests/
-├── runs/
-└── docs/
-    ├── daily_reports/
-    ├── reproducibility.md
-    ├── final_report.md
-    └── demo.md
-```
-
-详细开发要求见 [PROJECT_GUIDE.md](PROJECT_GUIDE.md)。
-
-## 13. 14 天计划
-
-  Day   主要任务                                             状态
-  ----- ---------------------------------------------------- ----------------
-  1     本地/远程审计、仓库初始化                           CONDITIONAL PASS
-  2     本地 smolagents 接入远程 Qwen3-8B HTTPS API         PASS
-  3--7  任务、故障、状态、分支、200 实例                    PASS
-  8     双 Worker 初始轨迹采集                              PASS
-  9--13 干预数据、风险、效用、策略、基线与消融             PASS（工程验收）
-  14    Recovery-Bench 只读扩展验证与交付                   PASS
-
-## 14. 配置与安全原则
-
-本地实验配置与远程模型配置分离。`configs/agent.yaml` 和各 Day 配置管理本地任务、模型元数据路径与实验设置；`configs/remote_model.yaml` 管理两个 Worker 的 Base URL、模型 ID、超时和 TLS CA 路径；`configs/day14_recovery_bench.yaml` 管理外部 Recovery-Bench 的只读路径与 checksum-pinned 样本。API Key 通过环境变量或私有运行配置读取，不写入 YAML 或 Git。
-
-优先使用受控网络、VPN 或 SSH 隧道。TLS 校验必须开启，不得使用
-`verify=False` 或 `curl -k` 作为正式方案。远程 API 故障必须与 Agent
-任务失败分开记录。
-
-## 15. 项目状态
-
-14 日工程实现已经完成。最终本地测试、交付范围、实测结果和限制见：
-
-- [复现指南](docs/reproducibility.md)
-- [最终工程报告](docs/final_report.md)
-- [Demo](docs/demo.md)
-- [Day 14 日报](docs/daily_reports/day_14_report.md)
-
-核心实测结果包括：Day 7 的 200/200 reference task、Day 8 的双 Worker 真实 Qwen3-8B 轨迹、Day 12 的 20/20 本地策略执行，以及 Day 13 的 9 策略 × 20 Checkpoint 配对实验。Day 10–13 使用同源 Train 数据；Full 与 Risk-based 和三个消融在当前数据上行为相同，尚不能支持正式泛化或组件增益结论。
-
-快速验证：
+Python 3.12，现有固定项目依赖；可选绘图依赖见
+[requirements-plotting.lock](requirements-plotting.lock)。
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m pip install --no-deps -e .
-.venv/bin/python -m pytest -q
-.venv/bin/python scripts/run_day14_recovery_bench_demo.py
+# 默认离线，不产生网络请求
+.venv/bin/python scripts/run_recovery_bench_autonomous.py --mode plan --output runs/phase2_autonomous/my_unique_plan
+
+# 仅离线，读取已经存在的私有真实证据
+.venv/bin/python scripts/analyze_recovery_bench.py --output runs/phase2_autonomous/my_unique_analysis --batch <private-b2-directory>/batch_results.json --plots
 ```
 
-公开仓库前检查第三方依赖和数据许可。不得提交模型权重、密钥、私钥、受限制日志或未经许可的数据。
+真实入口有有限授权、持久 Nonce 和累计预算。当前失败的父 Session 不能续接或换 Run 自动重试。
+48 实例的保存内容读取已实现，Source→CONTINUE 生产接线尚未完成，没有绕过验收的批量入口。
+原始轨迹、CP、模型和逐样本预测留在忽略的私有 `runs/`；Git 发布代码、脱敏汇总与图表。
 
-## Phase 2 正式协议冻结 v2.1（2026-11-27）
+- [执行依赖和预算](docs/phase2/recovery_bench_autonomous_v1.md)
+- [复现详情](docs/phase2/recovery_bench_reproducibility.md)
+- [真实结果、统计限制和剩余问题](docs/phase2/recovery_bench_results_20261205.md)
+- [技术面试说明](docs/interview_recovery_bench.md)
+- [两版简历表述](docs/resume_recovery_bench.md)
+- [开发规范](AGENTS.md) / [长期指南](PROJECT_GUIDE.md)
 
-正式候选配置为 [phase2_risk_collection_v2_1.yaml](configs/phase2_risk_collection_v2_1.yaml)：
-单次 Completion 1024 tokens；新增多步骤 API 任务统一保留完整标识符；在首个合格的
-非终止 Observation/Error 后捕获一个 primary Checkpoint。原配置及历史 Run 保留。
-80 模板、160 实例及其 Split、Schema、故障分类、Verifier 和预算由独立 Manifest 校验。
+## 结果边界与下一步
 
-本地检查：`.venv/bin/python scripts/verify_protocol_freeze.py`。
-详细约束见 [冻结记录](docs/phase2/protocol_freeze_record_v2_1.md)。
-本地冻结不代表正式采集已就绪：新配置仍须验收完整 CONTINUE 到终止及 Verifier，
-并获得正式采集授权；历史 Smoke 数据不能作为正式训练数据。
-
-当前实现修订为 [readonly-refresh-v1](docs/phase2/replay_guard_readonly_refresh_v1.md)：
-允许新调用 ID 的只读查询，保留历史调用 ID 和不安全写入的重放保护。
-默认冻结检查使用独立修订 Manifest；原 v2.1 配置、Manifest 和历史 Run 保留。
-
-统一验收入口 v1 已接通首个合格点捕获、独立 Restore、完整 CONTINUE 和 Verifier：
-`.venv/bin/python scripts/run_frozen_continue_acceptance.py --mode local-preflight`。
-使用 `--mode offline-smoke` 可运行五个 Train 任务的完整离线接线验证。
-[入口说明](docs/phase2/continue_acceptance_entry_v1.md)包含真实验收的独立授权、
-新鲜远端证据、资源释放和审计要求；离线结果不属于正式训练数据。
-
-经批准的新版本使用独立的 v2.2 输出契约和工程 Gate：
-`.venv/bin/python scripts/run_frozen_continue_acceptance_v2.py --mode local-preflight`。
-它保留工具结果的类型及文本空白，将有效 0 标签与链路异常分别处理；任务成功率
-单独记录。见 [v2 入口说明](docs/phase2/continue_acceptance_entry_v2.md)。旧入口及历史
-结果保留，新入口的本地验收不代表真实五任务或正式数据采集通过。
+Day 1–14 确定性参考实验、旧 B1、正式 Train、最新部分 B2 和未来扩充分别保存。
+历史 Day 1 意外读取 Validation 汇总的披露保留；本轮未使用 Validation/Test 标签选模型或策略。
+下一步是经新的明确尝试授权完成 B2，再接通并验收原 48 实例的共享预算采集，建立
+独立 old+new exploratory 模型轨道。不能用计划 48 次替代实际有效 CP 数量。

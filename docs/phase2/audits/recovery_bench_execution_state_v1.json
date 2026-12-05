@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "overall_status": "BLOCKED_REQUIRES_NEW_ATTEMPT_AUTHORIZATION",
+  "standing_reference": "USER_STANDING_END_TO_END_20261205",
+  "base_commit": "8f3cf733a6482d5e3a60ae0cc7532613230e82ce",
+  "actual_live_commit": "3cf84a41ce64db9baa57538182201ace7f676e32",
+  "live_run_id": "live_b2_20261205_001",
+  "private_evidence_root": "runs/phase2_autonomous/autonomous_20261205_fce132c5",
+  "stages": {
+    "offline_standing_admission": "PASS",
+    "two_worker_identity": "ENGINEERING_PASS_RUNTIME_VERSION_UNKNOWN",
+    "B2": "BLOCKED_OR_PARTIAL",
+    "paired_analysis": "DESCRIPTIVE_ONE_CP_ONLY",
+    "48_saved_case_loader": "PASS_OFFLINE",
+    "48_source_producer": "NOT_IMPLEMENTED_PENDING",
+    "48_source_collection": "NOT_EXECUTED",
+    "model_A": "COMPLETED_HISTORICAL_TRAIN_OOF",
+    "model_B": "NOT_EXECUTED_NO_NEW_OBSERVATIONS",
+    "policy": "OOF_OFFLINE_REPLAY_ONE_CP_ONLY",
+    "documents_figures": "COMPLETED_WITH_LIMITATIONS"
+  },
+  "B2": {
+    "planned_CP": 12,
+    "completed_CP": 1,
+    "planned_applicable_branches": 27,
+    "observed_branches": 3,
+    "not_executed_applicable_branches": 24,
+    "planned_RETRY_NA": 9,
+    "actual_NA_receipts": 0,
+    "status_unchanged": "BLOCKED_OR_PARTIAL",
+    "stop_reason": "preflight_worker_or_required_validity_out_of_scope",
+    "root_cause": "new_scheduler_2695_integer_cap_rejected_exact_frozen_CP02_2695.734703824157",
+    "repair": "use_frozen_3600_second_evidence_lifetime_with_full_CP_duration_and_current_proof_age",
+    "real_reexecution_after_repair": false,
+    "batch_parent_failed_closed": true,
+    "spent": {
+      "maximum_branch_count": 3,
+      "maximum_completion_tokens": 429,
+      "maximum_compute_or_cost_budget": 23.727758863940835,
+      "maximum_model_requests": 11,
+      "maximum_network_requests": 11,
+      "maximum_prompt_tokens": 22811,
+      "maximum_tool_calls": 9,
+      "maximum_total_tokens": 23240,
+      "maximum_wall_time": 25.23258332401747
+    }
+  },
+  "experiment_operations": {
+    "ssh_attempts": 2,
+    "models_gets": 2,
+    "completion_requests": 11,
+    "automatic_retries": 0,
+    "worker_failover": 0,
+    "new_tunnels": 0,
+    "remote_writes": 0,
+    "gpu_modifications": 0,
+    "vllm_modifications": 0,
+    "docker_operations": 0,
+    "new_source_attempts": 0
+  },
+  "runtime_identity": {
+    "worker-0": {
+      "physical_gpu_id": 0,
+      "vllm_version": "UNKNOWN"
+    },
+    "worker-1": {
+      "physical_gpu_id": 2,
+      "vllm_version": "UNKNOWN"
+    },
+    "research_dataset_eligible": false,
+    "formal_research_identity_pass": false
+  },
+  "observed_branches": [
+    {
+      "action": "CONTINUE",
+      "y": 1,
+      "model_requests": 4,
+      "prompt_tokens": 8103,
+      "completion_tokens": 152,
+      "total_tokens": 8255,
+      "tool_calls": 3,
+      "wall_latency_seconds": 15.324055950040929,
+      "six_hashes_match": true,
+      "source_unchanged": true,
+      "client_closed": true
+    },
+    {
+      "action": "REPLAN",
+      "y": 1,
+      "model_requests": 4,
+      "prompt_tokens": 8438,
+      "completion_tokens": 152,
+      "total_tokens": 8590,
+      "tool_calls": 3,
+      "wall_latency_seconds": 5.404692211013753,
+      "six_hashes_match": true,
+      "source_unchanged": true,
+      "client_closed": true
+    },
+    {
+      "action": "RETRY",
+      "y": 1,
+      "model_requests": 3,
+      "prompt_tokens": 6270,
+      "completion_tokens": 125,
+      "total_tokens": 6395,
+      "tool_calls": 3,
+      "wall_latency_seconds": 4.4169137889984995,
+      "six_hashes_match": true,
+      "source_unchanged": true,
+      "client_closed": true
+    }
+  ],
+  "paired_analysis": {
+    "scope": "observed_historical_train_exploratory_pairs_only",
+    "results": {
+      "REPLAN": {
+        "paired_checkpoints": 1,
+        "template_clusters": 1,
+        "counts": {
+          "RESCUE": 0,
+          "HARM": 0,
+          "BOTH_SUCCESS": 1,
+          "BOTH_FAILURE": 0
+        },
+        "rescue_rate_given_continue_failure": null,
+        "harm_rate_given_continue_success": 0.0,
+        "rescue_joint_rate": 0.0,
+        "harm_joint_rate": 0.0,
+        "continue_failure_denominator": 0,
+        "continue_success_denominator": 1,
+        "success_rate_difference": 0.0,
+        "paired_95_percent_interval": null,
+        "bootstrap_requested": 2000,
+        "bootstrap_valid": 0,
+        "bootstrap_seed": 20261129,
+        "interval_limitation": "insufficient_template_clusters",
+        "excluded_statuses": {
+          "CONTINUE:NOT_EXECUTED": 11,
+          "REPLAN:NOT_EXECUTED": 11
+        },
+        "paired_cost_observed_counts": {
+          "model_requests": 1,
+          "total_tokens": 1,
+          "tool_calls": 1,
+          "wall_latency_seconds": 1
+        },
+        "mean_additional_cost": {
+          "model_requests": 0.0,
+          "total_tokens": 335.0,
+          "tool_calls": 0.0,
+          "wall_latency_seconds": -9.919363739027176
+        }
+      },
+      "RETRY": {
+        "paired_checkpoints": 1,
+        "template_clusters": 1,
+        "counts": {
+          "RESCUE": 0,
+          "HARM": 0,
+          "BOTH_SUCCESS": 1,
+          "BOTH_FAILURE": 0
+        },
+        "rescue_rate_given_continue_failure": null,
+        "harm_rate_given_continue_success": 0.0,
+        "rescue_joint_rate": 0.0,
+        "harm_joint_rate": 0.0,
+        "continue_failure_denominator": 0,
+        "continue_success_denominator": 1,
+        "success_rate_difference": 0.0,
+        "paired_95_percent_interval": null,
+        "bootstrap_requested": 2000,
+        "bootstrap_valid": 0,
+        "bootstrap_seed": 20261129,
+        "interval_limitation": "insufficient_template_clusters",
+        "excluded_statuses": {
+          "CONTINUE:NOT_EXECUTED": 2,
+          "RETRY:NOT_EXECUTED": 2,
+          "NOT_APPLICABLE": 9
+        },
+        "paired_cost_observed_counts": {
+          "model_requests": 1,
+          "total_tokens": 1,
+          "tool_calls": 1,
+          "wall_latency_seconds": 1
+        },
+        "mean_additional_cost": {
+          "model_requests": -1.0,
+          "total_tokens": -1860.0,
+          "tool_calls": 0.0,
+          "wall_latency_seconds": -10.90714216104243
+        }
+      }
+    },
+    "action_metrics": {
+      "CONTINUE": {
+        "applicable": 12,
+        "scheduled": 12,
+        "applicability_rate": 1.0,
+        "started": 1,
+        "observed": 1,
+        "not_executed": 11,
+        "completion_rate": 1.0,
+        "public_error_recovery_success_rate": 1.0,
+        "public_error_recovery_denominator": 1,
+        "safety_veto_count": 0,
+        "safety_veto_rate": 0.0,
+        "infrastructure_censoring": 0,
+        "unverifiable": 0
+      },
+      "REPLAN": {
+        "applicable": 12,
+        "scheduled": 12,
+        "applicability_rate": 1.0,
+        "started": 1,
+        "observed": 1,
+        "not_executed": 11,
+        "completion_rate": 1.0,
+        "public_error_recovery_success_rate": 1.0,
+        "public_error_recovery_denominator": 1,
+        "safety_veto_count": 0,
+        "safety_veto_rate": 0.0,
+        "infrastructure_censoring": 0,
+        "unverifiable": 0
+      },
+      "RETRY": {
+        "applicable": 3,
+        "scheduled": 12,
+        "applicability_rate": 0.25,
+        "started": 1,
+        "observed": 1,
+        "not_executed": 2,
+        "completion_rate": 1.0,
+        "public_error_recovery_success_rate": 1.0,
+        "public_error_recovery_denominator": 1,
+        "safety_veto_count": 0,
+        "safety_veto_rate": 0.0,
+        "infrastructure_censoring": 0,
+        "unverifiable": 0
+      }
+    },
+    "independent_unit": "checkpoint; bootstrap clustered by template",
+    "branches_are_not_independent_samples": true
+  },
+  "policy": {
+    "risk_model": "logistic_regression",
+    "risk_threshold": 0.5,
+    "observed_CP_risk": 0.2793256408001984,
+    "common_observed_support_count": 1,
+    "summaries": {
+      "ALWAYS_CONTINUE": {
+        "observed_support": 1,
+        "scheduled": 12,
+        "observed_success_rate": 1.0,
+        "missing_or_veto_or_undefined": {
+          "NOT_EXECUTED": 11
+        },
+        "mean_cost": {
+          "model_requests": 4.0,
+          "total_tokens": 8255.0,
+          "tool_calls": 3.0,
+          "wall_latency_seconds": 15.324055950040929
+        },
+        "common_support_success_rate": 1.0
+      },
+      "ALWAYS_REPLAN": {
+        "observed_support": 1,
+        "scheduled": 12,
+        "observed_success_rate": 1.0,
+        "missing_or_veto_or_undefined": {
+          "NOT_EXECUTED": 11
+        },
+        "mean_cost": {
+          "model_requests": 4.0,
+          "total_tokens": 8590.0,
+          "tool_calls": 3.0,
+          "wall_latency_seconds": 5.404692211013753
+        },
+        "common_support_success_rate": 1.0
+      },
+      "STATIC_RULE": {
+        "observed_support": 1,
+        "scheduled": 12,
+        "observed_success_rate": 1.0,
+        "missing_or_veto_or_undefined": {
+          "NOT_EXECUTED": 11
+        },
+        "mean_cost": {
+          "model_requests": 3.0,
+          "total_tokens": 6395.0,
+          "tool_calls": 3.0,
+          "wall_latency_seconds": 4.4169137889984995
+        },
+        "common_support_success_rate": 1.0
+      },
+      "RISK_BASED": {
+        "observed_support": 1,
+        "scheduled": 12,
+        "observed_success_rate": 1.0,
+        "missing_or_veto_or_undefined": {
+          "NOT_EXECUTED": 11
+        },
+        "mean_cost": {
+          "model_requests": 4.0,
+          "total_tokens": 8255.0,
+          "tool_calls": 3.0,
+          "wall_latency_seconds": 15.324055950040929
+        },
+        "common_support_success_rate": 1.0
+      },
+      "OBSERVED_ORACLE": {
+        "observed_support": 1,
+        "scheduled": 12,
+        "observed_success_rate": 1.0,
+        "missing_or_veto_or_undefined": {
+          "POLICY_UNDEFINED_OR_NOT_APPLICABLE": 11
+        },
+        "mean_cost": {
+          "model_requests": 4.0,
+          "total_tokens": 8255.0,
+          "tool_calls": 3.0,
+          "wall_latency_seconds": 15.324055950040929
+        },
+        "common_support_success_rate": 1.0
+      }
+    },
+    "counterfactual_labels_imputed": false
+  },
+  "expansion": {
+    "source_attempts": 0,
+    "qualified_new_CP": 0,
+    "saved_instances_verified": 48,
+    "new_templates": 24,
+    "source_plus_continue_envelope_shared": true,
+    "execution_authorization_does_not_replace_missing_producer_acceptance": true
+  },
+  "historical_integrity": {
+    "protected_baseline_files": 1132,
+    "expected_changes": [
+      "/home/three/.local/state/risk-agent/user-confirmed-pilot/nonces.sqlite3",
+      "README.md",
+      "src/risk_agent/intervention/frozen_batch_admission.py",
+      "src/risk_agent/intervention/frozen_batch_launch.py",
+      "src/risk_agent/intervention/live_pilot_admission.py"
+    ],
+    "unexpected_changes": [],
+    "unchanged_baseline_files": 1127,
+    "sealed_live_files_unchanged": 77,
+    "manifest_count": 12,
+    "manifest_member_checks": 220,
+    "train_input_files_verified": 577,
+    "owned_SSH_and_proxy_release_confirmed": true,
+    "three_branch_clients_closed": true,
+    "expected_real_nonce_claims_present": 6,
+    "authorization_ledger_is_intentionally_mutable": true,
+    "preexisting_ledger_logical_snapshot_available": false
+  },
+  "validation_test_labels_used_this_analysis": false,
+  "historical_validation_summary_exposure_disclosure_retained": true,
+  "tests": {
+    "exit_code": 0,
+    "collected": 449,
+    "passed": 449,
+    "failed": 0,
+    "skipped": 0,
+    "events": [
+      {
+        "event": "socket.bind",
+        "blocked": true
+      },
+      {
+        "event": "subprocess.Popen",
+        "program": "uname",
+        "blocked": true
+      },
+      {
+        "event": "local_isolated_proc_maps_fixture",
+        "code_sha256": "da73fa43c063f74adb843a8147855e681f4eefba075a311ff3e88a47afffc5c0",
+        "allowed": true
+      }
+    ],
+    "external_experiment_requests": 0
+  },
+  "full_repository_suite": "NOT_RUN_SCOPED_449_CASES",
+  "compileall": "PASS",
+  "diff_check": "PASS",
+  "Git_delivery": "final receipt saved privately after commit and push; no force",
+  "latest_metrics_regression": {
+    "exit_code": 0,
+    "collected": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "events": [
+      {
+        "event": "socket.bind",
+        "blocked": true
+      }
+    ],
+    "external_experiment_requests": 0
+  },
+  "canonical_offline_analysis": "historical95_oof_20261205_003",
+  "offline_source_context_sha256": "52a120a0dba84f13286434f6a34f06ee0cc447d6b61a484d03fef03b4f5322d0",
+  "fixed_predictions_equal_previous_analysis": true,
+  "sensitive_scan": {
+    "status": "PASS",
+    "files": 31,
+    "hits": 0
+  }
+}
