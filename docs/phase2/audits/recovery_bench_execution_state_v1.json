@@ -408,5 +408,23 @@
     "status": "PASS",
     "files": 31,
     "hits": 0
-  }
+  },
+  "delivery_format_correction": "Initial e279e81 staging exposed Matplotlib SVG trailing spaces. Follow-up normalizes published SVGs and future exports; raw run/model results unchanged.",
+  "export_regression": {
+    "exit_code": 0,
+    "collected": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "events": [
+      {
+        "event": "socket.bind",
+        "blocked": true
+      }
+    ],
+    "external_experiment_requests": 0
+  },
+  "integrated_diff_check_base": "3cf84a4",
+  "integrated_diff_check": "PASS",
+  "analysis_source_context_note": "Captured before fitting; core numerical source unchanged. Later serializer-only SVG/CSV whitespace normalization is disclosed in public figure manifest."
 }

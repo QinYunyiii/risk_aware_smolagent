@@ -81,6 +81,11 @@ Public aggregate state: `docs/phase2/audits/recovery_bench_execution_state_v1.js
 - Offline numerical analysis: completed with threads 1 and no network requests.
 - Full `compileall`, `git diff --check`, sensitive scan and final integrity checks:
   recorded in the machine-readable final state after execution.
+- Staged export inspection found Matplotlib SVG trailing spaces and CSV CRLF
+  after the initial `e279e81` result commit. A normal follow-up commit fixes
+  future exports and normalizes the published derived files; original private
+  SVG/CSV/model evidence is untouched. Integrated diff checking against `3cf84a4`
+  then passes. XML parsing and LF/trailing-space regression tests are included.
 
 ## Acceptance Checklist
 

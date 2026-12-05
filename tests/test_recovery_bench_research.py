@@ -174,3 +174,8 @@ def test_standalone_plots_and_csv_from_observed_records(tmp_path):
     assert len(list((tmp_path/'figures').glob('*.png')))==9
     assert len(list((tmp_path/'figures').glob('*.csv')))==2
     assert '12 observed Train CP' in (tmp_path/'figures/data_distribution.svg').read_text()
+    import xml.etree.ElementTree as ET
+    for path in (tmp_path/'figures').glob('*.svg'):
+        ET.fromstring(path.read_text())
+        assert all(line==line.rstrip() for line in path.read_text().splitlines())
+    assert all(b'\r' not in p.read_bytes() for p in (tmp_path/'figures').glob('*.csv'))

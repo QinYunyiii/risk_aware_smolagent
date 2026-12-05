@@ -15,7 +15,11 @@ def make_plots(output: Path, result: dict, pairs: dict, policies: dict, batch: d
     directory=output/'figures';directory.mkdir(exist_ok=False)
     plt.rcParams.update({'font.size':10,'figure.dpi':140,'savefig.bbox':'tight','svg.hashsalt':'recovery-bench-v1'})
     def save(fig,name):
-        fig.savefig(directory/(name+'.svg'),metadata={'Date':None})
+        svg=directory/(name+'.svg')
+        fig.savefig(svg,metadata={'Date':None})
+        # Matplotlib emits trailing spaces inside multiline path attributes.
+        # Newlines remain XML/path whitespace, preserving the rendered geometry.
+        svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
         fig.savefig(directory/(name+'.png'))
         plt.close(fig)
     def diagram(name,boxes,arrows,title):
@@ -88,10 +92,10 @@ def make_plots(output: Path, result: dict, pairs: dict, policies: dict, batch: d
     for i,n in enumerate(names):ax.text(i,1.02,f"n={policies['policy_summaries'][n]['observed_support']}",ha='center')
     save(fig,'policies')
     with (directory/'model_metrics.csv').open('x',newline='') as handle:
-        writer=csv.DictWriter(handle,fieldnames=['model','n','failures','auroc','auprc','brier_score','log_loss'])
+        writer=csv.DictWriter(handle,fieldnames=['model','n','failures','auroc','auprc','brier_score','log_loss'],lineterminator='\n')
         writer.writeheader()
         for name,row in result['summary']['model_metrics'].items():writer.writerow({'model':name,**{k:row.get(k) for k in writer.fieldnames if k!='model'}})
     with (directory/'branch_costs.csv').open('x',newline='') as handle:
         names=['candidate_id','action','y','model_requests','prompt_tokens','completion_tokens','total_tokens','tool_calls','wall_latency_seconds']
-        writer=csv.DictWriter(handle,fieldnames=names);writer.writeheader()
+        writer=csv.DictWriter(handle,fieldnames=names,lineterminator='\n');writer.writeheader()
         for r in branches:writer.writerow({k:r.get(k) for k in names})
