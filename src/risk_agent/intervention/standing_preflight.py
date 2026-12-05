@@ -20,7 +20,7 @@ import time
 from .live_gate_authorization import LiveAdmissionDenied, _date
 from .live_preflight import require_clean_worktree
 from .model_backed_runner import publish_manifest, write_json
-from .standing_authorization import DurableQuota, REFERENCE, load_standing_grant
+from .standing_authorization import DurableQuota, load_standing_grant
 
 SSH_SOURCE = ('runs/phase2_live_launch/'
     'engineering_pilot_attempt2_20261204_201432_222740d2/live_ssh_audit.json')
@@ -35,11 +35,12 @@ class StandingPreflight:
         require_clean_worktree(root)
         from .user_confirmed_admission import _open_local_ledger
         self.ledger = _open_local_ledger()
-        self.ledger.claim_record(hashlib.sha256((REFERENCE + ':standing_preflight').encode()).hexdigest(),
+        self.ledger.claim_record(hashlib.sha256((self.reference + ':standing_preflight').encode()).hexdigest(),
             hashlib.sha256(str(output.resolve()).encode()).hexdigest())
         output.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.quota = DurableQuota(output / 'preflight_quota.json',
-            limits={'ssh': 62, 'get': 62}, scope=REFERENCE + ':preflight')
+            limits={'ssh': self.grant['preflight']['maximum_ssh_attempts'],
+                    'get': self.grant['preflight']['maximum_models_gets']}, scope=self.reference + ':preflight')
         self.bindings = {}
         for binding in bindings:
             self.bindings.setdefault(binding.record['worker_id'], binding)

@@ -112,6 +112,8 @@ def make_batch_approval(*, root: Path, bindings: list[BoundTask], settings: Remo
     if confirm_b2 is not True or not approval_reference.strip() or not run_id.strip():
         raise LiveAdmissionDenied('separate_explicit_B2_user_confirmation_required')
     contracts, ceilings = frozen_batch_contracts(root, bindings, settings)
+    from .standing_authorization import approved_batch_ceilings
+    ceilings = approved_batch_ceilings(root, approval_reference, ceilings)
     _validate_limits(limits, ceilings)
     now = datetime.now(timezone.utc)
     document = {'schema_version': 1, 'scope': BATCH_SCOPE, 'approval_mode': user.MODE,
@@ -138,6 +140,8 @@ def open_batch_user_session(*, root: Path, bindings: list[BoundTask], settings: 
         raise LiveAdmissionDenied('explicit_B2_approval_required')
     d = strict_json(approval.proof)
     contracts, ceilings = frozen_batch_contracts(root, bindings, settings)
+    from .standing_authorization import approved_batch_ceilings
+    ceilings = approved_batch_ceilings(root, approval_reference, ceilings)
     _validate_limits(d['limits'], ceilings)
     policy_fields = set()
     if 'runtime_version_policy' in d:

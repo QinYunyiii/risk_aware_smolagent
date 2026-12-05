@@ -1,0 +1,23 @@
+schema_version: 1
+approval_reference: USER_CONFIRMED_B2_RETRY_20261205_01
+approval_mode: USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED
+scope: B2_ONLY_ONE_NEW_COMPLETE_ATTEMPT
+execution_baseline: 41b646335cb02b7e6de64fa2e85bbd7cb5de0899
+pilot_manifest_sha256: de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5
+runtime_version_policy: ALLOW_UNKNOWN_ENGINEERING_ONLY
+research_dataset_eligible: false
+maximum_model_requests: 243
+maximum_joint_tokens: 1299770
+maximum_tool_calls: 297
+maximum_provider_wall_seconds: 24255.126684
+source_expansion_authorized: false
+preflight:
+  maximum_ssh_attempts: 12
+  maximum_models_gets: 12
+  ssh_timeout_seconds: 120
+  ssh_connect_timeout_seconds: 15
+  get_timeout_seconds: 30
+  identity_freshness_seconds: 600
+  receipt_validity_seconds: 3600
+  automatic_retries: 0
+  worker_failover: false

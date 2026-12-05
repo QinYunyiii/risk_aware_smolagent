@@ -19,8 +19,9 @@ def main() -> int:
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--approval-reference')
     args = parser.parse_args()
-    from risk_agent.intervention.standing_authorization import REFERENCE, cumulative_ceilings
-    if args.mode == 'live-b2' and args.approval_reference != REFERENCE:
+    from risk_agent.intervention.standing_authorization import (
+        REFERENCE, RETRY_REFERENCE, cumulative_ceilings, load_standing_grant, approved_batch_ceilings)
+    if args.mode == 'live-b2' and args.approval_reference not in (REFERENCE,RETRY_REFERENCE):
         parser.error('The explicit standing user approval reference is required')
     os.umask(0o077)
     root = Path(__file__).resolve().parents[1]
@@ -33,7 +34,13 @@ def main() -> int:
     settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
     bindings = load_pilot_bindings(root, output/'private_bindings')
     contracts, caps = frozen_batch_contracts(root, bindings, settings)
-    write_json(output/'plan.json', {'budget': cumulative_ceilings(root, approval_reference=REFERENCE),
+    reference = args.approval_reference or REFERENCE
+    grant = load_standing_grant(root, approval_reference=reference)
+    caps = approved_batch_ceilings(root,reference,caps)
+    budget = ({'b2_only':caps,'source_expansion_authorized':False} if reference == RETRY_REFERENCE
+        else cumulative_ceilings(root,approval_reference=reference))
+    write_json(output/'user_authorization_record.json',grant)
+    write_json(output/'plan.json', {'budget': budget,
         'b2_limits':caps, 'contracts':contracts, 'executed':False, 'research_dataset_eligible':False,
         'source_expansion_status':'REQUIRES_SAVED_CASE_PRODUCER_ACCEPTANCE',
         'approval_mode':'trusted_local_user_confirmation_not_independent_signature'})
