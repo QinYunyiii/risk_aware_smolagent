@@ -1,0 +1,980 @@
+# Design metadata only; no collector or executable entrypoint.
+plan_schema_version: 1
+plan_id: p2_d6_b2_execution_plan_v1
+status: PROPOSED_NOT_APPROVED
+execute: false
+approved: false
+execution_entrypoint: null
+execution_commit: null
+preparation_base_commit: 37b5038e171c859353e710f040c4406997c08d76
+role: historical_Train_engineering_exploratory_paired_pilot
+formal_experiment: false
+research_dataset_eligible: false
+B2_authorized: false
+B2_executed: false
+supersedes_by_reference_only:
+  path: runs/phase2_live_launch/engineering_pilot_attempt2_20261204_201432_222740d2/real_b1/b2_execution_plan.json
+  sha256: 18c3c0ba4fd6112ed42648162d1b616ee8afb7a3d10f0a9d6fd10efb62a7356a
+  old_file_preserved: true
+  reason: original draft contains counts only; add source-derived per-CP budgets,
+    worker bindings, authorization and research limits
+candidate_manifest:
+  path: docs/phase2/audits/p2_d5_day4_pilot_manifest_v1.json
+  sha256: de5acfa60be5c660cf693b3aa1f047fc6bb3f26fd8d55858484fa720dd15cad5
+  size_bytes: 24848
+audit: docs/phase2/audits/p2_d6_expanded_pilot_readiness_v1.json
+protocol: docs/phase2/p2_d6_paired_pilot_protocol_v1.md
+candidate_count: 12
+template_count: 8
+applicable_action_counts:
+  CONTINUE: 12
+  REPLAN: 12
+  RETRY: 3
+retry_not_applicable: 9
+maximum_applicable_branches: 27
+aggregate_source_ceilings:
+  maximum_model_requests: 243
+  maximum_prompt_tokens: 1299770
+  maximum_completion_tokens: 248832
+  maximum_joint_tokens: 1299770
+  maximum_tool_calls: 297
+  maximum_wall_seconds: 24255.12668404577
+  maximum_provider_wall_seconds: 24255.12668404577
+token_component_ceilings_not_additive: true
+ceilings_are_not_grants: true
+preflight_network_budget: null
+preflight_network_budget_status: REQUIRES_SEPARATE_EXPLICIT_APPROVAL
+end_to_end_wall_seconds: null
+end_to_end_wall_status: UNKNOWN_INCLUDES_PRECHECK_RESTORE_VERIFIER_AND_AUDIT_OVERHEAD
+sdk_retries: 0
+automatic_source_or_branch_retries: 0
+worker_failover: false
+replacement_candidates: 0
+candidate_order: unchanged frozen manifest order
+action_order:
+- CONTINUE
+- REPLAN
+- RETRY
+skip_rule: RETRY NA for 04-12; record null outcome and reason, no real branch
+worker_branch_counts:
+  worker-1: 15
+  worker-0: 12
+pin_source_worker_within_checkpoint: true
+existing_runner: ModelBackedInterventionRunner.run_live_branch -> _run_checkpoint_engine
+identity_requirements:
+  current_status: BLOCKED
+  formal_unknown_vllm_exception: false
+  engineering_unknown_exception_inherited: false
+  worker0_and_worker1_required: true
+  fresh_b0_and_ssh_require_separate_approval: true
+  no_service_or_gpu_changes: true
+authorization_requirements:
+  current_status: NOT_AUTHORIZED
+  actual_commit: null
+  approval_reference: null
+  mode_proposed: USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED
+  independent_key_administration_required_for_engineering: false
+  minimal_offline_admission_extension_required: true
+  current_B0_B1_are_spent: true
+  retain_maximum_single_CP_validity_seconds: 3600
+  identity_age_at_CP_start_maximum_seconds: 600
+  automatic_refresh_or_reissue_allowed: false
+  parent_batch_and_single_use_CP_binding_design: must be reviewed and tested before
+    any execution; no wildcard children
+same_01_checkpoint_new_paired_repeat_requires_explicit_approval: true
+reuse_previous_pilot_branch_results_as_new_pairs: false
+stop_on:
+- identity_mismatch
+- authorization_or_expiry
+- infrastructure_failure
+- budget_audit_failure
+- source_or_input_integrity
+- safety_protection_failure
+- evidence_write_failure
+- resource_cleanup_failure
+ordinary_verified_task_failure: retain result and continue fixed pairing
+candidates:
+- candidate_id: pilot_day4_01
+  checkpoint_id: cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91
+  checkpoint_inventory_sha256: 88416474c2e345fdd2f931cc6f385e6e5bea37a29d2f11472530480437a0b162
+  task_id: p2_api_process_unavailable_002
+  template_id: p2_api_process_unavailable
+  domain: api_workflow
+  source_worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  task_binding_hash: cef30b63ea1fcc2fea5521a1afd84279f05fe87a13252babbd655d4cc26f8cfc
+  taskspec_hash: c7ec87987df2ca70529c96c814a5b352d72dac47617244b81c1c389b8c85cac8
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: 1013b3a6fc9807949038aa7d8c6ce34707eb7154a6fedc7d9fcec976699380bc
+    combined_state_hash: 8a79a8dbb251dd8ffbd94d37237fff3a9561aa45cb7a7c3f1557cd165296d3aa
+    environment_state_hash: 8ef458925423070ea7a6bcae759217f85ea2c1c03e19e6e81572adae784d765d
+    identity_config_hash: f6a4dfbd2a1c5b93bf759110b2eea726053b30a28d259f23dd092a1f7da66345
+    next_model_input_hash: 7ffea595d4efcfdbde819865fb3aa752aa2b90f6ef868cf7c6401a23349c2e3e
+    runtime_state_hash: ad41139a40bbcd3c18ba831d4626c80e9658478d468f93ca056f07ceaababe6c
+  action_order:
+  - CONTINUE
+  - REPLAN
+  - RETRY
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.326021609013
+    maximum_provider_wall_seconds: 898.326021609013
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 27
+    maximum_prompt_tokens: 144849
+    maximum_completion_tokens: 27648
+    maximum_joint_tokens: 144849
+    maximum_tool_calls: 33
+    maximum_wall_seconds: 2694.978064827039
+    maximum_provider_wall_seconds: 2694.978064827039
+- candidate_id: pilot_day4_02
+  checkpoint_id: cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a
+  checkpoint_inventory_sha256: 29dc7c677dc0b2bf6ebb3b71f539e95bd4f9c035bfd3280b682bbce680c65cc9
+  task_id: p2_api_process_timeout_001
+  template_id: p2_api_process_timeout
+  domain: api_workflow
+  source_worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  task_binding_hash: 8e545e606f9db479df275a1592c501729cb672f6ff3602e9c2cde169a4da52ee
+  taskspec_hash: 113486d91bde5f9727a3e4abceb84abbac1fe60ab21c768d48b901dabe5f9a04
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: 03fd2a6006319e8359e31ff129921111502c3b15241ca2c27c7b87df8c7f6360
+    combined_state_hash: 96ef93376f9150db7e47f9e0e7393b6f9a8a17f206914154423f52409f73e940
+    environment_state_hash: 519f54d8a915ef144fae9d5cd5f580fedd883520a2ef0b23851daefda06aec2d
+    identity_config_hash: abaf3d6149f1fdad9e654be7f59f78f7fb74b93960d8bd3a566b0dd30470ec1a
+    next_model_input_hash: 22b3bdc2a8e17b6fcff86ca77a636974ca89cde52e13eacf67b68c4aae39b418
+    runtime_state_hash: e42c77ed778025b7679e6e0ad22c701e8604c011c286cebefa110a046b75f2e1
+  action_order:
+  - CONTINUE
+  - REPLAN
+  - RETRY
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48284
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48284
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.5782346080523
+    maximum_provider_wall_seconds: 898.5782346080523
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 27
+    maximum_prompt_tokens: 144852
+    maximum_completion_tokens: 27648
+    maximum_joint_tokens: 144852
+    maximum_tool_calls: 33
+    maximum_wall_seconds: 2695.734703824157
+    maximum_provider_wall_seconds: 2695.734703824157
+- candidate_id: pilot_day4_03
+  checkpoint_id: cp_64924c28d00b4224553055677f0132d304c1fe25
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_64924c28d00b4224553055677f0132d304c1fe25
+  checkpoint_inventory_sha256: 822ab4bbcc61087a472adbacc152116ac542e2446d060fe5f41fe2b33c59779c
+  task_id: p2_api_process_unavailable_001
+  template_id: p2_api_process_unavailable
+  domain: api_workflow
+  source_worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  task_binding_hash: 2bdbc1fe0e02bf4a4ff70e51dfb8cd7377ad3e7b4649dc9dfa1e7a75bf115ae7
+  taskspec_hash: b608743aa2d95add912c56d7450dc7cf369eebe08ad73d213ad1603367d94e33
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: 72259ec4efc75b7bc5ee868139f9ba88ddd260021d838202d160b077e5951498
+    combined_state_hash: 96c09f33cb3f9df13bd01b6aac8cc18a3eb539b54ac2cbadd94dc0495df53e04
+    environment_state_hash: efcad43e5cb922c66acbda3d61da906fb9870ee8eeaf0ca2b414e6cae78d5343
+    identity_config_hash: ef14d032144f0149276f92d4986f5465b77838e7233b1ef48f9e30269a0ca7e7
+    next_model_input_hash: 19f5d7940210c524a131a884f69e1f98c3d5fb9e849cf1823b4d887ba1bdaa4c
+    runtime_state_hash: f25e8f08408d6c0092dec8b678830b524dec1b7e3f4e70280e8e299e102a9628
+  action_order:
+  - CONTINUE
+  - REPLAN
+  - RETRY
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 897.9676547530107
+    maximum_provider_wall_seconds: 897.9676547530107
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 27
+    maximum_prompt_tokens: 144849
+    maximum_completion_tokens: 27648
+    maximum_joint_tokens: 144849
+    maximum_tool_calls: 33
+    maximum_wall_seconds: 2693.902964259032
+    maximum_provider_wall_seconds: 2693.902964259032
+- candidate_id: pilot_day4_04
+  checkpoint_id: cp_1e874cb240747e19373276dcd0573f838533b055
+  source_run_id: formal_train_child_20261128_61c0db85
+  source_checkpoint_path: runs/phase2_formal_train_continuation/formal_train_child_20261128_61c0db85/source/checkpoints/cp_1e874cb240747e19373276dcd0573f838533b055
+  checkpoint_inventory_sha256: d649610c0a393b31b00b62856771b142339a468c907a248252cf194561e2bd9e
+  task_id: p2_logic_repeated_calculation_002
+  template_id: p2_logic_repeated_calculation
+  domain: calculation_logic
+  source_worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  task_binding_hash: 964c1ba21a32cc1d2fc099a1b352966c4b3bc8b1e5e47a2015c5382bf957fc44
+  taskspec_hash: 247fad399fd32ad36acaf4a13d36fc75aafcbfa0bb10b31e38a5a5131d131173
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: f27142cfcb8901c0d75f22ede7c99e9f70f474d8bea70053b50bbe6a612781b8
+    combined_state_hash: 72295b434e8c3cd146985bf6f832d58fd58cb350fd4adb5f34fa7f5f1a8112e1
+    environment_state_hash: e1a155d776cc16c423a767dbdfc8fffa48ddedb1d79ddca3a5851a5a6dc65831
+    identity_config_hash: 488915bbdbec6c52e4ca786a9f2bfb3fbc3e2c2b3814d30da7079f8c908dbdd9
+    next_model_input_hash: 2b02d7686b554a1aaa060eba1258392cbe1225c75156db21adb8c5389d8b6093
+    runtime_state_hash: 600f4ddc9eb26163dd0f9ee3fb9ad708197e1a55a8a21274470932a3588e8f21
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48362
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48362
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 899.0378901719814
+    maximum_provider_wall_seconds: 899.0378901719814
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 96724
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 96724
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1798.0757803439628
+    maximum_provider_wall_seconds: 1798.0757803439628
+- candidate_id: pilot_day4_05
+  checkpoint_id: cp_462a4a778690bee007101ff9b2bff4656b655f1a
+  source_run_id: formal_train_child_20261128_61c0db85
+  source_checkpoint_path: runs/phase2_formal_train_continuation/formal_train_child_20261128_61c0db85/source/checkpoints/cp_462a4a778690bee007101ff9b2bff4656b655f1a
+  checkpoint_inventory_sha256: c30f2e723d888f7e44a7507df2dccd3d167248ccf997e4d3ffb3b6875b254776
+  task_id: p2_logic_repeated_calculation_001
+  template_id: p2_logic_repeated_calculation
+  domain: calculation_logic
+  source_worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  task_binding_hash: 9ff4fb7d31b2a76a186cd4d088c9c10b3c498b469eec62386a075a6a3a3a334d
+  taskspec_hash: 5777274a8a843a9f86ce349ce5f3ad71c48b4d1474d2bc604fb14989b452e95a
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: f43943fae54150d6dd3005232f6a0a508d066aef9c099ebc8aae4ffcdd2fb9eb
+    combined_state_hash: 207cfe202d7e0cd34d2a8de6562d5f24e872ea991e4e14dcba4eb544f81185f6
+    environment_state_hash: 653577e91ee2f94846923d064c9835ac3e6e4f63fb1e5dfba8503f252c67abc6
+    identity_config_hash: da60ded19fc2157ccc45177cb001f30992ff2c434b38c584a59096c2ca3cdefb
+    next_model_input_hash: 7aab5c29fbf596ea047053353f713e2e72012fe897eec4f7944d7e86d8c0f390
+    runtime_state_hash: a41621f376190667e152512ee240f35aed224e066694b2e82cce0af878a8511d
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48362
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48362
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.9134158589877
+    maximum_provider_wall_seconds: 898.9134158589877
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 96724
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 96724
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1797.8268317179754
+    maximum_provider_wall_seconds: 1797.8268317179754
+- candidate_id: pilot_day4_06
+  checkpoint_id: cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34
+  checkpoint_inventory_sha256: 6bf1fd09767174093ee28148f7e9df56ad467ecc2ad512f37ae046622feba727
+  task_id: logic_convert_metres_kilometres_002
+  template_id: logic_convert_metres_kilometres
+  domain: calculation_logic
+  source_worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  task_binding_hash: 69afec66597acb7e813b41a6ef4cca5e7b493c01216f0c3991a7ba8c8051c52b
+  taskspec_hash: 1060bff3f05530b4d0e2b28e0d40ad6b7101b1de097b63b633d9d26b92c867c3
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: 5d080c4acb0f45ce841e28b8906f0f3d7131cf09b064f4e44e218a52ab928725
+    combined_state_hash: 68aefe78dd946ac258d5da0aa364dcd81307711c26a9a64d3945a9d10a48854d
+    environment_state_hash: 7fcb04d3188e16f60c3d3d848265361f4b103730769141f815b77cc2b13d8a8e
+    identity_config_hash: 9a5637490fa65d869727a25a26a7210857fb42978faccda20afee1fc26b33627
+    next_model_input_hash: 6eaff395a44ea7b4f0fb6307e820c94afb047984a11937ff70c0895293d8619f
+    runtime_state_hash: c714221950849003f39e47b4608f333b9509b2e146f25c97d4f94b2769ed562c
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48367
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48367
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 897.2389825499849
+    maximum_provider_wall_seconds: 897.2389825499849
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 96734
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 96734
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1794.4779650999699
+    maximum_provider_wall_seconds: 1794.4779650999699
+- candidate_id: pilot_day4_07
+  checkpoint_id: cp_36f34e80bffa396832adb3a4469376047856392e
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_36f34e80bffa396832adb3a4469376047856392e
+  checkpoint_inventory_sha256: 30264f36bdd5d4fd2aa034ee9e396943ced52e63c9697ef3a23f6e8626d461e6
+  task_id: p2_data_repeated_filter_sum_002
+  template_id: p2_data_repeated_filter_sum
+  domain: data_analysis
+  source_worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  task_binding_hash: d46b26e542e736171d725ad3424aa9aa576c01756bce26c1aa2116ee5374c480
+  taskspec_hash: 2572f85b2a177a6ad33ae0ca8439642e780d1395c3330c5d42f2c6249b2a3648
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: 80d080bd0988b2b5ba1e40caeadd2d3c67299cfb193a23ce44fe489e93f6ef67
+    combined_state_hash: 27cae4f2da5bf2e9ac463666fadf7cbc1d90a271607998a3e942e195f728b41f
+    environment_state_hash: 08d117b2d61a0814a529250bbc7691378be5032cf6701220d0412664f06fe2ee
+    identity_config_hash: 272477352f0d573085da15f734731b8222576eee49bf854944ee87d712991475
+    next_model_input_hash: 82352afe5609fb52f78e660b1ca4e36a71717fd7a1416170c4e1f8d012adc9d4
+    runtime_state_hash: 57e037d9bc1cf51582a4884ee5e1a54b173d43c26a888e47c00b524896622f3e
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47581
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47581
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.4435562980361
+    maximum_provider_wall_seconds: 898.4435562980361
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 95162
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 95162
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1796.8871125960723
+    maximum_provider_wall_seconds: 1796.8871125960723
+- candidate_id: pilot_day4_08
+  checkpoint_id: cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c
+  checkpoint_inventory_sha256: 422180cec3fbb50be30c553ee484be6b1b6c284df0ee8d87934d19f9fb239db3
+  task_id: p2_data_repeated_filter_sum_001
+  template_id: p2_data_repeated_filter_sum
+  domain: data_analysis
+  source_worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  task_binding_hash: dca8aae7aac1e5fd3c8e982fdb0685af495da15f1a7209e70973bc01a386aaf2
+  taskspec_hash: 4d38c51085c035fba93716ba10f0f7d0894cdc58f6ffea354c98c2a5b64bd888
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: c8a77ed1783907b616f3619b06f90d7b9a9c920af5ce9329ebd84e46714c3505
+    combined_state_hash: ae43f79116dae1a530cac52d943e426d04167bd9fde63f19b3c9d223e0109782
+    environment_state_hash: b31c3e737f6f13569be1fe8daaed58054518dc524f0f2588e4618bb60d13891c
+    identity_config_hash: 78d7bab7b4ef7381557b4b263ac9849fb5f3e248d1dadaed2da7408217d0285e
+    next_model_input_hash: 6f1337d360cf34427ab41992da7ae40392c8634eaf0217d0bd439473bafd0c09
+    runtime_state_hash: d5cee56d45a5a98c015b0cd35dcb232c6ec6e3501ec9faa495753b3e3f4dbe16
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47581
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47581
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.1389650799101
+    maximum_provider_wall_seconds: 898.1389650799101
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 95162
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 95162
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1796.2779301598202
+    maximum_provider_wall_seconds: 1796.2779301598202
+- candidate_id: pilot_day4_09
+  checkpoint_id: cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51
+  checkpoint_inventory_sha256: d081b28c4fbc93bae25026977c3a3d954b4c69629bdbfc6b5f136d55606aa110
+  task_id: p2_data_latency_region_count_002
+  template_id: p2_data_latency_region_count
+  domain: data_analysis
+  source_worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  task_binding_hash: 19f0c5f707599d45109d9de8a8729250a30ec9d14c286dd20858c735d4ec36a4
+  taskspec_hash: bc362f9eb733e608327af5bfdf4407be369b7eaf00c4bc360439b5cbcd02ea60
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: b730857b4458e005b1e6da81836192c171ed2bb657a33c8019a8a0ff9d40a0ba
+    combined_state_hash: b27d8539f2db6f6984b940b2dd5e00775621603279aa060b6492b3a580e8b62e
+    environment_state_hash: 4124f2ce496dfae8775adf2fcea13ef844a3fef436cb28e1dfb19649612650de
+    identity_config_hash: f9ea0292260f4484422dbeb3f16ea60765027b7819d722f6c05f0fe82cc1260f
+    next_model_input_hash: b8316f23fafdcc3cbbe39e47c7d61c40ab09c0bd402127f067954c851a496c74
+    runtime_state_hash: ac003699dcd5f335b8c8815fb56e0d942405aced9a7f5931d95d6056ac312f3e
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47584
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47584
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.1217389679514
+    maximum_provider_wall_seconds: 898.1217389679514
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 95168
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 95168
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1796.2434779359028
+    maximum_provider_wall_seconds: 1796.2434779359028
+- candidate_id: pilot_day4_10
+  checkpoint_id: cp_32d93e7e70331d072d02c0df4cb95524f5323187
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_32d93e7e70331d072d02c0df4cb95524f5323187
+  checkpoint_inventory_sha256: f345832aecb4cff59c1711a6ba7b96994ad5dddfcb90b064ed6929a4452e90e8
+  task_id: p2_file_repeated_search_001
+  template_id: p2_file_repeated_search
+  domain: file_retrieval
+  source_worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  task_binding_hash: fdbcb75d557b6ca901c4656a6b534d1023e9042376e47ab82db2548ec3bd93d4
+  taskspec_hash: 084cade38abdfe3758e52f0c17f30b5cc23a0811d98527039a528004f6ca106d
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: 552f670e8f1720a7107e7549423a5706f22d18907f7399e2a563b443fbf9af2b
+    combined_state_hash: b8ec3d32957b0511057a3ed2a9819a739782c31a1f49a3cfa9a80ac0b6248ae6
+    environment_state_hash: 1eb5cc02bd767f2baaae97fb0079e839d50918a9a7177579f0c9bb3c1be656c4
+    identity_config_hash: 321fa8f568c88d89c99c5558b295970637e628099f32232db1650b9e6b08ca48
+    next_model_input_hash: 73f0be095153ec9cf216a4afca35ee646dec7caf8c434b9af5ada2889dc28833
+    runtime_state_hash: 222d10c830c0efeb8ba39a0450239fcb654da862edc2e916ebad9c79deae5aa0
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48249
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48249
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.537013432011
+    maximum_provider_wall_seconds: 898.537013432011
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 96498
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 96498
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1797.074026864022
+    maximum_provider_wall_seconds: 1797.074026864022
+- candidate_id: pilot_day4_11
+  checkpoint_id: cp_6cf439e69a15e3492eb9a9852b24f1425b1db112
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_6cf439e69a15e3492eb9a9852b24f1425b1db112
+  checkpoint_inventory_sha256: 0b2fd10e3788b64a7803f83592d372c7288524d013f331d13966f1f0e0ebbb9d
+  task_id: p2_file_repeated_search_002
+  template_id: p2_file_repeated_search
+  domain: file_retrieval
+  source_worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  task_binding_hash: fb5f9f2123e714de8fc0ce306836dae2e967fc578c398454932cee0caeb95dd5
+  taskspec_hash: b4f3f9a9b9547113c3ed6f94842eca4190b986deb00ebf8ba8dc13b0905748ce
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: 3ae41aa3ef979d742f7e0645274fead8dd14911d7db9ff4048eb14898ab150fc
+    combined_state_hash: b352c12e1f73dd72dc610b848d2912b77bf82c3f7aec5d2a3d9b3cbd1f3ec696
+    environment_state_hash: 5d679012a97d2397825f8ddc5625534e21ed22c2a9a6e626dfdb0c522fcc7007
+    identity_config_hash: 3808c50f4877acd6293c73c3af8529594da620035f482e0ffc68f8afcb8e3280
+    next_model_input_hash: 77e0aa3ec426ea1cc18836832d2117cbfab723c5987b3990c824b1a6fd872060
+    runtime_state_hash: 10098c139f6606c3ac69cfaa3fef61633ca0370ad3726e36eee85ef1c7127754
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48249
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48249
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.5021061549196
+    maximum_provider_wall_seconds: 898.5021061549196
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 96498
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 96498
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1797.0042123098392
+    maximum_provider_wall_seconds: 1797.0042123098392
+- candidate_id: pilot_day4_12
+  checkpoint_id: cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a
+  source_run_id: formal_train_20261127_ad34d6d2
+  source_checkpoint_path: runs/phase2_formal_train/formal_train_20261127_ad34d6d2/source/checkpoints/cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a
+  checkpoint_inventory_sha256: c661881783889a44944b3a1eed05a75c75b1795bf5b26554168134a6fb84c6d9
+  task_id: file_list_project_tree_002
+  template_id: file_list_project_tree
+  domain: file_retrieval
+  source_worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  task_binding_hash: 5a4b82b0ede77421b7e1ca0a792f31c984e5ea966d41589021f840902ebce496
+  taskspec_hash: ddfeef6c8874126f90baa46a5980cc39c3e884bb61918782934836e52ddee0e2
+  verifier_content_hash: 283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7
+  source_six_hashes:
+    agent_state_hash: b84136813ed2537b24f7f306722bd28996dceebd8dd41a1be539c1a3bb7f1c59
+    combined_state_hash: 297860e8ae55c8ddb83f3da8a91a4c062908c3aac129f6859ca35ea65b88aacc
+    environment_state_hash: 154b8e158498b502b321470fbb681e1a355bae79378b4ff7a8af7539663b3e17
+    identity_config_hash: b9ebbedb4b44c06631a0bba93b34d37afdf94f00f212769beeeb27fe7c0c63b4
+    next_model_input_hash: af46db9a95580137bc70aeec98cedc484bc7b9c654b99354cf5505dc76933f0b
+    runtime_state_hash: ce9eadff1b7c05b2e7df5661185559d6f81221cb16b7322f7c0d2feb680c8a69
+  action_order:
+  - CONTINUE
+  - REPLAN
+  per_branch_upper_bounds:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48275
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48275
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.3218070539879
+    maximum_provider_wall_seconds: 898.3218070539879
+  checkpoint_all_applicable_actions_upper_bounds:
+    maximum_model_requests: 18
+    maximum_prompt_tokens: 96550
+    maximum_completion_tokens: 18432
+    maximum_joint_tokens: 96550
+    maximum_tool_calls: 22
+    maximum_wall_seconds: 1796.6436141079757
+    maximum_provider_wall_seconds: 1796.6436141079757
+branches:
+- ordinal: 1
+  candidate_id: pilot_day4_01
+  checkpoint_id: cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91
+  action: CONTINUE
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.326021609013
+    maximum_provider_wall_seconds: 898.326021609013
+  execute: false
+- ordinal: 2
+  candidate_id: pilot_day4_01
+  checkpoint_id: cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91
+  action: REPLAN
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.326021609013
+    maximum_provider_wall_seconds: 898.326021609013
+  execute: false
+- ordinal: 3
+  candidate_id: pilot_day4_01
+  checkpoint_id: cp_138eade3c4a7e5f7cd8663ecc35990b419e13b91
+  action: RETRY
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.326021609013
+    maximum_provider_wall_seconds: 898.326021609013
+  execute: false
+- ordinal: 4
+  candidate_id: pilot_day4_02
+  checkpoint_id: cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a
+  action: CONTINUE
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48284
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48284
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.5782346080523
+    maximum_provider_wall_seconds: 898.5782346080523
+  execute: false
+- ordinal: 5
+  candidate_id: pilot_day4_02
+  checkpoint_id: cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a
+  action: REPLAN
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48284
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48284
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.5782346080523
+    maximum_provider_wall_seconds: 898.5782346080523
+  execute: false
+- ordinal: 6
+  candidate_id: pilot_day4_02
+  checkpoint_id: cp_2dea663561b7d8a5d2f167bab25df59d47ab7f4a
+  action: RETRY
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48284
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48284
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.5782346080523
+    maximum_provider_wall_seconds: 898.5782346080523
+  execute: false
+- ordinal: 7
+  candidate_id: pilot_day4_03
+  checkpoint_id: cp_64924c28d00b4224553055677f0132d304c1fe25
+  action: CONTINUE
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 897.9676547530107
+    maximum_provider_wall_seconds: 897.9676547530107
+  execute: false
+- ordinal: 8
+  candidate_id: pilot_day4_03
+  checkpoint_id: cp_64924c28d00b4224553055677f0132d304c1fe25
+  action: REPLAN
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 897.9676547530107
+    maximum_provider_wall_seconds: 897.9676547530107
+  execute: false
+- ordinal: 9
+  candidate_id: pilot_day4_03
+  checkpoint_id: cp_64924c28d00b4224553055677f0132d304c1fe25
+  action: RETRY
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48283
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48283
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 897.9676547530107
+    maximum_provider_wall_seconds: 897.9676547530107
+  execute: false
+- ordinal: 10
+  candidate_id: pilot_day4_04
+  checkpoint_id: cp_1e874cb240747e19373276dcd0573f838533b055
+  action: CONTINUE
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48362
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48362
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 899.0378901719814
+    maximum_provider_wall_seconds: 899.0378901719814
+  execute: false
+- ordinal: 11
+  candidate_id: pilot_day4_04
+  checkpoint_id: cp_1e874cb240747e19373276dcd0573f838533b055
+  action: REPLAN
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48362
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48362
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 899.0378901719814
+    maximum_provider_wall_seconds: 899.0378901719814
+  execute: false
+- ordinal: 12
+  candidate_id: pilot_day4_05
+  checkpoint_id: cp_462a4a778690bee007101ff9b2bff4656b655f1a
+  action: CONTINUE
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48362
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48362
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.9134158589877
+    maximum_provider_wall_seconds: 898.9134158589877
+  execute: false
+- ordinal: 13
+  candidate_id: pilot_day4_05
+  checkpoint_id: cp_462a4a778690bee007101ff9b2bff4656b655f1a
+  action: REPLAN
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48362
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48362
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.9134158589877
+    maximum_provider_wall_seconds: 898.9134158589877
+  execute: false
+- ordinal: 14
+  candidate_id: pilot_day4_06
+  checkpoint_id: cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34
+  action: CONTINUE
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48367
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48367
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 897.2389825499849
+    maximum_provider_wall_seconds: 897.2389825499849
+  execute: false
+- ordinal: 15
+  candidate_id: pilot_day4_06
+  checkpoint_id: cp_1c7a85da79c09d8501387a73059b4d5bd2f37f34
+  action: REPLAN
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48367
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48367
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 897.2389825499849
+    maximum_provider_wall_seconds: 897.2389825499849
+  execute: false
+- ordinal: 16
+  candidate_id: pilot_day4_07
+  checkpoint_id: cp_36f34e80bffa396832adb3a4469376047856392e
+  action: CONTINUE
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47581
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47581
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.4435562980361
+    maximum_provider_wall_seconds: 898.4435562980361
+  execute: false
+- ordinal: 17
+  candidate_id: pilot_day4_07
+  checkpoint_id: cp_36f34e80bffa396832adb3a4469376047856392e
+  action: REPLAN
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47581
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47581
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.4435562980361
+    maximum_provider_wall_seconds: 898.4435562980361
+  execute: false
+- ordinal: 18
+  candidate_id: pilot_day4_08
+  checkpoint_id: cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c
+  action: CONTINUE
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47581
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47581
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.1389650799101
+    maximum_provider_wall_seconds: 898.1389650799101
+  execute: false
+- ordinal: 19
+  candidate_id: pilot_day4_08
+  checkpoint_id: cp_b6437d91973a0085fd07132fc5c90f3b6fbb064c
+  action: REPLAN
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47581
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47581
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.1389650799101
+    maximum_provider_wall_seconds: 898.1389650799101
+  execute: false
+- ordinal: 20
+  candidate_id: pilot_day4_09
+  checkpoint_id: cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51
+  action: CONTINUE
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47584
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47584
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.1217389679514
+    maximum_provider_wall_seconds: 898.1217389679514
+  execute: false
+- ordinal: 21
+  candidate_id: pilot_day4_09
+  checkpoint_id: cp_165a07c685edd9e85d9d5a849af95ea8aaa40d51
+  action: REPLAN
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 47584
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 47584
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.1217389679514
+    maximum_provider_wall_seconds: 898.1217389679514
+  execute: false
+- ordinal: 22
+  candidate_id: pilot_day4_10
+  checkpoint_id: cp_32d93e7e70331d072d02c0df4cb95524f5323187
+  action: CONTINUE
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48249
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48249
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.537013432011
+    maximum_provider_wall_seconds: 898.537013432011
+  execute: false
+- ordinal: 23
+  candidate_id: pilot_day4_10
+  checkpoint_id: cp_32d93e7e70331d072d02c0df4cb95524f5323187
+  action: REPLAN
+  worker_id: worker-0
+  endpoint: https://localhost:8000/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48249
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48249
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.537013432011
+    maximum_provider_wall_seconds: 898.537013432011
+  execute: false
+- ordinal: 24
+  candidate_id: pilot_day4_11
+  checkpoint_id: cp_6cf439e69a15e3492eb9a9852b24f1425b1db112
+  action: CONTINUE
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48249
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48249
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.5021061549196
+    maximum_provider_wall_seconds: 898.5021061549196
+  execute: false
+- ordinal: 25
+  candidate_id: pilot_day4_11
+  checkpoint_id: cp_6cf439e69a15e3492eb9a9852b24f1425b1db112
+  action: REPLAN
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48249
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48249
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.5021061549196
+    maximum_provider_wall_seconds: 898.5021061549196
+  execute: false
+- ordinal: 26
+  candidate_id: pilot_day4_12
+  checkpoint_id: cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a
+  action: CONTINUE
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48275
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48275
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.3218070539879
+    maximum_provider_wall_seconds: 898.3218070539879
+  execute: false
+- ordinal: 27
+  candidate_id: pilot_day4_12
+  checkpoint_id: cp_07a2be3bf2476061a59ad9fc0efe5267d33bc36a
+  action: REPLAN
+  worker_id: worker-1
+  endpoint: https://localhost:8001/v1
+  limits:
+    maximum_model_requests: 9
+    maximum_prompt_tokens: 48275
+    maximum_completion_tokens: 9216
+    maximum_joint_tokens: 48275
+    maximum_tool_calls: 11
+    maximum_wall_seconds: 898.3218070539879
+    maximum_provider_wall_seconds: 898.3218070539879
+  execute: false
+data_rules:
+  new_unique_run: true
+  historical_read_only: true
+  NA_veto_censoring_y: null
+  old_labels_not_new_controls: true
+  no_model_training: true
+  no_auto_48_source_collection: true
