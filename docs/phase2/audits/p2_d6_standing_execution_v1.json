@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "approval_reference": "USER_STANDING_END_TO_END_20261205",
+  "gate": "PASS_OFFLINE_STANDING_ADMISSION",
+  "base_commit": "8f3cf733a6482d5e3a60ae0cc7532613230e82ce",
+  "private_evidence_root": "runs/phase2_autonomous/autonomous_20261205_fce132c5",
+  "B2_executed": false,
+  "source_expansion_executed": false,
+  "research_dataset_eligible": false,
+  "real_model_requests": 0,
+  "standing_authorization": "user confirmed local; not independently signed",
+  "protected_file_receipt": {
+    "protected": 1132,
+    "expected_modified": [
+      "src/risk_agent/intervention/frozen_batch_admission.py",
+      "src/risk_agent/intervention/frozen_batch_launch.py",
+      "src/risk_agent/intervention/live_pilot_admission.py"
+    ],
+    "unchanged": 1129,
+    "unexpected": []
+  },
+  "budget": {
+    "b2": {
+      "maximum_model_requests": 243,
+      "maximum_prompt_tokens": 1299770,
+      "maximum_completion_tokens": 248832,
+      "maximum_joint_tokens": 1299770,
+      "maximum_tool_calls": 297,
+      "maximum_wall_seconds": 24255.12668404577,
+      "maximum_provider_wall_seconds": 24255.12668404577
+    },
+    "source_and_continue": {
+      "maximum_model_requests": 480,
+      "maximum_joint_tokens": 2400000,
+      "maximum_completion_tokens": 491520,
+      "maximum_tool_calls": 576,
+      "maximum_wall_seconds": 43200
+    },
+    "components_not_additive": true
+  },
+  "tests": {
+    "exit_code": 0,
+    "collected": 214,
+    "passed": 214,
+    "failed": 0,
+    "skipped": 0,
+    "events": [
+      {
+        "event": "socket.bind",
+        "blocked": true
+      },
+      {
+        "event": "subprocess.Popen",
+        "program": "uname",
+        "blocked": true
+      }
+    ],
+    "external_experiment_requests": 0
+  },
+  "compileall": "PASS",
+  "diff_check": "PASS"
+}

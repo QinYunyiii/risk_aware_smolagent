@@ -106,7 +106,8 @@ class BatchApproval:
 
 
 def make_batch_approval(*, root: Path, bindings: list[BoundTask], settings: RemoteModelSettings, approval_reference: str,
-                        run_id: str, limits: dict, confirm_b2: bool = False) -> BatchApproval:
+                        run_id: str, limits: dict, confirm_b2: bool = False,
+                        allow_unknown_engineering: bool = False) -> BatchApproval:
     """Called only for a separately approved B2. Part A never confirms live B2."""
     if confirm_b2 is not True or not approval_reference.strip() or not run_id.strip():
         raise LiveAdmissionDenied('separate_explicit_B2_user_confirmation_required')
@@ -120,6 +121,12 @@ def make_batch_approval(*, root: Path, bindings: list[BoundTask], settings: Remo
         'contracts': contracts, 'limits': limits, 'repository_commit': contracts[0]['expected']['repository_commit'],
         'pilot_manifest_sha256': PILOT_SHA, 'plan_sha256': PLAN_SHA,
         'formal_experiment': False, 'research_dataset_eligible': False}
+    if allow_unknown_engineering:
+        # This is a sealed, batch-specific policy extension. The legacy default
+        # and independently signed production path remain strict.
+        from .standing_authorization import load_standing_grant
+        grant = load_standing_grant(root, approval_reference=approval_reference)
+        document['runtime_version_policy'] = grant['runtime_version_policy']
     return BatchApproval(canonical_bytes(document))
 
 
@@ -132,9 +139,16 @@ def open_batch_user_session(*, root: Path, bindings: list[BoundTask], settings: 
     d = strict_json(approval.proof)
     contracts, ceilings = frozen_batch_contracts(root, bindings, settings)
     _validate_limits(d['limits'], ceilings)
+    policy_fields = set()
+    if 'runtime_version_policy' in d:
+        from .standing_authorization import load_standing_grant
+        grant = load_standing_grant(root, approval_reference=approval_reference)
+        if d['runtime_version_policy'] != grant['runtime_version_policy']:
+            raise LiveAdmissionDenied('B2_runtime_policy_not_approved')
+        policy_fields.add('runtime_version_policy')
     if (set(d) != {'schema_version','scope','approval_mode','approval_reference','run_id','authorization_nonce',
             'issued_at','expires_at','contracts','limits','repository_commit','pilot_manifest_sha256','plan_sha256',
-            'formal_experiment','research_dataset_eligible'}
+            'formal_experiment','research_dataset_eligible'} | policy_fields
             or type(d['schema_version']) is not int or d['schema_version'] != 1 or d['scope'] != BATCH_SCOPE
             or d['approval_mode'] != user.MODE or d['approval_reference'] != approval_reference or d['run_id'] != run_id
             or d['contracts'] != json.loads(canonical_bytes(contracts))
@@ -233,7 +247,7 @@ class FrozenBatchSession:
                     raise LiveAdmissionDenied('B2_B0_receipt_stale')
                 evidence = user.decode_user_server_evidence(server_evidence)
                 server = user.UserReviewedSSHIdentityVerifier(self.root, self.settings, expected['worker_id'],
-                    allow_unknown_vllm_version=False)
+                    allow_unknown_vllm_version=self.allows_unknown_engineering)
                 tls, _ = tls_metadata(self.settings)
                 verify_server_identity(evidence, server, configuration_identity(self.settings, expected['worker_id']), tls['ca_sha256'], now)
                 if not 0 <= (now-_date(evidence.observed_at)).total_seconds() <= 600:
@@ -330,3 +344,8 @@ class FrozenBatchSession:
             'finished':list(self.finished),'closed':self.closed,'failed':self.failed,
             'active_session':self.active['session'].receipt() if self.active and self.active.get('session') else None,
             'automatic_resume_or_retry':False,'formal_experiment':False,'research_dataset_eligible':False}
+
+    @property
+    def allows_unknown_engineering(self) -> bool:
+        # check() verifies the full parent digest before this policy is consumed.
+        return self.document.get('runtime_version_policy') == 'ALLOW_UNKNOWN_ENGINEERING_ONLY'

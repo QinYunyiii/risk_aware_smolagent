@@ -17,9 +17,9 @@ from .model_backed_schema import Action
 
 
 def execute_frozen_batch(*, root: Path, bindings: list, settings, approval: BatchApproval,
-                         approval_reference: str, run_id: str, prerequisites: dict,
+                         approval_reference: str, run_id: str, prerequisites,
                          output: Path, _offline_transports: dict | None = None) -> dict:
-    """No preflight requests/refresh or retries. Existing receipts must be fresh.
+    """Use fresh receipts supplied by the approved bounded preflight scheduler.
 
     The exact MockTransport-only injection follows the existing Adapter boundary;
     it is not exposed by the CLI and never produces a live result classification.
@@ -44,7 +44,13 @@ def execute_frozen_batch(*, root: Path, bindings: list, settings, approval: Batc
         runner=ModelBackedInterventionRunner(root=root,output_directory=output/'branches')
         for binding,contract in zip(bindings,batch.document['contracts']):
             candidate=binding.record['pilot_candidate_id']
-            supplied=prerequisites[candidate]
+            if callable(prerequisites):
+                from .standing_preflight import StandingPreflight
+                if type(prerequisites) is not StandingPreflight or not batch.allows_unknown_engineering:
+                    raise LiveAdmissionDenied('standing_preflight_requires_sealed_batch_policy')
+                supplied=prerequisites(binding,contract)
+            else:
+                supplied=prerequisites[candidate]
             session,evidence,server=batch.open_checkpoint(candidate,**supplied)
             current=[]
             for action in contract['actions']:

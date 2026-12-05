@@ -75,8 +75,9 @@ def require_b1_production_session(session,evidence,server_verifier,*,claim_actio
                 (BatchCheckpointVerifier, UserReviewedSSHIdentityVerifier))):
             raise LiveAdmissionDenied('trusted_B1_production_admission_required')
         session.check();seal.verifier.assert_current();seal.ledger.validate_storage()
-        if type(seal.verifier) is BatchCheckpointVerifier and server_verifier.allow_unknown_vllm_version is not False:
-            raise LiveAdmissionDenied('B2_requires_strict_runtime_identity')
+        if (type(seal.verifier) is BatchCheckpointVerifier
+                and server_verifier.allow_unknown_vllm_version is not seal.verifier.batch.allows_unknown_engineering):
+            raise LiveAdmissionDenied('B2_runtime_identity_policy_differs_from_sealed_parent')
         if (session.authorization.digest!=seal.digest or session.maximum_total_tokens!=seal.joint_limit
                 or hashlib.sha256(evidence.proof).hexdigest()!=seal.server_digest):
             raise LiveAdmissionDenied('B1_admission_state_changed')

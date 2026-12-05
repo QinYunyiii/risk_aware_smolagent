@@ -1,0 +1,44 @@
+schema_version: 1
+approval_reference: USER_STANDING_END_TO_END_20261205
+approval_source_sha256: 886ecffe8b261af43279b687fc4e5c5d5cadcc7fd2e1ca335e3d2e6995501f5c
+approval_mode: USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED
+base_commit: 8f3cf733a6482d5e3a60ae0cc7532613230e82ce
+runtime_version_policy: ALLOW_UNKNOWN_ENGINEERING_ONLY
+research_dataset_eligible: false
+preflight:
+  maximum_ssh_attempts: 62
+  maximum_models_gets: 62
+  ssh_timeout_seconds: 120
+  ssh_connect_timeout_seconds: 15
+  get_timeout_seconds: 30
+  identity_freshness_seconds: 600
+  receipt_validity_seconds: 3600
+  automatic_retries: 0
+  worker_failover: false
+source:
+  cohort: formal_intervention_expansion_v1
+  attempts: 48
+  templates: 24
+  split: train
+  budget_shared_by_source_and_continue: true
+  maximum_model_requests_per_task: 10
+  maximum_total_tokens_per_task: 50000
+  maximum_completion_tokens_per_request: 1024
+  maximum_tool_calls_per_task: 12
+  maximum_wall_seconds_per_task: 900
+  maximum_context_tokens: 8192
+  maximum_request_seconds: 120
+  automatic_retries: 0
+  replacement_tasks: 0
+model:
+  tracks: [historical_95, historical_95_plus_exploratory]
+  features: existing_18_decision_features_only
+  group_unit: template_id
+  folds: 3
+  new_template_fold_seed: 20261128
+  bootstrap_seed: 20261129
+  bootstrap_repetitions: 2000
+  policy_model: logistic_regression
+  policy_risk_threshold: 0.5
+  validation_test_access: false
+  hyperparameter_search: false
