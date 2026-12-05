@@ -2,6 +2,11 @@
 
 Date: 2026-12-05. Local Python 3.12, existing project `.venv` and fixed SDKs.
 
+Update, 2026-12-06: the newly authorized complete B2 is finished. Its separate
+[report](daily_reports/p2_d6_b2_retry_20261205_01_report.md) records 12 CP / 27
+branches / 9 NA, 98 model requests and engineering-only eligibility. The earlier
+failed run below remains immutable. No 48-task Source collection was started.
+
 ## Offline evaluation
 
 Optional plots: install `requirements-plotting.lock` inside the project venv.
@@ -53,7 +58,16 @@ single-CP admission. Standing preflight enforces durable 62 SSH/62 GET caps;
 UNKNOWN is a sealed engineering exception, not a global identity bypass.
 
 The December 5 batch is failed/closed after CP 01. Repaired code is not a new
-live success; its consumed authorization cannot be reused.
+live success; its consumed authorization cannot be reused. This refers to
+`live_b2_20261205_001`, not the separately approved, fully completed
+`live_b2_20261205_002_9f2ee24c` at execution commit `a37f777`.
+
+For paired analysis without refitting any historical model, use
+`scripts/analyze_frozen_b2.py` with the immutable existing OOF manifest digest.
+It verifies inputs and preserves NA/null outcomes, reuses template OOF risk,
+and writes paired success/cost bootstrap, policy replay and provenance.
+The exact command is in the new complete B2 report. It performs zero network
+requests and numerical model fits; it cannot run Source collection.
 
 `load_saved_cases` verifies the original 48 saved TaskSpecs and fault commitments.
 It renders no replacement and supplies no Python reference plan to Qwen. This is
