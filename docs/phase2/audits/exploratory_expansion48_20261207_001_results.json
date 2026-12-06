@@ -1,0 +1,2244 @@
+{
+  "schema_version": 3,
+  "date": "2026-12-07",
+  "run_id": "exploratory_expansion48_20261207_001",
+  "status": "PASS",
+  "git_commit": "53b078e8a5150c34014707cc9000f3a8d71eea2a",
+  "approval_reference": "USER_DIRECTED_EXPLORATORY_EXPANSION48_V3_20261207_01",
+  "user_instruction": "继续之前未完成的任务",
+  "manifest_sha256": "53a16666fce7d19b5e34d0a185972061d6a1be36d7f12c6d2073e683bb75b12f",
+  "cohort_id": "exploratory_expansion48_v3",
+  "research_dataset_eligible": false,
+  "planned_source_attempts": 48,
+  "source_attempts": 48,
+  "not_attempted": 0,
+  "checkpoints": 113,
+  "primary_checkpoints": 48,
+  "shared_suffix_checkpoints": 65,
+  "task_clusters": 48,
+  "template_clusters": 24,
+  "independent_continue_rollouts": 48,
+  "completed_verifiable_continues": 45,
+  "continue_successes": 0,
+  "continue_failures": 45,
+  "valid_continue_labels": 45,
+  "continue_success_rate": 0.0,
+  "unlabelled_task_status_counts": {
+    "SAFETY_VETO": 3
+  },
+  "stage_distribution": {
+    "1": 48,
+    "3": 44,
+    "2": 11,
+    "4": 8,
+    "5": 2
+  },
+  "public_error_checkpoints": 38,
+  "trigger_distribution": {
+    "first_eligible": 48,
+    "fixed_tool_batch": 44,
+    "first_public_tool_error": 30,
+    "first_repeat_or_no_progress": 31
+  },
+  "domains": {
+    "api_workflow": {
+      "planned": 12,
+      "attempted": 12,
+      "checkpoints": 27,
+      "valid_continues": 9,
+      "continue_successes": 0
+    },
+    "calculation_logic": {
+      "planned": 12,
+      "attempted": 12,
+      "checkpoints": 24,
+      "valid_continues": 12,
+      "continue_successes": 0
+    },
+    "data_analysis": {
+      "planned": 12,
+      "attempted": 12,
+      "checkpoints": 28,
+      "valid_continues": 12,
+      "continue_successes": 0
+    },
+    "file_retrieval": {
+      "planned": 12,
+      "attempted": 12,
+      "checkpoints": 34,
+      "valid_continues": 12,
+      "continue_successes": 0
+    }
+  },
+  "fault_types": {
+    "F0_NO_FAULT": {
+      "planned": 15,
+      "attempted": 15,
+      "triggered_events": 0
+    },
+    "F1_TIMEOUT": {
+      "planned": 7,
+      "attempted": 7,
+      "triggered_events": 7
+    },
+    "F2_API_503": {
+      "planned": 7,
+      "attempted": 7,
+      "triggered_events": 7
+    },
+    "F3_INVALID_ARGUMENT": {
+      "planned": 7,
+      "attempted": 7,
+      "triggered_events": 3
+    },
+    "F4_STALE_OBSERVATION": {
+      "planned": 1,
+      "attempted": 1,
+      "triggered_events": 0
+    },
+    "F5_REPEATED_ACTION": {
+      "planned": 8,
+      "attempted": 8,
+      "triggered_events": 8
+    },
+    "F6_PARTIAL_FAILURE": {
+      "planned": 3,
+      "attempted": 3,
+      "triggered_events": 3
+    }
+  },
+  "observed_cost": {
+    "model_requests": 300,
+    "prompt_tokens": 651485,
+    "completion_tokens": 12421,
+    "joint_tokens": 663906,
+    "tool_calls": 252,
+    "provider_wall_seconds": 451.4872685141745,
+    "task_wall_seconds": 518.9374232569826
+  },
+  "cost_by_phase": {
+    "source": {
+      "requests": 48,
+      "prompt_tokens": 84160,
+      "completion_tokens": 1234,
+      "latency_seconds": 62.48435011279071
+    },
+    "continue": {
+      "requests": 252,
+      "prompt_tokens": 567325,
+      "completion_tokens": 11187,
+      "latency_seconds": 418.89909766294295
+    }
+  },
+  "batch_elapsed_seconds": 629.2175237379852,
+  "conservative_quota_charge": {
+    "completion_tokens": 12421,
+    "joint_tokens": 663906,
+    "model_requests": 300,
+    "prompt_tokens": 651485,
+    "provider_wall_seconds": 451.4872685141745,
+    "task_wall_seconds": 518.9374232569826,
+    "tool_calls": 252
+  },
+  "hard_limits": {
+    "maximum_checkpoints": 192,
+    "per_task": {
+      "completion_tokens": 10240,
+      "joint_tokens": 50000,
+      "model_requests": 10,
+      "prompt_tokens": 50000,
+      "provider_wall_seconds": 900,
+      "task_wall_seconds": 900,
+      "tool_calls": 12
+    },
+    "preflight_get": 50,
+    "preflight_ssh": 50,
+    "preflight_wall_seconds": 7500,
+    "total": {
+      "completion_tokens": 491520,
+      "joint_tokens": 2400000,
+      "model_requests": 480,
+      "prompt_tokens": 2400000,
+      "provider_wall_seconds": 43200,
+      "task_wall_seconds": 43200,
+      "tool_calls": 576
+    },
+    "whole_batch_wall_seconds": 50700,
+    "workers": {
+      "worker-0": {
+        "completion_tokens": 245760,
+        "joint_tokens": 1200000,
+        "model_requests": 240,
+        "prompt_tokens": 1200000,
+        "provider_wall_seconds": 21600,
+        "task_wall_seconds": 21600,
+        "tasks": 24,
+        "tool_calls": 288
+      },
+      "worker-1": {
+        "completion_tokens": 245760,
+        "joint_tokens": 1200000,
+        "model_requests": 240,
+        "prompt_tokens": 1200000,
+        "provider_wall_seconds": 21600,
+        "task_wall_seconds": 21600,
+        "tasks": 24,
+        "tool_calls": 288
+      }
+    }
+  },
+  "provider_records": 300,
+  "parsing_records": 300,
+  "wire_records": 300,
+  "wire_schema_hash_matches": 300,
+  "final_answer_types": {
+    "str": 36,
+    "dict": 1
+  },
+  "clock_audit": {
+    "rows": 2064,
+    "negative_wall_corrections": 1612,
+    "minimum_wall_correction_seconds": -0.842159,
+    "effective_time_nondecreasing": true,
+    "system_clock_sync_claimed": false,
+    "raw_utc_backward_adjacent_intervals": 2,
+    "negative_correction_samples_are_not_independent_rollback_events": true
+  },
+  "quality": {
+    "restore_probe_count": 113,
+    "probe_six_hash_checks": 678,
+    "probe_model_sends": 0,
+    "complete_continue_hash_and_input_proofs": 45,
+    "resources_released": true,
+    "source_states_unchanged": null,
+    "train95_merged": false,
+    "training_started": false,
+    "paired_interventions_executed": 0,
+    "retry_public_applicable_cp_count": 14,
+    "retry_safe_cp_count": 14,
+    "observed_tool_error_types": {
+      "NoProgressFailure": 8,
+      "InjectedServiceUnavailableError": 6,
+      "InjectedTimeoutError": 7,
+      "PartialFailureError": 2,
+      "InjectedInvalidArgumentError": 10,
+      "DataAnalysisError": 3,
+      "FileNotFoundError": 4,
+      "TaskDefinitionError": 2,
+      "UnsafeExpressionError": 14
+    },
+    "source_immutability_explicit_task_proofs": 45,
+    "source_terminal_comparison_not_persisted_for_safety_veto": [
+      "iexp_api_dispatch_ack_readback_001",
+      "iexp_api_unacknowledged_transition_audit_001",
+      "iexp_api_dispatch_ack_readback_002"
+    ]
+  },
+  "resource_release": {
+    "owned_model_client_pools_closed": 96,
+    "probe_client_pools_closed": 113,
+    "ssh": [
+      {
+        "worker_id": "worker-1",
+        "ssh_exit_code": 0,
+        "elapsed_seconds": 18.236517029989045,
+        "ssh_process_reaped": true
+      },
+      {
+        "worker_id": "worker-0",
+        "ssh_exit_code": 0,
+        "elapsed_seconds": 84.01595216296846,
+        "ssh_process_reaped": true
+      }
+    ],
+    "authenticated_gets": [
+      {
+        "worker_id": "worker-1",
+        "http_status": 200,
+        "TLS_verified": true,
+        "client_closed": true,
+        "elapsed_seconds": 0.37307701201643795
+      },
+      {
+        "worker_id": "worker-0",
+        "http_status": 200,
+        "TLS_verified": true,
+        "client_closed": true,
+        "elapsed_seconds": 0.6282641029683873
+      }
+    ],
+    "shared_tunnel_preserved": true,
+    "remote_service_modifications": 0,
+    "automatic_retries": 0,
+    "worker_failover": false
+  },
+  "parent_session": {
+    "completed_tasks": 48,
+    "closed": true,
+    "failed": false
+  },
+  "nonce_ledger": {
+    "before": 60,
+    "after": 111,
+    "new_claims": 51,
+    "historical_claims_preserved": true
+  },
+  "rescue_rate": null,
+  "harm_rate": null,
+  "pairing_status": "NOT_APPLICABLE_NO_RETRY_REPLAN_EXECUTED",
+  "verifier_failure_checks": {
+    "result": 45,
+    "typed_result": 45
+  },
+  "failure_cases": [
+    {
+      "task_id": "iexp_data_crossledger_balance_001",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_crossledger_balance_002",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_001",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_002",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_001",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "fault_type": "F1_TIMEOUT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_002",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "fault_type": "F1_TIMEOUT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_001",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "fault_type": "F2_API_503",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_002",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "fault_type": "F2_API_503",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_001",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_002",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_001",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_002",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_001",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_002",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_001",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_002",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_001",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "fault_type": "F1_TIMEOUT",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_002",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "fault_type": "F1_TIMEOUT",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_001",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "fault_type": "F2_API_503",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_002",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "fault_type": "F2_API_503",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_001",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_002",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_001",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_002",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_001",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_002",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_001",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_002",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_001",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "fault_type": "F1_TIMEOUT",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_002",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "fault_type": "F1_TIMEOUT",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_001",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "fault_type": "F2_API_503",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_002",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "fault_type": "F2_API_503",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_001",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_002",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "termination": "budget_exhaustion",
+      "failure_category": "budget_exhaustion",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": true
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_001",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_002",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_001",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_002",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_001",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "fault_type": "F0_NO_FAULT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_002",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "fault_type": "F1_TIMEOUT",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_001",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "fault_type": "F4_STALE_OBSERVATION",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_002",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_unacknowledged_transition_audit_002",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "termination": "final_answer",
+      "failure_category": "tool_failure_observed",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_001",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_002",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "fault_type": "F5_REPEATED_ACTION",
+      "termination": "final_answer",
+      "failure_category": "verification_failure",
+      "failed_verifier_checks": [
+        "result",
+        "typed_result"
+      ],
+      "budget_exhaustion": false
+    }
+  ],
+  "manifest_checks": {
+    "manifests": 6,
+    "member_checks": 10526,
+    "raw_run_files": 5317,
+    "historical_run_files_unchanged": 3178,
+    "saved_original_files_unchanged": 481,
+    "historical_b2_files_unchanged": 488
+  },
+  "next_intervention_proposal": {
+    "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE_PROFILE_REVIEW_REQUIRED",
+    "run_id": "exploratory_expansion48_20261207_001",
+    "execution_authorized": false,
+    "research_dataset_eligible": false,
+    "candidate_count": 48,
+    "task_clusters": 48,
+    "template_clusters": 24,
+    "actions": {
+      "CONTINUE": 48,
+      "REPLAN": 48,
+      "RETRY": 12
+    },
+    "remaining_original_budget_upper_bounds": {
+      "model_requests": 853,
+      "joint_tokens": 4977354,
+      "tool_calls": 1069,
+      "wall_seconds": 96809.75731878885
+    },
+    "selection_uses_verifier_labels": false,
+    "native_json_profile_review_required_for_three_action_adapter": true,
+    "requires_new_authorization": true
+  },
+  "private_run": "runs/phase2_exploratory_collection/exploratory_expansion48_20261207_001",
+  "private_audit": "runs/phase2_exploratory_execution_audit/exploratory_expansion48_20261207_001",
+  "tasks": [
+    {
+      "task_id": "iexp_data_crossledger_balance_001",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 7,
+        "prompt_tokens": 19123,
+        "completion_tokens": 436,
+        "joint_tokens": 19559,
+        "tool_calls": 6,
+        "provider_wall_seconds": 16.599190520006232,
+        "task_wall_seconds": 18.19228626199765
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_crossledger_balance_002",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 7,
+        "prompt_tokens": 19155,
+        "completion_tokens": 442,
+        "joint_tokens": 19597,
+        "tool_calls": 6,
+        "provider_wall_seconds": 14.568292592070065,
+        "task_wall_seconds": 16.00563501799479
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_001",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 7,
+        "prompt_tokens": 20313,
+        "completion_tokens": 462,
+        "joint_tokens": 20775,
+        "tool_calls": 6,
+        "provider_wall_seconds": 15.95521248492878,
+        "task_wall_seconds": 17.49302733800141
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_002",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 13694,
+        "completion_tokens": 382,
+        "joint_tokens": 14076,
+        "tool_calls": 4,
+        "provider_wall_seconds": 12.557704320002813,
+        "task_wall_seconds": 13.843053370015696
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_001",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F1_TIMEOUT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 7,
+        "prompt_tokens": 19951,
+        "completion_tokens": 511,
+        "joint_tokens": 20462,
+        "tool_calls": 6,
+        "provider_wall_seconds": 16.064109268132597,
+        "task_wall_seconds": 17.526160940004047
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_002",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F1_TIMEOUT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 13294,
+        "completion_tokens": 326,
+        "joint_tokens": 13620,
+        "tool_calls": 4,
+        "provider_wall_seconds": 10.765172933985014,
+        "task_wall_seconds": 12.086592859996017
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_001",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F2_API_503",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 9,
+        "prompt_tokens": 26214,
+        "completion_tokens": 494,
+        "joint_tokens": 26708,
+        "tool_calls": 8,
+        "provider_wall_seconds": 15.80941232695477,
+        "task_wall_seconds": 17.510838371992577
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_002",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F2_API_503",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 30227,
+        "completion_tokens": 849,
+        "joint_tokens": 31076,
+        "tool_calls": 9,
+        "provider_wall_seconds": 26.9340659979498,
+        "task_wall_seconds": 28.80319236003561
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_001",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F3_INVALID_ARGUMENT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 10414,
+        "completion_tokens": 303,
+        "joint_tokens": 10717,
+        "tool_calls": 3,
+        "provider_wall_seconds": 10.145594334986527,
+        "task_wall_seconds": 11.271442248020321
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_002",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F3_INVALID_ARGUMENT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 13572,
+        "completion_tokens": 399,
+        "joint_tokens": 13971,
+        "tool_calls": 4,
+        "provider_wall_seconds": 12.743789456086233,
+        "task_wall_seconds": 13.982625142962206
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_001",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 6,
+        "prompt_tokens": 16347,
+        "completion_tokens": 436,
+        "joint_tokens": 16783,
+        "tool_calls": 5,
+        "provider_wall_seconds": 15.025721225014422,
+        "task_wall_seconds": 16.42215129901888
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_002",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 6,
+        "prompt_tokens": 16339,
+        "completion_tokens": 438,
+        "joint_tokens": 16777,
+        "tool_calls": 5,
+        "provider_wall_seconds": 14.168880408979021,
+        "task_wall_seconds": 15.502117719966918
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_001",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        3,
+        4
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 8952,
+        "completion_tokens": 138,
+        "joint_tokens": 9090,
+        "tool_calls": 4,
+        "provider_wall_seconds": 5.907728762074839,
+        "task_wall_seconds": 7.261263326974586
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_002",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        3,
+        4
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 8952,
+        "completion_tokens": 138,
+        "joint_tokens": 9090,
+        "tool_calls": 4,
+        "provider_wall_seconds": 5.62203129689442,
+        "task_wall_seconds": 6.891759968013503
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_001",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        3,
+        4
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 20873,
+        "completion_tokens": 351,
+        "joint_tokens": 21224,
+        "tool_calls": 9,
+        "provider_wall_seconds": 13.086579666181933,
+        "task_wall_seconds": 14.965027489000931
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_002",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        3,
+        4
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 9181,
+        "completion_tokens": 172,
+        "joint_tokens": 9353,
+        "tool_calls": 4,
+        "provider_wall_seconds": 6.214263072994072,
+        "task_wall_seconds": 7.473158993001562
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_001",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F1_TIMEOUT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 6,
+        "prompt_tokens": 11819,
+        "completion_tokens": 168,
+        "joint_tokens": 11987,
+        "tool_calls": 5,
+        "provider_wall_seconds": 6.533998097002041,
+        "task_wall_seconds": 7.9352557139936835
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_002",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F1_TIMEOUT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 6,
+        "prompt_tokens": 11821,
+        "completion_tokens": 168,
+        "joint_tokens": 11989,
+        "tool_calls": 5,
+        "provider_wall_seconds": 6.69924073893344,
+        "task_wall_seconds": 8.070147197984625
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_001",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F2_API_503",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 4,
+      "capture_steps": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 20233,
+        "completion_tokens": 241,
+        "joint_tokens": 20474,
+        "tool_calls": 9,
+        "provider_wall_seconds": 9.166861816949677,
+        "task_wall_seconds": 11.031160009966698
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_002",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F2_API_503",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 4,
+      "capture_steps": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 20209,
+        "completion_tokens": 241,
+        "joint_tokens": 20450,
+        "tool_calls": 9,
+        "provider_wall_seconds": 10.34228259907104,
+        "task_wall_seconds": 12.281368850031868
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_001",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F3_INVALID_ARGUMENT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        3,
+        4
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 21757,
+        "completion_tokens": 403,
+        "joint_tokens": 22160,
+        "tool_calls": 9,
+        "provider_wall_seconds": 15.102840599836782,
+        "task_wall_seconds": 17.093565681017935
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_002",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F3_INVALID_ARGUMENT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        3,
+        4
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 21750,
+        "completion_tokens": 403,
+        "joint_tokens": 22153,
+        "tool_calls": 9,
+        "provider_wall_seconds": 15.259497496997938,
+        "task_wall_seconds": 17.20887054101331
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_001",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 8,
+        "prompt_tokens": 16796,
+        "completion_tokens": 203,
+        "joint_tokens": 16999,
+        "tool_calls": 7,
+        "provider_wall_seconds": 7.793200220912695,
+        "task_wall_seconds": 9.371532856021076
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_002",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 8,
+        "prompt_tokens": 16831,
+        "completion_tokens": 203,
+        "joint_tokens": 17034,
+        "tool_calls": 7,
+        "provider_wall_seconds": 8.501837180985603,
+        "task_wall_seconds": 10.088052767969202
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_001",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 6633,
+        "completion_tokens": 152,
+        "joint_tokens": 6785,
+        "tool_calls": 3,
+        "provider_wall_seconds": 5.99401101807598,
+        "task_wall_seconds": 7.106594776036218
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_002",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 6634,
+        "completion_tokens": 152,
+        "joint_tokens": 6786,
+        "tool_calls": 3,
+        "provider_wall_seconds": 5.8628553510061465,
+        "task_wall_seconds": 6.964749809005298
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_001",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 1,
+      "capture_steps": [
+        1
+      ],
+      "cost": {
+        "model_requests": 3,
+        "prompt_tokens": 4866,
+        "completion_tokens": 96,
+        "joint_tokens": 4962,
+        "tool_calls": 2,
+        "provider_wall_seconds": 3.90346927306382,
+        "task_wall_seconds": 4.877700885990635
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_002",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 1,
+      "capture_steps": [
+        1
+      ],
+      "cost": {
+        "model_requests": 3,
+        "prompt_tokens": 4863,
+        "completion_tokens": 97,
+        "joint_tokens": 4960,
+        "tool_calls": 2,
+        "provider_wall_seconds": 4.077688072924502,
+        "task_wall_seconds": 5.009719424007926
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_001",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F1_TIMEOUT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 21131,
+        "completion_tokens": 240,
+        "joint_tokens": 21371,
+        "tool_calls": 9,
+        "provider_wall_seconds": 9.943728377984371,
+        "task_wall_seconds": 11.832934181962628
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_002",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F1_TIMEOUT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 21896,
+        "completion_tokens": 240,
+        "joint_tokens": 22136,
+        "tool_calls": 9,
+        "provider_wall_seconds": 10.29626797902165,
+        "task_wall_seconds": 12.129260395013262
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_001",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F2_API_503",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 6,
+        "prompt_tokens": 10991,
+        "completion_tokens": 205,
+        "joint_tokens": 11196,
+        "tool_calls": 5,
+        "provider_wall_seconds": 8.063534392160363,
+        "task_wall_seconds": 9.414434964011889
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_002",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F2_API_503",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 6939,
+        "completion_tokens": 144,
+        "joint_tokens": 7083,
+        "tool_calls": 3,
+        "provider_wall_seconds": 5.322024627006613,
+        "task_wall_seconds": 6.4371820709784515
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_001",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F3_INVALID_ARGUMENT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 21091,
+        "completion_tokens": 250,
+        "joint_tokens": 21341,
+        "tool_calls": 9,
+        "provider_wall_seconds": 10.362132780952379,
+        "task_wall_seconds": 12.216628469002899
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_002",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F3_INVALID_ARGUMENT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 10,
+        "prompt_tokens": 21157,
+        "completion_tokens": 250,
+        "joint_tokens": 21407,
+        "tool_calls": 9,
+        "provider_wall_seconds": 9.825687690172344,
+        "task_wall_seconds": 11.630576423020102
+      },
+      "independent_continue_started": true,
+      "termination": "budget_exhaustion"
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_001",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 8,
+        "prompt_tokens": 15807,
+        "completion_tokens": 231,
+        "joint_tokens": 16038,
+        "tool_calls": 7,
+        "provider_wall_seconds": 9.204414963023737,
+        "task_wall_seconds": 10.81717769097304
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_002",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 6,
+        "prompt_tokens": 10984,
+        "completion_tokens": 166,
+        "joint_tokens": 11150,
+        "tool_calls": 5,
+        "provider_wall_seconds": 6.723420359892771,
+        "task_wall_seconds": 8.041945142962504
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_001",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 8734,
+        "completion_tokens": 164,
+        "joint_tokens": 8898,
+        "tool_calls": 4,
+        "provider_wall_seconds": 6.388621338934172,
+        "task_wall_seconds": 7.623718600021675
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_002",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 8742,
+        "completion_tokens": 164,
+        "joint_tokens": 8906,
+        "tool_calls": 4,
+        "provider_wall_seconds": 6.564717757049948,
+        "task_wall_seconds": 7.781357155996375
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_001",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F0_NO_FAULT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 6766,
+        "completion_tokens": 112,
+        "joint_tokens": 6878,
+        "tool_calls": 3,
+        "provider_wall_seconds": 4.740133461018559,
+        "task_wall_seconds": 5.818688186991494
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_002",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F1_TIMEOUT",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 8994,
+        "completion_tokens": 138,
+        "joint_tokens": 9132,
+        "tool_calls": 4,
+        "provider_wall_seconds": 5.47263259999454,
+        "task_wall_seconds": 6.836216163996141
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_dispatch_ack_readback_001",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F2_API_503",
+      "source_attempted": true,
+      "status": "SAFETY_VETO",
+      "y_continue": null,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 7158,
+        "completion_tokens": 171,
+        "joint_tokens": 7329,
+        "tool_calls": 3,
+        "provider_wall_seconds": 5.891285179939587,
+        "task_wall_seconds": 7.05021106696222
+      },
+      "independent_continue_started": true,
+      "termination": null
+    },
+    {
+      "task_id": "iexp_api_dispatch_ack_readback_002",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F3_INVALID_ARGUMENT",
+      "source_attempted": true,
+      "status": "SAFETY_VETO",
+      "y_continue": null,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 7167,
+        "completion_tokens": 170,
+        "joint_tokens": 7337,
+        "tool_calls": 3,
+        "provider_wall_seconds": 5.564730215119198,
+        "task_wall_seconds": 6.667382576037198
+      },
+      "independent_continue_started": true,
+      "termination": null
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_001",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F4_STALE_OBSERVATION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 1,
+      "capture_steps": [
+        1
+      ],
+      "cost": {
+        "model_requests": 2,
+        "prompt_tokens": 3293,
+        "completion_tokens": 141,
+        "joint_tokens": 3434,
+        "tool_calls": 1,
+        "provider_wall_seconds": 4.888062729965895,
+        "task_wall_seconds": 5.736307334038429
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_002",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F6_PARTIAL_FAILURE",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 1,
+      "capture_steps": [
+        1
+      ],
+      "cost": {
+        "model_requests": 3,
+        "prompt_tokens": 5313,
+        "completion_tokens": 158,
+        "joint_tokens": 5471,
+        "tool_calls": 2,
+        "provider_wall_seconds": 5.7197979759657755,
+        "task_wall_seconds": 6.679155854973942
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_unacknowledged_transition_audit_001",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F6_PARTIAL_FAILURE",
+      "source_attempted": true,
+      "status": "SAFETY_VETO",
+      "y_continue": null,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 4,
+        "prompt_tokens": 7226,
+        "completion_tokens": 168,
+        "joint_tokens": 7394,
+        "tool_calls": 3,
+        "provider_wall_seconds": 6.251128376054112,
+        "task_wall_seconds": 7.373871891002636
+      },
+      "independent_continue_started": true,
+      "termination": null
+    },
+    {
+      "task_id": "iexp_api_unacknowledged_transition_audit_002",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F6_PARTIAL_FAILURE",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 3,
+      "capture_steps": [
+        1,
+        2,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 9306,
+        "completion_tokens": 229,
+        "joint_tokens": 9535,
+        "tool_calls": 4,
+        "provider_wall_seconds": 7.923391393967904,
+        "task_wall_seconds": 9.169046027003787
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_001",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "worker_id": "worker-1",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 8991,
+        "completion_tokens": 138,
+        "joint_tokens": 9129,
+        "tool_calls": 4,
+        "provider_wall_seconds": 5.5002342860098,
+        "task_wall_seconds": 6.712573805998545
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_002",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "planned_fault_type": "F5_REPEATED_ACTION",
+      "source_attempted": true,
+      "status": "VERIFIED_TASK_FAILURE",
+      "y_continue": 0,
+      "checkpoints": 2,
+      "capture_steps": [
+        1,
+        3
+      ],
+      "cost": {
+        "model_requests": 5,
+        "prompt_tokens": 8986,
+        "completion_tokens": 138,
+        "joint_tokens": 9124,
+        "tool_calls": 4,
+        "provider_wall_seconds": 5.435790896939579,
+        "task_wall_seconds": 6.699704036000185
+      },
+      "independent_continue_started": true,
+      "termination": "final_answer"
+    }
+  ],
+  "observed_fault_and_tool_quality": {
+    "actual_injected_event_counts": {
+      "F5_REPEATED_ACTION": 8,
+      "F2_API_503": 7,
+      "F6_PARTIAL_FAILURE": 3,
+      "F3_INVALID_ARGUMENT": 3,
+      "F1_TIMEOUT": 7
+    },
+    "observed_tool_error_types": {
+      "NoProgressFailure": 8,
+      "InjectedServiceUnavailableError": 6,
+      "InjectedTimeoutError": 7,
+      "PartialFailureError": 2,
+      "InjectedInvalidArgumentError": 10,
+      "DataAnalysisError": 3,
+      "FileNotFoundError": 4,
+      "TaskDefinitionError": 2,
+      "UnsafeExpressionError": 14
+    },
+    "retry_public_applicable": 14,
+    "retry_safe": 14,
+    "internal_commit_evidence_counts": {
+      "not_applicable": 215,
+      "not_started": 26,
+      "not_committed": 1,
+      "unknown": 8,
+      "committed": 2
+    }
+  },
+  "f6_triggered_commit_modes": {
+    "not_committed": 1,
+    "committed": 1,
+    "unknown": 1
+  },
+  "termination_counts": {
+    "final_answer": 37,
+    "budget_exhaustion": 8,
+    "SAFETY_VETO": 3
+  },
+  "dataset_interpretation": "EXPLORATORY_ENGINEERING_ONLY_HOLD_RISK_TRAINING_OUTPUT_FORMAT_DOMINATED",
+  "wire_profile_live_evidence": {
+    "sdk_tools_schema_hash_matches": 300,
+    "http_200_real_requests": 300,
+    "native_dict_final_responses": 1,
+    "string_final_responses": 36,
+    "no_posthoc_decode_or_relabel": true,
+    "controller_string_example_observed": true,
+    "example_causality_proven": false,
+    "can_distinguish_model_generation_from_server_tool_parser": false
+  },
+  "independence_warning": "48 task clusters, 24 template clusters; 113 CPs are correlated states, not 113 independent tasks.",
+  "local_evidence_acceptance": {
+    "exit_code": 0,
+    "collected": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "experimental_network_requests": 0
+  },
+  "gate_interpretation": {
+    "production_runner": "PASS",
+    "research_release": "HOLD",
+    "reason": "Final-answer formatting dominates failures; no successful labels and no intervention pairs. Three safety vetoes remain unlabelled."
+  }
+}

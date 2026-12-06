@@ -5,7 +5,7 @@ Date: 2026-12-05. Local Python 3.12, existing project `.venv` and fixed SDKs.
 Update, 2026-12-06: the newly authorized complete B2 is finished. Its separate
 [report](daily_reports/p2_d6_b2_retry_20261205_01_report.md) records 12 CP / 27
 branches / 9 NA, 98 model requests and engineering-only eligibility. The earlier
-failed run below remains immutable. No 48-task Source collection was started.
+failed run below remains immutable. At that B2 delivery boundary, no 48-task Source collection had yet started; subsequent runs are recorded below.
 
 ## Offline evaluation
 
@@ -130,3 +130,34 @@ and relabel historical outcomes, merge them into Train95 or fit a new risk model
 See the new partial report, machine-readable task inventory and blocked,
 unapproved intervention budget proposal. Any time-source or answer-codec fix
 needs an offline review, versioned freeze and new experiment authorization.
+
+## December 7: completed v3 exploratory collection
+
+Run `exploratory_expansion48_20261207_001` used frozen commit
+`53b078e8a5150c34014707cc9000f3a8d71eea2a`, Manifest
+`53a16666fce7d19b5e34d0a185972061d6a1be36d7f12c6d2073e683bb75b12f`.
+The user's new direction followed delivery of v3 and was recorded as a new
+same-scope batch; no consumed v2 session or result was reused.
+
+48 Source attempts, 48 primary CONTINUE starts, 113 CPs / 24 templates;
+45 completed verifier failures and 3 unlabelled safety vetoes. Engineering PASS,
+research eligibility false. Source+C shared the original task budget.
+300 real SDK requests used 663,906 joint tokens and 252 tool attempts.
+The two strict SSH inspections and authenticated GETs passed; all owned batch
+clients/processes were released and the existing external tunnel was preserved.
+
+All 300 actual wire schema hashes match the native-JSON profile; one final answer
+was a native object, while 36 remained strings. Eight branches exhausted budget.
+Do not decode/relabel these historical results or interpret zero strict successes
+as a general model capability estimate. No risk model was trained.
+
+The new grant is completed and closed. `--mode plan` remains offline; a generic
+rerun of the command in the report cannot reuse its approval reference/nonce.
+Future candidate intervention budgets are proposed only and require profile
+compatibility review plus separate authorization. No RETRY/REPLAN was executed.
+
+See the [full batch report](daily_reports/exploratory_expansion48_20261207_001_report.md),
+[results](audits/exploratory_expansion48_20261207_001_results.json), and
+[unapproved proposal](audits/exploratory_expansion48_20261207_001_intervention_proposal.json).
+Eight additional read-only evidence tests passed; the frozen production code and
+previous 392-test acceptance were not changed or rerun.

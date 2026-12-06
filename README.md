@@ -4,10 +4,18 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
-**2026-12-06：完整真实 B2 工程批次完成；正式研究数据资格仍为 false。**
+**2026-12-07：新版 48 任务真实采集完成（工程 PASS）；正式研究数据资格仍为 false。**
 工程 Pilot、历史确定性参考实验与 Train OOF 均不能当作独立 Test 结论。
 
-最新真实扩充 Run `exploratory_expansion48_20261206_002` 已执行 26/48 次 Source，
+最新 Run `exploratory_expansion48_20261207_001` 完成 48/48 次 Source、48 次独立 CONTINUE，
+保存 **113 CP（48 主 CP、65 共享后缀）/ 24 模板**；300 请求、663,906 Joint Tokens。
+45 条完成 Verifier：成功 0、失败 45；另 3 条 Safety Veto 不赋失败标签。
+36 个最终答案仍是字符串，1 个为对象，另 8 个任务预算耗尽。新 Wire 已允许原生对象，
+输出格式问题仍主导失败；不训练、不合入旧 Train95，不宣称恢复率提升。
+见[完整采集报告](docs/phase2/daily_reports/exploratory_expansion48_20261207_001_report.md)、
+[真实结果](docs/phase2/audits/exploratory_expansion48_20261207_001_results.json)。
+
+此前真实扩充 Run `exploratory_expansion48_20261206_002` 已执行 26/48 次 Source，
 保存 65 个 CP（26 个主 CP、39 个共享后缀 CP），完成 25 次独立 CONTINUE；
 169 请求、405,060 Joint Tokens。第 26 任务因授权 UTC 有效性门禁停批，另 22 个任务未执行。
 25 个冻结 Verifier 结果均为失败；离线审计确认 SDK 把 final_answer 的 any 转为 string，
@@ -15,7 +23,7 @@
 该批保留 BLOCKED_OR_PARTIAL，原始记录和标签不修改。
 
 上述两项已在独立 v3 兼容版本完成离线修复：授权采用保留期限的 UTC/单调时间桥接，
-实际 final_answer Wire Schema 恢复原生 JSON；392 项测试通过。未重跑真实采集。
+实际 final_answer Wire Schema 恢复原生 JSON；离线修复时 392 项测试通过。随后新版真实结果见上。
 详见[兼容修复报告](docs/phase2/daily_reports/exploratory_expansion48_compatibility_v3_report.md)。
 见[最新执行与兼容性审计](docs/phase2/daily_reports/exploratory_expansion48_20261206_002_report.md)、
 [48 任务状态](docs/phase2/audits/exploratory_expansion48_20261206_002_results.json)。
@@ -38,7 +46,7 @@ Source 0/48、CP 0，[其历史报告](docs/phase2/daily_reports/exploratory_exp
 | 模型比较 | 3 折 template OOF：Majority、LR、Random Forest、Gradient Boosting |
 | 最新真实三动作 | 12 CP / 8 模板 / 27 分支；25 通过、2 验证失败；98 请求、242,303 Tokens |
 | 冻结 B2 | 12 CP、27 适用分支、9 RETRY NA 全部完成；C 与 RP 均 11/12，RT 3/3 |
-| 轨迹扩充 | 新批次 Source 26/48、65 CP / 13 模板、25 独立 C；授权时间门禁停批，输出类型合同待审，不训练、不改历史标签 |
+| 轨迹扩充 | 新版 Source 48/48、113 CP / 24 模板；48 独立 C，45 验证失败、3 安全否决；工程完成，格式问题待审，不训练 |
 | 风险策略 | 五策略共同观测 12/12 CP，均 11/12 成功；未观察到成功率收益 |
 
 上轮因错误整数时限停在首 CP，旧 Run 永久保持 BLOCKED_OR_PARTIAL。
@@ -118,7 +126,7 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 48 实例的 Source→Checkpoint→CONTINUE 生产接线已实现。新版采样最多每任务四个 CP，
 只在主 CP 独立恢复一次 CONTINUE；晚期 CP 明确使用同一参考后缀，不能当作独立试验。
 默认入口只输出离线计划，真实 48 任务整批采集须新的明确授权与持久准入。
-两个真实批次授权均已消费并停批；不复用其授权或 Run。
+三次真实批次授权均已消费；新版完成关闭，旧两次停批记录保留，不复用授权或 Run。
 本地通信已在独立修复中恢复，持久转发保留；新批次执行前仍需按原门禁重新核验身份和 TLS。
 当前入口使用[兼容协议 v3](docs/phase2/exploratory_trajectory_compatibility_v3.md)，
 [原采样协议和硬预算](docs/phase2/exploratory_trajectory_sampling_v2.md)作为历史版本保留。
@@ -143,9 +151,10 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 Day 1–14 确定性参考实验、旧 B1、正式 Train、旧失败 B2、完整新 B2 和未来扩充分别保存。
 历史 Day 1 意外读取 Validation 汇总的披露保留；本轮未使用 Validation/Test 标签选模型或策略。
 完整 B2 已完成；原 48 实例的新版生产接线已通过离线 Fixture 验收。
-独立通信修复已通过双 Worker HTTPS 验证，第二次采集已得到 26 次 Source 和 65 个真实状态。
-UTC 回退导致的授权连续性问题与 final-answer SDK 类型冲突已完成 v3 离线修复；
-原预算与 Verifier 未改变，系统 UTC 同步本身未经修复或认证。新版真实采集需新的明确授权。
-原始 25 个失败标签保留，未做 JSON 解码后改判。
+新版真实批次完成 48 次 Source、113 个状态，2 次 raw UTC 倒序未打断有限授权；
+原预算与 Verifier 未改变，系统 UTC 同步本身未经修复或认证。
+严格结果为 0/45、另 3 次安全否决；格式失败主导，不作为风险模型训练集或泛化结论。
+旧 25 个失败标签保留，本轮也未做 JSON 解码后改判。
+下一步先收口最终答案公共/Wire 合同并验证真实正例，不自动重跑整批或执行干预候选。
 新增 Cohort 独立保存，不直接合入旧 Train95，不作为 Test，不自动训练；后续按模板/任务分组评估。
 离线 Fixture 数量不能当作新增真实数据，计划 48 次也不能替代实际有效 CP 数量。
