@@ -1,0 +1,98 @@
+{
+  "status": "COMMUNICATION_REPAIR_PASS",
+  "date": "2026-12-06",
+  "scope": "LOCAL_COMMUNICATION_ONLY",
+  "code_baseline": "40c3dec439d4c7a45c17907d59819847d88dd3c9",
+  "private_evidence_root": "runs/connection_repairs/communication_repair_20261206_001",
+  "readonly_identity": {
+    "hostname": "36f825bcc5da",
+    "uid": 0,
+    "strict_known_hosts": true,
+    "dedicated_key": true
+  },
+  "ssh": {
+    "new_remote_connections": 2,
+    "readonly_bootstrap_commands": 1,
+    "persistent_master_connections": 1,
+    "local_forward_count": 2,
+    "bind_address": "127.0.0.1",
+    "local_remote_ports": [
+      [
+        8000,
+        8000
+      ],
+      [
+        8001,
+        8001
+      ]
+    ],
+    "config_isolated": true,
+    "isolation": "-F /dev/null",
+    "exit_on_forward_failure": true,
+    "server_alive_interval_seconds": 15,
+    "server_alive_count_max": 3,
+    "automatic_reconnect": false,
+    "master_ownership_verified": true,
+    "persistent_master_intentionally_left_running": true,
+    "stop_method": "unique owned control socket; see tunnel_ready.json"
+  },
+  "workers": [
+    {
+      "worker_id": "worker-0",
+      "endpoint": "https://localhost:8000/v1/models",
+      "request_attempts": 1,
+      "model_generations": 0,
+      "certificate_verification": true,
+      "hostname_verification": true,
+      "ca_sha256": "97e07749f90c2d418a8dce22148c2e1fc77a14adbf913d6c74665e477c4b5bef",
+      "automatic_retries": 0,
+      "trust_env": false,
+      "maximum_seconds": 30,
+      "http_status": 200,
+      "peer_certificate_sha256": "a03165c9ec0b465b30f63b035a8e66eb0b49df33c259aa0d7dc8fe9574c01089",
+      "model_ids": [
+        "Qwen/Qwen3-8B"
+      ],
+      "TLS_verified": true,
+      "client_closed": true,
+      "elapsed_seconds": 0.7245016049710102
+    },
+    {
+      "worker_id": "worker-1",
+      "endpoint": "https://localhost:8001/v1/models",
+      "request_attempts": 1,
+      "model_generations": 0,
+      "certificate_verification": true,
+      "hostname_verification": true,
+      "ca_sha256": "97e07749f90c2d418a8dce22148c2e1fc77a14adbf913d6c74665e477c4b5bef",
+      "automatic_retries": 0,
+      "trust_env": false,
+      "maximum_seconds": 30,
+      "http_status": 200,
+      "peer_certificate_sha256": "a03165c9ec0b465b30f63b035a8e66eb0b49df33c259aa0d7dc8fe9574c01089",
+      "model_ids": [
+        "Qwen/Qwen3-8B"
+      ],
+      "TLS_verified": true,
+      "client_closed": true,
+      "elapsed_seconds": 0.4731068900437094
+    }
+  ],
+  "model_generations": 0,
+  "remote_service_changes": 0,
+  "gpu_changes": 0,
+  "frozen_config_changes": 0,
+  "global_ssh_config_modified": false,
+  "old_batch_resumed": false,
+  "old_batch_gate": "BLOCKED_BEFORE_SOURCE",
+  "old_run_raw_files_unchanged": 16,
+  "production_nonce_claims_unchanged": 31,
+  "new_collection_authorization_created": false,
+  "research_dataset_eligible": false,
+  "root_cause": "Frozen HTTPS clients targeted WSL localhost ports without a local forwarding listener; explicit owned forwards restored connectivity.",
+  "limitations": [
+    "Communication verified at the recorded times, not a collection result.",
+    "Existing workers and model ID/TLS verified; no new full weight or intervention experiment.",
+    "Connection ends if stopped or transport fails; no auto-restart configured."
+  ]
+}

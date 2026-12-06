@@ -14,6 +14,12 @@
 见[执行审计报告](docs/phase2/daily_reports/exploratory_expansion48_20261206_001_report.md)和
 [48 任务逐项状态](docs/phase2/audits/exploratory_expansion48_20261206_001_results.json)。
 
+随后按新的通信修复指令建立了本次拥有的持久 SSH 转发：WSL 127.0.0.1:8000/8001
+分别到远端 127.0.0.1:8000/8001。两端认证 GET 均 HTTP 200、TLS 验证通过，
+模型均为 Qwen/Qwen3-8B；生成请求为 0。
+见[通信修复与连接管理](docs/phase2/daily_reports/communication_repair_20261206_001_report.md)。
+旧采集 Run 保持 BLOCKED，通信修复未复用其授权或重启任务。
+
 ## 当前可核查进度
 
 | 项目 | 进度 |
@@ -104,6 +110,7 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 只在主 CP 独立恢复一次 CONTINUE；晚期 CP 明确使用同一参考后缀，不能当作独立试验。
 默认入口只输出离线计划，真实 48 任务整批采集须新的明确授权与持久准入。
 最新授权已消费并停批；恢复本地通信路径后，需要新的明确批次授权及新 Run，不能复用本次记录。
+本地通信已在独立修复中恢复，持久转发保留；新批次执行前仍需按原门禁重新核验身份和 TLS。
 详见[采样协议和硬预算](docs/phase2/exploratory_trajectory_sampling_v2.md)。
 每任务共享原 10 请求 / 50,000 Joint Tokens / 12 工具尝试 / 900 秒，不因 CP 增多而增加预算。
 
@@ -126,6 +133,7 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 Day 1–14 确定性参考实验、旧 B1、正式 Train、旧失败 B2、完整新 B2 和未来扩充分别保存。
 历史 Day 1 意外读取 Validation 汇总的披露保留；本轮未使用 Validation/Test 标签选模型或策略。
 完整 B2 已完成；原 48 实例的新版生产接线已通过离线 Fixture 验收。
-最新真实采集在 Source 前因本地通信阻塞停止，48 任务全部未尝试；后续先恢复通信，再单独授权新批次。
+最新真实采集在 Source 前因本地通信阻塞停止，48 任务全部未尝试。
+独立通信修复已通过双 Worker HTTPS 验证，下一次采集需要单独授权新批次。
 新增 Cohort 独立保存，不直接合入旧 Train95，不作为 Test，不自动训练；后续按模板/任务分组评估。
 离线 Fixture 数量不能当作新增真实数据，计划 48 次也不能替代实际有效 CP 数量。
