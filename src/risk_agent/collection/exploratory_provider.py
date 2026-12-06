@@ -15,6 +15,7 @@ from risk_agent.intervention.live_preflight import configuration_identity, tls_m
 from risk_agent.intervention.live_production_adapter import LiveProductionAdapter
 from .exploratory_admission import ExpansionBatchSession, expectations
 from .exploratory_contract import SourceCaseBinding
+from .exploratory_wire import PROFILE, install_json_answer_schema, assert_wire_profile, wire_tools
 
 
 class ExploratoryProviderAdapter(LiveProductionAdapter):
@@ -86,6 +87,27 @@ class ExploratoryProviderAdapter(LiveProductionAdapter):
         verify_server_identity(self.server_evidence,self.server_verifier,ident,tls['ca_sha256'],self.session._utc_clock())
         return tls, context
 
+    def acquire(self):
+        lease = super().acquire()
+        try:
+            install_json_answer_schema(self.models[0])
+            return lease
+        except BaseException:
+            lease.close()
+            self.constructor_cleanup_failures.extend(lease.receipt()['cleanup_errors'])
+            self.session.abort()
+            raise
+
+    def identity(self) -> dict:
+        return {**super().identity(), 'final_answer_wire_profile': PROFILE}
+
+    def _send(self, request, backend):
+        assert_wire_profile(self.models[0])
+        if json.loads(request.content).get('tools') != getattr(self, '_request_wire_tools', None):
+            self.session.abort()
+            raise LiveAdmissionDenied('exploratory_wire_tool_schema_changed')
+        return super()._send(request, backend)
+
     def bind_source_agent(self, agent: Any) -> None:
         if self.phase != 'source' or self._agent is not None or agent.memory.steps:
             raise LiveAdmissionDenied('source_agent_must_be_empty_and_single_owner')
@@ -98,6 +120,7 @@ class ExploratoryProviderAdapter(LiveProductionAdapter):
         super().bind_recorder(recorder)
         generated = recorder.generate
         def budgeted(messages,*args,**kwargs):
+            self._request_wire_tools = wire_tools(kwargs.get('tools_to_call_from') or [])
             runtime = recorder._runtime_state
             if runtime.budget.max_tokens-runtime.budget.tokens_used < 8192+1024:
                 raise ModelRequestRejected('token_budget')

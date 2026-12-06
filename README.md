@@ -13,6 +13,10 @@
 25 个冻结 Verifier 结果均为失败；离线审计确认 SDK 把 final_answer 的 any 转为 string，
 与任务要求原生 JSON 对象存在合同冲突，因此不把该 0/25 结果当作模型语义能力结论或新训练集。
 该批保留 BLOCKED_OR_PARTIAL，原始记录和标签不修改。
+
+上述两项已在独立 v3 兼容版本完成离线修复：授权采用保留期限的 UTC/单调时间桥接，
+实际 final_answer Wire Schema 恢复原生 JSON；392 项测试通过。未重跑真实采集。
+详见[兼容修复报告](docs/phase2/daily_reports/exploratory_expansion48_compatibility_v3_report.md)。
 见[最新执行与兼容性审计](docs/phase2/daily_reports/exploratory_expansion48_20261206_002_report.md)、
 [48 任务状态](docs/phase2/audits/exploratory_expansion48_20261206_002_results.json)。
 
@@ -116,7 +120,8 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 默认入口只输出离线计划，真实 48 任务整批采集须新的明确授权与持久准入。
 两个真实批次授权均已消费并停批；不复用其授权或 Run。
 本地通信已在独立修复中恢复，持久转发保留；新批次执行前仍需按原门禁重新核验身份和 TLS。
-详见[采样协议和硬预算](docs/phase2/exploratory_trajectory_sampling_v2.md)。
+当前入口使用[兼容协议 v3](docs/phase2/exploratory_trajectory_compatibility_v3.md)，
+[原采样协议和硬预算](docs/phase2/exploratory_trajectory_sampling_v2.md)作为历史版本保留。
 每任务共享原 10 请求 / 50,000 Joint Tokens / 12 工具尝试 / 900 秒，不因 CP 增多而增加预算。
 
 ```bash
@@ -139,7 +144,8 @@ Day 1–14 确定性参考实验、旧 B1、正式 Train、旧失败 B2、完整
 历史 Day 1 意外读取 Validation 汇总的披露保留；本轮未使用 Validation/Test 标签选模型或策略。
 完整 B2 已完成；原 48 实例的新版生产接线已通过离线 Fixture 验收。
 独立通信修复已通过双 Worker HTTPS 验证，第二次采集已得到 26 次 Source 和 65 个真实状态。
-当前阻塞为本机 UTC 回退与 final-answer SDK/任务类型合同冲突；先离线审查最小兼容修订，
-冻结新版并单独授权后才能再实验。原始 25 个失败标签保留，未做 JSON 解码后改判。
+UTC 回退导致的授权连续性问题与 final-answer SDK 类型冲突已完成 v3 离线修复；
+原预算与 Verifier 未改变，系统 UTC 同步本身未经修复或认证。新版真实采集需新的明确授权。
+原始 25 个失败标签保留，未做 JSON 解码后改判。
 新增 Cohort 独立保存，不直接合入旧 Train95，不作为 Test，不自动训练；后续按模板/任务分组评估。
 离线 Fixture 数量不能当作新增真实数据，计划 48 次也不能替代实际有效 CP 数量。

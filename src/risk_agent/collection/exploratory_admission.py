@@ -10,6 +10,7 @@ from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from risk_agent.intervention.live_gate_authorization import (
 from risk_agent.intervention.live_preflight import configuration_identity, git_head, require_clean_worktree
 from risk_agent.intervention.standing_authorization import DurableQuota
 from .exploratory_contract import SourceCaseBinding, MANIFEST, load_contract, sha
+from .exploratory_clock import AuthorizationClock
 
 SCOPE = 'GATE_EXPANSION_TASK_SOURCE_CONTINUE'
 _FACTORY = object()
@@ -61,6 +63,7 @@ class ExpansionBatchSession:
         if token is not _FACTORY:
             raise LiveAdmissionDenied('expansion_production_factory_required')
         self.root, self.settings, self.run_id, self.ledger = root.resolve(), settings, run_id, ledger
+        self.output = output
         self.offline, self.reference, self.clock = offline, approval_reference, clock
         self.config, self.manifest, cases = load_contract(self.root)
         self._contract_digest = canonical_hash(self.manifest)
@@ -111,7 +114,13 @@ class ExpansionBatchSession:
                 preflight.verify_task_receipt(binding,prerequisites)
             expected = expectations(self.root, binding, self.settings, self.commit)
             self.quota.reserve(task_id, self.manifest['budget']['per_task'])
-            now = datetime.now(timezone.utc)
+            def clock_failure():
+                self.abort()
+                if self.active and self.active.get('session'):
+                    self.active['session'].abort()
+            task_clock = AuthorizationClock(self.output/'authorization_clocks'/f'{self.index:02d}.jsonl',
+                monotonic=self.clock, utc=lambda: datetime.now(timezone.utc), on_failure=clock_failure)
+            now = task_clock()
             nonce = hashlib.sha256((self.digest+':'+task_id).encode()).hexdigest()
             authorization = LiveGateAuthorization(**expected, approval_id=nonce, approval_scope=SCOPE,
                 approved_by='offline_fixture' if self.offline else 'explicit_user_batch_confirmation',
@@ -122,11 +131,18 @@ class ExpansionBatchSession:
                 maximum_compute_or_cost_budget=900, compute_budget_unit='provider_wall_seconds',
                 allowed_network_destinations=(origin(expected['endpoint']),), authorization_nonce=nonce)
             envelope = ApprovalEnvelope(authorization, self.digest.encode())
+            grant_path = self.output/'authorization_clocks'/f'{self.index:02d}.grant.json'
+            with grant_path.open('x', encoding='utf-8') as stream:
+                json.dump({'grant_digest':authorization.digest,'issued_at':authorization.issued_at,
+                    'expires_at':authorization.expires_at,'maximum_wall_time':authorization.maximum_wall_time,
+                    'clock_profile':'utc-monotonic-high-water-v1'}, stream, sort_keys=True)
+                stream.flush()
+                os.fsync(stream.fileno())
             verifier = ExpansionTaskVerifier(self, self.index, envelope)
             self.active = {'index':self.index,'verifier':verifier,'binding':binding,'phase':'source',
                            'prerequisites':prerequisites}
             session = AuthorizationSession(envelope, verifier=verifier, ledger=self.ledger,
-                expected=expected, maximum_total_tokens=50000, clock=self.clock)
+                expected=expected, maximum_total_tokens=50000, clock=self.clock, utc_clock=task_clock)
             self.active['session'] = session
             return binding, session
         except BaseException:
@@ -185,7 +201,7 @@ def open_expansion_batch(*, root: Path, output: Path, run_id: str, settings: Any
         if confirm_live_batch is not True or not approval_reference.strip():
             raise LiveAdmissionDenied('new_explicit_48_task_batch_confirmation_required')
         require_clean_worktree(root)
-        acceptance = json.loads((root/'docs/phase2/audits/exploratory_trajectory_offline_acceptance_v2.json').read_text())
+        acceptance = json.loads((root/'docs/phase2/audits/exploratory_trajectory_offline_acceptance_v3.json').read_text())
         if acceptance.get('status') != 'PASS' or acceptance.get('manifest_sha256') != sha(root/MANIFEST):
             raise LiveAdmissionDenied('expansion_current_offline_acceptance_required')
         from risk_agent.intervention.user_confirmed_admission import _open_local_ledger

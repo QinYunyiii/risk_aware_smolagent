@@ -30,7 +30,7 @@ def main():
     from risk_agent.collection.exploratory_admission import open_expansion_batch
     from risk_agent.collection.exploratory_collection import ExploratoryCollector
     from risk_agent.collection.exploratory_preflight import ExpansionPreflight
-    acceptance = json.loads((ROOT/'docs/phase2/audits/exploratory_trajectory_offline_acceptance_v2.json').read_text())
+    acceptance = json.loads((ROOT/'docs/phase2/audits/exploratory_trajectory_offline_acceptance_v3.json').read_text())
     if acceptance['status'] != 'PASS' or acceptance['manifest_sha256'] != sha(ROOT/MANIFEST):
         parser.error('current frozen production path has no matching offline PASS')
     settings = RemoteModelSettings.from_yaml(ROOT/'configs/remote_model_continue_v2_2.yaml')

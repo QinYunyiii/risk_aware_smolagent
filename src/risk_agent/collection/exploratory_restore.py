@@ -23,6 +23,7 @@ from risk_agent.intervention.model_backed_actions import public_retry_target
 from risk_agent.intervention.model_backed_safety import ActionSafetyGuard
 from risk_agent.intervention.model_backed_schema import SafetyVeto
 from .exploratory_contract import catalog_identity, sha
+from .exploratory_wire import install_json_answer_schema
 
 
 VERIFIER_PATH = 'src/risk_agent/benchmark/intervention_expansion_verifier.py'
@@ -75,7 +76,7 @@ def zero_send_model(settings, worker):
     original = agent_factory._create_openai_server_model
     create = types.FunctionType(original.__code__,{**original.__globals__,'_http_client':client},
                                 original.__name__,original.__defaults__,original.__closure__)
-    return create(settings,worker)
+    return install_json_answer_schema(create(settings,worker))
 
 
 def probe_checkpoint(*, manager, checkpoint_id: str, task, worker, settings,

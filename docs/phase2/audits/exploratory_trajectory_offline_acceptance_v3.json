@@ -1,0 +1,68 @@
+{
+  "checks": {
+    "compileall": true,
+    "git_diff_check": true,
+    "production_plan_zero_operations": true
+  },
+  "cohort_id": "exploratory_expansion48_v3",
+  "execution_authorized": false,
+  "experimental_ssh_attempts": 0,
+  "gpu_operations": 0,
+  "historical_runs_relabelled": false,
+  "http_requests": 0,
+  "limitations": [
+    "UTC continuity is process-local, not external time attestation",
+    "Identity freshness and certificate validity remain independent fail-closed checks",
+    "Native JSON tool schema not yet exercised against live Qwen in this release",
+    "No migration or posthoc relabel of historical CPs or results",
+    "Future three-action intervention admission requires separate profile compatibility review"
+  ],
+  "manifest_path": "docs/phase2/audits/exploratory_trajectory_manifest_v3.json",
+  "manifest_sha256": "53a16666fce7d19b5e34d0a185972061d6a1be36d7f12c6d2073e683bb75b12f",
+  "offline_positive_oracle": {
+    "checkpoints": 139,
+    "domains": 4,
+    "fault_types": 7,
+    "independent_continues": 48,
+    "native_final_answers": 48,
+    "real_model_results": false,
+    "resources_released": true,
+    "source_attempts": 48,
+    "templates": 24,
+    "verifier_failures": 3,
+    "verifier_passes": 45
+  },
+  "original_verifier_changed": false,
+  "predecessor_commit": "06f998c60cdcb3182500ebebf6061e9cd392927b",
+  "preservation": {
+    "hash_verified_file_counts": {
+      "blocked_001": 16,
+      "historical_b2": 488,
+      "historical_v2_git_dependencies": 32,
+      "partial_002": 3162,
+      "saved_case_files": 481
+    },
+    "historical_v2_result_unchanged": true,
+    "original_budget_unchanged": true,
+    "original_tasks_verifier_faults_unchanged": true,
+    "production_nonce_count": 60,
+    "real_experiment_network_operations": 0,
+    "source_cases": 48,
+    "status": "PASS"
+  },
+  "private_audit_root": "runs/phase2_exploratory_compatibility/offline_repair_20261206_001",
+  "qwen_requests": 0,
+  "requires_fresh_explicit_batch_authorization": true,
+  "research_dataset_eligible": false,
+  "schema_version": 3,
+  "status": "PASS",
+  "test_results": {
+    "compatibility": 19,
+    "distinct_total": 392,
+    "failed": 0,
+    "related_regression": 373,
+    "skipped": 0
+  },
+  "time_limits_or_token_budgets_increased": false,
+  "tls_connections": 0
+}

@@ -13,7 +13,7 @@ from risk_agent.collection.saved_expansion_cases import load_saved_cases, DESIGN
 def build(root: Path) -> dict:
     cases = load_saved_cases(root)
     config = yaml.safe_load((root/CONFIG).read_text())
-    files = [CONFIG,DESIGN,RECEIPT,'docs/phase2/exploratory_trajectory_sampling_v2.md','configs/remote_model_continue_v2_2.yaml',
+    files = [CONFIG,DESIGN,RECEIPT,'docs/phase2/exploratory_trajectory_compatibility_v3.md','configs/remote_model_continue_v2_2.yaml',
         'src/risk_agent/benchmark/intervention_expansion_verifier.py',
         'src/risk_agent/intervention/live_gate_authorization.py',
         'src/risk_agent/intervention/live_production_adapter.py',
@@ -28,12 +28,15 @@ def build(root: Path) -> dict:
         'src/risk_agent/agent/recording_model.py','src/risk_agent/checkpoint/v2_manager.py',
         'scripts/run_exploratory_trajectory_collection.py','scripts/freeze_exploratory_trajectory.py']
     files += [p.relative_to(root).as_posix() for p in sorted((root/'src/risk_agent/collection').glob('exploratory_*.py'))]
+    files += [p.relative_to(root).as_posix() for p in sorted((root/'tests').glob('test_exploratory_*.py'))]
     original = yaml.safe_load((root/DESIGN).read_text())['frozen_runtime']['limits']
     expected = {'max_agent_steps':10,'max_model_calls':10,'max_tool_calls':12,'max_total_tokens':50000,
         'max_completion_tokens_per_call':1024,'max_context_tokens':8192,
         'model_request_timeout_seconds':120,'task_wall_clock_timeout_seconds':900}
     if original != expected:raise ValueError('original_source_limits_changed')
-    return dict(schema_version=2,status='OFFLINE_IMPLEMENTED_NOT_LIVE_AUTHORIZED',
+    return dict(schema_version=3,status='OFFLINE_IMPLEMENTED_NOT_LIVE_AUTHORIZED',
+        predecessor_manifest_sha256='76791b6d7467ea5a7a001656dde04ce5ebd8995cac460a6d6f5f18d1012ddc8f',
+        compatibility={'clock':'utc-monotonic-high-water-v1','final_answer':'final-answer-native-json-v1'},
         cohort_id=config['cohort_id'],research_dataset_eligible=False,
         cases=case_rows(cases),budget=budget(config,cases),
         files={name:sha(root/name) for name in sorted(set(files))},

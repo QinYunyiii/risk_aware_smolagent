@@ -11,8 +11,8 @@ from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.collection.saved_expansion_cases import load_saved_cases, SavedExpansionCase
 from risk_agent.collection.day5_gate import canonical_task_catalog_hash, split_manifest_hash
 
-CONFIG = 'configs/exploratory_trajectory_sampling_v2.yaml'
-MANIFEST = 'docs/phase2/audits/exploratory_trajectory_manifest_v2.json'
+CONFIG = 'configs/exploratory_trajectory_sampling_v3.yaml'
+MANIFEST = 'docs/phase2/audits/exploratory_trajectory_manifest_v3.json'
 
 
 def sha(path: Path) -> str:
@@ -73,7 +73,7 @@ class SourceCaseBinding:
     @property
     def checkpoint_ids(self) -> tuple[str, ...]:
         return tuple('cp_' + hashlib.sha256(
-            f'{self.run_id}:{self.case.task.task_id}:exploratory-v2:{n}'.encode()).hexdigest()[:40]
+            f'{self.run_id}:{self.case.task.task_id}:exploratory-v3:{n}'.encode()).hexdigest()[:40]
             for n in range(4))
 
     @property
