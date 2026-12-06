@@ -99,3 +99,34 @@ The analysis audit hook denies sockets and restricts child commands to local
 read-only Git/font/platform inspection. Tests and integrity receipts are in the
 latest daily report. Public charts summarize data; individual feature rows and
 trajectories are not uploaded.
+
+## Subsequent user-directed expansion attempt
+
+After independently restoring the local forwarding path, the user instructed
+continuation. A new approval reference ending `_20261206_02` and a new Run
+`exploratory_expansion48_20261206_002` were consumed at `bbf05a7`; production
+code/configuration matched the frozen b431a98 implementation and Manifest.
+The previous Run and consent were not reused.
+
+This batch stopped at task 26 under the UTC authorization gate. It saved 65 CPs
+from 26 Source attempts, with 25 independently restored CONTINUE outcomes;
+22 task slots remain unattempted. Usage is 169 model requests, 397,027 prompt +
+8,033 completion = 405,060 joint tokens and 144 tool attempts. Outcome labels,
+including the last censored null, remain unchanged. The pipeline CLI returned
+normally with JSON status BLOCKED_OR_PARTIAL; shell exit 0 is not a PASS gate.
+
+Offline evidence shows five negative UTC response intervals with positive
+monotonic latency; task 26 stopped after only 1.95 monotonic seconds. Its capture
+UTC precedes the just-received response UTC. Exact issue/check UTC was not logged,
+so preserve that limitation when attributing the rejection to clock rollback.
+
+The current SDK maps FinalAnswerTool's public `any` answer to wire `string`.
+Reconstruction matches all 169 recorded wire Schema hashes, while all 48 TaskSpecs
+require native object results. The 22 final-answer tool responses use strings;
+three other CONTINUEs end at budget exhaustion. Therefore the raw 0/25 verifier
+pass rate is not an unqualified semantic capability result. Do not JSON-decode
+and relabel historical outcomes, merge them into Train95 or fit a new risk model.
+
+See the new partial report, machine-readable task inventory and blocked,
+unapproved intervention budget proposal. Any time-source or answer-codec fix
+needs an offline review, versioned freeze and new experiment authorization.

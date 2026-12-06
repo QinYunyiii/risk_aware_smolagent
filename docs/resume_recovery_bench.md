@@ -3,10 +3,11 @@
 仅写已实现且可追溯的部分。27 分支真实工程实验已完成，但不得写成“完成正式研究数据准入”“新增 48 条有效轨迹”
 或“自适应干预显著提高成功率”。
 
-最新扩充进展：48 任务 Source→Checkpoint→CONTINUE 生产接线和公开多点采样已通过离线验收。
-一次明确授权的真实启动在 Worker-0 首个 GET 发生本地 TCP Connection refused，按规则停批；
-Source 0/48、真实 CP 0、生成 Tokens 0。没有把预检阻塞记成 Agent 失败或补造标签。
-该尝试不能写成“新增 48 条真实轨迹”或恢复率改进。
+最新扩充进展：26/48 次真实 Source、65 个 CP / 13 模板，25 次独立 CONTINUE，
+169 请求、405,060 Joint Tokens；第 26 任务授权时间门禁异常后停批。
+25 个冻结 Verifier 结果为失败；SDK 把 final_answer 的 any 映射为 string，与任务要求
+原生 JSON 对象冲突，故不宣称 25 次语义求解失败，也不把这些标签自动用于训练。
+65 CP 包含 39 个共享后缀状态，不能写成 65 个独立任务或完成 48 条轨迹。
 
 ## 版本 A：算法研究型
 
@@ -32,7 +33,8 @@ Source 0/48、真实 CP 0、生成 Tokens 0。没有把预检阻塞记成 Agent 
 - 接入两个现有 Qwen3-8B HTTPS Worker，复用严格 TLS/鉴权、只读进程和权重身份核验、
   Provider Usage/异常持久化；实现批次与逐 CP 授权、防重放、累计预算和资源释放审计。
 - 扩展可审计的 Source/CONTINUE 采集入口与四类公开触发采样，按任务共享硬预算、区分主 CP
-  独立续跑与晚期共享后缀；完整 48 任务 Fake E2E 已验证，真实扩充采集仍受通信前置条件限制。
+  独立续跑与晚期共享后缀；真实保存 26 任务 / 65 状态，完成精确输入与六 Hash 审计，
+  保留授权时间删失和输出合同冲突，研究数据资格仍为 false。
 - 完成真实 12 CP / 27 分支：98 模型请求、242,303 Tokens；保留 25 通过、2 验证失败及
   9 RETRY NA，核对 98 条 Provider/Parsing 记录、27 组状态 Hash/隔离工作目录和资源释放；
   保留 ReplayGuard 与写状态未知的保守门禁，区分任务与基础设施失败。
@@ -45,6 +47,12 @@ Source 0/48、真实 CP 0、生成 Tokens 0。没有把预检阻塞记成 Agent 
 Qwen 干预收益证据。[技术说明](interview_recovery_bench.md)与
 [结果报告](phase2/daily_reports/p2_d6_b2_retry_20261205_01_report.md)包含实际证据和下一步。
 
-最新扩充启动证据见[48 任务执行报告](phase2/daily_reports/exploratory_expansion48_20261206_001_report.md)。
-它验证了本次真实预检的停批、授权消费和连接资源释放，没有证明真实多点 CP 已采集成功。
+最初失败启动证据见[48 任务执行报告](phase2/daily_reports/exploratory_expansion48_20261206_001_report.md)。
+它验证了该次真实预检的停批、授权消费和连接资源释放，没有证明真实多点 CP 已采集成功。
 Rescue/Harm 对这一未进入 Source、未执行干预的批次均不适用，不能报告为 0。
+
+通信修复后的新批次见[部分采集与合同审计](phase2/daily_reports/exploratory_expansion48_20261206_002_report.md)。
+它证明真实模型下多决策点捕获、Restore 和审计链路已运行，未证明新标签可用于风险研究。
+五个响应存在 UTC 结束早于开始、单调耗时为正的记录；在不放宽授权期限的前提下需审查时间来源。
+169 条实际 wire 工具 Schema Hash 与 SDK any→string 转换重建一致，22 次最终工具答案均为字符串。
+没有修改冻结 Verifier 或解码后重标，也没有 REPLAN/RETRY，因此仍不报告新增恢复率收益。

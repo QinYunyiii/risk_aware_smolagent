@@ -7,12 +7,17 @@
 **2026-12-06：完整真实 B2 工程批次完成；正式研究数据资格仍为 false。**
 工程 Pilot、历史确定性参考实验与 Train OOF 均不能当作独立 Test 结论。
 
-最新 48 任务真实采集授权已执行启动，Run `exploratory_expansion48_20261206_001`
-在 Worker-0 首次认证 GET 的 TCP 连接阶段停批：`localhost:8000` 返回
-`Connection refused`。只读 SSH 身份/权重核验通过；Source 0/48、模型请求 0、CP 0。
-本次没有新增真实任务失败标签，也没有新增恢复率结论。
-见[执行审计报告](docs/phase2/daily_reports/exploratory_expansion48_20261206_001_report.md)和
-[48 任务逐项状态](docs/phase2/audits/exploratory_expansion48_20261206_001_results.json)。
+最新真实扩充 Run `exploratory_expansion48_20261206_002` 已执行 26/48 次 Source，
+保存 65 个 CP（26 个主 CP、39 个共享后缀 CP），完成 25 次独立 CONTINUE；
+169 请求、405,060 Joint Tokens。第 26 任务因授权 UTC 有效性门禁停批，另 22 个任务未执行。
+25 个冻结 Verifier 结果均为失败；离线审计确认 SDK 把 final_answer 的 any 转为 string，
+与任务要求原生 JSON 对象存在合同冲突，因此不把该 0/25 结果当作模型语义能力结论或新训练集。
+该批保留 BLOCKED_OR_PARTIAL，原始记录和标签不修改。
+见[最新执行与兼容性审计](docs/phase2/daily_reports/exploratory_expansion48_20261206_002_report.md)、
+[48 任务状态](docs/phase2/audits/exploratory_expansion48_20261206_002_results.json)。
+
+先前 Run `exploratory_expansion48_20261206_001` 在首次 GET 因本地 TCP 拒绝停批，
+Source 0/48、CP 0，[其历史报告](docs/phase2/daily_reports/exploratory_expansion48_20261206_001_report.md)保留不变。
 
 随后按新的通信修复指令建立了本次拥有的持久 SSH 转发：WSL 127.0.0.1:8000/8001
 分别到远端 127.0.0.1:8000/8001。两端认证 GET 均 HTTP 200、TLS 验证通过，
@@ -29,7 +34,7 @@
 | 模型比较 | 3 折 template OOF：Majority、LR、Random Forest、Gradient Boosting |
 | 最新真实三动作 | 12 CP / 8 模板 / 27 分支；25 通过、2 验证失败；98 请求、242,303 Tokens |
 | 冻结 B2 | 12 CP、27 适用分支、9 RETRY NA 全部完成；C 与 RP 均 11/12，RT 3/3 |
-| 轨迹扩充 | 48 实例生产接线离线通过；真实批次在首次 GET 因本地 TCP 拒绝停批，Source 0/48、CP 0；无自动重试 |
+| 轨迹扩充 | 新批次 Source 26/48、65 CP / 13 模板、25 独立 C；授权时间门禁停批，输出类型合同待审，不训练、不改历史标签 |
 | 风险策略 | 五策略共同观测 12/12 CP，均 11/12 成功；未观察到成功率收益 |
 
 上轮因错误整数时限停在首 CP，旧 Run 永久保持 BLOCKED_OR_PARTIAL。
@@ -109,7 +114,7 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 48 实例的 Source→Checkpoint→CONTINUE 生产接线已实现。新版采样最多每任务四个 CP，
 只在主 CP 独立恢复一次 CONTINUE；晚期 CP 明确使用同一参考后缀，不能当作独立试验。
 默认入口只输出离线计划，真实 48 任务整批采集须新的明确授权与持久准入。
-最新授权已消费并停批；恢复本地通信路径后，需要新的明确批次授权及新 Run，不能复用本次记录。
+两个真实批次授权均已消费并停批；不复用其授权或 Run。
 本地通信已在独立修复中恢复，持久转发保留；新批次执行前仍需按原门禁重新核验身份和 TLS。
 详见[采样协议和硬预算](docs/phase2/exploratory_trajectory_sampling_v2.md)。
 每任务共享原 10 请求 / 50,000 Joint Tokens / 12 工具尝试 / 900 秒，不因 CP 增多而增加预算。
@@ -133,7 +138,8 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 Day 1–14 确定性参考实验、旧 B1、正式 Train、旧失败 B2、完整新 B2 和未来扩充分别保存。
 历史 Day 1 意外读取 Validation 汇总的披露保留；本轮未使用 Validation/Test 标签选模型或策略。
 完整 B2 已完成；原 48 实例的新版生产接线已通过离线 Fixture 验收。
-最新真实采集在 Source 前因本地通信阻塞停止，48 任务全部未尝试。
-独立通信修复已通过双 Worker HTTPS 验证，下一次采集需要单独授权新批次。
+独立通信修复已通过双 Worker HTTPS 验证，第二次采集已得到 26 次 Source 和 65 个真实状态。
+当前阻塞为本机 UTC 回退与 final-answer SDK/任务类型合同冲突；先离线审查最小兼容修订，
+冻结新版并单独授权后才能再实验。原始 25 个失败标签保留，未做 JSON 解码后改判。
 新增 Cohort 独立保存，不直接合入旧 Train95，不作为 Test，不自动训练；后续按模板/任务分组评估。
 离线 Fixture 数量不能当作新增真实数据，计划 48 次也不能替代实际有效 CP 数量。

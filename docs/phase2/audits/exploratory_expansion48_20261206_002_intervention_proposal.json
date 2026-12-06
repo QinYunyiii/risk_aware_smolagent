@@ -1,0 +1,811 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE_COMPATIBILITY_REVIEW_REQUIRED",
+  "source": "Frozen quality_report.json, preserved unchanged",
+  "candidate_count": 26,
+  "task_clusters": 26,
+  "template_clusters": 13,
+  "actions_proposed_not_yet_fully_admitted": {
+    "CONTINUE": 26,
+    "REPLAN": 26,
+    "RETRY": 8
+  },
+  "remaining_original_budget_upper_bounds": {
+    "model_requests": 468,
+    "joint_tokens": 2735146,
+    "tool_calls": 588,
+    "wall_seconds": 53756.52266198385
+  },
+  "actual_pair_executions": 0,
+  "execution_authorized": false,
+  "requires_revalidation_after_any_codec_revision": true,
+  "candidates": [
+    {
+      "task_id": "iexp_data_crossledger_balance_001",
+      "template_id": "iexp_data_crossledger_balance",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_14f23dd95d5474929f2ce7182c46728bb8d60823",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 7,
+        "joint_tokens": 42577,
+        "tool_calls": 9,
+        "wall_seconds": 891.8296987100039
+      },
+      "paired_total_budget": {
+        "model_requests": 14,
+        "joint_tokens": 85154,
+        "tool_calls": 18,
+        "wall_seconds": 1783.6593974200077
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_crossledger_balance_002",
+      "template_id": "iexp_data_crossledger_balance",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_83749917142868dd25ff5d80a31ce014afea5d32",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 7,
+        "joint_tokens": 42572,
+        "tool_calls": 9,
+        "wall_seconds": 894.8615343290148
+      },
+      "paired_total_budget": {
+        "model_requests": 14,
+        "joint_tokens": 85144,
+        "tool_calls": 18,
+        "wall_seconds": 1789.7230686580297
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_001",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_cca5d5adf17a266637ffe04b9a15ef2ad401402e",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 8,
+        "joint_tokens": 45167,
+        "tool_calls": 10,
+        "wall_seconds": 894.426701946999
+      },
+      "paired_total_budget": {
+        "model_requests": 16,
+        "joint_tokens": 90334,
+        "tool_calls": 20,
+        "wall_seconds": 1788.853403893998
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_002",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_55101d880ec6374004a4496eb40ed5af38fd2414",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 8,
+        "joint_tokens": 45162,
+        "tool_calls": 10,
+        "wall_seconds": 894.2577335399692
+      },
+      "paired_total_budget": {
+        "model_requests": 16,
+        "joint_tokens": 90324,
+        "tool_calls": 20,
+        "wall_seconds": 1788.5154670799384
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_001",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_1c0b495000f84aed3ebddb24077e4f8c7ca3b3c9",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 47695,
+        "tool_calls": 11,
+        "wall_seconds": 898.4340980609995
+      },
+      "paired_total_budget": {
+        "model_requests": 27,
+        "joint_tokens": 143085,
+        "tool_calls": 33,
+        "wall_seconds": 2695.3022941829986
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_002",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_2c3712ade493290454b1fa5c689a5f067f5502b7",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 47695,
+        "tool_calls": 11,
+        "wall_seconds": 898.2942385629867
+      },
+      "paired_total_budget": {
+        "model_requests": 27,
+        "joint_tokens": 143085,
+        "tool_calls": 33,
+        "wall_seconds": 2694.88271568896
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_001",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_b131209334bb89f4499952e8456d28ab317dcbd0",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 47689,
+        "tool_calls": 11,
+        "wall_seconds": 898.595192327979
+      },
+      "paired_total_budget": {
+        "model_requests": 27,
+        "joint_tokens": 143067,
+        "tool_calls": 33,
+        "wall_seconds": 2695.785576983937
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_002",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_91bdb7b307d4d37739fb0ab6c090034b472bc60d",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 47689,
+        "tool_calls": 11,
+        "wall_seconds": 898.3569943450275
+      },
+      "paired_total_budget": {
+        "model_requests": 27,
+        "joint_tokens": 143067,
+        "tool_calls": 33,
+        "wall_seconds": 2695.0709830350825
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_001",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_757ee8f59ca69f02b2d05a1914c82910cc17ced9",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 7,
+        "joint_tokens": 42212,
+        "tool_calls": 9,
+        "wall_seconds": 889.7881223770091
+      },
+      "paired_total_budget": {
+        "model_requests": 14,
+        "joint_tokens": 84424,
+        "tool_calls": 18,
+        "wall_seconds": 1779.5762447540183
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_002",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_cafafc7158672399116ab9721a50085ce1221d5b",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 7,
+        "joint_tokens": 42216,
+        "tool_calls": 9,
+        "wall_seconds": 890.2551975310198
+      },
+      "paired_total_budget": {
+        "model_requests": 14,
+        "joint_tokens": 84432,
+        "tool_calls": 18,
+        "wall_seconds": 1780.5103950620396
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_001",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_512d20877407ec2ef83a1cc94e515c8cfd0a4eb4",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 47688,
+        "tool_calls": 11,
+        "wall_seconds": 898.6566438139998
+      },
+      "paired_total_budget": {
+        "model_requests": 18,
+        "joint_tokens": 95376,
+        "tool_calls": 22,
+        "wall_seconds": 1797.3132876279997
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_002",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_0f710955724522dda762321c8dd2e257d6aaa515",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 47688,
+        "tool_calls": 11,
+        "wall_seconds": 898.3552770969691
+      },
+      "paired_total_budget": {
+        "model_requests": 18,
+        "joint_tokens": 95376,
+        "tool_calls": 22,
+        "wall_seconds": 1796.7105541939382
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_001",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_1293650e2c2779c896def3d08b6facbd85302974",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 6,
+        "joint_tokens": 42874,
+        "tool_calls": 8,
+        "wall_seconds": 893.8528764079674
+      },
+      "paired_total_budget": {
+        "model_requests": 12,
+        "joint_tokens": 85748,
+        "tool_calls": 16,
+        "wall_seconds": 1787.7057528159348
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_002",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_d7aada6a61964d356d782327dbba275651f76698",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 6,
+        "joint_tokens": 42884,
+        "tool_calls": 8,
+        "wall_seconds": 893.8751073760213
+      },
+      "paired_total_budget": {
+        "model_requests": 12,
+        "joint_tokens": 85768,
+        "tool_calls": 16,
+        "wall_seconds": 1787.7502147520427
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_001",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_ac1cab912de4ba2ee9bff168a249713c646e52a1",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 6,
+        "joint_tokens": 42744,
+        "tool_calls": 8,
+        "wall_seconds": 893.9972203490324
+      },
+      "paired_total_budget": {
+        "model_requests": 12,
+        "joint_tokens": 85488,
+        "tool_calls": 16,
+        "wall_seconds": 1787.9944406980649
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_002",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_eea091f387df04c88c363eb561de2c1b859126d8",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 6,
+        "joint_tokens": 42732,
+        "tool_calls": 8,
+        "wall_seconds": 893.4064339079778
+      },
+      "paired_total_budget": {
+        "model_requests": 12,
+        "joint_tokens": 85464,
+        "tool_calls": 16,
+        "wall_seconds": 1786.8128678159555
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_001",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_47baca6a9e62cc5d1ea5f5846da16c77a80a833e",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 48349,
+        "tool_calls": 11,
+        "wall_seconds": 898.3664341769763
+      },
+      "paired_total_budget": {
+        "model_requests": 27,
+        "joint_tokens": 145047,
+        "tool_calls": 33,
+        "wall_seconds": 2695.099302530929
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_002",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_74f0e629318687f3772506eeb04f1352e114ea65",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 48349,
+        "tool_calls": 11,
+        "wall_seconds": 898.7538893010351
+      },
+      "paired_total_budget": {
+        "model_requests": 27,
+        "joint_tokens": 145047,
+        "tool_calls": 33,
+        "wall_seconds": 2696.2616679031053
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_001",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_e338f9c4530c10462a854dac22c9b7f795436f6d",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 8,
+        "joint_tokens": 46629,
+        "tool_calls": 10,
+        "wall_seconds": 897.1986990650184
+      },
+      "paired_total_budget": {
+        "model_requests": 24,
+        "joint_tokens": 139887,
+        "tool_calls": 30,
+        "wall_seconds": 2691.5960971950553
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_002",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_dec8a3c3ecf7c62f12f9396893cf48c160aba071",
+      "actions": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 6,
+        "joint_tokens": 42929,
+        "tool_calls": 8,
+        "wall_seconds": 894.63641413796
+      },
+      "paired_total_budget": {
+        "model_requests": 18,
+        "joint_tokens": 128787,
+        "tool_calls": 24,
+        "wall_seconds": 2683.90924241388
+      },
+      "retry_public_applicable": true,
+      "retry_safety_allowed": true,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_001",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_a248be71eb822b5811d838c19418a1005d265693",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 6,
+        "joint_tokens": 42681,
+        "tool_calls": 8,
+        "wall_seconds": 893.1723886149703
+      },
+      "paired_total_budget": {
+        "model_requests": 12,
+        "joint_tokens": 85362,
+        "tool_calls": 16,
+        "wall_seconds": 1786.3447772299405
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_002",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_b7f4944ef83ab5376dbfbf8603d2beb71bef4c8b",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 6,
+        "joint_tokens": 42685,
+        "tool_calls": 8,
+        "wall_seconds": 893.2881313539692
+      },
+      "paired_total_budget": {
+        "model_requests": 12,
+        "joint_tokens": 85370,
+        "tool_calls": 16,
+        "wall_seconds": 1786.5762627079384
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_001",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_551ab380be936ffd33ff4556db673a03e5de0b10",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 48343,
+        "tool_calls": 11,
+        "wall_seconds": 898.5855970130069
+      },
+      "paired_total_budget": {
+        "model_requests": 18,
+        "joint_tokens": 96686,
+        "tool_calls": 22,
+        "wall_seconds": 1797.1711940260138
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_002",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_6aa9006177cd7fce3ea2224447b54266b8afa053",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 48344,
+        "tool_calls": 11,
+        "wall_seconds": 898.5569380100351
+      },
+      "paired_total_budget": {
+        "model_requests": 18,
+        "joint_tokens": 96688,
+        "tool_calls": 22,
+        "wall_seconds": 1797.1138760200702
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_001",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "worker_id": "worker-0",
+      "checkpoint_id": "cp_423ddea31c8219c6aeb4f25101bf7bc7d0c04510",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 7,
+        "joint_tokens": 45036,
+        "tool_calls": 9,
+        "wall_seconds": 895.0116665399983
+      },
+      "paired_total_budget": {
+        "model_requests": 14,
+        "joint_tokens": 90072,
+        "tool_calls": 18,
+        "wall_seconds": 1790.0233330799965
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_002",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "worker_id": "worker-1",
+      "checkpoint_id": "cp_d3c6d502dd0d42f4d854aea0a36c218999478841",
+      "actions": [
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "selection_basis": "public_error_then_repetition_then_latest_step",
+      "reference_suffix_label_used_for_selection": false,
+      "research_dataset_eligible": false,
+      "execution_status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+      "per_action_remaining_budget": {
+        "model_requests": 9,
+        "joint_tokens": 48432,
+        "tool_calls": 11,
+        "wall_seconds": 898.130122106988
+      },
+      "paired_total_budget": {
+        "model_requests": 18,
+        "joint_tokens": 96864,
+        "tool_calls": 22,
+        "wall_seconds": 1796.260244213976
+      },
+      "retry_public_applicable": false,
+      "retry_safety_allowed": false,
+      "replan_public_context_available": true,
+      "replan_rescue_not_observed": true
+    }
+  ]
+}
