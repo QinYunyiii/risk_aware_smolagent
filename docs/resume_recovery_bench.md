@@ -3,6 +3,11 @@
 仅写已实现且可追溯的部分。27 分支真实工程实验已完成，但不得写成“完成正式研究数据准入”“新增 48 条有效轨迹”
 或“自适应干预显著提高成功率”。
 
+最新扩充进展：48 任务 Source→Checkpoint→CONTINUE 生产接线和公开多点采样已通过离线验收。
+一次明确授权的真实启动在 Worker-0 首个 GET 发生本地 TCP Connection refused，按规则停批；
+Source 0/48、真实 CP 0、生成 Tokens 0。没有把预检阻塞记成 Agent 失败或补造标签。
+该尝试不能写成“新增 48 条真实轨迹”或恢复率改进。
+
 ## 版本 A：算法研究型
 
 **Recovery-Bench：工具调用 Agent 失败风险与配对干预研究**
@@ -26,6 +31,8 @@
   Hash、首次模型输入及 SQLite/工作目录隔离，采用确定性 Verifier。
 - 接入两个现有 Qwen3-8B HTTPS Worker，复用严格 TLS/鉴权、只读进程和权重身份核验、
   Provider Usage/异常持久化；实现批次与逐 CP 授权、防重放、累计预算和资源释放审计。
+- 扩展可审计的 Source/CONTINUE 采集入口与四类公开触发采样，按任务共享硬预算、区分主 CP
+  独立续跑与晚期共享后缀；完整 48 任务 Fake E2E 已验证，真实扩充采集仍受通信前置条件限制。
 - 完成真实 12 CP / 27 分支：98 模型请求、242,303 Tokens；保留 25 通过、2 验证失败及
   9 RETRY NA，核对 98 条 Provider/Parsing 记录、27 组状态 Hash/隔离工作目录和资源释放；
   保留 ReplayGuard 与写状态未知的保守门禁，区分任务与基础设施失败。
@@ -37,3 +44,7 @@
 成功率维度没有观察到动作差异，不能声称自适应干预提高可靠性；Day9 确定性参考实验不属于真实
 Qwen 干预收益证据。[技术说明](interview_recovery_bench.md)与
 [结果报告](phase2/daily_reports/p2_d6_b2_retry_20261205_01_report.md)包含实际证据和下一步。
+
+最新扩充启动证据见[48 任务执行报告](phase2/daily_reports/exploratory_expansion48_20261206_001_report.md)。
+它验证了本次真实预检的停批、授权消费和连接资源释放，没有证明真实多点 CP 已采集成功。
+Rescue/Harm 对这一未进入 Source、未执行干预的批次均不适用，不能报告为 0。

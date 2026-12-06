@@ -71,8 +71,29 @@ requests and numerical model fits; it cannot run Source collection.
 
 `load_saved_cases` verifies the original 48 saved TaskSpecs and fault commitments.
 It renders no replacement and supplies no Python reference plan to Qwen. This is
-offline loader readiness, not an accepted Source producer. Source + independent
-CONTINUE must share 10 requests / 50,000 tokens / 12 tools / 900 seconds per task.
+the saved input contract for the separately versioned exploratory producer.
+Source + independent CONTINUE share 10 requests / 50,000 tokens / 12 tools /
+900 seconds per task. The multi-point producer was accepted offline at
+`b431a98b2df2224dd6cdba01f8c72f20f5ed96fd`, under Manifest
+`76791b6d7467ea5a7a001656dde04ce5ebd8995cac460a6d6f5f18d1012ddc8f`.
+
+The separately authorized live Run `exploratory_expansion48_20261206_001`
+stopped before Source: one successful read-only Worker-0 SSH identity/weights
+inspection, then one authenticated GET attempt to `https://localhost:8000/v1/models`
+failed with TCP `ECONNREFUSED`. No TLS handshake, HTTP response, Qwen generation,
+Source, CONTINUE or Checkpoint was observed. Worker-1 was not attempted.
+All 48 tasks remain NOT_ATTEMPTED; success rates and Rescue/Harm are undefined.
+The batch is failed, both quota journals are stopped, and its three consumed
+parent/run/preflight claims cannot be reused. The HTTP pool, SSH process and its
+owned Windows TCP proxy were released. There was no automatic retry or service change.
+
+Private raw evidence is sealed beneath
+`runs/phase2_exploratory_collection/exploratory_expansion48_20261206_001/`.
+Derived local exception/integrity audit is separate under
+`runs/phase2_exploratory_execution_audit/exploratory_expansion48_20261206_001/`.
+The public report and machine-readable 48-task status inventory contain no raw
+credentials or trajectories. Restoring the communication path and a new explicit
+batch authorization are required for another live attempt; no resume is implied.
 
 The analysis audit hook denies sockets and restricts child commands to local
 read-only Git/font/platform inspection. Tests and integrity receipts are in the
