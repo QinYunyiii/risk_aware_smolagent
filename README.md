@@ -16,7 +16,7 @@
 | 模型比较 | 3 折 template OOF：Majority、LR、Random Forest、Gradient Boosting |
 | 最新真实三动作 | 12 CP / 8 模板 / 27 分支；25 通过、2 验证失败；98 请求、242,303 Tokens |
 | 冻结 B2 | 12 CP、27 适用分支、9 RETRY NA 全部完成；C 与 RP 均 11/12，RT 3/3 |
-| 轨迹扩充 | 原 24 模板 / 48 实例已校验保存内容和预算；真实 Source attempts 为 0 |
+| 轨迹扩充 | 原 24 模板 / 48 实例复用；新版公开多点 CP 的 Source→CONTINUE 接线通过离线 E2E；新增真实 Source attempts 为 0 |
 | 风险策略 | 五策略共同观测 12/12 CP，均 11/12 成功；未观察到成功率收益 |
 
 上轮因错误整数时限停在首 CP，旧 Run 永久保持 BLOCKED_OR_PARTIAL。
@@ -93,7 +93,16 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 
 真实入口有有限授权、持久 Nonce 和累计预算。本轮父 Session 已完成并关闭，不能再次复用；
 旧失败 Session 也不能续接或换 Run 自动重试。
-48 实例的保存内容读取已实现，Source→CONTINUE 生产接线尚未完成，没有绕过验收的批量入口。
+48 实例的 Source→Checkpoint→CONTINUE 生产接线已实现。新版采样最多每任务四个 CP，
+只在主 CP 独立恢复一次 CONTINUE；晚期 CP 明确使用同一参考后缀，不能当作独立试验。
+默认入口只输出离线计划，真实 48 任务整批采集须新的明确授权与持久准入。
+详见[采样协议和硬预算](docs/phase2/exploratory_trajectory_sampling_v2.md)。
+每任务共享原 10 请求 / 50,000 Joint Tokens / 12 工具尝试 / 900 秒，不因 CP 增多而增加预算。
+
+```bash
+.venv/bin/python scripts/run_exploratory_trajectory_collection.py --mode plan
+```
+
 原始轨迹、CP、模型和逐样本预测留在忽略的私有 `runs/`；Git 发布代码、脱敏汇总与图表。
 
 - [执行依赖和预算](docs/phase2/recovery_bench_autonomous_v1.md)
@@ -108,5 +117,6 @@ Python 3.12，现有固定项目依赖；可选绘图依赖见
 
 Day 1–14 确定性参考实验、旧 B1、正式 Train、旧失败 B2、完整新 B2 和未来扩充分别保存。
 历史 Day 1 意外读取 Validation 汇总的披露保留；本轮未使用 Validation/Test 标签选模型或策略。
-完整 B2 已完成；原 48 实例的生产接线、共享预算采集及 old+new exploratory 模型轨道仍待推进。
-本次授权不覆盖该采集，不自动启动；不能用计划 48 次替代实际有效 CP 数量。
+完整 B2 已完成；原 48 实例的新版生产接线已通过离线 Fixture 验收，真实采集等待整批授权。
+新增 Cohort 独立保存，不直接合入旧 Train95，不作为 Test，不自动训练；后续按模板/任务分组评估。
+离线 Fixture 数量不能当作新增真实数据，计划 48 次也不能替代实际有效 CP 数量。

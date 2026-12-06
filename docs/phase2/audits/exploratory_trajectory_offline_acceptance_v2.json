@@ -1,0 +1,183 @@
+{
+  "baseline_commit": "9d8e7186ba7ccb17170ac730f3a2f8a1fbdb0bfb",
+  "budget": {
+    "maximum_checkpoints": 192,
+    "per_task": {
+      "completion_tokens": 10240,
+      "joint_tokens": 50000,
+      "model_requests": 10,
+      "prompt_tokens": 50000,
+      "provider_wall_seconds": 900,
+      "task_wall_seconds": 900,
+      "tool_calls": 12
+    },
+    "preflight_get": 50,
+    "preflight_ssh": 50,
+    "preflight_wall_seconds": 7500,
+    "total": {
+      "completion_tokens": 491520,
+      "joint_tokens": 2400000,
+      "model_requests": 480,
+      "prompt_tokens": 2400000,
+      "provider_wall_seconds": 43200,
+      "task_wall_seconds": 43200,
+      "tool_calls": 576
+    },
+    "whole_batch_wall_seconds": 50700,
+    "workers": {
+      "worker-0": {
+        "completion_tokens": 245760,
+        "joint_tokens": 1200000,
+        "model_requests": 240,
+        "prompt_tokens": 1200000,
+        "provider_wall_seconds": 21600,
+        "task_wall_seconds": 21600,
+        "tasks": 24,
+        "tool_calls": 288
+      },
+      "worker-1": {
+        "completion_tokens": 245760,
+        "joint_tokens": 1200000,
+        "model_requests": 240,
+        "prompt_tokens": 1200000,
+        "provider_wall_seconds": 21600,
+        "task_wall_seconds": 21600,
+        "tasks": 24,
+        "tool_calls": 288
+      }
+    }
+  },
+  "cohort_id": "exploratory_expansion48_v2",
+  "date": "2026-12-06",
+  "experimental_network": {
+    "blocked_library_startup_operations": [
+      "socket.bind",
+      "uname subprocess"
+    ],
+    "git_delivery_excluded_from_experiment_network_counts": true,
+    "gpu_operations": 0,
+    "http": 0,
+    "qwen": 0,
+    "ssh": 0,
+    "tls": 0,
+    "vllm_operations": 0
+  },
+  "fixture_e2e": {
+    "actual_injected_event_counts": {
+      "F1_TIMEOUT": 7,
+      "F2_API_503": 7,
+      "F3_INVALID_ARGUMENT": 5,
+      "F4_STALE_OBSERVATION": 1,
+      "F5_REPEATED_ACTION": 8,
+      "F6_PARTIAL_FAILURE": 3
+    },
+    "all_actual_next_inputs_match": true,
+    "all_hashes_match": true,
+    "all_resources_released": true,
+    "all_source_states_unchanged": true,
+    "binary_fixture_failures": 48,
+    "checkpoint_count": 139,
+    "domains": {
+      "api_workflow": 12,
+      "calculation_logic": 12,
+      "data_analysis": 12,
+      "file_retrieval": 12
+    },
+    "f6_observed_commit_evidence": {
+      "committed": 1,
+      "not_committed": 1,
+      "unknown": 1
+    },
+    "fixture_result_policy": "deliberately non-solving public-input responses; not Qwen outcomes",
+    "mock_sdk_sends": 240,
+    "parsing_outcome_records": 240,
+    "planned_fault_counts": {
+      "F0_NO_FAULT": 15,
+      "F1_TIMEOUT": 7,
+      "F2_API_503": 7,
+      "F3_INVALID_ARGUMENT": 7,
+      "F4_STALE_OBSERVATION": 1,
+      "F5_REPEATED_ACTION": 8,
+      "F6_PARTIAL_FAILURE": 3
+    },
+    "primary_independent_continue_rollouts": 48,
+    "provider_response_records": 240,
+    "public_error_checkpoint_count": 38,
+    "real_qwen_outcomes": 0,
+    "shared_suffix_checkpoints": 91,
+    "six_hash_checks": 834,
+    "source_attempts": 48,
+    "step_distribution": {
+      "1": 48,
+      "2": 13,
+      "3": 48,
+      "4": 30
+    },
+    "templates": 24,
+    "zero_send_restore_probes": 139
+  },
+  "live_collection_authorized": false,
+  "manifest_sha256": "76791b6d7467ea5a7a001656dde04ce5ebd8995cac460a6d6f5f18d1012ddc8f",
+  "preservation": {
+    "baseline_commit": "9d8e7186ba7ccb17170ac730f3a2f8a1fbdb0bfb",
+    "changed_tracked": [
+      "README.md",
+      "src/risk_agent/intervention/live_gate_authorization.py",
+      "src/risk_agent/intervention/live_production_adapter.py"
+    ],
+    "historical_manifest_count": 42,
+    "historical_member_checks": 1310,
+    "historical_real_files": [
+      411,
+      77
+    ],
+    "old95_semantic_audit_repeated": false,
+    "original_nonce_claims": 28,
+    "original_three_action_runner_unchanged": true,
+    "production_nonce_claims_added": 0,
+    "restore96_audit_repeated": false,
+    "saved_expansion_files": 481,
+    "saved_tasks": 48,
+    "status": "PASS",
+    "tracked_before": 642,
+    "unchanged_tracked": 639
+  },
+  "private_evidence_root": "runs/phase2_exploratory_preparation/offline_20261206_001",
+  "research_dataset_eligible": false,
+  "schema_version": 2,
+  "sensitive_scan": {
+    "certificate_or_model_files_staged": false,
+    "files_checked": 23,
+    "hits": [],
+    "private_runs_staged": false,
+    "status": "PASS"
+  },
+  "stage": "OFFLINE_PREPARATION_ONLY",
+  "status": "PASS",
+  "tests": {
+    "compileall": "PASS",
+    "existing_regression_segments": [
+      {
+        "harness_only_blocked": 1,
+        "not_executed_after_stop": 2,
+        "passed": 701
+      },
+      {
+        "description": "same last three nodes after narrowly allowing the authorization-denied CLI",
+        "failed": 0,
+        "passed": 3
+      }
+    ],
+    "existing_unique_regressions_passed": 704,
+    "full_repository_suite_run": false,
+    "git_diff_check": "PASS",
+    "harness_allowlist_change_only": "readonly Git and specific offline/authorization-denied Python CLI children; network remains forbidden",
+    "network_audit_hook_enabled": true,
+    "new": {
+      "failed": 0,
+      "passed": 35,
+      "skipped": 0
+    },
+    "total_distinct_passed": 739
+  }
+}

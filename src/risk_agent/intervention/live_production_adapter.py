@@ -167,7 +167,7 @@ class LiveProductionAdapter:
         recorder = self._recorder
         permit = _LIVE_RECORDING.get()
         if (not isinstance(permit, dict) or permit.get('recorder') is not recorder or permit['consumed'] or recorder is None or
-                recorder._contract_state != recorder._VERIFIED or recorder._provider_audit is None):
+                not self._recorder_boundary_verified(recorder) or recorder._provider_audit is None):
             raise LiveAdmissionDenied("RecordingModel_verified_input_boundary_required")
         # One SDK send for this exact recorder delegation, including nested SDK
         # calls and accidental hidden middleware retries in the same context.
@@ -272,3 +272,7 @@ class LiveProductionAdapter:
             self.wire_records.append(row)
             if close_failed and not primary_error_active:
                 raise LiveAdmissionDenied("provider_response_close_failed") from None
+
+    def _recorder_boundary_verified(self, recorder: RecordingModel) -> bool:
+        """Legacy restored clients retain their exact verified-input requirement."""
+        return recorder._contract_state == recorder._VERIFIED

@@ -1,0 +1,46 @@
+protocol_id: exploratory-trajectory-sampling-v2
+cohort_id: exploratory_expansion48_v2
+status: OFFLINE_IMPLEMENTATION_ONLY_LIVE_AUTHORIZATION_REQUIRED
+research_dataset_eligible: false
+split: train
+source_attempts: 48
+templates: 24
+max_checkpoints_per_task: 4
+fixed_completed_tool_batch: 3
+triggers: [first_eligible, first_public_tool_error, fixed_tool_batch, first_repeat_or_no_progress]
+continuation: one_independent_restore_at_primary_then_shared_reference_suffix
+limits:
+  max_agent_steps: 10
+  max_model_calls: 10
+  max_total_tokens: 50000
+  max_prompt_tokens: 50000
+  max_completion_tokens: 10240
+  max_tool_calls: 12
+  task_wall_clock_timeout_seconds: 900
+  max_provider_wall_seconds: 900
+  max_context_tokens: 8192
+  completion_tokens_per_request: 1024
+  request_timeout_seconds: 120
+batch:
+  model_requests: 480
+  prompt_tokens: 2400000
+  completion_tokens: 491520
+  joint_tokens: 2400000
+  tool_calls: 576
+  task_wall_seconds: 43200
+  provider_wall_seconds: 43200
+  whole_batch_wall_seconds: 50700
+preflight:
+  maximum_ssh_attempts: 50
+  maximum_models_gets: 50
+  ssh_timeout_seconds: 120
+  models_timeout_seconds: 30
+  identity_max_age_at_start_seconds: 600
+  evidence_lifetime_seconds: 3600
+  maximum_wall_seconds: 7500
+execution:
+  sequential: true
+  automatic_retries: 0
+  worker_failover: false
+  sampling_uses_hidden_control: false
+  independent_rollouts_per_task: 1

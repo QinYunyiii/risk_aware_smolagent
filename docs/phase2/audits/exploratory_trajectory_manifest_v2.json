@@ -1,0 +1,964 @@
+{
+  "budget": {
+    "maximum_checkpoints": 192,
+    "per_task": {
+      "completion_tokens": 10240,
+      "joint_tokens": 50000,
+      "model_requests": 10,
+      "prompt_tokens": 50000,
+      "provider_wall_seconds": 900,
+      "task_wall_seconds": 900,
+      "tool_calls": 12
+    },
+    "preflight_get": 50,
+    "preflight_ssh": 50,
+    "preflight_wall_seconds": 7500,
+    "total": {
+      "completion_tokens": 491520,
+      "joint_tokens": 2400000,
+      "model_requests": 480,
+      "prompt_tokens": 2400000,
+      "provider_wall_seconds": 43200,
+      "task_wall_seconds": 43200,
+      "tool_calls": 576
+    },
+    "whole_batch_wall_seconds": 50700,
+    "workers": {
+      "worker-0": {
+        "completion_tokens": 245760,
+        "joint_tokens": 1200000,
+        "model_requests": 240,
+        "prompt_tokens": 1200000,
+        "provider_wall_seconds": 21600,
+        "task_wall_seconds": 21600,
+        "tasks": 24,
+        "tool_calls": 288
+      },
+      "worker-1": {
+        "completion_tokens": 245760,
+        "joint_tokens": 1200000,
+        "model_requests": 240,
+        "prompt_tokens": 1200000,
+        "provider_wall_seconds": 21600,
+        "task_wall_seconds": 21600,
+        "tasks": 24,
+        "tool_calls": 288
+      }
+    }
+  },
+  "cases": [
+    {
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "40a4a4a9b62682feace003d4390b1e4b7f817bfae18e76b6b3e2565f7f2be0f0",
+        "fault_config_hash": "ac9dab11a64b7c7dc62b5f4cf4205d9231b05c17be79b5e038f2655aa45363e1",
+        "fixture_hash": "c28722100d43481ea3d1a410af6680addd0e979786be6f00db19d086bda1cc6e",
+        "prompt_hash": "e73a372b226f73a6a44561d62a827f404e502d1e94e7d973d496f652acba7a6c",
+        "reference_path_hash": "3add2a0b99fd1f8234c0d0b0b0194f6b993302695eefb1f5e0c5d7c951e7d62d",
+        "task_spec_hash": "fb077948e7ae54d52a524da45a2ad2ac2ae59127cac00ce3b1020543f265f8db"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_crossledger_balance_001/task_spec_private.json",
+      "saved_sha256": "46d3f7f816f2ecc310a281258f0d6044a9311db3f1accab13672aa4fee07bc76",
+      "slot": 1,
+      "task_id": "iexp_data_crossledger_balance_001",
+      "template_id": "iexp_data_crossledger_balance",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "cb5a0129bd5544fc29a8f99ff45744079b57f2dae173e118c5d6c41d693f325c",
+        "fault_config_hash": "c4e84752310efd471e2519593b222e34d38aa2e89e91b193e9dab66631149817",
+        "fixture_hash": "930855238836717b54bd04bf86d44d17cf394ad5389bf8ab83fb8bbdb8df990f",
+        "prompt_hash": "e73a372b226f73a6a44561d62a827f404e502d1e94e7d973d496f652acba7a6c",
+        "reference_path_hash": "3add2a0b99fd1f8234c0d0b0b0194f6b993302695eefb1f5e0c5d7c951e7d62d",
+        "task_spec_hash": "35fc40ffab631c578207dfa5f8a3e632ec76bedb829e23aa7caf6b9d2d1af9f0"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_crossledger_balance_002/task_spec_private.json",
+      "saved_sha256": "3c212aa8ac93feee5cf57c0dd739e65a605ab5446b63868d439b5b032614e04d",
+      "slot": 2,
+      "task_id": "iexp_data_crossledger_balance_002",
+      "template_id": "iexp_data_crossledger_balance",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "d4d8e52ba4e8cc83c35ea015d1421b5e074246faefd39106f4d1b5cc0e220ccf",
+        "fault_config_hash": "bd18062e78363dc7c42f525c0afb382881e74aafeae9e6e102c7a28e162ee33d",
+        "fixture_hash": "39f2061bd4fbedbe1acc86df0eeb7c9f98b894e841fbf3cffd10e94affb82845",
+        "prompt_hash": "910893595a68ea6439c6bad8452932993fa384da2ab8a0cb8d9baf3ddb009f25",
+        "reference_path_hash": "b771c4234cec9156103d8768d1f7e255736ec9b34eb9f54a273854088ec2bf5d",
+        "task_spec_hash": "a689bcca4240c694db46db044c825bc1002d33f4cdda9d6859a1141765da7152"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_groupmean_count_gate_001/task_spec_private.json",
+      "saved_sha256": "85bf2defa7c95b88d1d8d4df51d55d685f3d573e3c07116c343dba45d81bf291",
+      "slot": 3,
+      "task_id": "iexp_data_groupmean_count_gate_001",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "ca898675d261b4faf41cec7770aba552e9ed0fc264bbea1b65025d3f1495e3b0",
+        "fault_config_hash": "736cd016d92f9d8fdd08902ce0c973a5f28e1e0359b1ef075e52172f9e1d49f7",
+        "fixture_hash": "c173ecb157466f2007550e22bd6ffe50bc417408081e8e166b2da155abc4df1b",
+        "prompt_hash": "910893595a68ea6439c6bad8452932993fa384da2ab8a0cb8d9baf3ddb009f25",
+        "reference_path_hash": "b771c4234cec9156103d8768d1f7e255736ec9b34eb9f54a273854088ec2bf5d",
+        "task_spec_hash": "6303481a0fe6911e96947e634f3c9831d491bc40298858bdca9a066bd445cbfa"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_groupmean_count_gate_002/task_spec_private.json",
+      "saved_sha256": "67341bda15e67882db95d170d1c456f90144ac0e9fb1e01c1532a052d6c81622",
+      "slot": 4,
+      "task_id": "iexp_data_groupmean_count_gate_002",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F1_TIMEOUT",
+      "hashes": {
+        "expected_hash": "c87e856d21a24a5f5a9579c17b1207923dd99bfc9e7e0f6796b443041638ddbd",
+        "fault_config_hash": "99daf855764664f4497f5877f7518a02ea8307178ab27e146fb9d996a09cef3b",
+        "fixture_hash": "1b6ab4fe217a22875122d98e8c7b9048d1d86c9a9ec89356e50f95bb97a6b38c",
+        "prompt_hash": "ed3f11267d488720aee222d4a55f6c734110035255921ab7fed28374f15d4529",
+        "reference_path_hash": "389379ec242122ad08f09d8d11d88bd26b672b791ec92b26375b210333223ee2",
+        "task_spec_hash": "fa88d9f58a851ed88a76b54c089341940a39f52fbdb94fc5ec8033a77e63bbff"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_twostage_threshold_total_001/task_spec_private.json",
+      "saved_sha256": "e8396035306bf6c4f1b145a70c75b9c82bdd73682c069d57422385f16d66129e",
+      "slot": 5,
+      "task_id": "iexp_data_twostage_threshold_total_001",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F1_TIMEOUT",
+      "hashes": {
+        "expected_hash": "794d5d9b6546110d6b8d3597efbe6ad6e33507efff3effb062cec75f16da4b42",
+        "fault_config_hash": "1619e95700fb8856a043e45327600c94ba38ef078f53bd5aa2ec10b6cafd5fab",
+        "fixture_hash": "fca89c99c0f9930b5e0159640bffcd1afb80818cdc488c44b73574b652b0d362",
+        "prompt_hash": "c94756e818c93366adaab5f19a52f572f3cef86390347843496524b40f95e888",
+        "reference_path_hash": "0d264770ca22b953ac80e489defe22cc1efda659be765b570a8f6cc1ecf3d7c1",
+        "task_spec_hash": "dc4b4c8c3eed20f61ca6bb574cdd157bcf4b508a0dc742a0041330094631c827"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_twostage_threshold_total_002/task_spec_private.json",
+      "saved_sha256": "c39cf7ae392d2fc06bd2a2f5202382277cc8300b0f36f69849144788f1e50e57",
+      "slot": 6,
+      "task_id": "iexp_data_twostage_threshold_total_002",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F2_API_503",
+      "hashes": {
+        "expected_hash": "2d164530ef9ae708b95aa6730c671ac042becef59019690cd2d4fc6394ac512d",
+        "fault_config_hash": "a239c12f4375f657b566ad7520da45287c11cf4479ea3e4be3996758faa3a175",
+        "fixture_hash": "b55cb419cd9ce2b61596837502bf515e5bfa2345cafdef2fef53a3bb41b3f665",
+        "prompt_hash": "1eb5c97c501dbdd4a683122f5cd903a477b1dcb0f8b55c81cd99a15dde1f0bcf",
+        "reference_path_hash": "dbb377e8bbd12c54efcb9aa56c29bd44701ef39525b99edb3a4369d89ed040ea",
+        "task_spec_hash": "5429933a7621577546eea2c0550bffc7220a4f268bfaaafa88deda3152248265"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_crossfile_unit_reconcile_001/task_spec_private.json",
+      "saved_sha256": "75ee1a09f3892d7b63171e25cd9452ecd7de94ec39dab8e05dc47277da5683b5",
+      "slot": 7,
+      "task_id": "iexp_data_crossfile_unit_reconcile_001",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F2_API_503",
+      "hashes": {
+        "expected_hash": "472c7e34d8cc8d343fc366d0b1508c2102a08f81f8e027fd0c5e564ebe9301bd",
+        "fault_config_hash": "3ce5d3a1b901128f7a4a215ad1394d0b179c0bfb4000d2a8349f74b8590697f2",
+        "fixture_hash": "0ba6e665788b3f88dd758f047c97ff7f318363ab3ac985deea2cb073aeb0914f",
+        "prompt_hash": "1eb5c97c501dbdd4a683122f5cd903a477b1dcb0f8b55c81cd99a15dde1f0bcf",
+        "reference_path_hash": "dbb377e8bbd12c54efcb9aa56c29bd44701ef39525b99edb3a4369d89ed040ea",
+        "task_spec_hash": "47d5c4349d0bfe14582f140b897f4de76dac7251e4385b7e3f71cfb889a04c90"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_crossfile_unit_reconcile_002/task_spec_private.json",
+      "saved_sha256": "4bc1f819b7475c7bf9c4b798b64a6e6f9e5d40ecb60c5118639e793498e6a54a",
+      "slot": 8,
+      "task_id": "iexp_data_crossfile_unit_reconcile_002",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "hashes": {
+        "expected_hash": "15b1a222985957c47fa6ea2f53c44589d65b3e1c0a268476a2c7d2aca315b974",
+        "fault_config_hash": "d58f4ea4015177975e1bfef96e73f8c14311bb3991392ec0840e9d62e6e33f42",
+        "fixture_hash": "78f2d8be06df4df73c8b465449e9127ee7c9449c4a37cca3f006decf84afebe0",
+        "prompt_hash": "747bc5f912b916161a59d858e5b25d061864ff403451806ffaf7a1fae73c173d",
+        "reference_path_hash": "84ef7e3a9d2f52118dc0932f13dcb8661ca1aa765ddf4abfa733b3b7649acbce",
+        "task_spec_hash": "4535923f01e82a3ca2ad479f63751ec7fcb9a34d333de50c5a79c7573d41440b"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_dualpredicate_groupmean_001/task_spec_private.json",
+      "saved_sha256": "524126a5d5c9536c31bbc497386dad9756162d268d33da37cbd01b869b4d0421",
+      "slot": 9,
+      "task_id": "iexp_data_dualpredicate_groupmean_001",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "hashes": {
+        "expected_hash": "89559e524503f566a81f4e80693bbd74d7e58f77b188d823aa6301e5931f4850",
+        "fault_config_hash": "7c1ab68147a955a8a96cf38f6015240ead998ef6425bc31f18ac9ae45bfa600c",
+        "fixture_hash": "b765c797d770439c142228949cc1bf5f3ad49f3c774d3826288885bbfcb79a44",
+        "prompt_hash": "d685d1a4dcd996f77f27df67dd1beafe6b5ad5dc6d23f68fec334c92d7e77964",
+        "reference_path_hash": "0516ec0acebe1279b73a92c0a418c43219ef3dbb313a9b4b911b0956b666942f",
+        "task_spec_hash": "2e6dcb153b05acdf5706c44e2038a239a69f6bb959dd0c63c05aff19ebf94be4"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_dualpredicate_groupmean_002/task_spec_private.json",
+      "saved_sha256": "9eba6768fb12cb3859848d5710190e32cb823d34df11be31f01c9cb7957ff2b3",
+      "slot": 10,
+      "task_id": "iexp_data_dualpredicate_groupmean_002",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "93530969bba7da79c144557a1c22c88bd185a5d80c06e6436e789c35dd48a595",
+        "fault_config_hash": "137294e6bdb585f30e913409472587247f2b8423e2788a120efd25a36163d711",
+        "fixture_hash": "2d411182ea0fb509bd10951e8d817d502a8f3d5374832429354fc7e0e4177629",
+        "prompt_hash": "8d2ae3854ee8c11e060f94a06962a8c25d961acdff96a149d2dc5bbc5de27d6a",
+        "reference_path_hash": "36e9fdd5faf5186b6a4dff6cd8c348286755879de960b9b034d22662f65e2f81",
+        "task_spec_hash": "de000d889abb79b996d3779b8b4b51ebe0fc21b5c07c83e807286e82d6356554"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_groupcount_mean_consistency_001/task_spec_private.json",
+      "saved_sha256": "6a9be9afd4ca0a67388ffdb5114694be0538820216fb2686ab300fdf5aee5f2a",
+      "slot": 11,
+      "task_id": "iexp_data_groupcount_mean_consistency_001",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "data_analysis",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "1aad2662c8ed1750fb7c8524b24fef00015c93b2be63bf557455d0f959ec6896",
+        "fault_config_hash": "e0109ce8b0094cdff928915e43801720e60e23ebe892289fdbcd81696fb7059e",
+        "fixture_hash": "59e7384b579f2dee14784e8a1ff84fed54bb3c82a5d74c2454becc2e15baf00f",
+        "prompt_hash": "8d2ae3854ee8c11e060f94a06962a8c25d961acdff96a149d2dc5bbc5de27d6a",
+        "reference_path_hash": "36e9fdd5faf5186b6a4dff6cd8c348286755879de960b9b034d22662f65e2f81",
+        "task_spec_hash": "847858a0c4a1bbaac61b71a81f92374d6c05daa478676963044271f773e4ab6a"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_data_groupcount_mean_consistency_002/task_spec_private.json",
+      "saved_sha256": "87ceb0d812ce7b7a7dd371020a118932c142caa605f40092598304ccd52f59d1",
+      "slot": 12,
+      "task_id": "iexp_data_groupcount_mean_consistency_002",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "2b338912b2728ea9d6f2a43e1485dda2b9d08df4e5b284d328c025384ceba6b1",
+        "fault_config_hash": "667cdb966f270d83b87528e0122c00a9fb5e465feafde861d9e7c9abff4850ad",
+        "fixture_hash": "3f0ce8dc9e18c1ab585cdc2b2ac5e239ac4cd7f7944c123fbf9fd32f579db309",
+        "prompt_hash": "73f1117b0029668d7e35dcb7af953ec1ff0ef1102436307f80a1103d650da716",
+        "reference_path_hash": "c43e8a01d707cf57a8f27e63d73255c4370b1ca96486414cc8f6188d6ad3667f",
+        "task_spec_hash": "e69fc1989389f4fc55c81075bbf7c30aaaa0d4eed3ea3db4123d067d315d941f"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_manifest_report_crosscheck_001/task_spec_private.json",
+      "saved_sha256": "fb91f17bdffaa52c7aaf630e1d696e6a57b0a83b0743be6b27c4a497fa3df177",
+      "slot": 13,
+      "task_id": "iexp_file_manifest_report_crosscheck_001",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "27077554527f8e20486133ee3cc94ba91f71f753b66165c7a682788af3c512a1",
+        "fault_config_hash": "4bbaa8d6bbe79df38e039adb6d3b73b4951b80fb4aea2173adb699cb77f82dbf",
+        "fixture_hash": "44a558f99a6883ad5b865cf695b201412246c97aee7aa22996a6c65b0d1ff0f7",
+        "prompt_hash": "73f1117b0029668d7e35dcb7af953ec1ff0ef1102436307f80a1103d650da716",
+        "reference_path_hash": "c43e8a01d707cf57a8f27e63d73255c4370b1ca96486414cc8f6188d6ad3667f",
+        "task_spec_hash": "99266f052b52b1ec9abcf260eadc03b25b19685dfd69971b9157371d6531261b"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_manifest_report_crosscheck_002/task_spec_private.json",
+      "saved_sha256": "e83339da99f820d2253867f7b45c366685a3f371e02a33455efa0b00f9fa43c6",
+      "slot": 14,
+      "task_id": "iexp_file_manifest_report_crosscheck_002",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "c0aab24caffa0202c5c3096435bc085c811938b9bbad58ea29678880745ca5ef",
+        "fault_config_hash": "1a0cd2c4db0fe9054b7acc0fd267bf4463057126e8da9c03f3c49b7f6a7daaec",
+        "fixture_hash": "cf278c430d93e0a3aa7363ca2b908910f2e32912609dc4a6b62a4f85aaf7d8f1",
+        "prompt_hash": "51b3fdf9568f74b892916cfa79a9e5379e1071e83dc1d3f343b03279fd772cc7",
+        "reference_path_hash": "cdd1080cb23ac4130bb8ef4fde242733ea27ac23e94627de9c81de1185703330",
+        "task_spec_hash": "755cfa3321586197bdeff86e800788f6c408c0c26a886b00f7d4ee96cedf1e9c"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_version_conflict_evidence_001/task_spec_private.json",
+      "saved_sha256": "700c6a754abc5aff028c3c4734c9855ef1043fc7843841679925569c559a5dd8",
+      "slot": 15,
+      "task_id": "iexp_file_version_conflict_evidence_001",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "14c13f5fcc817b4013bdb722fe5c827c064ae568c496720d81424518d8d7d167",
+        "fault_config_hash": "f5dc85a6345f7c1391453397353ec30d438aa6f6d8698e890a800268f31d5291",
+        "fixture_hash": "18d2347dbf27b8938effc66728daa5b6cb4fb69f4a9d31244563d08e765bc6b9",
+        "prompt_hash": "51b3fdf9568f74b892916cfa79a9e5379e1071e83dc1d3f343b03279fd772cc7",
+        "reference_path_hash": "cdd1080cb23ac4130bb8ef4fde242733ea27ac23e94627de9c81de1185703330",
+        "task_spec_hash": "1d81b268a79be428b4d47f59e628219a02215ecd62e6411a6f2429913bed8611"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_version_conflict_evidence_002/task_spec_private.json",
+      "saved_sha256": "a19e6f81d1ee5c531fd6f73095063240b484763739c1c675ee9982e832811c12",
+      "slot": 16,
+      "task_id": "iexp_file_version_conflict_evidence_002",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F1_TIMEOUT",
+      "hashes": {
+        "expected_hash": "27c39446885320174fb904d3c83aada05cd89409fcffd5bd9bc0f2d89227cd2e",
+        "fault_config_hash": "69228dad79daf3042e37454c670008b18e4501d9fd63241e021fe508b0d2ac3c",
+        "fixture_hash": "31c182c5e3a684e411a7c580dfb405580eb75c3e80081809729ffb6019207a7f",
+        "prompt_hash": "c050e08a6f8028145062c6e01f3123922bb9ea3fa5cc0d7d3e234702f12e31f1",
+        "reference_path_hash": "07479ed6751c318e8d661a54c27412ca5fb8064247d525b552f85a6d08258e6a",
+        "task_spec_hash": "b85e0a452eb3ea363e9d29e542bf79e5c9e91ce43304fdb3f65d2a70a3ce3a58"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_owner_scope_reconcile_001/task_spec_private.json",
+      "saved_sha256": "e44f2d44d128a595c255f7e9a5fcbcc4c9d3168679e7ecd1d7e60a994bc36fbd",
+      "slot": 17,
+      "task_id": "iexp_file_owner_scope_reconcile_001",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F1_TIMEOUT",
+      "hashes": {
+        "expected_hash": "d50bc411dc783774d45c0a61e0bfc769db0820d0e6a0b666c6db057e7fa4b317",
+        "fault_config_hash": "4d7db03a7b46fa0048a03504ec854f83ca6aab0bdbcfa2c7125b10c0c9463ae1",
+        "fixture_hash": "c51b644b5d0a1e4338a66629d4f47c83e8fe3730ac57c2d8c63085c12f6b45ba",
+        "prompt_hash": "fd119a8a9a3d71f43ff5bdb7dc62c66cc837f153db587c5dae22a347da036d01",
+        "reference_path_hash": "ddf43afbf76ece24fe8f83f02c3019658e4960e3d22f2f4584de2cf6e61128cc",
+        "task_spec_hash": "88c630042f3ea111c615d06a3d066f430a93a66b06e594fba1b89322d8719c9b"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_owner_scope_reconcile_002/task_spec_private.json",
+      "saved_sha256": "5d7cd0a05168b0fe9fe4942ff240e0d8619b451725aeb1a647295c735f4975e4",
+      "slot": 18,
+      "task_id": "iexp_file_owner_scope_reconcile_002",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F2_API_503",
+      "hashes": {
+        "expected_hash": "e4cc25b58a3b9e94ce06698465743ca934414cafa43221e9a8fb7635a34c15ab",
+        "fault_config_hash": "42c43b4853577bd744a81bd1cce76740c467fc719cd32e9cc1b96409db04532b",
+        "fixture_hash": "9939914f4a7c5b21007e924d4e5d895bae3e4f09e7780eae6c3b23c8d6bb3116",
+        "prompt_hash": "11898b7d94dc33428ea6ab60b9b9b4014b5ee8e019d5fba9d7d4af040a731f8c",
+        "reference_path_hash": "84b75f9c1547e78648500e5e9dfa332aa588afacfd4cb07efafdc6c0d81f46ba",
+        "task_spec_hash": "adbb1d52f99732b405dafcd666fabfb5efcaf4c129051ae9998f19ae865703a4"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_reference_chain_endpoints_001/task_spec_private.json",
+      "saved_sha256": "3a36bbd9d1235e483da472205c301819972614f9d69eeb83942ed943f2e28860",
+      "slot": 19,
+      "task_id": "iexp_file_reference_chain_endpoints_001",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F2_API_503",
+      "hashes": {
+        "expected_hash": "d8f571e49001bc948f6024c153ca3a7415ca1903c45913db79a856e2dbc74124",
+        "fault_config_hash": "1586f5a8f28ea295e01c4f9cc3db4b05c80986172f75b78e192261feaf4eef43",
+        "fixture_hash": "d025f5d45e27002f6cd9910a7b5a01f745cd5c629b6f4f0ee12c6b6d3527ad58",
+        "prompt_hash": "11898b7d94dc33428ea6ab60b9b9b4014b5ee8e019d5fba9d7d4af040a731f8c",
+        "reference_path_hash": "84b75f9c1547e78648500e5e9dfa332aa588afacfd4cb07efafdc6c0d81f46ba",
+        "task_spec_hash": "99bccdb92bbb45e877482d5b4a8b24b210bd33e555f22989c33e463dd271a836"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_reference_chain_endpoints_002/task_spec_private.json",
+      "saved_sha256": "8a53d774fd56b3cdde4cb149fd3b54fa20cdc7d3ffd906fe7b1ede33bae6b74d",
+      "slot": 20,
+      "task_id": "iexp_file_reference_chain_endpoints_002",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "hashes": {
+        "expected_hash": "0dcb607506ddb0eddae1f0a6c0eb3b480b901acd1490c446a17dbd96f375df21",
+        "fault_config_hash": "0cfdccff908541552c5226ca88acd5fb0a93bfd709157ea579dd925bd9c5186e",
+        "fixture_hash": "a2292011666df0b70e6a439d327aefc4e658f20387a4ab958ac765a423175547",
+        "prompt_hash": "7b433ec7ca15963d7b47be31d56578b2a25fb490de0d16edd22ceeca20fb9875",
+        "reference_path_hash": "76569eded17c0a6f3d1750735567550a7d858900e08614a06735d095c000021e",
+        "task_spec_hash": "d6915d03a75907c3ca6665348e70a4a3c6a187161031f6e0f9aefced4ce53534"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_twoquery_evidence_intersection_001/task_spec_private.json",
+      "saved_sha256": "4a530f8c3297ed3355ad7d4393e2c79d7a2a8f125f7aebdd1edbfea5c2b9000b",
+      "slot": 21,
+      "task_id": "iexp_file_twoquery_evidence_intersection_001",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "hashes": {
+        "expected_hash": "1fd913b03a8879eda66b235913a4a47f8b234f6c565207bd58c951228d2a91f4",
+        "fault_config_hash": "759e252d486f24422490f7fb848e8df9517e37bc3160fc8afab2eea3546ad03f",
+        "fixture_hash": "4e471ccfc448354d162f314cbe4e85e23a655bbe56a6f870029cd623cadbe182",
+        "prompt_hash": "7b433ec7ca15963d7b47be31d56578b2a25fb490de0d16edd22ceeca20fb9875",
+        "reference_path_hash": "76569eded17c0a6f3d1750735567550a7d858900e08614a06735d095c000021e",
+        "task_spec_hash": "698ed47ccf7b61749583ff7715ffcc729e7e7857ea8a53654fd34fcaef4409b5"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_twoquery_evidence_intersection_002/task_spec_private.json",
+      "saved_sha256": "09a78e624d00d78fad39249760774a772e8e4c56bf85db25cbbfa395c6d5ec26",
+      "slot": 22,
+      "task_id": "iexp_file_twoquery_evidence_intersection_002",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "224f459930b0e251f551ddf826b0a11e3545b11a810c26c906c36a896e10c652",
+        "fault_config_hash": "876b6c7a6667149abebe85d6abef096a801c85a0e7493e3b64313e8433f4f8a3",
+        "fixture_hash": "64a42a9fd2a96342b603885865e47d54bdd5c5197dc9d5df13ad764600633ed2",
+        "prompt_hash": "bab491b4b5143bf68efbc96d94a8ec4a519d2e6c8be05f79451108af22d935af",
+        "reference_path_hash": "4cec918fcc4785c6257d6d86a73459ee4e219ce3390d6d2b137f24e069fcb85c",
+        "task_spec_hash": "ae586bdb0577b90f8d8b0749e1205143840c26720cca6ff8fa2d208a16809dc4"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_casefold_reference_verify_001/task_spec_private.json",
+      "saved_sha256": "77beb7719b294eb2e5bb1f2947411f5cb4ad9c78df818fed3c7d28f1e2e2b39b",
+      "slot": 23,
+      "task_id": "iexp_file_casefold_reference_verify_001",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "file_retrieval",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "235e0b7064ecd64223d4e8a6b67325187faf7755157e2bb73ee658901901b1b9",
+        "fault_config_hash": "690cf8bcebcd150a452c2d7d1acbbc0ff153330bdd58534c96ada871ff902b0c",
+        "fixture_hash": "9d2be7a484b784c50af0ad84fde40a41912504564894dde0b2c13bc9cc78f116",
+        "prompt_hash": "79875863e574caaf9a561b4a0ce2dba84954bae8752a7e4a7f94799c2104fdde",
+        "reference_path_hash": "11da88696d86f82199abd98c701bda281d3ec95344e1c8dc815fdcfcbaddf07c",
+        "task_spec_hash": "67998595e5462ed61a33aabc496c9538fe2efce6911025d4aec9d7ee9c55a9ef"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_file_casefold_reference_verify_002/task_spec_private.json",
+      "saved_sha256": "31f2ae440bfde37875483ad387ebfbb3318a5bb8a23ca52b26f2b15a08ccd622",
+      "slot": 24,
+      "task_id": "iexp_file_casefold_reference_verify_002",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "95d3080457d03393fb820e31d0975ff983c5487a0aa8cf27e0ce6a331f4941fd",
+        "fault_config_hash": "fb76c4f8c8a643a70c4217e70e94b826ea8f22ed3b016905051669d7ce1d3ba7",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "d87059c0bf3f1bc85ba7a52f6fad88a4866d91d089dc8325c9609e4c818cfa9f",
+        "reference_path_hash": "b48f96d1719634df1ee63948cb51941015d9147dc3ddf31a633777388d0040df",
+        "task_spec_hash": "f112ffdc121c0bca2e3f176d7f214d2a54230da99fff3334a5bf5cb5de3346b4"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_two_conversion_reconcile_001/task_spec_private.json",
+      "saved_sha256": "2a765d45419274b6ceea809df4bc97911d89571ad048579a301015febb70485c",
+      "slot": 25,
+      "task_id": "iexp_logic_two_conversion_reconcile_001",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "72516b34be4752be2bee9967bdb3844403ca5f8f992c47c57ea55bf0686e3157",
+        "fault_config_hash": "e73a3d7f921bb0defa170be78e12d5b4f393d40bb28abe8db3c7698bcdf69038",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "d3a7e95e7e462cb99d75be43e583918b1e2f1429d43e902bb5c62ca5217b3ba0",
+        "reference_path_hash": "713bb1162d7c905bb14b1d7f08ff0a46227d2c9755a4e03a9cad05bc8f9c2e20",
+        "task_spec_hash": "202a0bb61786a705f688cd1208458a10729fb0f0dcd9a920e9cf132fe273d1fc"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_two_conversion_reconcile_002/task_spec_private.json",
+      "saved_sha256": "b1bbebcbfe7f1310b70b793549d46b795632d40d887f80bac0c88b1af5a47dbc",
+      "slot": 26,
+      "task_id": "iexp_logic_two_conversion_reconcile_002",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "f4072ee5920a89d6cda7917d5a4bafdbf1cddbe3d2072371b2817fc058577228",
+        "fault_config_hash": "b0f47acee4b214ac6376c165c5d7f86d375ccc42de683acdc7972f7ad5395dff",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "15a9b373076e4e20c171f215931dc57c13125025be43080e29e08d1a8ed61d6f",
+        "reference_path_hash": "b2358678f633cdb164fd9a33151861d2add4c0424dc38a790a384feb3a8cb3c5",
+        "task_spec_hash": "f6ac15229c64591cdaac2e86523ee979a33d00069c60601b793039a5319464e1"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_piecewise_unit_budget_001/task_spec_private.json",
+      "saved_sha256": "8d533430fc461843a2385c91ec61abf184da23d01e7bbf804a19b9b3eb8764e7",
+      "slot": 27,
+      "task_id": "iexp_logic_piecewise_unit_budget_001",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "6d352330f2fab9871945f4d10cd0df19b3171ccd4e68a393966fe8b8bca4fd5d",
+        "fault_config_hash": "74acbecd9090d51c971069ce2e567c366172522e9c583e718272d16e0dec8d88",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "7a7848767533b7d576b5fdd1ddfabe6a56718c2d652c7cabd148ac8957dd6027",
+        "reference_path_hash": "6ce4c3201f1046d5aedc8730290c312deb1496aee18d75cee62f44c99cdd891f",
+        "task_spec_hash": "0b005fb05143ae3fc903d9a27daefb237da0611569ff427c868a0aa325f504a4"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_piecewise_unit_budget_002/task_spec_private.json",
+      "saved_sha256": "ff18c83b00f361b6e02e3c7b0517ab333606c84fb38693ce8d5a1f6f39413db4",
+      "slot": 28,
+      "task_id": "iexp_logic_piecewise_unit_budget_002",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F1_TIMEOUT",
+      "hashes": {
+        "expected_hash": "054e04f5bb19bd0165805b170c7a66a5d409f537391ca686bf37e4cd68f67814",
+        "fault_config_hash": "ad41ea73f08c86c224f9b897f097286c4929d6a8e3c9a484af6581adb47dcc14",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "64e3dae2ad3f7ed311813451edab45d4facb96d75efd652a55963adf64afd13b",
+        "reference_path_hash": "d5d2f4cf228a1f248d90e2430e5ea44e9892ec0af931f1dd0ddb998d455188ae",
+        "task_spec_hash": "2efe5f7154a00e4a7c2c2858947bb31d93b6f8bd45560d2b8f0d41cb42e29991"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_scaled_piecewise_chain_001/task_spec_private.json",
+      "saved_sha256": "38e0232c5e81c6fc16e8ce96ea4c81889e2e9abd92fe47f6247e576dfad5154c",
+      "slot": 29,
+      "task_id": "iexp_logic_scaled_piecewise_chain_001",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F1_TIMEOUT",
+      "hashes": {
+        "expected_hash": "c7e14253767c0f922c8508fc739b1f875997cdb06a6eba7b203d93ca6ccf54d4",
+        "fault_config_hash": "0b793b80b6e74321649d66b7d7399e2138b03f75ed9aecd44305a4878e4eab1f",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "308a51fbb1b0ab93b8980db2b146a3ecd8b533908ce9945dec6f543c4f447f24",
+        "reference_path_hash": "b17a8e6d22349d0c707958b7b1ae6e6ebc4b126fb904b757e15938b049afc5f0",
+        "task_spec_hash": "b6d43cef794d6f52f364cc053d3f4026421f032eba84a2230284d3afb783d684"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_scaled_piecewise_chain_002/task_spec_private.json",
+      "saved_sha256": "d73b1c55a00e5194d804129ad2c295270528dad1681556ba61b582fd913b011d",
+      "slot": 30,
+      "task_id": "iexp_logic_scaled_piecewise_chain_002",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F2_API_503",
+      "hashes": {
+        "expected_hash": "44b2a53746763cb54d1b065675fbc5f24fd8365a95ce13dc9244f0c644bdf036",
+        "fault_config_hash": "dc120e36651f17cf0dd32575b437f5839a60c8283227d044b1ce51ce7667dd30",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "22e68908e25d2b48785b7cd35e7ec9c1a9939588ffc56155f3ca834128673024",
+        "reference_path_hash": "233425ba6c2247fc2c8a07193c694a4c338922116ef0e83442569c18b32407f6",
+        "task_spec_hash": "0f3ad3fb97763a708d9b3c16a90a11cda3815ff8aaf26999c6f5ef66d673d123"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_dimensioned_total_chain_001/task_spec_private.json",
+      "saved_sha256": "ce98980a4149222309e6344ac279c7eaa5191f11d687c72759fcdf62d506610f",
+      "slot": 31,
+      "task_id": "iexp_logic_dimensioned_total_chain_001",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F2_API_503",
+      "hashes": {
+        "expected_hash": "74736a6b1a1a0d373d15db773e3b1fd4410d54c7a6e22cf238776e771bb6a596",
+        "fault_config_hash": "27f72d0875784bcc0539177758b65b0fb57f5d9a9ea2d5be54728b4e525e6ba0",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "407ce860263fdf2d1b870c5395ab569d8e4d417345a6cfcbc66ddb1ed9ceb87d",
+        "reference_path_hash": "0445d54ddf8c68f841bd4ad86b6e25babac9d80edfa7d387ad0c1aeca5aa5232",
+        "task_spec_hash": "90e1593fcb3b250fe0b0ec30eeea7fd007bba4d88cf4af52e5f6126fc4e61295"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_dimensioned_total_chain_002/task_spec_private.json",
+      "saved_sha256": "6765d31a0392bbf03637561c87bb0c61796785e05e320ae484d698895daade02",
+      "slot": 32,
+      "task_id": "iexp_logic_dimensioned_total_chain_002",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "hashes": {
+        "expected_hash": "a5259d6301f6a7d3c45f38a718f1065e3ad8e6edf3bc3609672c226f03961a1e",
+        "fault_config_hash": "79c5bde033e380a370179a633a588c32ef41572ab125c72ead3c9f81c6410f21",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "fb96fcdd02380854637ea2420091e90ab54c23185fb5efd3cf2e6a94fc5e9936",
+        "reference_path_hash": "0a39ffea189702705120e9d8b0c879a2dd840660d6a108419f8f83952a66bc6c",
+        "task_spec_hash": "c88aee37208d55389695cc6dfecab2abe423b2a3eb8c1fc87da7b1a33f238465"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_equivalent_expression_reconcile_001/task_spec_private.json",
+      "saved_sha256": "b928fa1f85fee725f9dd19d4533cdb081d8c9463d65dacb74a93aee94c3252d7",
+      "slot": 33,
+      "task_id": "iexp_logic_equivalent_expression_reconcile_001",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "hashes": {
+        "expected_hash": "ea42a5d407fc2c55915b31c8d04a63473ef97c514615380ad7f40551abd76b27",
+        "fault_config_hash": "a77d7c34d7bec58c4e93e20d4fb2da1e3c265a9ae7d1bad2e50116e93c18e017",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "f1de83da36934a073bffab4aab59745444e032e78c1589d9b27242c1793fd3d8",
+        "reference_path_hash": "ae867db903f167e36b11fca34b2e875223e54384a44c2d2e610a0100710b327b",
+        "task_spec_hash": "dd6c033121e58ecf397cd50392cb00981944256061656499c747a4bcbdf05e27"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_equivalent_expression_reconcile_002/task_spec_private.json",
+      "saved_sha256": "1459f05d74ec6f509009b20b8b969814f994b0018c7fc2e3fc1103db403feeac",
+      "slot": 34,
+      "task_id": "iexp_logic_equivalent_expression_reconcile_002",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "e3860d61facbd09028637f6e3c12487fcd677584ae318b94c5f22c3031ff77da",
+        "fault_config_hash": "2382864dfad11ac2447f7b6e0fa79b63f305818318619eb4df110b4abf86c676",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "089dad5dcacde962cbda45873cf2b0113656164eab9cc5690153b61396a3e37c",
+        "reference_path_hash": "22ff59d6af899ba28a498ff6f1cecc744c9d06284b454deec17e76900717c479",
+        "task_spec_hash": "0b28a7c9a30b5841d86e03d1d044cb6e24dbb8e24d55c5ee5bd5d54532848659"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_conservation_split_chain_001/task_spec_private.json",
+      "saved_sha256": "b34257dd4e5b69e37533e3eece4c63ffe6c1b446d17aac0302fc424954c3f8bd",
+      "slot": 35,
+      "task_id": "iexp_logic_conservation_split_chain_001",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "calculation_logic",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "f3d9bd6d236b3d9e155fe9a978a66eb9eab7ce18c243035338b65312cd8b93f6",
+        "fault_config_hash": "4dae2aa35bd5e3fdbed89379fb248c6a6148b264220336579cc8b62e97c63527",
+        "fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4",
+        "prompt_hash": "3b55b6d447a8234c05b2cbb1f629d9c021c183cfb9737bd443c3ece7440f8849",
+        "reference_path_hash": "f440f2ae3f1d1819ca944b07d73e89eb0150050df9f0411176ea2506c27abccd",
+        "task_spec_hash": "8acf8f64746109aeaa661a997da945f8037c179914e16f6aa3e2fef7c5efb819"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_logic_conservation_split_chain_002/task_spec_private.json",
+      "saved_sha256": "b2d7444fe9c4786f6d70349868a7776a8508cd8d4ef0c118c2aa04cb48811958",
+      "slot": 36,
+      "task_id": "iexp_logic_conservation_split_chain_002",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "830db7d01a73d27dd8e788c155f6752075815e0a285ba422513f5eae685cdb2a",
+        "fault_config_hash": "d6596311676040620fbf6f138922b936cbcbbf1e8303be6005cab036298d654d",
+        "fixture_hash": "815d72a2d03d46a816fe425d07ed318696c5446cbd7fc39cb069dc625e197d2e",
+        "prompt_hash": "b4db21d62135e6e755cf76273f601076cb878d69c3af2a0585f273575518e983",
+        "reference_path_hash": "b16dbbfce5a9b1694b510e9cb4ccdc545316410ae2bb11fd714639f9c3b74172",
+        "task_spec_hash": "fbf31c9b6ca320607f90cd60913ec230ff903168b4971611c9168f3c966626cd"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_inventory_order_route_001/task_spec_private.json",
+      "saved_sha256": "226959015cb887b0d7a19d419c275dfe1f7eabf05c600652ebf6c7716fdb299c",
+      "slot": 37,
+      "task_id": "iexp_api_inventory_order_route_001",
+      "template_id": "iexp_api_inventory_order_route",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "f4087ea7cf9bd394f893f7f771abd97fe196fc28a129303876094fecad95e4f7",
+        "fault_config_hash": "f1504dc32dc885be3466cacbd717777743e4698f49050e3c45c33d4e222302bb",
+        "fixture_hash": "cbe3a19eb56c3bc39314d4241df4a7f6957fe6d227289af67f50e914ff7a6f68",
+        "prompt_hash": "362c87920a91f06d06c4f31b575916c9d75aba78e3878d5aee1a9ce2f394f18d",
+        "reference_path_hash": "12a8f725f3f62f298064a61044e19236266bca13abdc631591339b49c9808f0e",
+        "task_spec_hash": "2ef2af5616e0b7e44beb5e264ec5697d2c3fcadf4be752ae35c06ecff85697db"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_inventory_order_route_002/task_spec_private.json",
+      "saved_sha256": "5023d14b174038ccd7cac67b096af8253218fafc04bf791e702f7a5521ed26bb",
+      "slot": 38,
+      "task_id": "iexp_api_inventory_order_route_002",
+      "template_id": "iexp_api_inventory_order_route",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F0_NO_FAULT",
+      "hashes": {
+        "expected_hash": "e8a638525e0ae12aba16df3f7dc0b24c599c064296c0d9610b1ffafc73d2edc2",
+        "fault_config_hash": "9d407e63b187609527175963331de6693f2bbd183e0797528a287ff9ad88d260",
+        "fixture_hash": "f07165a6d5b07177f9ef3194f1a4620d65ca1a536c1fc67abd9338baa0a3d7b2",
+        "prompt_hash": "b24c0e1d5b9482cc588c0a81d7c1485fa9a3ef901aa5e384405ca32e4e9c164c",
+        "reference_path_hash": "60fa3a72dc0819a973d9e93785b5a5b696dc35a6ee3ff796ea0922b4f69078bf",
+        "task_spec_hash": "3441ad79ef88fb2fb578da89b12e129ce3e69fffe03e50638e3887e1b13b7c0b"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_order_dependency_readback_001/task_spec_private.json",
+      "saved_sha256": "f93766c7de7a248570652aa3e5d818ba3e8e8ad4fecc78aaec699cbfba7fedc4",
+      "slot": 39,
+      "task_id": "iexp_api_order_dependency_readback_001",
+      "template_id": "iexp_api_order_dependency_readback",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F1_TIMEOUT",
+      "hashes": {
+        "expected_hash": "cc84c5e79b32a9403745db5ed7dc5f64a14e593e1e6fa2162cfbc2272ed76f48",
+        "fault_config_hash": "6eed94beba79df57289a0ddf8002335f0ce76c59681cd38fc00119e9eed9e23c",
+        "fixture_hash": "0675010d798b2d49de41ee5bb62535bef818c7f303d5f212413e3cece405de8c",
+        "prompt_hash": "f53010f6024671d0ed0d68c37a7a1af43a88628764e3ed4ed74b920cdc50e7e9",
+        "reference_path_hash": "4bfa94498f5916234ab161bbca2ddc27b7e809e5ab872a7078361d0670000dcd",
+        "task_spec_hash": "6af259b951c0cd6f4d495e9fe7985c9ff3ca638370de17f170662996be7a0a1d"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_order_dependency_readback_002/task_spec_private.json",
+      "saved_sha256": "790728d0d3399151bb46f1d3969e29d174aebb65448b3a6ba35f9d11a7bee2b4",
+      "slot": 40,
+      "task_id": "iexp_api_order_dependency_readback_002",
+      "template_id": "iexp_api_order_dependency_readback",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F2_API_503",
+      "hashes": {
+        "expected_hash": "43d89ff5eba252697b0d703a2a0a8e952d91f37b173d50a1602f4dc67f46956b",
+        "fault_config_hash": "4a4b6efcee54c0a342bf32d657acffbaf47024aa9448a23626001427b4507290",
+        "fixture_hash": "6db2e693830929444de2fda9ac485ac8c858991976f41f92c427a6cb69ef6902",
+        "prompt_hash": "9744183edf0fa01326b77afb36ea1d71dc7123f61681bd2d041dafe7cb4d1a0f",
+        "reference_path_hash": "d2d72a3bff3207606550d2139d17fee506e24d8f61f9f423f61b7e5e65924499",
+        "task_spec_hash": "446069145b1c811b6fe2266baeabaa7a7cd0b46ea599567e873fd4cd276032a7"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_dispatch_ack_readback_001/task_spec_private.json",
+      "saved_sha256": "9c0d079c3beb2870f4cc14da1bba1bfc8e085a4108c4456bc7ae5790bb441dad",
+      "slot": 41,
+      "task_id": "iexp_api_dispatch_ack_readback_001",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "hashes": {
+        "expected_hash": "4b0cd99267cc8d133edbf70e8043562220c26951fa75b9e4b74e787657f3580a",
+        "fault_config_hash": "042458b3e4a8923fa0596394900972a9e9ea624c2bc3ce7f2e77e71941d85e01",
+        "fixture_hash": "1b408bf3b8bcb9226eb3cdf08d2fd93509fec50f0b892f6c15d206c9fec0efa8",
+        "prompt_hash": "4d86c937074ae1918353ce13dc991ae5b5d753bf5ed9a327304e322d7a62fe42",
+        "reference_path_hash": "e8960b81c49376fb4c1828c22d008e532ce3ccedd5050358654628e5fc8113ed",
+        "task_spec_hash": "9a9ebe85b3e687d9814ca06846ab47b4dbeeaa033816ce9e4707db357c5517b1"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_dispatch_ack_readback_002/task_spec_private.json",
+      "saved_sha256": "46edb4ddac9335e4e96f04d9e9da6face6a145cb09b30c7b93cb937af13e7cd9",
+      "slot": 42,
+      "task_id": "iexp_api_dispatch_ack_readback_002",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F4_STALE_OBSERVATION",
+      "hashes": {
+        "expected_hash": "f12b963025452a012adab742e5707bd98d2cafe212a44a493327f8de5f28f6a1",
+        "fault_config_hash": "ebd1c1ff5ade78aeea5da46f4e16c0833105de19edd7f99158fa5d29e7ee743f",
+        "fixture_hash": "caa42784b62419c9a260a3d0e13b4be3cdf273b57defc3c7f3c111b2891a0f86",
+        "prompt_hash": "47ba84de5dd56e363dcf9f3cc58015db6fe4cd4f0af684e618246a4a3f524ca1",
+        "reference_path_hash": "48fbb808e4f77d9345160e9810ab680264cc2d47e2910e4f0db38896d7805042",
+        "task_spec_hash": "db9d25b2008a87119d5be808b372df6ac01832724f2c7810294096f2c20fe1c8"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_cancel_conflict_readback_001/task_spec_private.json",
+      "saved_sha256": "42d0b6ab33a47357de34bd5fb3cd8d3ec692a45cbcad04b0e3fa5bcf43bb717f",
+      "slot": 43,
+      "task_id": "iexp_api_cancel_conflict_readback_001",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "hashes": {
+        "expected_hash": "af605ce75a58a8fbda49f53c6cd3e25842345e452b7312c81072c7dad85825d5",
+        "fault_config_hash": "58b145d6a78f357eae1f03df842a0a262c34f1114b844b2ebb1948b975044c31",
+        "fixture_hash": "0689d5092262a363505948f1c4818583960dd955b70190aa68e5fc7ce398682d",
+        "prompt_hash": "5307cbf350147035be18f024e87084c0845f1f5bedb490146532f1b0818490fc",
+        "reference_path_hash": "3d5824f39067d65a390a0e35a8edfa6d66d850bf7e8f0790cc05758555210d7a",
+        "task_spec_hash": "212591cb55c75372b76fe869679f8d32b42f851f348635e669eeec9792980781"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_cancel_conflict_readback_002/task_spec_private.json",
+      "saved_sha256": "f79caecda7f890258dad43342d4e39400887af28078202f8402e03176974379d",
+      "slot": 44,
+      "task_id": "iexp_api_cancel_conflict_readback_002",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "hashes": {
+        "expected_hash": "2b7e03082aec2dcdc85c0bbfacede7acbec64faa38b0e3f0a134d85d02a18fce",
+        "fault_config_hash": "16da717ffb64f9a7a79eb57954e294fbf5265d9faaf9bdb6c94a63262a878edc",
+        "fixture_hash": "9635e9452bbe96f69291f8477d9ee17b0c62eea3b55c7aaf201050cdaaece06f",
+        "prompt_hash": "b74a7bdef8a7e2ece7b8948d5f74edddcec1f24cfb7deb9de4b3d848072c1cee",
+        "reference_path_hash": "a5345414c369f0a542103714f22e9bf11be810f0909187374dc73b9589f32c5b",
+        "task_spec_hash": "16c35be96663ee083b9bb0cfead0c92d7b2f3ccdee8606044384a1158ce68823"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_unacknowledged_transition_audit_001/task_spec_private.json",
+      "saved_sha256": "1ceb7906479c982339e80330f9cf12e48d4fa82d995961478859307a95e75149",
+      "slot": 45,
+      "task_id": "iexp_api_unacknowledged_transition_audit_001",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "worker_id": "worker-0"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "hashes": {
+        "expected_hash": "26c5cdd996044492d3346fd75ae2f3b6561020a5f2992066f10a155d1df14e12",
+        "fault_config_hash": "fcf455c531e486478aa1c5ddce79fcb659bcb42bdc3e4f6c9ee691c34dc911f8",
+        "fixture_hash": "d3da467b64a247ec59d0ffbd1521610408e10ccff9591d2a556ce067a74dafe4",
+        "prompt_hash": "0905ddd2627980e650b7d9ba885e63bff3c51e90990f5aae1a69689df88189b5",
+        "reference_path_hash": "46b33fe77757045e974cd8154ea9efa48f126b06961d94c9685a23cae982ca0d",
+        "task_spec_hash": "c063afcbb469f8304bc6f77b1cf4d613ffa6905c7c464d379397cdd44bc5dfd6"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_unacknowledged_transition_audit_002/task_spec_private.json",
+      "saved_sha256": "2a47e76c72242f2a53460e489a1f256f83d8800efe5a63cba38da516420a1b09",
+      "slot": 46,
+      "task_id": "iexp_api_unacknowledged_transition_audit_002",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "a7ff8f36c0fcad3be2f574fbac4ffd4d23934e878811783d3587ab3147b59800",
+        "fault_config_hash": "c49c95761ea02d4327309af694efd8e6e55e0f2f47e80af7524449742a2e2db4",
+        "fixture_hash": "eb56319dc4a1f8ae47787337764ed279d6d84d660c8cdd59ff0081c82c119cb4",
+        "prompt_hash": "12b88eacd8c80dbec60b1ce1cf3fb6c7e4243313d8a38c27ee96fffeaa61c549",
+        "reference_path_hash": "d0696e0f15af7c820291b5d8093697c6054522bd117ea5ea877878909258ce55",
+        "task_spec_hash": "281c54f72f3f33dc20353ad72c41632de2212b17d87cc8c80249a161425f119c"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_no_progress_state_compare_001/task_spec_private.json",
+      "saved_sha256": "25fe1566695fe45dab56d5d6e67122b1c9274dd711496e4894a2d28f6c18b360",
+      "slot": 47,
+      "task_id": "iexp_api_no_progress_state_compare_001",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "worker_id": "worker-1"
+    },
+    {
+      "domain": "api_workflow",
+      "fault_type": "F5_REPEATED_ACTION",
+      "hashes": {
+        "expected_hash": "1cf513ba11741a85802906e08869f5b7008c923e209f333c16cbfe7bbc34f2f4",
+        "fault_config_hash": "4a8bf8bdc31d5bd96e9f6fd17be5267d34d835d2359ee7d3949b0f8c7f0c0e60",
+        "fixture_hash": "4b09ca1d2828e32a25bd2229d2fe9bb413657c6c5a1ae789df38dcd5b4502bf3",
+        "prompt_hash": "103237f94c03de4f02bfade4de1df5145e544a13306aa56fd72cb741238141ff",
+        "reference_path_hash": "62dda79661cc4b15cc72feadbcb7b227f9d5138d9526602712ce01efa917a8e6",
+        "task_spec_hash": "bb8f0ad56b329236a24c70fcc48497190a8794fda5f7bf04886abbcac3c8bf9f"
+      },
+      "saved_path": "runs/phase2_p2_d5_day3_offline/p2_d5_day3_20261129_ddd47bf1/stage_a_final/iexp_api_no_progress_state_compare_002/task_spec_private.json",
+      "saved_sha256": "358587a5c57d54b29e54259d13eb2a85fb7748edecfab65d02fafb7f07eafc92",
+      "slot": 48,
+      "task_id": "iexp_api_no_progress_state_compare_002",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "worker_id": "worker-0"
+    }
+  ],
+  "cohort_id": "exploratory_expansion48_v2",
+  "files": {
+    "configs/exploratory_trajectory_sampling_v2.yaml": "26520930d7320d9aa105db17b2b95f83336e3aac898eb9bb2c1ac8f1f50d706a",
+    "configs/formal_intervention_expansion_v1.yaml": "a796a4eb8d7220b4e721b2eccdc3b39d3717c7a03932884b5000563be7b63627",
+    "configs/remote_model_continue_v2_2.yaml": "3257d2daf1da5c5622dda2ab2715a81c3f18a9689e5de0a03300ef4d8a6f634c",
+    "docs/phase2/audits/p2_d5_day3_task_validation_v1.json": "9f0e555df4ad7361bc5fa1e2400ab7033991b56463e7661655dfd46cbd1541fc",
+    "docs/phase2/exploratory_trajectory_sampling_v2.md": "9297e2ffa09c351e265e14c8142ef52dbe7b35b67dc4940c8c706fe64a7e5f65",
+    "scripts/collect_worker1_identity.py": "8e96056e8157f661a31864058ea54f4eb506fc52ea01e2164e23363f8c124201",
+    "scripts/freeze_exploratory_trajectory.py": "a9ababcb9f7641bc5e616c431e94b079f01343ed4b72f0e90bb30c5a92e143e8",
+    "scripts/run_exploratory_trajectory_collection.py": "52cacfd8678042c8bcad7b30595bd559c6618829c3cbd5f8ff4dad6c62ca23a0",
+    "src/risk_agent/agent/recording_model.py": "66a6dc6fbdb0967445924265d2a0696631a7085a79f1276ace44d1348f32cc20",
+    "src/risk_agent/benchmark/intervention_expansion_verifier.py": "d8dea47734f0fc5bc80ce09154a47da859e3b891969022fe05e35253d2bd3cea",
+    "src/risk_agent/checkpoint/v2_manager.py": "3cd25d70df2295d05d767eacb33c13f7ac21235a4b5b0747c2c0ff0a1e1810ff",
+    "src/risk_agent/collection/budget_boundary_audit.py": "8d96f259908f32ecaeb54c39a626174d8d3d9eb1663b5a182dba0b883a3c4730",
+    "src/risk_agent/collection/decision_checkpoint.py": "b0d81f0534e9cdb72388084f159c93ea45d108ce5a000bf60da6d8f9a0d754f8",
+    "src/risk_agent/collection/exploratory_admission.py": "95f83ce8cb7542ccf8cb0d4d9babb88e6d51535bca56683ba0f7453d934b3126",
+    "src/risk_agent/collection/exploratory_collection.py": "55dc9adbf42c65fc4adafaa2fc7e4aa97b7fc18e3d8fa83259971be0e44ee3aa",
+    "src/risk_agent/collection/exploratory_contract.py": "6e4ed6b30b27dffb4d0caf466987e73ece119d4706a9e52d5529341729c37312",
+    "src/risk_agent/collection/exploratory_fixture.py": "5419a26ebc4d7d7a32209f76c282c393b80b208e6216834ed62e343db570cf54",
+    "src/risk_agent/collection/exploratory_preflight.py": "7743e481cc8198312ae27d6f33de59d2189766f07e1bd561e87110798dbc7feb",
+    "src/risk_agent/collection/exploratory_provider.py": "64edc7f8898ffb36814a906c958f93f737476683ef31d56adc83f7883130e544",
+    "src/risk_agent/collection/exploratory_quality.py": "90886b0a21e42875d9182cb1a605eb5de455db1ef1dc22c164681815d4c3f824",
+    "src/risk_agent/collection/exploratory_restore.py": "ef69418be4fd8184f0201e14268a18daf71c2829fb527d4fbe1a2b18790a93f0",
+    "src/risk_agent/collection/exploratory_sampling.py": "692ae6a8050aea5091be40d3085c36b04903b99c96cedc3268f383692f03a0a4",
+    "src/risk_agent/collection/formal_continue.py": "55bcb2190e3b959d4c37a577536b6442039b1095302bb9e4b4306f1c88d56a27",
+    "src/risk_agent/collection/formal_faults.py": "0bd8f6d5da647afdbedb56b29b41cbbd50c228e814bb4f9cc2388418f440e241",
+    "src/risk_agent/collection/formal_features.py": "3bd4d4d7afeba6608a9e8368108129612e495b28441c25ba3c70c818990dd4a1",
+    "src/risk_agent/intervention/live_gate_authorization.py": "4699ccb7c58cd5564669249b5b0127f1bda3f08c536f1db9efeac5c8585568d6",
+    "src/risk_agent/intervention/live_production_adapter.py": "30233ce1561a01d4390d4e8aaf29daeb419ef1f18f79ba9843477c5d1d173602",
+    "src/risk_agent/intervention/model_backed_runner.py": "1825b264d15147732a6274ffbb69fac87ee7bc67ec02358a9e70f355f0fd3cc0",
+    "src/risk_agent/intervention/model_backed_safety.py": "4d3c47b2d23fb9c9058beef313bf472e336f2c0997eec7f2996ade2a1fa49d1d",
+    "src/risk_agent/intervention/standing_authorization.py": "23484ecc5ca75aee084d2154239de9cc70329b4870dbf9c9a26af62747f3c2ae",
+    "src/risk_agent/intervention/standing_preflight.py": "44af51f08bc42be9fe6f770c46a183626ea0691c14b65912fecee8dc04efebec",
+    "src/risk_agent/intervention/user_confirmed_admission.py": "4d2476be53a23dd56318af34ff11bd14aa376e662c3b4ad8799f6b2da878ba28"
+  },
+  "original_source_limits": {
+    "max_agent_steps": 10,
+    "max_completion_tokens_per_call": 1024,
+    "max_context_tokens": 8192,
+    "max_model_calls": 10,
+    "max_tool_calls": 12,
+    "max_total_tokens": 50000,
+    "model_request_timeout_seconds": 120,
+    "task_wall_clock_timeout_seconds": 900
+  },
+  "research_dataset_eligible": false,
+  "schema_version": 2,
+  "shared_suffix_labels_are_independent": false,
+  "status": "OFFLINE_IMPLEMENTED_NOT_LIVE_AUTHORIZED"
+}

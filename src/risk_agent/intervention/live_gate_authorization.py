@@ -94,8 +94,10 @@ class LiveGateAuthorization:
             value = getattr(self, name)
             if len(value) != size or any(c not in "0123456789abcdef" for c in value):
                 raise LiveAdmissionDenied("invalid_approval_digest:" + name)
+        expansion = self.approval_scope == 'GATE_EXPANSION_TASK_SOURCE_CONTINUE'
         if (type(self.candidate_ids) is not tuple or len(self.candidate_ids) != 1 or
-                type(self.checkpoint_ids) is not tuple or len(self.checkpoint_ids) != 1):
+                type(self.checkpoint_ids) is not tuple or len(self.checkpoint_ids) != (4 if expansion else 1)
+                or len(set(self.checkpoint_ids)) != len(self.checkpoint_ids)):
             raise LiveAdmissionDenied("only_one_explicit_checkpoint_per_approval")
         if (type(self.permitted_actions) is not tuple or len(set(self.permitted_actions)) != len(self.permitted_actions)
                 or not set(self.permitted_actions) <= {"CONTINUE", "REPLAN", "RETRY"}):
@@ -118,11 +120,16 @@ class LiveGateAuthorization:
         if self.approval_scope == "GATE_B0_MODELS_PREFLIGHT":
             if self.permitted_actions or self.maximum_branch_count or self.maximum_model_requests or self.maximum_completion_tokens or self.maximum_prompt_tokens or self.maximum_network_requests != 1:
                 raise LiveAdmissionDenied("B0_must_be_one_GET_and_no_generation")
-        elif self.approval_scope in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT"}:
+        elif self.approval_scope in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT", "GATE_EXPANSION_TASK_SOURCE_CONTINUE"}:
             if (not self.permitted_actions or not 1 <= self.maximum_branch_count <= len(self.permitted_actions)
                     or self.maximum_model_requests < 1 or self.maximum_network_requests != self.maximum_model_requests
                     or min(self.maximum_prompt_tokens, self.maximum_completion_tokens) < 1):
                 raise LiveAdmissionDenied("invalid_B1_limits")
+            if expansion and (self.permitted_actions != ('CONTINUE',) or self.maximum_branch_count != 1
+                    or self.maximum_model_requests != 10 or self.maximum_prompt_tokens != 50000
+                    or self.maximum_completion_tokens != 10240 or self.maximum_wall_time > 900
+                    or self.maximum_compute_or_cost_budget > 900):
+                raise LiveAdmissionDenied('expansion_task_must_preserve_original_budget_and_action')
         else:
             raise LiveAdmissionDenied("unknown_approval_scope")
 
@@ -333,6 +340,12 @@ class AuthorizationSession:
                 raise LiveAdmissionDenied('B2_consumed_parent_verifier_required')
             self._parent_check = verifier.assert_current
             self._parent_abort = verifier.batch.abort
+        if self.authorization.approval_scope == 'GATE_EXPANSION_TASK_SOURCE_CONTINUE':
+            from risk_agent.collection.exploratory_admission import ExpansionTaskVerifier
+            if type(verifier) is not ExpansionTaskVerifier:
+                raise LiveAdmissionDenied('expansion_consumed_parent_verifier_required')
+            self._parent_check = verifier.assert_current
+            self._parent_abort = verifier.batch.abort
         self.lock = threading.RLock()
         self._digest = self.authorization.digest
         try:
@@ -375,10 +388,13 @@ class AuthorizationSession:
         with self.lock:
             self.check()
             a = self.authorization
-            if (a.approval_scope not in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT"} or candidate_id not in a.candidate_ids
+            if (a.approval_scope not in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT", "GATE_EXPANSION_TASK_SOURCE_CONTINUE"} or candidate_id not in a.candidate_ids
                     or checkpoint_id not in a.checkpoint_ids or action not in a.permitted_actions):
                 if self._parent_abort is not None:self.abort()
                 raise LiveAdmissionDenied("branch_outside_authorization_scope")
+            if a.approval_scope == 'GATE_EXPANSION_TASK_SOURCE_CONTINUE' and checkpoint_id != a.checkpoint_ids[0]:
+                self.abort()
+                raise LiveAdmissionDenied('only_primary_checkpoint_has_independent_continue')
             if action in self.branches or len(self.branches) >= a.maximum_branch_count:
                 if self._parent_abort is not None:self.abort()
                 raise LiveAdmissionDenied("branch_replay_or_branch_budget")
