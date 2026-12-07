@@ -7,10 +7,17 @@
 **2026-12-07：新版 48 任务真实采集完成（工程 PASS）；正式研究数据资格仍为 false。**
 工程 Pilot、历史确定性参考实验与 Train OOF 均不能当作独立 Test 结论。
 
+P2-D7 Stage 1/2 已完成离线验收：按公开定义审计 24 模板/48 任务的答案根类型，
+新增严格 typed final_answer 合同、首次非法答案停机和 Source/CONTINUE 共享预算保护。
+145 项新增测试及 391 项相关回归通过，实验网络请求为 0。
+当前状态 **AWAITING_STAGE3_APPROVAL**，真实正例尚未验证；vLLM UNKNOWN，研究资格保持 false。
+见[离线验收](docs/phase2/daily_reports/p2_d7_stage2_offline_acceptance.md)和
+[独立单任务授权申请](docs/phase2/p2_d7_stage3_authorization_request.md)。
+
 最新 Run `exploratory_expansion48_20261207_001` 完成 48/48 次 Source、48 次独立 CONTINUE，
 保存 **113 CP（48 主 CP、65 共享后缀）/ 24 模板**；300 请求、663,906 Joint Tokens。
 45 条完成 Verifier：成功 0、失败 45；另 3 条 Safety Veto 不赋失败标签。
-36 个最终答案仍是字符串，1 个为对象，另 8 个任务预算耗尽。新 Wire 已允许原生对象，
+36 个最终答案仍是字符串，1 个为对象，另 8 个用满 10 次请求但未耗尽 50,000 Token。新 Wire 已允许原生对象，
 输出格式问题仍主导失败；不训练、不合入旧 Train95，不宣称恢复率提升。
 见[完整采集报告](docs/phase2/daily_reports/exploratory_expansion48_20261207_001_report.md)、
 [真实结果](docs/phase2/audits/exploratory_expansion48_20261207_001_results.json)。
