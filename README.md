@@ -4,24 +4,34 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
-**2026-12-07：新版 48 任务真实采集完成（工程 PASS）；正式研究数据资格仍为 false。**
+**2026-12-07：P2-D7 两阶段单任务真实正例通过（P2_D7_PASS，工程）；正式研究数据资格仍为 false。**
 工程 Pilot、历史确定性参考实验与 Train OOF 均不能当作独立 Test 结论。
 
 P2-D7 Stage 1/2 已完成离线验收：按公开定义审计 24 模板/48 任务的答案根类型，
 新增严格 typed final_answer 合同、首次非法答案停机和 Source/CONTINUE 共享预算保护。
-工具证据溯源已按 24 模板整改；本次 419 项离线测试通过（32 项新增），实验网络请求为 0。
-获独立批准后的 Stage 3 尝试状态 **STAGE3_FAILED**：SSH 公钥认证通过，但只读身份命令在
+工具证据溯源已按 24 模板整改；该轮 419 项离线测试通过（32 项新增），实验网络请求为 0。
+最新真实 Run `p2_d7_separated_single_positive_20261207_001` 完成一次完整权重准备、
+一次在线复核和原 worker-0 单任务：1 Source、1 主 CP、1 独立 Restore/CONTINUE，
+最终原生 dict 通过 Schema 和原 Verifier 九项检查；六 Hash、首次输入和共享预算验证通过。
+实际使用 5 次模型请求、13,680 Joint Tokens、4 次工具尝试，任务约 25.80 秒。
+完整准备约 230.97 秒，未受旧 120 秒同步扫描限制；不宣称存储性能已修复。
+见[真实正例报告](docs/phase2/daily_reports/p2_d7_separated_single_positive_20261207_001_report.md)与
+[机器结果](docs/phase2/audits/p2_d7_separated_single_positive_20261207_001_results.json)。
+本次只证明一个 F0 数据任务的工程链路，vLLM 仍 UNKNOWN，research_dataset_eligible=false；
+不自动扩大采集、训练或声称恢复率提升。
+
+此前独立批准的单阶段 Stage 3 保持 **STAGE3_FAILED**：SSH 公钥认证通过，但只读身份命令在
 120 秒内未返回完整结果，按原门禁停止。GET、Source、Qwen 请求均为 0，不赋任务失败标签。
-见[本次真实尝试报告](docs/phase2/daily_reports/p2_d7_stage3_single_positive_report.md)。
+见[第一次真实尝试报告](docs/phase2/daily_reports/p2_d7_stage3_single_positive_report.md)。
 用户随后批准的一次独立重试也在同一 SSH 身份预检超时停止；
 [Attempt 002](docs/phase2/daily_reports/p2_d7_stage3_20261207_002_report.md)同样没有 GET 或模型请求，原结果保留。
 后续只读诊断实测权重顺序扫描约 1.46 MiB/s，并观察到较高 I/O 压力；
-当前等待存储侧处理，见[诊断证据及管理员交接](docs/phase2/daily_reports/p2_d7_ssh_identity_io_diagnosis.md)。
+历史诊断与[管理员交接](docs/phase2/daily_reports/p2_d7_ssh_identity_io_diagnosis.md)保留。
 为减少反复扫描到 120 秒被中断，已完成“独立完整身份准备＋短时在线复核”的离线接线，
-519 项测试通过，原 Agent 预算与完整 Hash 要求保留。尚未执行真实长扫描或新 Gate；
+519 项测试通过，原 Agent 预算与完整 Hash 要求保留，随后真实验收结果见上；
 见[离线验收](docs/phase2/daily_reports/p2_d7_separated_identity_offline_report.md)及
-[新的两阶段授权申请](docs/phase2/p2_d7_separated_stage3_authorization_request.md)。
-真实正例仍未验证；vLLM UNKNOWN，研究资格保持 false。
+[当时的两阶段授权方案](docs/phase2/p2_d7_separated_stage3_authorization_request.md)。
+该单次授权已完成关闭，不能复用。
 见[离线验收](docs/phase2/daily_reports/p2_d7_stage2_offline_acceptance.md)和
 [独立单任务授权申请](docs/phase2/p2_d7_stage3_authorization_request.md)。
 
@@ -173,6 +183,6 @@ Day 1–14 确定性参考实验、旧 B1、正式 Train、旧失败 B2、完整
 原预算与 Verifier 未改变，系统 UTC 同步本身未经修复或认证。
 严格结果为 0/45、另 3 次安全否决；格式失败主导，不作为风险模型训练集或泛化结论。
 旧 25 个失败标签保留，本轮也未做 JSON 解码后改判。
-下一步先收口最终答案公共/Wire 合同并验证真实正例，不自动重跑整批或执行干预候选。
+P2-D7 已取得一个真实正例；下一步先设计小规模多领域/故障验收，不自动重跑整批或执行干预候选。
 新增 Cohort 独立保存，不直接合入旧 Train95，不作为 Test，不自动训练；后续按模板/任务分组评估。
 离线 Fixture 数量不能当作新增真实数据，计划 48 次也不能替代实际有效 CP 数量。
