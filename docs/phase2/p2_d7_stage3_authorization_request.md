@@ -6,14 +6,18 @@
 ## 前置验收与冻结引用
 
 - [Stage 1 公开合同审计](daily_reports/p2_d7_stage1_answer_contract_audit.md)：PASS。
-- [Stage 2 离线验收](daily_reports/p2_d7_stage2_offline_acceptance.md)：PASS；145 新增 + 391 相关回归通过。
-- 代码冻结 Commit：`1cf9796cecc06ec482b1d56b8b22f5f580e9cfc3`。
+- [Stage 2 离线验收](daily_reports/p2_d7_stage2_offline_acceptance.md)：PASS；本次证据溯源整改后重新运行 419 项全部通过（32 项新增）。
+- 代码冻结 Commit：`02b94ebc5f7c4b932463237f310520292cbc4fb8`。
 - [独立 Stage 3 Manifest](audits/p2_d7_single_positive_manifest.json)：
-  SHA-256 `6db6ad54f330376398351d1503fcab3f98b0da7282094a446312bb514dacc4de`。
+  SHA-256 `2eb161c8f7475aedcceb1409bc1f20a6d55005018bf313e29e17e0090e12a453`。
 - Manifest 的 dependency map 与 Stage 2 验收收据相符；本申请和 README 属于随后文档提交。
   新授权必须同时绑定 **交付后的实际 HEAD** 和上述 Manifest SHA，不能仅引用旧历史授权。
 - 默认入口 `.venv/bin/python scripts/run_p2_d7_single_positive.py --mode plan` 仅输出计划，
   不初始化生产授权、不创建真实 Run、不发请求。
+
+本提案已按[证据溯源整改](daily_reports/p2_d7_stage2_provenance_repair.md)重生成。
+24 模板工具证据修正、答案 Schema 不变；合同及依赖 Hash 已重算，旧 Manifest SHA 不再适用。
+本轮真实 SSH、认证 GET、Qwen、GPU/vLLM 操作均为 0。
 
 ## 候选比较与唯一主选
 
@@ -51,6 +55,22 @@
 6. 保存完整 Provider Response/Usage/finish reason/延迟、轨迹、CP、输入与 Wire Hash、
    Verifier 检查、累计账本、资源释放和 Manifest。敏感原始证据仅留本地私有目录。
 
+## SSH 预检结束时的本地 Windows TCP 代理清理
+
+现有 `StandingPreflight._ssh` 的 finally 路径可能在 SSH 退出或超时后调用本地 PowerShell
+清理该次 SSH 的 Windows TCP 代理。这不是远端进程管理，也不是新建或清理既有 SSH 隧道。
+
+- 仅允许清理**本次 SSH 新创建**的代理，必须有该次 SSH stderr 中的
+  `RISK_WINDOWS_TCP_PROXY pid=... start=...` 创建收据；不得从历史 Run 或现存服务猜测 PID。
+- 清理时重新查询该 PID 的 UTC StartTime；**PID 与启动时间同时匹配**才能 Stop-Process。
+  已退出则记录，无需操作；PID 被复用或启动时间不匹配时必须 NO_ACTION，不杀新进程。
+- 收据缺失、格式错误、查询异常或无法确认释放则 fail-closed，停止该次 Gate，
+  不扫描其他进程，不按端口/名称批量终止，不扩展到其他 Windows 进程。
+- 既有持久转发、其他用户进程、远端 Worker、GPU/vLLM 一律不触碰。
+  记录代理 PID、启动时间、匹配结果、清理返回码和异常链。
+- 本地清理超时最多 15 秒，计入原 150 秒预检与 1,050 秒整次上限，不另加预算。
+  本轮仅做静态审计及 Mock 测试，未执行 PowerShell 或真实清理。
+
 ## 硬预算与共享账本
 
 | 项目 | Source 上限 | CONTINUE 交接最低预留 | 整任务上限 |
@@ -74,7 +94,7 @@ Source 若需第二次请求、超过两次工具尝试或无法留下最低余�
 
 ## 证据合同与尚未产生的字段
 
-- Answer contract Hash：`7fe5e60c0baad2d6aaa9f1a07ff3ad3258b4ee2650a9593670994195c6bee8f0`。
+- Answer contract Hash：`a8831ab40a07102baabf6fd9cdeab5583548a8297be281a7a838ca44b77b5e6f`。
 - 预期完整 SDK Wire 工具 Schema Hash：
   `97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0`。
   已与离线 E2E 的 Source/恢复探针/CONTINUE 三处匹配；**实际真实请求的 Hash 尚待采集**。
@@ -102,5 +122,6 @@ Source 若需第二次请求、超过两次工具尝试或无法留下最低余�
 > 仅 `iexp_data_crossledger_balance_001` / worker-0，一次 Source、一个主 CP、一次独立 CONTINUE。
 > 沿用本申请全部分阶段预留与共享硬预算，预检最多一次 SSH 和一次认证 GET；
 > 零自动重试、零 Worker/任务替换，不调整远程服务，研究数据资格保持 false。
+> 允许按本申请边界清理该次 SSH 新建的本地 Windows TCP 代理，仅在 PID 与启动时间同时匹配时执行。
 
 授权引用必须为新的 `USER_CONFIRMED_P2_D7_STAGE3_...`；收到批准之前不执行真实入口。
