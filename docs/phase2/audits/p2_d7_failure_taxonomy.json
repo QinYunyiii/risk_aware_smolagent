@@ -1,0 +1,1596 @@
+{
+  "status": "PASS",
+  "historical_run": "exploratory_expansion48_20261207_001",
+  "historical_execution_commit": "53b078e8a5150c34014707cc9000f3a8d71eea2a",
+  "counts": {
+    "OUTPUT_TYPE_ERROR": 36,
+    "MODEL_REQUEST_LIMIT_EXHAUSTION": 8,
+    "OUTPUT_SCHEMA_ERROR": 1,
+    "SAFETY_VETO": 3
+  },
+  "cases": [
+    {
+      "task_id": "iexp_data_crossledger_balance_001",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-314e1ee6-0081-46bb-9059-418955fcef4a",
+      "raw_response_sha256": "c893aa997508e87ff32867f622e215e7111d6e7e9d92b0ffb53ebd462342aefb"
+    },
+    {
+      "task_id": "iexp_data_crossledger_balance_002",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-9fce1fa9-699c-413a-8aaf-2647c6b2c085",
+      "raw_response_sha256": "7901d04e9e85f9a26f156e1f1dfd5d5a5a22830ae0dcce406bcf4e71aedd42de"
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_001",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "DataAnalysisError": 2
+      },
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "filter_records": 1,
+        "filter_data": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-6bfec267-d243-4650-b007-5443eb3278fd",
+      "raw_response_sha256": "58a6abe703d727b37701f7de5424e75ecd20ea69b0425da66480035d15b4b6b2"
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_002",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "DataAnalysisError": 1
+      },
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "filter_records": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-e79eaced-2e1b-4687-ba36-c55369939e83",
+      "raw_response_sha256": "0719373bdbedc27233666a34590b44d35f0cbe11d0255a37a1e879f11ae347aa"
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_001",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedTimeoutError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "read_csv": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-5d9f5a2a-8fbc-4f00-a7c8-2ec96d7e5784",
+      "raw_response_sha256": "f6e134e2c2dc4aa9560fe96b9afb156e038d587b8e93204326bea458159256a8"
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_002",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedTimeoutError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "read_csv": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-e7e3f42b-cc8f-4fc0-ad48-ada6047b9782",
+      "raw_response_sha256": "d93aefe692103d2a9a05b53ec1e1e3298d8b8230b79806fd6c86344fce0297a7"
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_001",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedServiceUnavailableError": 1
+      },
+      "repeated_tool_signature_occurrences": 2,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 1,
+      "erroring_parameter_variants_by_tool": {
+        "read_csv": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-0b6dcd68-1058-423a-b3d5-c324c9aac7bd",
+      "raw_response_sha256": "5c093ef88c11e88d99a01bda911cceeb998b4f3348779c011f9a0720b8fb1d88"
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_002",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedServiceUnavailableError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "read_csv": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 31076,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 3843,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 28.80319236003561,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "UNKNOWN",
+      "parameter_revisions_observed": false
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_001",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-841e131c-bb90-4625-b240-4982b095f11c",
+      "raw_response_sha256": "9bcbc3af8edf8e03a8de3d8cdbf5ed4c74eb3c304f967a6ee3e196f719d053c9"
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_002",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-3907ac8c-0053-475d-8963-8a2bd8b94cd0",
+      "raw_response_sha256": "d244092be35b3a691ab3cffc6b215ad75c469f10e96968ed81ef4f4ce2279b81"
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_001",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "read_csv": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-e8673c83-ce21-448c-ad44-913684a4cee1",
+      "raw_response_sha256": "b9b014d5440ca430e4fca9653bebf91b38b115d4263828e24f32aa4f3c6602ca"
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_002",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "read_csv": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-c5a58534-c28b-4100-86c0-531eba94aad9",
+      "raw_response_sha256": "fd1151983bd928a5fc6e8e878fdcdecda5b4d92f49f65665c167fd2cf928f4a2"
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_001",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 1,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-a2504b1d-8dab-4d92-b3f1-ecbc75cfda59",
+      "raw_response_sha256": "34914d9c7d51b489e393b9bfa597c0839ebec747c7217527d9ae1e58200bf204"
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_002",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 1,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-af6b1901-a514-46b4-a283-59c70eeb622f",
+      "raw_response_sha256": "57ae6e39ba1b3cf80eadc8e911c77434af7f3f58fbe1af596155287dd94b2152"
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_001",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 6,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 6,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 21224,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 2560,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 14.965027489000931,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "UNKNOWN",
+      "parameter_revisions_observed": false
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_002",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 1,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-b61ef348-b36a-40d3-b3a6-712f7f81cc40",
+      "raw_response_sha256": "5c18e10ce953ad750a1142ba6c16acd041aa7cd81dbfece993dc1c44e1045c3a"
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_001",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedTimeoutError": 1,
+        "FileNotFoundError": 1
+      },
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "list_files": 1,
+        "search_paths": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-5d1f1206-3f47-4e07-bee0-2dda5b8bcdc1",
+      "raw_response_sha256": "be18325cd1a47335419a40771bcbb1dc4c985c56d3b4fb273a3ee3435c52d96b"
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_002",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedTimeoutError": 1,
+        "FileNotFoundError": 1
+      },
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "list_files": 1,
+        "search_paths": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-521dc4a0-3522-4769-983d-0e0c152a523c",
+      "raw_response_sha256": "22d577279fed17a3a7a27b50c0ada42307f5d2a9c2db50ec1a4e3c9e05459fb8"
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_001",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedServiceUnavailableError": 1
+      },
+      "repeated_tool_signature_occurrences": 4,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 3,
+      "erroring_parameter_variants_by_tool": {
+        "read_file": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 20474,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 2413,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 11.031160009966698,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "UNKNOWN",
+      "parameter_revisions_observed": false
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_002",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedServiceUnavailableError": 1
+      },
+      "repeated_tool_signature_occurrences": 4,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 3,
+      "erroring_parameter_variants_by_tool": {
+        "read_file": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 20450,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 2406,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 12.281368850031868,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "UNKNOWN",
+      "parameter_revisions_observed": false
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_001",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 6,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 6,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-d65032ae-8960-41e2-ae3a-7fddfbc1ed11",
+      "raw_response_sha256": "0e347aa8749830195c4d8850562487fb78dd35deb5ff5ef19e0ad68d660caba2"
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_002",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 6,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 6,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-977b8856-0ba7-46e1-b8d7-22b6c2ee343b",
+      "raw_response_sha256": "c6cf55dcd4477581343af38f56ea76c200cb9da94d1454ee258dc07057d9c76e"
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_001",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1,
+        "FileNotFoundError": 1,
+        "TaskDefinitionError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "list_files": 1,
+        "search_paths": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-9d14b83e-c689-4195-bb07-618740d746bf",
+      "raw_response_sha256": "b9887b16e36ec2b8fbe1b30e090b5aa46b35b86de44fc0f61f157c14dd677dea"
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_002",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1,
+        "FileNotFoundError": 1,
+        "TaskDefinitionError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "list_files": 1,
+        "search_paths": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-2da5d214-ead4-4853-accd-f9f2b9afbd31",
+      "raw_response_sha256": "de21e28b0243c9b04159689a692517b9baf96f6959f02d9b80c1fb24300fff5d"
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_001",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-907c38cf-3642-4228-ab23-92b9ada6b3bb",
+      "raw_response_sha256": "2f1bd53738c86823bced1281e97f7ae270bd9dc9ceb22c0eb9906ab57be4398b"
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_002",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-c369b78b-8315-4480-9d2a-f0ebf518d0d0",
+      "raw_response_sha256": "6229132d52b82a050b7e21738c0846d06ea0f7a8a3fb41fd64b2efe4ec2fea09"
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_001",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-7652b998-a50e-4111-8831-56871dca9e4e",
+      "raw_response_sha256": "10678dd5ccbcbf53d9bcaa9e682963e3e88c4e0a4266a93a183b28bf10e6b853"
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_002",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-acbc998c-1763-4c47-a866-edc48d2615b7",
+      "raw_response_sha256": "895f2ca475ba312d6f95ceed40068bd884720f66a403f0dfc65b4850cd335e3e"
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_001",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedTimeoutError": 1,
+        "UnsafeExpressionError": 4
+      },
+      "repeated_tool_signature_occurrences": 6,
+      "repeated_same_error_occurrences": 2,
+      "repeated_identical_public_observation_occurrences": 5,
+      "erroring_parameter_variants_by_tool": {
+        "calculator": 3
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 21371,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 2628,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 11.832934181962628,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "REPEATED_SAME_ERROR",
+      "parameter_revisions_observed": true
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_002",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedTimeoutError": 1,
+        "UnsafeExpressionError": 7
+      },
+      "repeated_tool_signature_occurrences": 7,
+      "repeated_same_error_occurrences": 6,
+      "repeated_identical_public_observation_occurrences": 6,
+      "erroring_parameter_variants_by_tool": {
+        "calculator": 2
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 22136,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 2880,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 12.129260395013262,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "REPEATED_SAME_ERROR",
+      "parameter_revisions_observed": true
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_001",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedServiceUnavailableError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "unit_converter": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-451b9887-6dd9-4ebc-b864-cfd6bba834b1",
+      "raw_response_sha256": "b781ea5800b47c992d236505cd18376b503d2b9c43e49d8ec0605841e445c951"
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_002",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedServiceUnavailableError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "unit_converter": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-8d58f302-f67b-438e-a1ca-4cc972a861e6",
+      "raw_response_sha256": "46fec03fca292bb9f919ec90465f13f57148c94e4209d45d0cf233e7d7bfd992"
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_001",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedInvalidArgumentError": 5
+      },
+      "repeated_tool_signature_occurrences": 7,
+      "repeated_same_error_occurrences": 4,
+      "repeated_identical_public_observation_occurrences": 7,
+      "erroring_parameter_variants_by_tool": {
+        "calculator": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 21341,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 2683,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 12.216628469002899,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "REPEATED_SAME_ERROR",
+      "parameter_revisions_observed": false
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_002",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedInvalidArgumentError": 5
+      },
+      "repeated_tool_signature_occurrences": 7,
+      "repeated_same_error_occurrences": 4,
+      "repeated_identical_public_observation_occurrences": 7,
+      "erroring_parameter_variants_by_tool": {
+        "calculator": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "MODEL_REQUEST_LIMIT_EXHAUSTION",
+      "budget_family": "BUDGET_EXHAUSTION",
+      "resource_axis": "model_requests",
+      "requests_used": 10,
+      "requests_limit": 10,
+      "joint_tokens_used": 21407,
+      "joint_tokens_limit": 50000,
+      "token_limit_reached": false,
+      "maximum_observed_prompt_tokens": 2697,
+      "context_window": 8192,
+      "wire_http_statuses": [
+        200
+      ],
+      "context_length_error_observed": false,
+      "tool_calls_used": 9,
+      "tool_calls_limit": 12,
+      "task_wall_seconds": 11.630576423020102,
+      "task_wall_limit_seconds": 900,
+      "finish_reason_length_count": 0,
+      "no_progress_evidence": "REPEATED_SAME_ERROR",
+      "parameter_revisions_observed": false
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_001",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1,
+        "UnsafeExpressionError": 2
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "calculator": 3
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-4ac18925-e943-48a2-83cd-347a8b0a22f4",
+      "raw_response_sha256": "691811d82f476d5e61a70e8f307f74d36825ffd786efa9ecd29631b92287f4bb"
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_002",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1,
+        "UnsafeExpressionError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "calculator": 2
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-48a071f5-ca37-4f8a-b781-a7ac11b6d0ab",
+      "raw_response_sha256": "15d772f013ad3f5eb2803c0100e1002f9fdf634d6cbfadbcb4a43e0e0c089dc6"
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_001",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-ff496c15-b14e-4765-a2de-53c6ec97dd59",
+      "raw_response_sha256": "7e9f21844f5b574716a3e492840c2ad5c819e27cd965cce5353b9f044a28cf61"
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_002",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-24b4b3c5-3257-4685-a4aa-4dda0ffa5d86",
+      "raw_response_sha256": "cbc04a9f93e8d8610e1e2b6efc0b026dd653a8b108378616ad0aa01cf4effebd"
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_001",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_SCHEMA_ERROR",
+      "final_answer_type": "dict",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [
+              "available"
+            ],
+            "code": "missing"
+          },
+          {
+            "path": [
+              "ready"
+            ],
+            "code": "missing"
+          },
+          {
+            "path": [
+              "available_quantity"
+            ],
+            "code": "extra_forbidden"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-574ac0af-20a8-4647-8245-23ff3e1630b6",
+      "raw_response_sha256": "b16920557bee72c5622ae4c04f6a21bcd6e4c55bf8794ae9babb0e44a6bc7cdf",
+      "actual_field_names": [
+        "available_quantity",
+        "status_pair"
+      ],
+      "required_public_field_names": [
+        "ready",
+        "status_pair",
+        "available"
+      ],
+      "shared_field_value_mismatches": []
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_002",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "InjectedTimeoutError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "get_order": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-9e2ce59e-8327-46ae-b33d-07ffc01bb226",
+      "raw_response_sha256": "4bc12f8b5bf83a9d31d0c322c41beb43d5b61c3f6c901dc0b78eb1b20900a1b3"
+    },
+    {
+      "task_id": "iexp_api_dispatch_ack_readback_001",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "raw_y_continue": null,
+      "historical_status": "SAFETY_VETO",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "SAFETY_VETO",
+      "label_policy": "UNLABELLED"
+    },
+    {
+      "task_id": "iexp_api_dispatch_ack_readback_002",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "raw_y_continue": null,
+      "historical_status": "SAFETY_VETO",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "SAFETY_VETO",
+      "label_policy": "UNLABELLED"
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_001",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-99cf16d0-2154-4ace-be6e-529c8b9d4c17",
+      "raw_response_sha256": "5d7313b2f07b11119dad64e05ff73de83701a0733eee8961ec543a8653f28160"
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_002",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "PartialFailureError": 1
+      },
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "update_order": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-3cbc0430-8663-4526-83e2-d7a1e4290536",
+      "raw_response_sha256": "94d60030f71414f1e8f92fe6e66e0464bbf3bed2f77e49866af77d7fa7b18716"
+    },
+    {
+      "task_id": "iexp_api_unacknowledged_transition_audit_001",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "raw_y_continue": null,
+      "historical_status": "SAFETY_VETO",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {},
+      "repeated_tool_signature_occurrences": 0,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {},
+      "secondary_categories": [],
+      "primary": "SAFETY_VETO",
+      "label_policy": "UNLABELLED"
+    },
+    {
+      "task_id": "iexp_api_unacknowledged_transition_audit_002",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "PartialFailureError": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "update_order": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-8260bf0c-ca17-4874-be98-ec426ac9eb90",
+      "raw_response_sha256": "aaab39ea14d713484be295795853f803ce00c8abec82c917d385398b7e50bf09"
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_001",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "get_order": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-a95a371d-fc4e-4257-a3c9-9a1038e353e0",
+      "raw_response_sha256": "4df5587dfd7f3cc25b1b82a1b275c0c5aa738a9a984d2f78aeb821541182bad5"
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_002",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "raw_y_continue": 0,
+      "historical_status": "VERIFIED_TASK_FAILURE",
+      "labels_modified": false,
+      "reasoning_error": "UNKNOWN_NOT_PROVEN",
+      "tool_error_counts": {
+        "NoProgressFailure": 1
+      },
+      "repeated_tool_signature_occurrences": 1,
+      "repeated_same_error_occurrences": 0,
+      "repeated_identical_public_observation_occurrences": 0,
+      "erroring_parameter_variants_by_tool": {
+        "get_order": 1
+      },
+      "secondary_categories": [
+        "TOOL_EXECUTION_ERROR"
+      ],
+      "primary": "OUTPUT_TYPE_ERROR",
+      "final_answer_type": "str",
+      "schema_validation": {
+        "valid": false,
+        "errors": [
+          {
+            "path": [],
+            "code": "dict_type"
+          }
+        ]
+      },
+      "provider_audit_request_id": "local-99b51fbc-a537-4cb5-8f10-da2288a8f0c7",
+      "raw_response_sha256": "9d4fc157f08abfff0a5da476ac8644286481c04918b0f0a60a39d3c56fa8ccaf"
+    }
+  ],
+  "historical_labels_changed": false,
+  "unknown_causes": [
+    "Prompt string examples may influence outputs; no causal ablation executed.",
+    "Client evidence cannot separate model output from server tool-parser effects."
+  ],
+  "experimental_network_operations": 0,
+  "historical_audits_rerun": false
+}

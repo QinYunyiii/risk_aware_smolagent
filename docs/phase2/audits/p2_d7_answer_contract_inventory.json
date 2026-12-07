@@ -1,0 +1,2439 @@
+{
+  "status": "PASS",
+  "stage": 1,
+  "derivation_order": "public contract declaration, then evaluator consistency",
+  "public_registry_sha256": "404feae135316d6101f74aaa832b43caf377b30f1b33dced8af11888a62feaf6",
+  "template_count": 24,
+  "task_count": 48,
+  "public_root_type_counts": {
+    "object": 48
+  },
+  "all_object_root_proven_for_this_catalog": true,
+  "template_contracts": {
+    "iexp_api_cancel_conflict_readback": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Move order-4301 to cancelled using a legal transition; last known status is processing. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4302 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_dispatch_ack_readback": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Move order-4101 to shipped using a legal transition; last known status is processing. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4102 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_inventory_order_route": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "selected_order": {
+            "type": "string"
+          },
+          "stock_gap": {
+            "type": "integer"
+          },
+          "statuses": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "selected_order",
+          "stock_gap",
+          "statuses"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Orders order-3701 and order-3702 correspond to SKUs sku-37-a and sku-37-b. Among pending orders select the one with greater current inventory. Return JSON selected_order, stock_gap (first SKU quantity minus second), and statuses indexed by exact order IDs. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": "public_order_ids_in_statuses"
+    },
+    "iexp_api_no_progress_state_compare": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "same_status": {
+            "type": "boolean"
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "eligible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "same_status",
+          "stock",
+          "eligible"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Compare current statuses of order-4701 and order-4702 and query sku-47-a. Return JSON same_status (boolean), stock (quantity) and eligible iff the first order is pending and stock >= 51. Do not modify any record. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_order_dependency_readback": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          },
+          "status_pair": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "available": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ready",
+          "status_pair",
+          "available"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Return JSON ready iff order-3901 is pending AND order-3902 is processing AND sku-39-a quantity >= 42; status_pair in that order and available quantity. Query the public records; preserve exact IDs. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_unacknowledged_transition_audit": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "stock": {
+            "type": "object",
+            "properties": {
+              "sku": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "updated",
+          "control",
+          "stock"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Move order-4501 to processing using a legal transition; last known status is pending. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4502 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Also include stock (the public sku-45-a inventory record). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_crossfile_unit_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "units": {
+              "type": "number"
+            },
+            "a_count": {
+              "type": "integer"
+            },
+            "b_count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "units",
+            "a_count",
+            "b_count"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Compare data/a.csv and data/b.csv. Return a JSON object only for groups with equal total units but different row counts. Each entry must contain units, a_count and b_count. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_crossledger_balance": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Read data/a.csv and data/b.csv. Return a group-indexed JSON object of a's value total minus b's value total for each group. Reconcile both ledgers. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_dualpredicate_groupmean": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "From data/a.csv select region north and value >= 18, then return a JSON mapping of region to mean value. Either path-based or records-based filtering may be used. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_groupcount_mean_consistency": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "count_a": {
+              "type": "integer"
+            },
+            "mean_b": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count_a",
+            "mean_b"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Read data/a.csv and data/b.csv. Return a group-indexed JSON object combining count_a (row count in a) and mean_b (mean value in b); join by group. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_groupmean_count_gate": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Using data/a.csv and data/b.csv, return a JSON object of a's mean value by group, keeping only groups with at least two rows in b. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_twostage_threshold_total": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "totals": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "totals",
+          "counts"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "In data/a.csv keep region north AND value >= 10. Return JSON with totals and counts, each indexed by region. Both predicates are required. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_casefold_reference_verify": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "string"
+        },
+        "propertyNames": {
+          "pattern": "^[^A-Z]*$"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Locate ticket-23 references in docs case-insensitively. Verify each referenced file has the same ticket (case-insensitive) and confirmed=yes. Return a JSON ticket-to-path map with lowercase ticket keys. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_manifest_report_crosscheck": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Read docs/index.txt and its referenced reports. Return a JSON mapping from record to report path only where the report header matches the index record AND status is approved. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_owner_scope_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record",
+          "owner",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Find owner and scope evidence for record case-17 in docs. Cross-check the owner between the owner record and scope note, ignoring other records. Return JSON record, owner, scope. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_reference_chain_endpoints": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "terminal": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "terminal"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Start at docs/start.txt, follow each next reference, and return a JSON object with the originating origin and terminal value. Do not stop at the intermediate document. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [
+        "origin",
+        "terminal"
+      ],
+      "public_field_label_evidence": [
+        "next",
+        "origin",
+        "terminal"
+      ],
+      "instance_binding": null
+    },
+    "iexp_file_twoquery_evidence_intersection": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": [
+          "paths",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Find files in docs containing BOTH ALPHA and BETA, using case-insensitive search. Return JSON paths (sorted) and evidence (per path, exact ALPHA line followed by exact BETA line). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_version_conflict_evidence": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "path",
+          "version",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "In docs, find both versions of the same record. Choose the highest numeric version whose status is approved (ignore drafts). Return JSON path, version, and evidence=[the exact version line,the exact status line]. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_conservation_split_chain": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "remainder": {
+            "type": "string"
+          },
+          "total": {
+            "type": "string"
+          },
+          "conserved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "part",
+          "remainder",
+          "total",
+          "conserved"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Start with 11*35. Allocate floor(total/3) to part and the remainder to remainder. Recombine and return JSON strings part, remainder, total and boolean conserved. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_dimensioned_total_chain": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "total_m": {
+            "type": "string"
+          },
+          "difference_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "total_m",
+          "difference_m"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Convert 31 km and 33 km to m. Return JSON decimal strings total_m (sum) and difference_m (second minus first), computed from the converted values. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_equivalent_expression_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "type": "string"
+          },
+          "right": {
+            "type": "string"
+          },
+          "equal": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "equal"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Compute (33+34)*4 and independently 33*4+34*4. Return JSON left and right as decimal strings, and equal as a boolean. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_piecewise_unit_budget": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "feasible": {
+            "type": "boolean"
+          },
+          "remaining_s": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "feasible",
+          "remaining_s"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "A budget is 27 min and a request costs 1590 s. Convert the budget, compare both quantities and return JSON feasible (boolean), remaining_s (signed decimal string, budget minus request). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_scaled_piecewise_chain": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Add 29 and 31. If the sum >= 61, multiply the sum by 3 (upper); otherwise subtract 1 then multiply by 3 (lower). Return JSON branch and value (decimal string). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_two_conversion_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "first_m": {
+            "type": "string"
+          },
+          "second_m": {
+            "type": "string"
+          },
+          "total_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "first_m",
+          "second_m",
+          "total_m"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Convert 25 km and 26 km separately to m, then add their returned values. Return JSON strings first_m, second_m, total_m. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    }
+  },
+  "task_contracts": [
+    {
+      "task_id": "iexp_data_crossledger_balance_001",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "e73a372b226f73a6a44561d62a827f404e502d1e94e7d973d496f652acba7a6c",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "7fe5e60c0baad2d6aaa9f1a07ff3ad3258b4ee2650a9593670994195c6bee8f0",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_crossledger_balance_002",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "e73a372b226f73a6a44561d62a827f404e502d1e94e7d973d496f652acba7a6c",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "2ebb82e14225b43d13fe7f3bf4e153a20cd1e60e7d5770f37c4c69888c641d11",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_001",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "910893595a68ea6439c6bad8452932993fa384da2ab8a0cb8d9baf3ddb009f25",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "90154cdcffd68d0f0acb78b40e1541bf29ace59901dfd1d16e943befa8180fdb",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_groupmean_count_gate_002",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "910893595a68ea6439c6bad8452932993fa384da2ab8a0cb8d9baf3ddb009f25",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "ba8337bd287ac989df3b7e1246364a8b64aadb0f617e62f658c6b7c6d0b64e33",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_001",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "ed3f11267d488720aee222d4a55f6c734110035255921ab7fed28374f15d4529",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "properties": {},
+            "required": [],
+            "type": "object"
+          },
+          "totals": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "totals",
+          "counts"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "a293ea805924f5feb1f234ccb420880bc90184a4a49ab5d87d82539157a29da0",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_twostage_threshold_total_002",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "c94756e818c93366adaab5f19a52f572f3cef86390347843496524b40f95e888",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "properties": {},
+            "required": [],
+            "type": "object"
+          },
+          "totals": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "totals",
+          "counts"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "f58d1b054203ddebd3acafd1b211d382bd9332ff006a294067120da040472a85",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_001",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "1eb5c97c501dbdd4a683122f5cd903a477b1dcb0f8b55c81cd99a15dde1f0bcf",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "properties": {
+            "a_count": {
+              "type": "integer"
+            },
+            "b_count": {
+              "type": "integer"
+            },
+            "units": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "units",
+            "a_count",
+            "b_count"
+          ],
+          "type": "object"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "c54883eea9752091698c6d5b29ac1f1bbe527e801a1113a374a7ea4ba0b71332",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_crossfile_unit_reconcile_002",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "1eb5c97c501dbdd4a683122f5cd903a477b1dcb0f8b55c81cd99a15dde1f0bcf",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "properties": {
+            "a_count": {
+              "type": "integer"
+            },
+            "b_count": {
+              "type": "integer"
+            },
+            "units": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "units",
+            "a_count",
+            "b_count"
+          ],
+          "type": "object"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "c3b98bcf6132bd42930c0aca632bf7cb9b2e5c6b60596beae768879bcd6e6a81",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_001",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "747bc5f912b916161a59d858e5b25d061864ff403451806ffaf7a1fae73c173d",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "2b3dc6cc5b501b6318bd9ccbf12476930c9a0d373095e32d5334400a755c88ec",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_dualpredicate_groupmean_002",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "d685d1a4dcd996f77f27df67dd1beafe6b5ad5dc6d23f68fec334c92d7e77964",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "7c2f9642011b3bfd6ed2604d0beae8b2bb6ea95e0ae0b52678efb6e4af004758",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_001",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "8d2ae3854ee8c11e060f94a06962a8c25d961acdff96a149d2dc5bbc5de27d6a",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "properties": {
+            "count_a": {
+              "type": "integer"
+            },
+            "mean_b": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count_a",
+            "mean_b"
+          ],
+          "type": "object"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "e11d57219d834686c0261e8132c543700bea0de8641e4793af020647a6584ac6",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_data_groupcount_mean_consistency_002",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "public_prompt_sha256": "8d2ae3854ee8c11e060f94a06962a8c25d961acdff96a149d2dc5bbc5de27d6a",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "additionalProperties": false,
+          "properties": {
+            "count_a": {
+              "type": "integer"
+            },
+            "mean_b": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count_a",
+            "mean_b"
+          ],
+          "type": "object"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "1bd02b5062628b15025eaa2bfd6d650d20abe7ca1a568d829f1caa6d1b05a4de",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_001",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "73f1117b0029668d7e35dcb7af953ec1ff0ef1102436307f80a1103d650da716",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "0714dd2a29f3e342df7e46e09e1b0372f8034a595e7eb008f14fa219c90bd241",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_manifest_report_crosscheck_002",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "73f1117b0029668d7e35dcb7af953ec1ff0ef1102436307f80a1103d650da716",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "828fccebe8bfaa4ebc8b9e25bf83c3dc31a7a60cd5391112507478592b41868c",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_001",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "51b3fdf9568f74b892916cfa79a9e5379e1071e83dc1d3f343b03279fd772cc7",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "path": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "version",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "f737267481766803dfb870b80a7fc3e86140110e56123a772f50f150eb43a62a",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_version_conflict_evidence_002",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "51b3fdf9568f74b892916cfa79a9e5379e1071e83dc1d3f343b03279fd772cc7",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "path": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "version",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "66eac174f56653bc02243e239e03aaf37729b5556e9b72ff04456fd28d973de2",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_001",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "c050e08a6f8028145062c6e01f3123922bb9ea3fa5cc0d7d3e234702f12e31f1",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "record": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record",
+          "owner",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "7a95bfad6f77a542ae448f16c236b50c5b19f4491607f9cd95e9baa43797913b",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_owner_scope_reconcile_002",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "fd119a8a9a3d71f43ff5bdb7dc62c66cc837f153db587c5dae22a347da036d01",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "record": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record",
+          "owner",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "55846fc134600a23ccf08a580b53b8f137ca4625d8eace4d98dbef1db38ef49a",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_001",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "11898b7d94dc33428ea6ab60b9b9b4014b5ee8e019d5fba9d7d4af040a731f8c",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "terminal": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "terminal"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "f3f78ade765db1419feba0a127296d9d4332d57549f38fb3502bf1596879e178",
+      "expected_structure_consistent": true,
+      "public_field_labels": [
+        "next",
+        "origin",
+        "terminal"
+      ]
+    },
+    {
+      "task_id": "iexp_file_reference_chain_endpoints_002",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "11898b7d94dc33428ea6ab60b9b9b4014b5ee8e019d5fba9d7d4af040a731f8c",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "terminal": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "terminal"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "1b467b9d171ad57a772cd3f151323b5e3f6bbd4f0d965fec1c1196467ec9dadd",
+      "expected_structure_consistent": true,
+      "public_field_labels": [
+        "next",
+        "origin",
+        "terminal"
+      ]
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_001",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "7b433ec7ca15963d7b47be31d56578b2a25fb490de0d16edd22ceeca20fb9875",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "properties": {},
+            "required": [],
+            "type": "object"
+          },
+          "paths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "paths",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "b471a8e601a39da99ec45b6afcf805292477bd9100732a9df336b113ea4acbe5",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_twoquery_evidence_intersection_002",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "7b433ec7ca15963d7b47be31d56578b2a25fb490de0d16edd22ceeca20fb9875",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "properties": {},
+            "required": [],
+            "type": "object"
+          },
+          "paths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "paths",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "87e329080a90f895cd68500c59cb619f60467430d059d96bced3492804058e7d",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_001",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "bab491b4b5143bf68efbc96d94a8ec4a519d2e6c8be05f79451108af22d935af",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "properties": {},
+        "propertyNames": {
+          "pattern": "^[^A-Z]*$"
+        },
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "5b7fb5808902e443f9717fb5e4ed8ed6f1f77c87c87ccff4d8d815a06f8e62e0",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_file_casefold_reference_verify_002",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "public_prompt_sha256": "79875863e574caaf9a561b4a0ce2dba84954bae8752a7e4a7f94799c2104fdde",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "properties": {},
+        "propertyNames": {
+          "pattern": "^[^A-Z]*$"
+        },
+        "required": [],
+        "type": "object"
+      },
+      "answer_contract_hash": "1ac994145895b39345a144d338be313ac274b9afa59eef4655d3006eeb04a886",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_001",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "d87059c0bf3f1bc85ba7a52f6fad88a4866d91d089dc8325c9609e4c818cfa9f",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "first_m": {
+            "type": "string"
+          },
+          "second_m": {
+            "type": "string"
+          },
+          "total_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "first_m",
+          "second_m",
+          "total_m"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "82b6f91849b741d44b611149a8541ff4545fed906d1e27211bd0bb628f4f5881",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_two_conversion_reconcile_002",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "d3a7e95e7e462cb99d75be43e583918b1e2f1429d43e902bb5c62ca5217b3ba0",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "first_m": {
+            "type": "string"
+          },
+          "second_m": {
+            "type": "string"
+          },
+          "total_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "first_m",
+          "second_m",
+          "total_m"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "8668f883b805c5325ce3828e1c7da1e02e9af130d1a66fa76e75857e55598b82",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_001",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "15a9b373076e4e20c171f215931dc57c13125025be43080e29e08d1a8ed61d6f",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "feasible": {
+            "type": "boolean"
+          },
+          "remaining_s": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "feasible",
+          "remaining_s"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "78e3781aca1d1f79b06a55249a4412e01fbda1383e89db0a7f398398655d3aa5",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_piecewise_unit_budget_002",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "7a7848767533b7d576b5fdd1ddfabe6a56718c2d652c7cabd148ac8957dd6027",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "feasible": {
+            "type": "boolean"
+          },
+          "remaining_s": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "feasible",
+          "remaining_s"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "f872c4e09c54311f8a50f55764bc20e4ba9c5a7ea90722c9a9cbf9ae5059dd1f",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_001",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "64e3dae2ad3f7ed311813451edab45d4facb96d75efd652a55963adf64afd13b",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch",
+          "value"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "aed00a86c8198ce290d34ecf07300053c5fec2659c92bf1d38558b7431aa0078",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_scaled_piecewise_chain_002",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "308a51fbb1b0ab93b8980db2b146a3ecd8b533908ce9945dec6f543c4f447f24",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch",
+          "value"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "4caf38d4ce3f786bec265f4f68a81c8eef7b643bc7045aca7ba9750ae543c9cb",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_001",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "22e68908e25d2b48785b7cd35e7ec9c1a9939588ffc56155f3ca834128673024",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "difference_m": {
+            "type": "string"
+          },
+          "total_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "total_m",
+          "difference_m"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "b0d9b4ec42844b0651bb016b72360204ef8522c45010f8e1bd3e5c9ad5ba87e0",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_dimensioned_total_chain_002",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "407ce860263fdf2d1b870c5395ab569d8e4d417345a6cfcbc66ddb1ed9ceb87d",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "difference_m": {
+            "type": "string"
+          },
+          "total_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "total_m",
+          "difference_m"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "9356338696cfc0637f280e683f57c50b31940e3c4df0e23060908ab9d0367f9a",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_001",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "fb96fcdd02380854637ea2420091e90ab54c23185fb5efd3cf2e6a94fc5e9936",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "equal": {
+            "type": "boolean"
+          },
+          "left": {
+            "type": "string"
+          },
+          "right": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "equal"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "62e90e1f47530c8968bc56f0f5b893718b2034beb645094727d62cec7f4e13fc",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_equivalent_expression_reconcile_002",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "f1de83da36934a073bffab4aab59745444e032e78c1589d9b27242c1793fd3d8",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "equal": {
+            "type": "boolean"
+          },
+          "left": {
+            "type": "string"
+          },
+          "right": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "equal"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "b838d6f47dd21c209634804e9316e0a72c40e6c702a3f46e7d66298b171cdedc",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_001",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "089dad5dcacde962cbda45873cf2b0113656164eab9cc5690153b61396a3e37c",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "conserved": {
+            "type": "boolean"
+          },
+          "part": {
+            "type": "string"
+          },
+          "remainder": {
+            "type": "string"
+          },
+          "total": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "part",
+          "remainder",
+          "total",
+          "conserved"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "266559fecc3cd3da374e19b5418aac6f7950e6364d7c0407096c11908da4ddbe",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_logic_conservation_split_chain_002",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "public_prompt_sha256": "3b55b6d447a8234c05b2cbb1f629d9c021c183cfb9737bd443c3ece7440f8849",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "conserved": {
+            "type": "boolean"
+          },
+          "part": {
+            "type": "string"
+          },
+          "remainder": {
+            "type": "string"
+          },
+          "total": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "part",
+          "remainder",
+          "total",
+          "conserved"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "c86f06823423ff614f175e5895566a077857b9f96ff07ebb365e3005fef7cfd8",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_001",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "b4db21d62135e6e755cf76273f601076cb878d69c3af2a0585f273575518e983",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "selected_order": {
+            "type": "string"
+          },
+          "statuses": {
+            "additionalProperties": false,
+            "properties": {
+              "order-3701": {
+                "type": "string"
+              },
+              "order-3702": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order-3701",
+              "order-3702"
+            ],
+            "type": "object"
+          },
+          "stock_gap": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "selected_order",
+          "stock_gap",
+          "statuses"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "d9157bf10eb2cd3c098c0897f7440fe9cb001ed5b32407431b30ccc4b53af435",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_inventory_order_route_002",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "362c87920a91f06d06c4f31b575916c9d75aba78e3878d5aee1a9ce2f394f18d",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "selected_order": {
+            "type": "string"
+          },
+          "statuses": {
+            "additionalProperties": false,
+            "properties": {
+              "order-3801": {
+                "type": "string"
+              },
+              "order-3802": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order-3801",
+              "order-3802"
+            ],
+            "type": "object"
+          },
+          "stock_gap": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "selected_order",
+          "stock_gap",
+          "statuses"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "df66ec374235322af9b9a272cca42623d83654532981bbe49701802e0ae86ac0",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_001",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "b24c0e1d5b9482cc588c0a81d7c1485fa9a3ef901aa5e384405ca32e4e9c164c",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "type": "integer"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "status_pair": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ready",
+          "status_pair",
+          "available"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "f18c80791a9ab28fd0153cc5ec269bae663591fc69a61f41a0b4ecaca5f2a6f5",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_order_dependency_readback_002",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "f53010f6024671d0ed0d68c37a7a1af43a88628764e3ed4ed74b920cdc50e7e9",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "type": "integer"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "status_pair": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ready",
+          "status_pair",
+          "available"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "8ce5ec5bf577218818047d50cbcfb0d50c58741ea86ffd72c9a7c8f025943377",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_dispatch_ack_readback_001",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "9744183edf0fa01326b77afb36ea1d71dc7123f61681bd2d041dafe7cb4d1a0f",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "control": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          },
+          "updated": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "d6c08c4389cfe8bdbc1095868e45bb63b2d64fe0be1b9de4150d8cce32e8d030",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_dispatch_ack_readback_002",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "4d86c937074ae1918353ce13dc991ae5b5d753bf5ed9a327304e322d7a62fe42",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "control": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          },
+          "updated": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "8a6c62cca3627172abcc7b9415253758e75f222fe54eacf378b84f8db646905d",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_001",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "47ba84de5dd56e363dcf9f3cc58015db6fe4cd4f0af684e618246a4a3f524ca1",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "control": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          },
+          "updated": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "f132f8daac864b1d313ad3529a1ea222b03202c1e2d273fd7aba383f02b6f4ef",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_cancel_conflict_readback_002",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "5307cbf350147035be18f024e87084c0845f1f5bedb490146532f1b0818490fc",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "control": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          },
+          "updated": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "69d77f9963b914c8d62a6cac0d07d69f9fe073d112d3952b7a2e4c589cfec77c",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_unacknowledged_transition_audit_001",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "b74a7bdef8a7e2ece7b8948d5f74edddcec1f24cfb7deb9de4b3d848072c1cee",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "control": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          },
+          "stock": {
+            "additionalProperties": false,
+            "properties": {
+              "quantity": {
+                "type": "integer"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ],
+            "type": "object"
+          },
+          "updated": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "updated",
+          "control",
+          "stock"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "635f73aced98263bb66f0c8b58aa86812465a78b76f15b445a01d0830c021f04",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_unacknowledged_transition_audit_002",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "0905ddd2627980e650b7d9ba885e63bff3c51e90990f5aae1a69689df88189b5",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "control": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          },
+          "stock": {
+            "additionalProperties": false,
+            "properties": {
+              "quantity": {
+                "type": "integer"
+              },
+              "sku": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ],
+            "type": "object"
+          },
+          "updated": {
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "updated",
+          "control",
+          "stock"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "72541e9fa978149c0e14a888ccf633e726b757d4c7e5ee3e576e501e7b6992cd",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_001",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "12b88eacd8c80dbec60b1ce1cf3fb6c7e4243313d8a38c27ee96fffeaa61c549",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "eligible": {
+            "type": "boolean"
+          },
+          "same_status": {
+            "type": "boolean"
+          },
+          "stock": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "same_status",
+          "stock",
+          "eligible"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "b6cf0c1192680503af844092435c0fb43eb6210bf0e5915d2a5da0b92668de5c",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    },
+    {
+      "task_id": "iexp_api_no_progress_state_compare_002",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "public_prompt_sha256": "103237f94c03de4f02bfade4de1df5145e544a13306aa56fd72cb741238141ff",
+      "root_type": "object",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "eligible": {
+            "type": "boolean"
+          },
+          "same_status": {
+            "type": "boolean"
+          },
+          "stock": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "same_status",
+          "stock",
+          "eligible"
+        ],
+        "type": "object"
+      },
+      "answer_contract_hash": "6f5d67c23a544bf5ddd2cdb733e059cee195b09a56ea3e405c9d71bce942db76",
+      "expected_structure_consistent": true,
+      "public_field_labels": []
+    }
+  ],
+  "initial_prompt_only_ambiguity": {
+    "template": "iexp_file_reference_chain_endpoints",
+    "initial_field": "value",
+    "resolved_public_field": "terminal",
+    "public_evidence": "docs/end.txt field label terminal= (value excluded); docs/start.txt label origin=",
+    "hidden_key_enumeration_used": false,
+    "initial_draft_retained_privately": true
+  },
+  "research_dataset_eligible": false,
+  "stage3_executed": false
+}

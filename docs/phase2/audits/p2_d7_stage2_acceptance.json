@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "stage": "P2-D7_STAGE2_OFFLINE",
+  "next_state": "AWAITING_STAGE3_APPROVAL",
+  "date": "2026-12-07",
+  "baseline_commit": "bb19415854bfd39ba120caf2d0b391e4b3035436",
+  "dependency_hash": "cb9ac1aebd1e4d2e5501bfc1bd26d16367d64ac8825bdf36438d8d478a9e550d",
+  "registry_sha256": "404feae135316d6101f74aaa832b43caf377b30f1b33dced8af11888a62feaf6",
+  "new_tests": {
+    "passed": 145,
+    "failed": 0,
+    "skipped": 0,
+    "receipt_path": "runs/phase2_p2_d7_offline/p2_d7_20261207_001/accepted_d7_tests.json"
+  },
+  "related_regression": {
+    "passed": 391,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 1,
+    "deselected_reason": "Avoid repeating the old all-48 typed-answer oracle audit; existing public fixture tests remain included.",
+    "receipt_path": "runs/phase2_p2_d7_offline/p2_d7_20261207_001/related_regression.json"
+  },
+  "total_distinct_passed": 536,
+  "protection": {
+    "initial_tracked_files_unchanged": 680,
+    "frozen_v3_files_matching": 38,
+    "historical_root_manifest_sha256": "a45e3963bd482beecd514c42a86ee75aaff3e54235f82f447d8ade87e2e70dc0",
+    "full_historical_member_reaudit": false,
+    "previous_integrity_receipt_reused": true,
+    "verifier_unchanged": true,
+    "task_specs_faults_budgets_unchanged": true
+  },
+  "acceptance": {
+    "public_roots_audited": 48,
+    "template_count": 24,
+    "current_catalog_all_object": true,
+    "native_other_roots_supported": true,
+    "dynamic_keys_typed_no_hidden_enumeration": true,
+    "sdk_public_wire_schema_equal": true,
+    "first_invalid_answer_terminal": true,
+    "no_answer_string_decoding": true,
+    "same_source_probe_continue_contract": true,
+    "shared_budget_no_reset": true,
+    "source_tool_batch_reserved_before_execution": true,
+    "counter_reset_and_unsettled_usage_denied": true,
+    "original_verifier_delegated_native_candidate": true,
+    "no_checkpoint_no_restore_positive": true,
+    "resource_release_failure_blocks": true
+  },
+  "operations": {
+    "real_ssh": 0,
+    "authenticated_get": 0,
+    "real_tls_handshakes": 0,
+    "qwen_requests": 0,
+    "real_model_checkpoint_runs": 0,
+    "gpu_vllm_operations": 0,
+    "mock_transport_only": true,
+    "blocked_socket_bind_probes": 2,
+    "blocked_uname_subprocess_probes": 2
+  },
+  "research_dataset_eligible": false,
+  "fixture_results_are_real_positives": false,
+  "tests_sha256": {
+    "test_p2_d7_budget.py": "b66fbd18d912c8e41ed92d13ac3795574a8fcb82c83bd027843b91a9533e4462",
+    "test_p2_d7_contracts.py": "876d95e933dd7e52b71285602d32e404bfeef8e51cad65ff1666444d79f1469e",
+    "test_p2_d7_gate.py": "b2c6bd83e56a9f92a95d64f264ebc140d109c4d816df6b046da20a951212996d"
+  }
+}

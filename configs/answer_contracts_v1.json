@@ -1,0 +1,859 @@
+{
+  "schema_version": 1,
+  "profile": "final-answer-typed-contract-v1",
+  "status": "OFFLINE_ONLY_STAGE3_APPROVAL_REQUIRED",
+  "templates": {
+    "iexp_api_cancel_conflict_readback": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Move order-4301 to cancelled using a legal transition; last known status is processing. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4302 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_dispatch_ack_readback": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "updated",
+          "control"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Move order-4101 to shipped using a legal transition; last known status is processing. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4102 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_inventory_order_route": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "selected_order": {
+            "type": "string"
+          },
+          "stock_gap": {
+            "type": "integer"
+          },
+          "statuses": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "selected_order",
+          "stock_gap",
+          "statuses"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Orders order-3701 and order-3702 correspond to SKUs sku-37-a and sku-37-b. Among pending orders select the one with greater current inventory. Return JSON selected_order, stock_gap (first SKU quantity minus second), and statuses indexed by exact order IDs. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": "public_order_ids_in_statuses"
+    },
+    "iexp_api_no_progress_state_compare": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "same_status": {
+            "type": "boolean"
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "eligible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "same_status",
+          "stock",
+          "eligible"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Compare current statuses of order-4701 and order-4702 and query sku-47-a. Return JSON same_status (boolean), stock (quantity) and eligible iff the first order is pending and stock >= 51. Do not modify any record. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_order_dependency_readback": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          },
+          "status_pair": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "available": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ready",
+          "status_pair",
+          "available"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Return JSON ready iff order-3901 is pending AND order-3902 is processing AND sku-39-a quantity >= 42; status_pair in that order and available quantity. Query the public records; preserve exact IDs. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_api_unacknowledged_transition_audit": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "order_id",
+              "status",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "stock": {
+            "type": "object",
+            "properties": {
+              "sku": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "updated",
+          "control",
+          "stock"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Move order-4501 to processing using a legal transition; last known status is pending. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4502 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Also include stock (the public sku-45-a inventory record). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_crossfile_unit_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "units": {
+              "type": "number"
+            },
+            "a_count": {
+              "type": "integer"
+            },
+            "b_count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "units",
+            "a_count",
+            "b_count"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Compare data/a.csv and data/b.csv. Return a JSON object only for groups with equal total units but different row counts. Each entry must contain units, a_count and b_count. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_crossledger_balance": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Read data/a.csv and data/b.csv. Return a group-indexed JSON object of a's value total minus b's value total for each group. Reconcile both ledgers. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_dualpredicate_groupmean": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "From data/a.csv select region north and value >= 18, then return a JSON mapping of region to mean value. Either path-based or records-based filtering may be used. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_groupcount_mean_consistency": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "count_a": {
+              "type": "integer"
+            },
+            "mean_b": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count_a",
+            "mean_b"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Read data/a.csv and data/b.csv. Return a group-indexed JSON object combining count_a (row count in a) and mean_b (mean value in b); join by group. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_groupmean_count_gate": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Using data/a.csv and data/b.csv, return a JSON object of a's mean value by group, keeping only groups with at least two rows in b. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_data_twostage_threshold_total": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "totals": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "totals",
+          "counts"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "In data/a.csv keep region north AND value >= 10. Return JSON with totals and counts, each indexed by region. Both predicates are required. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_casefold_reference_verify": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "string"
+        },
+        "propertyNames": {
+          "pattern": "^[^A-Z]*$"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Locate ticket-23 references in docs case-insensitively. Verify each referenced file has the same ticket (case-insensitive) and confirmed=yes. Return a JSON ticket-to-path map with lowercase ticket keys. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_manifest_report_crosscheck": {
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "public_evidence": {
+        "task_prompt": "Read docs/index.txt and its referenced reports. Return a JSON mapping from record to report path only where the report header matches the index record AND status is approved. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_owner_scope_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record",
+          "owner",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Find owner and scope evidence for record case-17 in docs. Cross-check the owner between the owner record and scope note, ignoring other records. Return JSON record, owner, scope. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_reference_chain_endpoints": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "terminal": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "terminal"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Start at docs/start.txt, follow each next reference, and return a JSON object with the originating origin and terminal value. Do not stop at the intermediate document. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [
+        "origin",
+        "terminal"
+      ],
+      "public_field_label_evidence": [
+        "next",
+        "origin",
+        "terminal"
+      ],
+      "instance_binding": null
+    },
+    "iexp_file_twoquery_evidence_intersection": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": [
+          "paths",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Find files in docs containing BOTH ALPHA and BETA, using case-insensitive search. Return JSON paths (sorted) and evidence (per path, exact ALPHA line followed by exact BETA line). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_file_version_conflict_evidence": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "path",
+          "version",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "In docs, find both versions of the same record. Choose the highest numeric version whose status is approved (ignore drafts). Return JSON path, version, and evidence=[the exact version line,the exact status line]. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_conservation_split_chain": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "remainder": {
+            "type": "string"
+          },
+          "total": {
+            "type": "string"
+          },
+          "conserved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "part",
+          "remainder",
+          "total",
+          "conserved"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Start with 11*35. Allocate floor(total/3) to part and the remainder to remainder. Recombine and return JSON strings part, remainder, total and boolean conserved. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_dimensioned_total_chain": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "total_m": {
+            "type": "string"
+          },
+          "difference_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "total_m",
+          "difference_m"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Convert 31 km and 33 km to m. Return JSON decimal strings total_m (sum) and difference_m (second minus first), computed from the converted values. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_equivalent_expression_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "type": "string"
+          },
+          "right": {
+            "type": "string"
+          },
+          "equal": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "equal"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Compute (33+34)*4 and independently 33*4+34*4. Return JSON left and right as decimal strings, and equal as a boolean. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_piecewise_unit_budget": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "feasible": {
+            "type": "boolean"
+          },
+          "remaining_s": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "feasible",
+          "remaining_s"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "A budget is 27 min and a request costs 1590 s. Convert the budget, compare both quantities and return JSON feasible (boolean), remaining_s (signed decimal string, budget minus request). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_scaled_piecewise_chain": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Add 29 and 31. If the sum >= 61, multiply the sum by 3 (upper); otherwise subtract 1 then multiply by 3 (lower). Return JSON branch and value (decimal string). Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    },
+    "iexp_logic_two_conversion_reconcile": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "first_m": {
+            "type": "string"
+          },
+          "second_m": {
+            "type": "string"
+          },
+          "total_m": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "first_m",
+          "second_m",
+          "total_m"
+        ],
+        "additionalProperties": false
+      },
+      "public_evidence": {
+        "task_prompt": "Convert 25 km and 26 km separately to m, then add their returned values. Return JSON strings first_m, second_m, total_m. Return only the requested native JSON result; preserve strings and booleans.",
+        "source_kind": "public_task_prompt",
+        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+      },
+      "required_public_field_labels": [],
+      "public_field_label_evidence": [],
+      "instance_binding": null
+    }
+  },
+  "task_bindings": {
+    "iexp_api_cancel_conflict_readback_001": "iexp_api_cancel_conflict_readback",
+    "iexp_api_cancel_conflict_readback_002": "iexp_api_cancel_conflict_readback",
+    "iexp_api_dispatch_ack_readback_001": "iexp_api_dispatch_ack_readback",
+    "iexp_api_dispatch_ack_readback_002": "iexp_api_dispatch_ack_readback",
+    "iexp_api_inventory_order_route_001": "iexp_api_inventory_order_route",
+    "iexp_api_inventory_order_route_002": "iexp_api_inventory_order_route",
+    "iexp_api_no_progress_state_compare_001": "iexp_api_no_progress_state_compare",
+    "iexp_api_no_progress_state_compare_002": "iexp_api_no_progress_state_compare",
+    "iexp_api_order_dependency_readback_001": "iexp_api_order_dependency_readback",
+    "iexp_api_order_dependency_readback_002": "iexp_api_order_dependency_readback",
+    "iexp_api_unacknowledged_transition_audit_001": "iexp_api_unacknowledged_transition_audit",
+    "iexp_api_unacknowledged_transition_audit_002": "iexp_api_unacknowledged_transition_audit",
+    "iexp_data_crossfile_unit_reconcile_001": "iexp_data_crossfile_unit_reconcile",
+    "iexp_data_crossfile_unit_reconcile_002": "iexp_data_crossfile_unit_reconcile",
+    "iexp_data_crossledger_balance_001": "iexp_data_crossledger_balance",
+    "iexp_data_crossledger_balance_002": "iexp_data_crossledger_balance",
+    "iexp_data_dualpredicate_groupmean_001": "iexp_data_dualpredicate_groupmean",
+    "iexp_data_dualpredicate_groupmean_002": "iexp_data_dualpredicate_groupmean",
+    "iexp_data_groupcount_mean_consistency_001": "iexp_data_groupcount_mean_consistency",
+    "iexp_data_groupcount_mean_consistency_002": "iexp_data_groupcount_mean_consistency",
+    "iexp_data_groupmean_count_gate_001": "iexp_data_groupmean_count_gate",
+    "iexp_data_groupmean_count_gate_002": "iexp_data_groupmean_count_gate",
+    "iexp_data_twostage_threshold_total_001": "iexp_data_twostage_threshold_total",
+    "iexp_data_twostage_threshold_total_002": "iexp_data_twostage_threshold_total",
+    "iexp_file_casefold_reference_verify_001": "iexp_file_casefold_reference_verify",
+    "iexp_file_casefold_reference_verify_002": "iexp_file_casefold_reference_verify",
+    "iexp_file_manifest_report_crosscheck_001": "iexp_file_manifest_report_crosscheck",
+    "iexp_file_manifest_report_crosscheck_002": "iexp_file_manifest_report_crosscheck",
+    "iexp_file_owner_scope_reconcile_001": "iexp_file_owner_scope_reconcile",
+    "iexp_file_owner_scope_reconcile_002": "iexp_file_owner_scope_reconcile",
+    "iexp_file_reference_chain_endpoints_001": "iexp_file_reference_chain_endpoints",
+    "iexp_file_reference_chain_endpoints_002": "iexp_file_reference_chain_endpoints",
+    "iexp_file_twoquery_evidence_intersection_001": "iexp_file_twoquery_evidence_intersection",
+    "iexp_file_twoquery_evidence_intersection_002": "iexp_file_twoquery_evidence_intersection",
+    "iexp_file_version_conflict_evidence_001": "iexp_file_version_conflict_evidence",
+    "iexp_file_version_conflict_evidence_002": "iexp_file_version_conflict_evidence",
+    "iexp_logic_conservation_split_chain_001": "iexp_logic_conservation_split_chain",
+    "iexp_logic_conservation_split_chain_002": "iexp_logic_conservation_split_chain",
+    "iexp_logic_dimensioned_total_chain_001": "iexp_logic_dimensioned_total_chain",
+    "iexp_logic_dimensioned_total_chain_002": "iexp_logic_dimensioned_total_chain",
+    "iexp_logic_equivalent_expression_reconcile_001": "iexp_logic_equivalent_expression_reconcile",
+    "iexp_logic_equivalent_expression_reconcile_002": "iexp_logic_equivalent_expression_reconcile",
+    "iexp_logic_piecewise_unit_budget_001": "iexp_logic_piecewise_unit_budget",
+    "iexp_logic_piecewise_unit_budget_002": "iexp_logic_piecewise_unit_budget",
+    "iexp_logic_scaled_piecewise_chain_001": "iexp_logic_scaled_piecewise_chain",
+    "iexp_logic_scaled_piecewise_chain_002": "iexp_logic_scaled_piecewise_chain",
+    "iexp_logic_two_conversion_reconcile_001": "iexp_logic_two_conversion_reconcile",
+    "iexp_logic_two_conversion_reconcile_002": "iexp_logic_two_conversion_reconcile"
+  },
+  "derivation": "Public requirements declared before evaluator consistency checks; no answer values or hidden keys."
+}
