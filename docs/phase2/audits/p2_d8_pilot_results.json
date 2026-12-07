@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "status": "PILOT_COMPLETE_RESEARCH_INELIGIBLE",
+  "run_id": "p2_d8_pilot_20261208_001",
+  "execution_commit": "797e62f44fbceb0a89b7509b599b97824a8d220c",
+  "approval_reference": "USER_CONFIRMED_P2_D8_PILOT_20261208_01",
+  "research_dataset_eligible": false,
+  "offline_fixture": false,
+  "planned_source_attempts": 12,
+  "source_attempts": 12,
+  "effective_checkpoints": 11,
+  "domain_CP_counts": {
+    "file_retrieval": 3,
+    "data_analysis": 3,
+    "calculation_logic": 3,
+    "api_workflow": 2
+  },
+  "batch_closed": true,
+  "batch_failed": false,
+  "automatic_retries": 0,
+  "worker_failover": false,
+  "worker_id": "worker-0",
+  "model_id": "Qwen/Qwen3-8B",
+  "vllm_version": "UNKNOWN",
+  "scope": "ENGINEERING_PILOT_NOT_FORMAL_TRAIN_OR_TEST",
+  "expansion48_started": false,
+  "risk_training_performed": false,
+  "limitations": [
+    "small_sample",
+    "historically_exposed_templates",
+    "conditional_RETRY_population",
+    "software_loaded_version_not_proven",
+    "cluster_bootstrap_approximate",
+    "zero_discordance_does_not_prove_equivalence"
+  ],
+  "actual_executed_branches": 25,
+  "action_checks_including_NA": 33,
+  "RETRY_NA": 8,
+  "per_action": {
+    "CONTINUE": {
+      "executed_or_checked": 11,
+      "labelled": 11,
+      "success": 6,
+      "failure": 5,
+      "success_rate": 0.5454545454545454,
+      "statuses": {
+        "VERIFIED": 6,
+        "BUDGET_EXHAUSTION": 2,
+        "VERIFICATION_FAILURE": 3
+      },
+      "cost": {
+        "model_requests": 49,
+        "joint_tokens": 128173,
+        "tool_calls": 38,
+        "wall_seconds": 90.66460809210548
+      }
+    },
+    "RETRY": {
+      "executed_or_checked": 11,
+      "labelled": 3,
+      "success": 2,
+      "failure": 1,
+      "success_rate": 0.6666666666666666,
+      "statuses": {
+        "VERIFIED": 2,
+        "NOT_APPLICABLE": 8,
+        "BUDGET_EXHAUSTION": 1
+      },
+      "cost": {
+        "model_requests": 15,
+        "joint_tokens": 41538,
+        "tool_calls": 16,
+        "wall_seconds": 32.625210581871215
+      }
+    },
+    "REPLAN": {
+      "executed_or_checked": 11,
+      "labelled": 11,
+      "success": 6,
+      "failure": 5,
+      "success_rate": 0.5454545454545454,
+      "statuses": {
+        "VERIFIED": 6,
+        "BUDGET_EXHAUSTION": 2,
+        "VERIFICATION_FAILURE": 3
+      },
+      "cost": {
+        "model_requests": 50,
+        "joint_tokens": 135346,
+        "tool_calls": 39,
+        "wall_seconds": 95.17974184901686
+      }
+    }
+  },
+  "paired_comparisons": [
+    {
+      "action": "RETRY",
+      "paired_checkpoints": 3,
+      "counts": {
+        "BOTH_SUCCESS": 2,
+        "EXCLUDED_INCOMPLETE_PAIR": 8,
+        "BOTH_FAILURE": 1
+      },
+      "rescue_count": 0,
+      "harm_count": 0,
+      "success_rate_difference": 0.0,
+      "rescue_rate_given_C_failure": 0.0,
+      "harm_rate_given_C_success": 0.0,
+      "C_failure_denominator": 1,
+      "C_success_denominator": 2,
+      "nominal_McNemar_exact_p": 1.0,
+      "cluster_bootstrap_95_percent": [
+        0.0,
+        0.0
+      ],
+      "template_clusters": 3,
+      "bootstrap_replicates": 10000,
+      "costs": [
+        {
+          "checkpoint_id": "cp_158377bc9562931c9d130f7059cffb0e35e4da2f",
+          "delta_joint_tokens": -6888,
+          "delta_tool_calls": -2,
+          "delta_recovery_latency": -3.895481090992689
+        },
+        {
+          "checkpoint_id": "cp_2deb177021f03b3cf0e5b5cb1a2785f23c92a539",
+          "delta_joint_tokens": -1863,
+          "delta_tool_calls": 1,
+          "delta_recovery_latency": -1.0296180280274712
+        },
+        {
+          "checkpoint_id": "cp_2e927c8ec7bccb1e9cf3bb946dbbec9a1aa55609",
+          "delta_joint_tokens": -2708,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": -2.079101264011115
+        }
+      ],
+      "pairs": [
+        {
+          "checkpoint_id": "cp_158377bc9562931c9d130f7059cffb0e35e4da2f",
+          "delta": 0,
+          "template_id": "iexp_file_reference_chain_endpoints",
+          "domain": "file_retrieval"
+        },
+        {
+          "checkpoint_id": "cp_2deb177021f03b3cf0e5b5cb1a2785f23c92a539",
+          "delta": 0,
+          "template_id": "iexp_logic_scaled_piecewise_chain",
+          "domain": "calculation_logic"
+        },
+        {
+          "checkpoint_id": "cp_2e927c8ec7bccb1e9cf3bb946dbbec9a1aa55609",
+          "delta": 0,
+          "template_id": "iexp_data_twostage_threshold_total",
+          "domain": "data_analysis"
+        }
+      ],
+      "inference": "descriptive_engineering_pilot_not_power_or_generalization_proof",
+      "Holm_adjusted_p": 1.0,
+      "cost_analysis": {
+        "status": "UNKNOWN_NOT_ESTIMABLE_SINGLE_TEMPLATE_PER_STRATUM",
+        "means": {
+          "delta_joint_tokens": -3819.6666666666665,
+          "delta_tool_calls": -0.3333333333333333,
+          "delta_recovery_latency": -2.334733461010425
+        },
+        "paired_deltas": [
+          {
+            "checkpoint_id": "cp_158377bc9562931c9d130f7059cffb0e35e4da2f",
+            "delta_joint_tokens": -6888,
+            "delta_tool_calls": -2,
+            "delta_recovery_latency": -3.895481090992689
+          },
+          {
+            "checkpoint_id": "cp_2deb177021f03b3cf0e5b5cb1a2785f23c92a539",
+            "delta_joint_tokens": -1863,
+            "delta_tool_calls": 1,
+            "delta_recovery_latency": -1.0296180280274712
+          },
+          {
+            "checkpoint_id": "cp_2e927c8ec7bccb1e9cf3bb946dbbec9a1aa55609",
+            "delta_joint_tokens": -2708,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": -2.079101264011115
+          }
+        ],
+        "confidence_intervals": null
+      },
+      "zero_discordance_interval_is_not_equivalence_proof": true
+    },
+    {
+      "action": "REPLAN",
+      "paired_checkpoints": 11,
+      "counts": {
+        "BOTH_SUCCESS": 6,
+        "BOTH_FAILURE": 5
+      },
+      "rescue_count": 0,
+      "harm_count": 0,
+      "success_rate_difference": 0.0,
+      "rescue_rate_given_C_failure": 0.0,
+      "harm_rate_given_C_success": 0.0,
+      "C_failure_denominator": 5,
+      "C_success_denominator": 6,
+      "nominal_McNemar_exact_p": 1.0,
+      "cluster_bootstrap_95_percent": [
+        0.0,
+        0.0
+      ],
+      "template_clusters": 11,
+      "bootstrap_replicates": 10000,
+      "costs": [
+        {
+          "checkpoint_id": "cp_158377bc9562931c9d130f7059cffb0e35e4da2f",
+          "delta_joint_tokens": 547,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": 0.06541119405301288
+        },
+        {
+          "checkpoint_id": "cp_234ac09a707fbaedbbf9424972a017b42c94fe25",
+          "delta_joint_tokens": 7523,
+          "delta_tool_calls": 2,
+          "delta_recovery_latency": 12.362831614969764
+        },
+        {
+          "checkpoint_id": "cp_471994588315582dc2d5690e82fb5f7dd7a31638",
+          "delta_joint_tokens": 171,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": -0.6001307260012254
+        },
+        {
+          "checkpoint_id": "cp_206951c3ff32844934f49e71149c02c12893c497",
+          "delta_joint_tokens": 84,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": -0.02854312804993242
+        },
+        {
+          "checkpoint_id": "cp_d0ba4203fcc8f0d4269e01d92e3db4e28cf80e2c",
+          "delta_joint_tokens": 804,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": -0.16610273503465578
+        },
+        {
+          "checkpoint_id": "cp_9f41752a0aca3c6c5c1fc73f3060617f35207d11",
+          "delta_joint_tokens": 538,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": 1.1052093569305725
+        },
+        {
+          "checkpoint_id": "cp_6a9a16a3e1834acc8fcfabf2396291882f6d5fa5",
+          "delta_joint_tokens": 328,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": -0.59031000896357
+        },
+        {
+          "checkpoint_id": "cp_2deb177021f03b3cf0e5b5cb1a2785f23c92a539",
+          "delta_joint_tokens": 700,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": 0.6440438000136055
+        },
+        {
+          "checkpoint_id": "cp_0492f648aa6b9d4cf0d7449a2c77eb950bd84846",
+          "delta_joint_tokens": 225,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": -0.3935966629651375
+        },
+        {
+          "checkpoint_id": "cp_defc0cc3d86fb9e2449dfd54a156cef146cd241a",
+          "delta_joint_tokens": 169,
+          "delta_tool_calls": 0,
+          "delta_recovery_latency": 0.4521893940400332
+        },
+        {
+          "checkpoint_id": "cp_2e927c8ec7bccb1e9cf3bb946dbbec9a1aa55609",
+          "delta_joint_tokens": -3916,
+          "delta_tool_calls": -1,
+          "delta_recovery_latency": -8.336446204979438
+        }
+      ],
+      "pairs": [
+        {
+          "checkpoint_id": "cp_158377bc9562931c9d130f7059cffb0e35e4da2f",
+          "delta": 0,
+          "template_id": "iexp_file_reference_chain_endpoints",
+          "domain": "file_retrieval"
+        },
+        {
+          "checkpoint_id": "cp_234ac09a707fbaedbbf9424972a017b42c94fe25",
+          "delta": 0,
+          "template_id": "iexp_data_crossledger_balance",
+          "domain": "data_analysis"
+        },
+        {
+          "checkpoint_id": "cp_471994588315582dc2d5690e82fb5f7dd7a31638",
+          "delta": 0,
+          "template_id": "iexp_data_dualpredicate_groupmean",
+          "domain": "data_analysis"
+        },
+        {
+          "checkpoint_id": "cp_206951c3ff32844934f49e71149c02c12893c497",
+          "delta": 0,
+          "template_id": "iexp_logic_two_conversion_reconcile",
+          "domain": "calculation_logic"
+        },
+        {
+          "checkpoint_id": "cp_d0ba4203fcc8f0d4269e01d92e3db4e28cf80e2c",
+          "delta": 0,
+          "template_id": "iexp_logic_equivalent_expression_reconcile",
+          "domain": "calculation_logic"
+        },
+        {
+          "checkpoint_id": "cp_9f41752a0aca3c6c5c1fc73f3060617f35207d11",
+          "delta": 0,
+          "template_id": "iexp_file_casefold_reference_verify",
+          "domain": "file_retrieval"
+        },
+        {
+          "checkpoint_id": "cp_6a9a16a3e1834acc8fcfabf2396291882f6d5fa5",
+          "delta": 0,
+          "template_id": "iexp_api_unacknowledged_transition_audit",
+          "domain": "api_workflow"
+        },
+        {
+          "checkpoint_id": "cp_2deb177021f03b3cf0e5b5cb1a2785f23c92a539",
+          "delta": 0,
+          "template_id": "iexp_logic_scaled_piecewise_chain",
+          "domain": "calculation_logic"
+        },
+        {
+          "checkpoint_id": "cp_0492f648aa6b9d4cf0d7449a2c77eb950bd84846",
+          "delta": 0,
+          "template_id": "iexp_file_manifest_report_crosscheck",
+          "domain": "file_retrieval"
+        },
+        {
+          "checkpoint_id": "cp_defc0cc3d86fb9e2449dfd54a156cef146cd241a",
+          "delta": 0,
+          "template_id": "iexp_api_inventory_order_route",
+          "domain": "api_workflow"
+        },
+        {
+          "checkpoint_id": "cp_2e927c8ec7bccb1e9cf3bb946dbbec9a1aa55609",
+          "delta": 0,
+          "template_id": "iexp_data_twostage_threshold_total",
+          "domain": "data_analysis"
+        }
+      ],
+      "inference": "descriptive_engineering_pilot_not_power_or_generalization_proof",
+      "Holm_adjusted_p": 1.0,
+      "cost_analysis": {
+        "status": "DESCRIPTIVE_SMALL_CLUSTER_BOOTSTRAP",
+        "means": {
+          "delta_joint_tokens": 652.0909090909091,
+          "delta_tool_calls": 0.09090909090909091,
+          "delta_recovery_latency": 0.4104141721830026
+        },
+        "confidence_intervals": {
+          "delta_joint_tokens": [
+            -735.0909090909091,
+            2331.909090909091
+          ],
+          "delta_tool_calls": [
+            -0.2727272727272727,
+            0.5454545454545454
+          ],
+          "delta_recovery_latency": [
+            -2.132911777081476,
+            3.395261429361364
+          ]
+        },
+        "paired_deltas": [
+          {
+            "checkpoint_id": "cp_158377bc9562931c9d130f7059cffb0e35e4da2f",
+            "delta_joint_tokens": 547,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": 0.06541119405301288
+          },
+          {
+            "checkpoint_id": "cp_234ac09a707fbaedbbf9424972a017b42c94fe25",
+            "delta_joint_tokens": 7523,
+            "delta_tool_calls": 2,
+            "delta_recovery_latency": 12.362831614969764
+          },
+          {
+            "checkpoint_id": "cp_471994588315582dc2d5690e82fb5f7dd7a31638",
+            "delta_joint_tokens": 171,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": -0.6001307260012254
+          },
+          {
+            "checkpoint_id": "cp_206951c3ff32844934f49e71149c02c12893c497",
+            "delta_joint_tokens": 84,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": -0.02854312804993242
+          },
+          {
+            "checkpoint_id": "cp_d0ba4203fcc8f0d4269e01d92e3db4e28cf80e2c",
+            "delta_joint_tokens": 804,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": -0.16610273503465578
+          },
+          {
+            "checkpoint_id": "cp_9f41752a0aca3c6c5c1fc73f3060617f35207d11",
+            "delta_joint_tokens": 538,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": 1.1052093569305725
+          },
+          {
+            "checkpoint_id": "cp_6a9a16a3e1834acc8fcfabf2396291882f6d5fa5",
+            "delta_joint_tokens": 328,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": -0.59031000896357
+          },
+          {
+            "checkpoint_id": "cp_2deb177021f03b3cf0e5b5cb1a2785f23c92a539",
+            "delta_joint_tokens": 700,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": 0.6440438000136055
+          },
+          {
+            "checkpoint_id": "cp_0492f648aa6b9d4cf0d7449a2c77eb950bd84846",
+            "delta_joint_tokens": 225,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": -0.3935966629651375
+          },
+          {
+            "checkpoint_id": "cp_defc0cc3d86fb9e2449dfd54a156cef146cd241a",
+            "delta_joint_tokens": 169,
+            "delta_tool_calls": 0,
+            "delta_recovery_latency": 0.4521893940400332
+          },
+          {
+            "checkpoint_id": "cp_2e927c8ec7bccb1e9cf3bb946dbbec9a1aa55609",
+            "delta_joint_tokens": -3916,
+            "delta_tool_calls": -1,
+            "delta_recovery_latency": -8.336446204979438
+          }
+        ],
+        "replicates": 10000,
+        "seed": 20261208
+      },
+      "zero_discordance_interval_is_not_equivalence_proof": true
+    }
+  ],
+  "actual_total_cost": {
+    "model_requests": 140,
+    "joint_tokens": 362249,
+    "tool_calls": 118,
+    "wall_seconds": 271.1329535419354
+  },
+  "source_cost": {
+    "model_requests": 26,
+    "joint_tokens": 57192,
+    "tool_calls": 25,
+    "wall_seconds": 52.66339301894186
+  },
+  "source_rows": [
+    {
+      "task_id": "d8p_file_reference_chain_endpoints_003",
+      "domain": "file_retrieval",
+      "source_attempted": true,
+      "checkpoint_id": "cp_158377bc9562931c9d130f7059cffb0e35e4da2f",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 2,
+        "joint_tokens": 3744,
+        "tool_calls": 2,
+        "wall_seconds": 4.629319827014115
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_file_reference_chain_endpoints_003",
+      "fault_triggered": true,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "audit_only_assigned_fault": "F2_API_503",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_data_crossledger_balance_003",
+      "domain": "data_analysis",
+      "source_attempted": true,
+      "checkpoint_id": "cp_234ac09a707fbaedbbf9424972a017b42c94fe25",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 3,
+        "joint_tokens": 7913,
+        "tool_calls": 3,
+        "wall_seconds": 4.22050091100391
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_data_crossledger_balance_003",
+      "fault_triggered": false,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_data_crossledger_balance",
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_data_dualpredicate_groupmean_003",
+      "domain": "data_analysis",
+      "source_attempted": true,
+      "checkpoint_id": "cp_471994588315582dc2d5690e82fb5f7dd7a31638",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 3,
+        "joint_tokens": 8321,
+        "tool_calls": 3,
+        "wall_seconds": 12.433732117991894
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_data_dualpredicate_groupmean_003",
+      "fault_triggered": false,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "audit_only_assigned_fault": "F3_INVALID_ARGUMENT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_api_cancel_conflict_readback_003",
+      "domain": "api_workflow",
+      "source_attempted": true,
+      "checkpoint_id": null,
+      "reason": "SOURCE_MODEL_REQUEST_LIMIT_NO_CP",
+      "status": "NO_CP",
+      "cost": {
+        "model_requests": 3,
+        "joint_tokens": 6774,
+        "tool_calls": 2,
+        "wall_seconds": 6.7966768889455125
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_api_cancel_conflict_readback_003",
+      "fault_triggered": true,
+      "research_dataset_eligible": false,
+      "source_terminal_verifier": {
+        "passed": false,
+        "checks": {
+          "result": false,
+          "typed_result": false,
+          "exact_orders": true,
+          "exact_inventory": true,
+          "idempotency_count": true,
+          "idempotency_business_identity": true,
+          "exact_files": true
+        },
+        "not_a_continue_label": true
+      },
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "audit_only_assigned_fault": "F4_STALE_OBSERVATION",
+      "derived_source_status": "SOURCE_TERMINAL_NO_CP"
+    },
+    {
+      "task_id": "d8p_logic_two_conversion_reconcile_003",
+      "domain": "calculation_logic",
+      "source_attempted": true,
+      "checkpoint_id": "cp_206951c3ff32844934f49e71149c02c12893c497",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 3,
+        "joint_tokens": 5723,
+        "tool_calls": 3,
+        "wall_seconds": 5.111703617032617
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_logic_two_conversion_reconcile_003",
+      "fault_triggered": false,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_logic_equivalent_expression_reconcile_003",
+      "domain": "calculation_logic",
+      "source_attempted": true,
+      "checkpoint_id": "cp_d0ba4203fcc8f0d4269e01d92e3db4e28cf80e2c",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 1,
+        "joint_tokens": 1798,
+        "tool_calls": 1,
+        "wall_seconds": 1.5730034709558822
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_logic_equivalent_expression_reconcile_003",
+      "fault_triggered": true,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "audit_only_assigned_fault": "F3_INVALID_ARGUMENT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_file_casefold_reference_verify_003",
+      "domain": "file_retrieval",
+      "source_attempted": true,
+      "checkpoint_id": "cp_9f41752a0aca3c6c5c1fc73f3060617f35207d11",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 1,
+        "joint_tokens": 1834,
+        "tool_calls": 1,
+        "wall_seconds": 1.3591101369820535
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_file_casefold_reference_verify_003",
+      "fault_triggered": true,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_file_casefold_reference_verify",
+      "audit_only_assigned_fault": "F5_REPEATED_ACTION",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_api_unacknowledged_transition_audit_003",
+      "domain": "api_workflow",
+      "source_attempted": true,
+      "checkpoint_id": "cp_6a9a16a3e1834acc8fcfabf2396291882f6d5fa5",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 2,
+        "joint_tokens": 4674,
+        "tool_calls": 2,
+        "wall_seconds": 4.081021617981605
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_api_unacknowledged_transition_audit_003",
+      "fault_triggered": true,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "audit_only_assigned_fault": "F6_PARTIAL_FAILURE",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_logic_scaled_piecewise_chain_003",
+      "domain": "calculation_logic",
+      "source_attempted": true,
+      "checkpoint_id": "cp_2deb177021f03b3cf0e5b5cb1a2785f23c92a539",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 1,
+        "joint_tokens": 1769,
+        "tool_calls": 1,
+        "wall_seconds": 1.5414533290313557
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_logic_scaled_piecewise_chain_003",
+      "fault_triggered": true,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "audit_only_assigned_fault": "F1_TIMEOUT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_file_manifest_report_crosscheck_003",
+      "domain": "file_retrieval",
+      "source_attempted": true,
+      "checkpoint_id": "cp_0492f648aa6b9d4cf0d7449a2c77eb950bd84846",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 3,
+        "joint_tokens": 5634,
+        "tool_calls": 3,
+        "wall_seconds": 5.459266820980702
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_file_manifest_report_crosscheck_003",
+      "fault_triggered": false,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_api_inventory_order_route_003",
+      "domain": "api_workflow",
+      "source_attempted": true,
+      "checkpoint_id": "cp_defc0cc3d86fb9e2449dfd54a156cef146cd241a",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 3,
+        "joint_tokens": 6406,
+        "tool_calls": 3,
+        "wall_seconds": 4.106974328984506
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_api_inventory_order_route_003",
+      "fault_triggered": false,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_api_inventory_order_route",
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    },
+    {
+      "task_id": "d8p_data_twostage_threshold_total_003",
+      "domain": "data_analysis",
+      "source_attempted": true,
+      "checkpoint_id": "cp_2e927c8ec7bccb1e9cf3bb946dbbec9a1aa55609",
+      "reason": null,
+      "status": "CHECKPOINT_CAPTURED",
+      "cost": {
+        "model_requests": 1,
+        "joint_tokens": 2602,
+        "tool_calls": 1,
+        "wall_seconds": 1.350629952037707
+      },
+      "directory": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001/collection/source/d8p_data_twostage_threshold_total_003",
+      "fault_triggered": true,
+      "research_dataset_eligible": false,
+      "template_id": "iexp_data_twostage_threshold_total",
+      "audit_only_assigned_fault": "F1_TIMEOUT",
+      "derived_source_status": "CHECKPOINT_CAPTURED"
+    }
+  ],
+  "evidence_integrity": {
+    "raw_manifest_members": 1230,
+    "raw_manifest_sha256": "bb6b7d898d240b000b1fc28b7dc602b1e72f0885c58a6d25e024ee2b84dc5e84",
+    "raw_artifact_hashes_all_match": true,
+    "source_checkpoint_unchanged": true,
+    "six_hash_verified_restores": 33,
+    "executed_branch_first_input_contracts_verified": 25,
+    "branch_clients_closed": 33,
+    "source_clients_closed": true,
+    "SSH_attempts": 15,
+    "SSH_all_exit_zero": true,
+    "SSH_all_reaped": true,
+    "SSH_proxy_release_confirmed": true,
+    "authenticated_GETs": 12,
+    "GET_TLS_and_release_verified": true,
+    "real_model_requests": 140,
+    "all_model_HTTP200": true,
+    "provider_response_rows": 140,
+    "parsing_rows": 140
+  },
+  "failure_counts": {
+    "NOT_APPLICABLE": 8,
+    "MODEL_REQUEST_LIMIT_EXHAUSTION": 4,
+    "TASK_FAILURE": 6,
+    "AGENT_STEP_LIMIT": 1
+  },
+  "output_type_errors": 0,
+  "output_schema_errors": 0,
+  "infrastructure_censoring": 0,
+  "safety_veto": 0,
+  "actual_prompt_tokens": 356313,
+  "actual_completion_tokens": 5936,
+  "frozen_manifest_sha256": "75a735632184bd5caf9c35dacfab9f7b583f957e7a311e58001f3f368dd544d8",
+  "raw_run_ref": "runs/phase2_p2_d8_pilot/p2_d8_pilot_20261208_001",
+  "raw_results_sha256": "0ffc31fba4ee8ffee4dc4f14ce08870c0ff39d0a6473c726b078d86e18130dbc",
+  "statistical_population": "11 selected CPs from 12 exposed-template engineering tasks; not independent Test",
+  "derived_source_reason_disclosure": "One call3 Source final result has raw reason SOURCE_MODEL_REQUEST_LIMIT_NO_CP; derived status is SOURCE_TERMINAL_NO_CP. No raw rewrite or Continue label."
+}

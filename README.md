@@ -4,7 +4,16 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
-**2026-12-07：P2-D7 两阶段单任务真实正例通过（P2_D7_PASS，工程）；正式研究数据资格仍为 false。**
+**2026-12-08：P2-D8 四域真实配对 Pilot 完成（PILOT_COMPLETE_RESEARCH_INELIGIBLE）。**
+12次新Source获得11个主Checkpoint；25条真实模型分支、8条RETRY NA检查。
+CONTINUE与REPLAN均6/11成功，安全适用RETRY为2/3；Rescue/Harm均0，未观察到成功率提升。
+实际140次模型请求、362,249 Joint Tokens、118次工具尝试，六Hash/输入合同、预算和资源释放核对通过。
+在3个同CP配对中RETRY平均少约3,819.67 Joint Tokens，仅为小样本成本观测。
+vLLM运行版本仍UNKNOWN，研究数据资格false；未启动48任务扩展或模型训练。
+见[真实Pilot报告](docs/phase2/daily_reports/p2_d8_pilot_final_report.md)、
+[机器结果](docs/phase2/audits/p2_d8_pilot_results.json)和[配对分析](docs/phase2/p2_d8_pilot_analysis.md)。
+
+**2026-12-07：P2-D7 两阶段单任务真实正例通过（P2_D7_PASS，工程）。**
 工程 Pilot、历史确定性参考实验与 Train OOF 均不能当作独立 Test 结论。
 
 P2-D7 Stage 1/2 已完成离线验收：按公开定义审计 24 模板/48 任务的答案根类型，
@@ -35,7 +44,7 @@ P2-D7 Stage 1/2 已完成离线验收：按公开定义审计 24 模板/48 任�
 见[离线验收](docs/phase2/daily_reports/p2_d7_stage2_offline_acceptance.md)和
 [独立单任务授权申请](docs/phase2/p2_d7_stage3_authorization_request.md)。
 
-最新 Run `exploratory_expansion48_20261207_001` 完成 48/48 次 Source、48 次独立 CONTINUE，
+历史扩充 Run `exploratory_expansion48_20261207_001` 完成 48/48 次 Source、48 次独立 CONTINUE，
 保存 **113 CP（48 主 CP、65 共享后缀）/ 24 模板**；300 请求、663,906 Joint Tokens。
 45 条完成 Verifier：成功 0、失败 45；另 3 条 Safety Veto 不赋失败标签。
 36 个最终答案仍是字符串，1 个为对象，另 8 个用满 10 次请求但未耗尽 50,000 Token。新 Wire 已允许原生对象，
@@ -72,7 +81,7 @@ Source 0/48、CP 0，[其历史报告](docs/phase2/daily_reports/exploratory_exp
 | 历史正式 Train | 95 有效主 Checkpoint、48 模板；CONTINUE 成功 85、失败 10 |
 | 风险特征 | 原有 18 个公开决策时刻特征，不含隐藏故障、未来或最终状态 |
 | 模型比较 | 3 折 template OOF：Majority、LR、Random Forest、Gradient Boosting |
-| 最新真实三动作 | 12 CP / 8 模板 / 27 分支；25 通过、2 验证失败；98 请求、242,303 Tokens |
+| 最新真实三动作 | D8：11 CP / 11 模板 / 25 真实模型分支，另8 RETRY NA；含Source共140请求、362,249 Tokens；C/RP各6/11，R2/3 |
 | 冻结 B2 | 12 CP、27 适用分支、9 RETRY NA 全部完成；C 与 RP 均 11/12，RT 3/3 |
 | 轨迹扩充 | 新版 Source 48/48、113 CP / 24 模板；48 独立 C，45 验证失败、3 安全否决；工程完成，格式问题待审，不训练 |
 | 风险策略 | 五策略共同观测 12/12 CP，均 11/12 成功；未观察到成功率收益 |

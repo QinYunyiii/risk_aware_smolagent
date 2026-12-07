@@ -1,0 +1,1330 @@
+{
+  "run_id": "p2_d8_pilot_20261208_001",
+  "execution_commit": "797e62f44fbceb0a89b7509b599b97824a8d220c",
+  "actual": {
+    "model_requests": 140,
+    "joint_tokens": 362249,
+    "tool_calls": 118,
+    "wall_seconds": 271.1329535419354
+  },
+  "hard_limits": {
+    "joint_tokens": 1800000,
+    "model_requests": 336,
+    "tool_calls": 408,
+    "wall_seconds": 32400
+  },
+  "source": {
+    "model_requests": 26,
+    "joint_tokens": 57192,
+    "tool_calls": 25,
+    "wall_seconds": 52.66339301894186
+  },
+  "per_action": {
+    "CONTINUE": {
+      "executed_or_checked": 11,
+      "labelled": 11,
+      "success": 6,
+      "failure": 5,
+      "success_rate": 0.5454545454545454,
+      "statuses": {
+        "VERIFIED": 6,
+        "BUDGET_EXHAUSTION": 2,
+        "VERIFICATION_FAILURE": 3
+      },
+      "cost": {
+        "model_requests": 49,
+        "joint_tokens": 128173,
+        "tool_calls": 38,
+        "wall_seconds": 90.66460809210548
+      }
+    },
+    "RETRY": {
+      "executed_or_checked": 11,
+      "labelled": 3,
+      "success": 2,
+      "failure": 1,
+      "success_rate": 0.6666666666666666,
+      "statuses": {
+        "VERIFIED": 2,
+        "NOT_APPLICABLE": 8,
+        "BUDGET_EXHAUSTION": 1
+      },
+      "cost": {
+        "model_requests": 15,
+        "joint_tokens": 41538,
+        "tool_calls": 16,
+        "wall_seconds": 32.625210581871215
+      }
+    },
+    "REPLAN": {
+      "executed_or_checked": 11,
+      "labelled": 11,
+      "success": 6,
+      "failure": 5,
+      "success_rate": 0.5454545454545454,
+      "statuses": {
+        "VERIFIED": 6,
+        "BUDGET_EXHAUSTION": 2,
+        "VERIFICATION_FAILURE": 3
+      },
+      "cost": {
+        "model_requests": 50,
+        "joint_tokens": 135346,
+        "tool_calls": 39,
+        "wall_seconds": 95.17974184901686
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "d8p_file_reference_chain_endpoints_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 2,
+            "joint_tokens": 3744,
+            "tool_calls": 2,
+            "wall_seconds": 4.629319827014115
+          },
+          "prompt_tokens": 3702,
+          "completion_tokens": 42,
+          "session": {
+            "approval_id": "a13f004092bb25250ee1c987ceee05f1dfd0c829df58fe9ab683f94c03b0dbfa",
+            "authorization_digest": "15141d6114005621aaced46bf3d80474823742440ed13c26751612360046ab1d",
+            "branches": [],
+            "network_requests": 2,
+            "model_requests": 2,
+            "prompt_tokens": 3702,
+            "completion_tokens": 42,
+            "provider_wall_seconds": 4.355542920005973,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 6,
+            "joint_tokens": 14210,
+            "tool_calls": 5,
+            "wall_seconds": 8.165299629035871
+          },
+          "prompt_tokens": 14038,
+          "completion_tokens": 172,
+          "session": {
+            "approval_id": "6960d2e71ab261853c145cd019049eff8289cbd16c8eb4b77055ae7cca649ae7",
+            "authorization_digest": "bbf9086542e3b04dd373497b6b5c6a3a10e8c05ca9c8f68dcb6851817a3e3ff7",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 6,
+            "model_requests": 6,
+            "prompt_tokens": 14038,
+            "completion_tokens": 172,
+            "provider_wall_seconds": 7.582787149120122,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 6,
+            "joint_tokens": 13663,
+            "tool_calls": 5,
+            "wall_seconds": 8.101276048982982
+          },
+          "prompt_tokens": 13500,
+          "completion_tokens": 163,
+          "session": {
+            "approval_id": "3b05f405fceaea974d84414979faaf5bf154ee31f9b033e840cd56af8971baa4",
+            "authorization_digest": "c986f6df1f3cbe9f7c56e707e300f78700f08388acb2ca1c4b3bc20cb4b49c3b",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 6,
+            "model_requests": 6,
+            "prompt_tokens": 13500,
+            "completion_tokens": 163,
+            "provider_wall_seconds": 7.4351816499838606,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 6775,
+            "tool_calls": 3,
+            "wall_seconds": 4.205964145017788
+          },
+          "prompt_tokens": 6690,
+          "completion_tokens": 85,
+          "session": {
+            "approval_id": "16336e4a5e4ec9444f8fef6bc24febc735584c4a7fb64ef57fcba9e593f95e9b",
+            "authorization_digest": "25f690993ba2f7f6bc8ab8bdb1bdcd4238e72978ab639de7beb84700e60d8b13",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 6690,
+            "completion_tokens": 85,
+            "provider_wall_seconds": 3.8457970990566537,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 17,
+        "joint_tokens": 38392,
+        "tool_calls": 15,
+        "wall_seconds": 25.101859650050756
+      }
+    },
+    {
+      "task_id": "d8p_data_crossledger_balance_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 7913,
+            "tool_calls": 3,
+            "wall_seconds": 4.22050091100391
+          },
+          "prompt_tokens": 7827,
+          "completion_tokens": 86,
+          "session": {
+            "approval_id": "88c03adba6fc7e7708061fd8e93a6cda29ae3aafabff47e7cbae69cd7291e6f7",
+            "authorization_digest": "9850c9e1d02eee7250f41d8750847b1e23dd1188ad1744af79acb2131c02c502",
+            "branches": [],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 7827,
+            "completion_tokens": 86,
+            "provider_wall_seconds": 3.85823828302091,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 2,
+            "joint_tokens": 6011,
+            "tool_calls": 1,
+            "wall_seconds": 4.391232360037975
+          },
+          "prompt_tokens": 5921,
+          "completion_tokens": 90,
+          "session": {
+            "approval_id": "673dc7edce52e33756e88c9afc6467eebb9af6d49f94e78615b775cc175e7d1b",
+            "authorization_digest": "46e6225477666e9c47f279520c797da732dc835b45771ef9f32f0fe5a4854799",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 2,
+            "model_requests": 2,
+            "prompt_tokens": 5921,
+            "completion_tokens": 90,
+            "provider_wall_seconds": 4.153289214009419,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.061338058032561094
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "b914c82a590f4e563555eca1240198c7de15bee55c8408e60a9c74d2a72d3fd7",
+            "authorization_digest": "a0937fc6b02d4668864138f0ad838eaebdb987f97fc70571ff7d40232a04714e",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 4,
+            "joint_tokens": 13534,
+            "tool_calls": 3,
+            "wall_seconds": 16.753780337050557
+          },
+          "prompt_tokens": 13115,
+          "completion_tokens": 419,
+          "session": {
+            "approval_id": "268f91c32f187a037f75920819b9348f6ab72d3dc5102373355040479ed3c646",
+            "authorization_digest": "eaa94cd916abf24e538fdc2949e2749fec6d34987ec27728b26cf509283cf7e1",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 4,
+            "model_requests": 4,
+            "prompt_tokens": 13115,
+            "completion_tokens": 419,
+            "provider_wall_seconds": 16.282725523982663,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 9,
+        "joint_tokens": 27458,
+        "tool_calls": 7,
+        "wall_seconds": 25.426851666125003
+      }
+    },
+    {
+      "task_id": "d8p_data_dualpredicate_groupmean_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 8321,
+            "tool_calls": 3,
+            "wall_seconds": 12.433732117991894
+          },
+          "prompt_tokens": 8001,
+          "completion_tokens": 320,
+          "session": {
+            "approval_id": "8a4ab9ab599ccb996ed6115f984741351e41e6ce696819ae3fe6ceea7dea0d6a",
+            "authorization_digest": "d8d6d6fe3f743620de4fa6d5ecebb46aad07ca7299b2c3b37a3cabea7669f1e0",
+            "branches": [],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 8001,
+            "completion_tokens": 320,
+            "provider_wall_seconds": 12.099082482978702,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 2,
+            "joint_tokens": 6636,
+            "tool_calls": 1,
+            "wall_seconds": 5.656335847976152
+          },
+          "prompt_tokens": 6509,
+          "completion_tokens": 127,
+          "session": {
+            "approval_id": "42a15941bc424d628120ead431cb6890d8fdc22f1d81e13fe42694864ef3ed4b",
+            "authorization_digest": "2ef1e7306619a8b5518b95766054e6edc92d464360a54c9d3b0ff4f73c511bef",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 2,
+            "model_requests": 2,
+            "prompt_tokens": 6509,
+            "completion_tokens": 127,
+            "provider_wall_seconds": 5.434681108046789,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 2,
+            "joint_tokens": 6807,
+            "tool_calls": 1,
+            "wall_seconds": 5.055990644032136
+          },
+          "prompt_tokens": 6680,
+          "completion_tokens": 127,
+          "session": {
+            "approval_id": "03dc53f72f8ac5122670c86c02345fc544a28602cf1ca472af5c49402b917e3b",
+            "authorization_digest": "5723d49276bb2a58d550c7c5c0a6e21cd645b45e370713bc85fa5a46a8938f1d",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 2,
+            "model_requests": 2,
+            "prompt_tokens": 6680,
+            "completion_tokens": 127,
+            "provider_wall_seconds": 4.8286158490227535,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.04053273395402357
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "11e0dcfd17ad9e085ef99493f47145888798448a96a91663ae882efac3ff051e",
+            "authorization_digest": "5b276bfa255e5848395532fc09afe6f5d2710513ff3765a969473597a229ee59",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 7,
+        "joint_tokens": 21764,
+        "tool_calls": 5,
+        "wall_seconds": 23.186591343954206
+      }
+    },
+    {
+      "task_id": "d8p_api_cancel_conflict_readback_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 6774,
+            "tool_calls": 2,
+            "wall_seconds": 6.7966768889455125
+          },
+          "prompt_tokens": 6612,
+          "completion_tokens": 162,
+          "session": {
+            "approval_id": "797a8efa4027039ad6c54a67c16afd8dd3e96c1d99683b847852aff596bc04ba",
+            "authorization_digest": "a95bdeb4f8b0fc9aeec1267f4b4a6ac1473471e26b686a4b6c67d1292b0fbfc1",
+            "branches": [],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 6612,
+            "completion_tokens": 162,
+            "provider_wall_seconds": 6.372145798057318,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 3,
+        "joint_tokens": 6774,
+        "tool_calls": 2,
+        "wall_seconds": 6.7966768889455125
+      }
+    },
+    {
+      "task_id": "d8p_logic_two_conversion_reconcile_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 5723,
+            "tool_calls": 3,
+            "wall_seconds": 5.111703617032617
+          },
+          "prompt_tokens": 5615,
+          "completion_tokens": 108,
+          "session": {
+            "approval_id": "6c14eff9711a5823006330c81f32e05d257ee660dea1504f31cd15b9209ae91d",
+            "authorization_digest": "9b515eba997ef469cd2bfc35011f09f57e338f15b2e0fa3074b4d88578ff085d",
+            "branches": [],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 5615,
+            "completion_tokens": 108,
+            "provider_wall_seconds": 4.768910648999736,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 1,
+            "joint_tokens": 2195,
+            "tool_calls": 0,
+            "wall_seconds": 2.5904382609878667
+          },
+          "prompt_tokens": 2138,
+          "completion_tokens": 57,
+          "session": {
+            "approval_id": "d890986fcb18040d4b6a9ebe481721540be1324d4957f5b7936e5ee966bb85f9",
+            "authorization_digest": "ddee8581abfabfad5a5da3e9dbbeccfa11a455cf4b7ba4383e452261e0412095",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 1,
+            "model_requests": 1,
+            "prompt_tokens": 2138,
+            "completion_tokens": 57,
+            "provider_wall_seconds": 2.466032271971926,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 1,
+            "joint_tokens": 2111,
+            "tool_calls": 0,
+            "wall_seconds": 2.618651768018026
+          },
+          "prompt_tokens": 2054,
+          "completion_tokens": 57,
+          "session": {
+            "approval_id": "01e494136567257870d3bec2880d547c2e0473c244cff0ca15d6f735f91d0662",
+            "authorization_digest": "dff60aaf053a999d33bb26bcb07a9350f2f159667e11c3349bf1f52e723dae13",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 1,
+            "model_requests": 1,
+            "prompt_tokens": 2054,
+            "completion_tokens": 57,
+            "provider_wall_seconds": 2.4943046929547563,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.03501756297191605
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "d517703af2bf70e58e3179bf669b8b5ba08fc159a37eba4990ebbb25f422037e",
+            "authorization_digest": "ec6fc0268e68d59f2cb84502c45b0ca96aa8407c94565565addff355ce5e4f29",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 5,
+        "joint_tokens": 10029,
+        "tool_calls": 3,
+        "wall_seconds": 10.355811209010426
+      }
+    },
+    {
+      "task_id": "d8p_logic_equivalent_expression_reconcile_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 1,
+            "joint_tokens": 1798,
+            "tool_calls": 1,
+            "wall_seconds": 1.5730034709558822
+          },
+          "prompt_tokens": 1769,
+          "completion_tokens": 29,
+          "session": {
+            "approval_id": "2212ad985afa679a64aabe6b3d0f3bc51702e6e37e77211f7c238a6c65681f36",
+            "authorization_digest": "f0926ace7a50a6bff5ed764c9a59e4fc310f1749e95d87e88dfa279d507a6c05",
+            "branches": [],
+            "network_requests": 1,
+            "model_requests": 1,
+            "prompt_tokens": 1769,
+            "completion_tokens": 29,
+            "provider_wall_seconds": 1.414894910005387,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 9,
+            "joint_tokens": 24965,
+            "tool_calls": 8,
+            "wall_seconds": 13.29921970696887
+          },
+          "prompt_tokens": 24704,
+          "completion_tokens": 261,
+          "session": {
+            "approval_id": "36bbe26fc312f68367b88d2e66d17dece74d3ec15288571f8c4d9b8f727f5580",
+            "authorization_digest": "c4a834a8174750e8c3d647409ac82633893db2dc94d53dc4a2d78f848228573c",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 9,
+            "model_requests": 9,
+            "prompt_tokens": 24704,
+            "completion_tokens": 261,
+            "provider_wall_seconds": 12.320258476946037,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.05372489499859512
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "6aa327843f2daf8d79a8b3c4602bb686f67894db3879628b2d1b804b30875dc7",
+            "authorization_digest": "23a6d513e0ae86e426651cde5059f93587098c504853c4f723a3e0e1a83b533d",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 9,
+            "joint_tokens": 24161,
+            "tool_calls": 8,
+            "wall_seconds": 13.46419537399197
+          },
+          "prompt_tokens": 23900,
+          "completion_tokens": 261,
+          "session": {
+            "approval_id": "b95facdca45b249ef2e8f6f4f9d49e71a2ae59d3d9298d0081eb65540dfa0f51",
+            "authorization_digest": "a20efdbdae302d5af06a511968959a7be8d9afe509dd7b812c4c55ef45fb6a44",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 9,
+            "model_requests": 9,
+            "prompt_tokens": 23900,
+            "completion_tokens": 261,
+            "provider_wall_seconds": 12.548450127942488,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 19,
+        "joint_tokens": 50924,
+        "tool_calls": 17,
+        "wall_seconds": 28.390143446915317
+      }
+    },
+    {
+      "task_id": "d8p_file_casefold_reference_verify_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 1,
+            "joint_tokens": 1834,
+            "tool_calls": 1,
+            "wall_seconds": 1.3591101369820535
+          },
+          "prompt_tokens": 1814,
+          "completion_tokens": 20,
+          "session": {
+            "approval_id": "c7be56d41cbe685fd52533d4beb271df6fd78f2530cd07573685fcd9478eba6e",
+            "authorization_digest": "f55da9c6fcb306e7d83e3b0b3c9a9c324b96e93fc9cfd042cc04d334616ee1e3",
+            "branches": [],
+            "network_requests": 1,
+            "model_requests": 1,
+            "prompt_tokens": 1814,
+            "completion_tokens": 20,
+            "provider_wall_seconds": 1.19569495995529,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.033777317963540554
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "ed0a502e248cb163019a684265493e71b7a0bee5378743462eaae22b55adc08f",
+            "authorization_digest": "2970ceae9128e78beed0cf1ce9c3193b6f1f0b67260e58f8a972ccdce44ef938",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 6,
+            "joint_tokens": 14424,
+            "tool_calls": 5,
+            "wall_seconds": 8.726749666966498
+          },
+          "prompt_tokens": 14254,
+          "completion_tokens": 170,
+          "session": {
+            "approval_id": "d8c6665038d0c40ae056be53e0e0111942b246dbf809abe73c230bc8d83d1905",
+            "authorization_digest": "e590bc639fa57409229e1ab86955d132888b2c46421543cfa7a5791fbb67da8c",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 6,
+            "model_requests": 6,
+            "prompt_tokens": 14254,
+            "completion_tokens": 170,
+            "provider_wall_seconds": 8.133869587036315,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 6,
+            "joint_tokens": 13886,
+            "tool_calls": 5,
+            "wall_seconds": 7.6211034480365925
+          },
+          "prompt_tokens": 13716,
+          "completion_tokens": 170,
+          "session": {
+            "approval_id": "d3f7315788b55819d43abf5d33093e77eadefedb976fe3be5df6f6c7d838b7f2",
+            "authorization_digest": "0c22a26fa092e455a992580e84a5e3ac4abb5b245369ddd5882aac698d5a02b6",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 6,
+            "model_requests": 6,
+            "prompt_tokens": 13716,
+            "completion_tokens": 170,
+            "provider_wall_seconds": 7.046194181079045,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 13,
+        "joint_tokens": 30144,
+        "tool_calls": 11,
+        "wall_seconds": 17.740740569948684
+      }
+    },
+    {
+      "task_id": "d8p_api_unacknowledged_transition_audit_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 2,
+            "joint_tokens": 4674,
+            "tool_calls": 2,
+            "wall_seconds": 4.081021617981605
+          },
+          "prompt_tokens": 4585,
+          "completion_tokens": 89,
+          "session": {
+            "approval_id": "a66c9f2a0058c6ce93f4d6bb4d591e9c4a245cb4e6e9a1a04841aa5b31015db8",
+            "authorization_digest": "32e39c5b39950fa8d988a1d9d1a8fb8cd56edf1434c1ad1ab9ec859a04d6b34c",
+            "branches": [],
+            "network_requests": 2,
+            "model_requests": 2,
+            "prompt_tokens": 4585,
+            "completion_tokens": 89,
+            "provider_wall_seconds": 3.7539173149853013,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.0332600399851799
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "508cc375ff63dc12d4c05e44439efa3c73f4da36061d6a01d719de726581aa4b",
+            "authorization_digest": "e2f626919e5d1675d488b6b63e692a0e8ef5be5de21c47e5da646f31df118816",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 4,
+            "joint_tokens": 11201,
+            "tool_calls": 3,
+            "wall_seconds": 9.384281433012802
+          },
+          "prompt_tokens": 10986,
+          "completion_tokens": 215,
+          "session": {
+            "approval_id": "6d045d9d432434db1a9ad5fa68ba14e7595f8ff5fef338a0b2cf7f67de927e2c",
+            "authorization_digest": "a2bd98484a9da61c822d9b35b22e27cf3bb9d9c8474939d2d85cf5e77b8ef47c",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 4,
+            "model_requests": 4,
+            "prompt_tokens": 10986,
+            "completion_tokens": 215,
+            "provider_wall_seconds": 8.957507983082905,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 4,
+            "joint_tokens": 11529,
+            "tool_calls": 3,
+            "wall_seconds": 8.793571039976086
+          },
+          "prompt_tokens": 11314,
+          "completion_tokens": 215,
+          "session": {
+            "approval_id": "fc707bf533e8a5cd94206bf9a09517fd4ea550b02cdc7beb15f6e075f120ddb5",
+            "authorization_digest": "7aaca59269eef926489ff7909d0dc14e16f1773d4a0080a28f549d4072019a1c",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 4,
+            "model_requests": 4,
+            "prompt_tokens": 11314,
+            "completion_tokens": 215,
+            "provider_wall_seconds": 8.31709440506529,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 10,
+        "joint_tokens": 27404,
+        "tool_calls": 8,
+        "wall_seconds": 22.292134130955674
+      }
+    },
+    {
+      "task_id": "d8p_logic_scaled_piecewise_chain_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 1,
+            "joint_tokens": 1769,
+            "tool_calls": 1,
+            "wall_seconds": 1.5414533290313557
+          },
+          "prompt_tokens": 1741,
+          "completion_tokens": 28,
+          "session": {
+            "approval_id": "5155d2025479595f014e14f125c735101d1b9c8426344edb2722a35052f9b55d",
+            "authorization_digest": "c7f4fc6e91362c9ea09cd28f568f8e6a83e0f87883beb7e3a11ad440fe2591a6",
+            "branches": [],
+            "network_requests": 1,
+            "model_requests": 1,
+            "prompt_tokens": 1741,
+            "completion_tokens": 28,
+            "provider_wall_seconds": 1.3802507109940052,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 9,
+            "joint_tokens": 23469,
+            "tool_calls": 8,
+            "wall_seconds": 12.158615549036767
+          },
+          "prompt_tokens": 23217,
+          "completion_tokens": 252,
+          "session": {
+            "approval_id": "e4601ca0482bbe4b71b0e04d3d3c16fe2593b784edd8e200e9403e80b890ff79",
+            "authorization_digest": "51fb827e232ccf0aa7a45fc5502161c78202c3f8c02383fa15d3e90a6dfcd20d",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 9,
+            "model_requests": 9,
+            "prompt_tokens": 23217,
+            "completion_tokens": 252,
+            "provider_wall_seconds": 11.26859343785327,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 8,
+            "joint_tokens": 20906,
+            "tool_calls": 9,
+            "wall_seconds": 10.485271075973287
+          },
+          "prompt_tokens": 20682,
+          "completion_tokens": 224,
+          "session": {
+            "approval_id": "3e94190137786945282d53438504f7a83f7ad0e7676093d1d3ec23e8bc6785ac",
+            "authorization_digest": "5deffa33b23aadc3056ce2e2f07b7f881a504c5f80b3b19f2000073efa9bda4f",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 8,
+            "model_requests": 8,
+            "prompt_tokens": 20682,
+            "completion_tokens": 224,
+            "provider_wall_seconds": 9.651998253131751,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 9,
+            "joint_tokens": 22769,
+            "tool_calls": 8,
+            "wall_seconds": 11.514699416002259
+          },
+          "prompt_tokens": 22517,
+          "completion_tokens": 252,
+          "session": {
+            "approval_id": "8b680beae04c9a079154bce3e7f051d935f97b97aa85d91ce265c5a5c9543f4c",
+            "authorization_digest": "c4611af7a830334fa34703c7c106e5c0d5c9209361adc0f10ba94e0bccd7f774",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 9,
+            "model_requests": 9,
+            "prompt_tokens": 22517,
+            "completion_tokens": 252,
+            "provider_wall_seconds": 10.647089047939517,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 27,
+        "joint_tokens": 68913,
+        "tool_calls": 26,
+        "wall_seconds": 35.70003937004367
+      }
+    },
+    {
+      "task_id": "d8p_file_manifest_report_crosscheck_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 5634,
+            "tool_calls": 3,
+            "wall_seconds": 5.459266820980702
+          },
+          "prompt_tokens": 5540,
+          "completion_tokens": 94,
+          "session": {
+            "approval_id": "949e220da2f598b1546a2884f5a5cbadb8ecf0fc67afe28e82be620cd5a6f7e2",
+            "authorization_digest": "34b726b339dd1c09a4c298dd56f5f4c0a6bdccec15a17bca903a8b3b4fc45e20",
+            "branches": [],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 5540,
+            "completion_tokens": 94,
+            "provider_wall_seconds": 5.117447024967987,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.0400324990041554
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "7f0489c24bc0edf2257d43e85f8b22f078501099e6178e25d798647568f6a8c8",
+            "authorization_digest": "c7301cf6ad8a89c9b7206ad4931c7e6d48d38d0683e6c8ae5e92e6592b5b66ff",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 6617,
+            "tool_calls": 2,
+            "wall_seconds": 3.846369748993311
+          },
+          "prompt_tokens": 6539,
+          "completion_tokens": 78,
+          "session": {
+            "approval_id": "7d76eeaa3b14e1980a3015c88ffd47b762c0d601718418d2f725104105dfaaa8",
+            "authorization_digest": "736cd7f47fad38f5c42b98f4c9bd98af8e8d9bd5d98b163471e5745c24eb9607",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 6539,
+            "completion_tokens": 78,
+            "provider_wall_seconds": 3.481131508015096,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 6392,
+            "tool_calls": 2,
+            "wall_seconds": 4.239716185024008
+          },
+          "prompt_tokens": 6302,
+          "completion_tokens": 90,
+          "session": {
+            "approval_id": "b031258f4877a8324300f58c3d3c0923f12245226a1928a841930e802e61c4f4",
+            "authorization_digest": "73c6954915b9535fe6490b3ff0e8ea38fe46e35e28e31036bbea1982eef427a7",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 6302,
+            "completion_tokens": 90,
+            "provider_wall_seconds": 3.9369509629905224,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 9,
+        "joint_tokens": 18643,
+        "tool_calls": 7,
+        "wall_seconds": 13.585385254002176
+      }
+    },
+    {
+      "task_id": "d8p_api_inventory_order_route_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 3,
+            "joint_tokens": 6406,
+            "tool_calls": 3,
+            "wall_seconds": 4.106974328984506
+          },
+          "prompt_tokens": 6324,
+          "completion_tokens": 82,
+          "session": {
+            "approval_id": "4c1f9f00b6d31bbaa55750b155865c1215998bef05869c7502e9d021a43ff7ea",
+            "authorization_digest": "1130c2716dd95b37e1a78448510eb3b5148b30cb1a7a4731969767f8b3a2a42c",
+            "branches": [],
+            "network_requests": 3,
+            "model_requests": 3,
+            "prompt_tokens": 6324,
+            "completion_tokens": 82,
+            "provider_wall_seconds": 3.7551470120670274,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 2,
+            "joint_tokens": 4778,
+            "tool_calls": 1,
+            "wall_seconds": 3.991646074980963
+          },
+          "prompt_tokens": 4684,
+          "completion_tokens": 94,
+          "session": {
+            "approval_id": "b69fb9bf21aaf38940964f7d36fc07f39c59cd3511fca69207884c68c1273a9a",
+            "authorization_digest": "9a61485742325cc99e48d42889e2b71495b05bb42841dab183deb8f16b5c4ecb",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 2,
+            "model_requests": 2,
+            "prompt_tokens": 4684,
+            "completion_tokens": 94,
+            "provider_wall_seconds": 3.7780275960685685,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 0,
+            "joint_tokens": 0,
+            "tool_calls": 0,
+            "wall_seconds": 0.03365677600959316
+          },
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "session": {
+            "approval_id": "1b66fa2b338370fd6cbd5e1e0171c67bd31a9ed4f8fc1865999d5e06721d7e1d",
+            "authorization_digest": "646e21af4ca4383cbc54868c97335e49f1051e8aaffe84a7b495f6ddfe03305d",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 0,
+            "model_requests": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "provider_wall_seconds": 0.0,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 2,
+            "joint_tokens": 4947,
+            "tool_calls": 1,
+            "wall_seconds": 4.444494985975325
+          },
+          "prompt_tokens": 4853,
+          "completion_tokens": 94,
+          "session": {
+            "approval_id": "b0b67e8d71c514b5a9aa9c14854a2aa299a7d86945937f3184900610bd2fc485",
+            "authorization_digest": "92acdf680982dba71cadf9b760dae52306c02683f85b3ce143f9e4a8e12f8cef",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 2,
+            "model_requests": 2,
+            "prompt_tokens": 4853,
+            "completion_tokens": 94,
+            "provider_wall_seconds": 4.222648452967405,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 7,
+        "joint_tokens": 16131,
+        "tool_calls": 5,
+        "wall_seconds": 12.576772165950388
+      }
+    },
+    {
+      "task_id": "d8p_data_twostage_threshold_total_003",
+      "phases": [
+        {
+          "phase": "source",
+          "cost": {
+            "model_requests": 1,
+            "joint_tokens": 2602,
+            "tool_calls": 1,
+            "wall_seconds": 1.350629952037707
+          },
+          "prompt_tokens": 2580,
+          "completion_tokens": 22,
+          "session": {
+            "approval_id": "8ae849f19e525058ec7aa81b9476330c4b3a8639aeae32df5416276fb2dea36b",
+            "authorization_digest": "836ba4b83c592218d9a227a51e2cac5d4cf6e07f9547f1ff909d863140d1ab61",
+            "branches": [],
+            "network_requests": 1,
+            "model_requests": 1,
+            "prompt_tokens": 2580,
+            "completion_tokens": 22,
+            "provider_wall_seconds": 1.183406140014995,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "CONTINUE",
+          "cost": {
+            "model_requests": 5,
+            "joint_tokens": 16565,
+            "tool_calls": 4,
+            "wall_seconds": 19.681470136041753
+          },
+          "prompt_tokens": 16106,
+          "completion_tokens": 459,
+          "session": {
+            "approval_id": "91bddf618bd8e3e5868a23158738cc393c285e3e9db99f2b027c6693c046d6d6",
+            "authorization_digest": "adfb9da905ab6a4bff71c7dc1552fa03e52f6078f94d45f9bbab06f6dfa50006",
+            "branches": [
+              "CONTINUE"
+            ],
+            "network_requests": 5,
+            "model_requests": 5,
+            "prompt_tokens": 16106,
+            "completion_tokens": 459,
+            "provider_wall_seconds": 19.11607977101812,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "REPLAN",
+          "cost": {
+            "model_requests": 4,
+            "joint_tokens": 12649,
+            "tool_calls": 3,
+            "wall_seconds": 11.345212279993575
+          },
+          "prompt_tokens": 12364,
+          "completion_tokens": 285,
+          "session": {
+            "approval_id": "0e3b8a6c3f0e42d66125afd6840a0c50937e407ca056576270bedf8098a11f6d",
+            "authorization_digest": "52dfecd15f52779c0b21e1385faf3b51769e9c75caae9af11862e3ce29d026e4",
+            "branches": [
+              "REPLAN"
+            ],
+            "network_requests": 4,
+            "model_requests": 4,
+            "prompt_tokens": 12364,
+            "completion_tokens": 285,
+            "provider_wall_seconds": 10.909958271950018,
+            "closed": true,
+            "failed": false
+          }
+        },
+        {
+          "phase": "RETRY",
+          "cost": {
+            "model_requests": 4,
+            "joint_tokens": 13857,
+            "tool_calls": 4,
+            "wall_seconds": 17.602635477960575
+          },
+          "prompt_tokens": 13420,
+          "completion_tokens": 437,
+          "session": {
+            "approval_id": "7fdaf08e5af909a46dd4496954bb8dc39fda2357afd689d2e413b3392f0315c6",
+            "authorization_digest": "c5f24eeb488c756f267ceff159d05a1e3a18ce13d7fc44f8fa924bebb22bc375",
+            "branches": [
+              "RETRY"
+            ],
+            "network_requests": 4,
+            "model_requests": 4,
+            "prompt_tokens": 13420,
+            "completion_tokens": 437,
+            "provider_wall_seconds": 17.124523257021792,
+            "closed": true,
+            "failed": false
+          }
+        }
+      ],
+      "cost": {
+        "model_requests": 14,
+        "joint_tokens": 45673,
+        "tool_calls": 12,
+        "wall_seconds": 49.97994784603361
+      }
+    }
+  ],
+  "preflight": {
+    "get": 12,
+    "ssh": 15,
+    "weight_bytes": 32763100764
+  },
+  "prompt_tokens": 356313,
+  "completion_tokens": 5936,
+  "source_counted_once": true,
+  "runtime_reset": false,
+  "source_and_each_branch_original_limits_unchanged": true,
+  "filesystem_estimated_cohort_seconds": 592.3055160045624,
+  "cohort_time_estimate_is_not_monotonic_receipt": true,
+  "cohort_wall_cap_seconds": 64800,
+  "request_limit_utilization": 0.4166666666666667,
+  "joint_token_utilization": 0.20124944444444445,
+  "tool_limit_utilization": 0.28921568627450983,
+  "research_dataset_eligible": false
+}
