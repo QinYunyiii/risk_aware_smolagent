@@ -15,6 +15,8 @@ P2-D7 Stage 1/2 已完成离线验收：按公开定义审计 24 模板/48 任�
 见[本次真实尝试报告](docs/phase2/daily_reports/p2_d7_stage3_single_positive_report.md)。
 用户随后批准的一次独立重试也在同一 SSH 身份预检超时停止；
 [Attempt 002](docs/phase2/daily_reports/p2_d7_stage3_20261207_002_report.md)同样没有 GET 或模型请求，原结果保留。
+后续只读诊断实测权重顺序扫描约 1.46 MiB/s，并观察到较高 I/O 压力；
+当前等待存储侧处理，见[诊断证据及管理员交接](docs/phase2/daily_reports/p2_d7_ssh_identity_io_diagnosis.md)。
 真实正例仍未验证；vLLM UNKNOWN，研究资格保持 false。
 见[离线验收](docs/phase2/daily_reports/p2_d7_stage2_offline_acceptance.md)和
 [独立单任务授权申请](docs/phase2/p2_d7_stage3_authorization_request.md)。

@@ -1,0 +1,116 @@
+{
+  "status": "BLOCKED_STORAGE_IO",
+  "historical_gate_status": "STAGE3_FAILED",
+  "date": "2026-12-07",
+  "baseline_commit": "83fac5a07e0c791f8839ae902cec8cf67643c761",
+  "current_bottleneck": "FULL_WEIGHT_SCAN_IO_WAIT",
+  "current_bottleneck_confidence": "HIGH_OBSERVED_SLOW_SCAN_AND_HOST_IO_PRESSURE",
+  "historical_two_timeouts_same_cause": "LIKELY_NOT_DIRECTLY_PROVEN_NO_OLD_PHASE_LOGS",
+  "transport_probe": {
+    "exact_collector_bytes": 7420,
+    "stdin_EOF_passed": true,
+    "payload_sha256": "8e96056e8157f661a31864058ea54f4eb506fc52ea01e2164e23363f8c124201",
+    "remote_identity_script_executed": false
+  },
+  "sequential_sample": {
+    "bytes": 67108864,
+    "wall_seconds": 43.80789297726005,
+    "cpu_seconds": 0.26289453199999996,
+    "MiB_per_second": 1.460923948869701,
+    "cpu_fraction": 0.006001076841026436,
+    "weight_shard_total_bytes": 16381516776,
+    "linear_projection_seconds": 10693.66535139379,
+    "projection_is_not_a_full_file_measurement": true
+  },
+  "storage": {
+    "filesystem_type": "overlay",
+    "io_pressure": "some avg10=34.53 avg60=34.81 avg300=35.82 total=145208822763\nfull avg10=19.68 avg60=19.53 avg300=21.55 total=140077687050\n",
+    "cgroup_limits_exposed": false,
+    "physical_device_and_exact_throttling_cause": "UNKNOWN_CONTAINER_ONLY"
+  },
+  "diagnostic_operations": {
+    "ssh_attempts": 5,
+    "remote_commands": 5,
+    "sample_weight_bytes": 72351744,
+    "plus_small_config_and_index_reads": true,
+    "authenticated_GET": 0,
+    "Qwen": 0,
+    "Source": 0,
+    "Checkpoint": 0,
+    "full_weight_attestations": 0,
+    "GPU_queries": 0,
+    "GPU_vllm_changes": 0,
+    "remote_file_writes": 0,
+    "automatic_gate_retries": 0
+  },
+  "probes": [
+    {
+      "id": "sequential_weight_probe_20261207_001",
+      "ssh_return_code": 0,
+      "elapsed_seconds": 8.80344721901929,
+      "local_timeout": false,
+      "outcome": "ERROR_KeyError",
+      "manifest_sha256": "500e7f7f56acd641da55c678e9f06636f09b9a09bbb4841ec1a452842bfa4007",
+      "manifest_entries": 6
+    },
+    {
+      "id": "sequential_weight_probe_20261207_002",
+      "ssh_return_code": 0,
+      "elapsed_seconds": 50.31086276599672,
+      "local_timeout": false,
+      "outcome": "DIAGNOSTIC_BYTE_CAP_REACHED",
+      "manifest_sha256": "457d7150c9c81b82272b774561eb377359df65c1a0496020908451495f53bca7",
+      "manifest_entries": 6
+    },
+    {
+      "id": "ssh_stdin_probe_20261207_001",
+      "ssh_return_code": 0,
+      "elapsed_seconds": 12.087410321983043,
+      "local_timeout": false,
+      "outcome": "PASS",
+      "manifest_sha256": "ec0b3acaa070b1c0c14f8ccd19c4be10643e66a3ddbad6def08c75d7a4ddb60b",
+      "manifest_entries": 6
+    },
+    {
+      "id": "storage_metadata_20261207_001",
+      "ssh_return_code": 0,
+      "elapsed_seconds": 2.316064036975149,
+      "local_timeout": false,
+      "outcome": "READ_ONLY_STORAGE_METADATA",
+      "manifest_sha256": "02cf74d50de7d92f647d6649cab11c877cb40d7117560a668785cd88d09cf4b4",
+      "manifest_entries": 5
+    },
+    {
+      "id": "weight_io_probe_20261207_001",
+      "ssh_return_code": 0,
+      "elapsed_seconds": 13.130725555995014,
+      "local_timeout": false,
+      "outcome": "PASS",
+      "manifest_sha256": "c36974889249bf646a79cc162985d810df3d1c97ec41784ff25febd304fc36b5",
+      "manifest_entries": 6
+    }
+  ],
+  "probe_error_disclosure": {
+    "id": "sequential_weight_probe_20261207_001",
+    "error": "LOCAL_TRACE_INSTRUMENTATION_KeyError",
+    "read_weight_bytes": 0,
+    "retained": true,
+    "fixed_with_AST_insertion_and_local_tests": true
+  },
+  "production_freeze_unchanged": true,
+  "historical_artifacts_modified": false,
+  "research_dataset_eligible": false,
+  "diagnostic_utility_tests": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "receipt": "runs/phase2_p2_d7_ssh_repair/offline_acceptance/final_tests.json",
+    "initial_guarded_run": {
+      "passed": 14,
+      "failed": 1,
+      "reason": "test incorrectly treated private runs/ tmp_path as public; corrected test path, no implementation restriction loosened"
+    },
+    "cap_smaller_than_read_block_tested": true
+  },
+  "next_action": "LAB_ADMIN_STORAGE_REVIEW_NO_GATE_OR_BUDGET_CHANGE"
+}
