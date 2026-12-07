@@ -1,0 +1,127 @@
+{
+  "status": "STAGE3_FAILED",
+  "primary_failure": "INFRASTRUCTURE_CENSORING",
+  "failure_stage": "SSH_IDENTITY_PREFLIGHT",
+  "task_outcome": "NOT_OBSERVED_NOT_LABELLED",
+  "research_dataset_eligible": false,
+  "offline_fixture": false,
+  "run_id": "p2_d7_single_positive_20261207_001",
+  "approval_reference": "USER_CONFIRMED_P2_D7_STAGE3_20261207_01",
+  "execution_commit": "47dca25f989170b92c66c3b5d5ba7ea91624cf46",
+  "frozen_code_commit": "02b94ebc5f7c4b932463237f310520292cbc4fb8",
+  "approved_manifest_sha256": "2eb161c8f7475aedcceb1409bc1f20a6d55005018bf313e29e17e0090e12a453",
+  "private_run": "runs/phase2_p2_d7_single_positive/p2_d7_single_positive_20261207_001",
+  "private_authorization_record": "runs/phase2_p2_d7_stage3_authorizations/USER_CONFIRMED_P2_D7_STAGE3_20261207_01/authorization_record.json",
+  "task_id": "iexp_data_crossledger_balance_001",
+  "worker_id": "worker-0",
+  "preflight": {
+    "local_checks": "PASS",
+    "ssh_attempts": 1,
+    "remote_commands_sent": 1,
+    "ssh_publickey_authenticated": true,
+    "identity_check_completed": false,
+    "remote_container_identity": "UNKNOWN_NO_METADATA_RETURNED",
+    "model_identity": "NOT_VERIFIED_THIS_ATTEMPT",
+    "weights_identity": "NOT_VERIFIED_THIS_ATTEMPT",
+    "tls_peer_validation": "NOT_EXECUTED",
+    "ca_local_context": "PASS_STRICT_CERTIFICATE_AND_HOSTNAME_VERIFICATION",
+    "ssh_timeout_seconds": 120,
+    "ssh_elapsed_monotonic_seconds": 120.12254892900819,
+    "ssh_process_return_code": 255,
+    "remote_exit_status": null,
+    "ssh_process_reaped": true,
+    "remote_metadata_stdout_bytes": 0,
+    "authenticated_get_requests": 0,
+    "retry_count": 0
+  },
+  "execution": {
+    "source_attempts": 0,
+    "checkpoint_count": 0,
+    "restore_count": 0,
+    "independent_continues": 0,
+    "model_requests": 0,
+    "tool_attempts": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "joint_tokens": 0,
+    "provider_wall_seconds": 0,
+    "task_wall_seconds": null,
+    "y_continue": null,
+    "final_answer_type": null,
+    "schema_valid": null,
+    "verifier_executed": false,
+    "verifier_passed": null,
+    "verifier_checks": null,
+    "six_hashes": null,
+    "first_model_input_exact": null,
+    "actual_wire_hash": null
+  },
+  "failure_chain": [
+    {
+      "layer": "SSH supervisor",
+      "event": "subprocess.TimeoutExpired",
+      "timeout_seconds": 120
+    },
+    {
+      "layer": "OpenSSH client",
+      "event": "Killed by signal 15",
+      "ssh_process_return_code": 255
+    },
+    {
+      "layer": "StandingPreflight",
+      "event": "LiveAdmissionDenied",
+      "reason": "SSH_FAILED_STOP_NO_RETRY:255"
+    },
+    {
+      "layer": "D7 Collector",
+      "event": "PREFLIGHT_CENSORING",
+      "source_attempted": false
+    },
+    {
+      "layer": "Gate",
+      "event": "STAGE3_FAILED",
+      "primary_failure": "INFRASTRUCTURE_CENSORING",
+      "y_continue": null
+    }
+  ],
+  "resources": {
+    "local_ssh_reaped": true,
+    "local_ssh_pid_absent": true,
+    "windows_proxy_release": "OWNED_PROXY_EXITED",
+    "windows_stop_process_executed": false,
+    "other_processes_touched": false,
+    "new_tunnels": 0,
+    "existing_worker0_listener_still_owned": true,
+    "provider_clients_created": 0,
+    "remote_command_termination": "UNKNOWN_NO_SECOND_SSH_AUTHORIZED_OR_ATTEMPTED",
+    "worker_process_modified_by_us": false
+  },
+  "authorization": {
+    "parent_failed": true,
+    "parent_closed_flag": false,
+    "durable_quota_stopped": true,
+    "source_quota_claims": 0,
+    "scope_digest": "9710a1063134ba35cb5861b166dd769694f3ab666db8e2cd9abd2a1141ba091f",
+    "reuse_permitted": false
+  },
+  "integrity": {
+    "run_root_manifest_sha256": "f66b990c5a7ab6e75113b33384becbab1e05889796c1bff87dda17a69cfc39ae",
+    "verified_manifests": [
+      {
+        "path": "artifact_manifest.json",
+        "entries": 15,
+        "sha256": "f66b990c5a7ab6e75113b33384becbab1e05889796c1bff87dda17a69cfc39ae"
+      },
+      {
+        "path": "preflight/000_worker-0_ssh/artifact_manifest.json",
+        "entries": 5,
+        "sha256": "fb66a8369c699148d46ec530bc6cb9b0b59e84fe755e339c7278d31583cd2c15"
+      }
+    ],
+    "historical_runs_modified": false,
+    "approved_manifest_modified": false,
+    "production_code_modified": false
+  },
+  "rescue_harm": "NOT_APPLICABLE_NO_OBSERVED_CONTINUE_OR_INTERVENTION",
+  "next_action": "STOP_NO_AUTOMATIC_RETRY_OR_SCOPE_EXPANSION"
+}
