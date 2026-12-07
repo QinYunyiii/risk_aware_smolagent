@@ -31,6 +31,7 @@ def dependency_hashes(root: Path) -> dict[str,str]:
     old=json.loads((root/'docs/phase2/audits/exploratory_trajectory_manifest_v3.json').read_text())['files']
     names=set(old)|{p.relative_to(root).as_posix() for p in (root/'src/risk_agent').rglob('*.py')}|{'scripts/prepare_p2_d7_stage3.py','pyproject.toml','requirements.lock','scripts/run_p2_d7_single_positive.py','scripts/build_p2_d7_public_contracts.py','scripts/audit_p2_d7_answers.py',REGISTRY,'src/risk_agent/collection/answer_contracts.py','src/risk_agent/collection/final_answer_contract.py'}
     names.update(p.relative_to(root).as_posix() for p in (root/'src/risk_agent/collection').glob('d7_*.py'))
+    names.update({'scripts/run_p2_d7_separated.py','scripts/prepare_p2_d7_separated.py'})
     return {n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in sorted(names)}
 
 
@@ -61,11 +62,20 @@ class _ChildVerifier:
 
 
 class D7Session:
-    def __init__(self,token: object,*,root: Path,output: Path,run_id: str,task_id: str,settings: RemoteModelSettings,reference: str,ledger: NonceLedger,offline: bool,clock: Callable[[],float]=time.monotonic) -> None:
+    def __init__(self,token: object,*,root: Path,output: Path,run_id: str,task_id: str,settings: RemoteModelSettings,reference: str,ledger: NonceLedger,offline: bool,clock: Callable[[],float]=time.monotonic,identity_run=None) -> None:
         if token is not _FACTORY:raise LiveAdmissionDenied('d7_factory_required')
         validate_identifier(run_id,'run_id')
         self.root,self.output,self.run_id=root.resolve(),output,run_id
         self.settings,self.reference,self.ledger,self.offline,self.clock=settings,reference,ledger,offline,clock
+        if identity_run is not None:
+            from .separated_identity import SeparatedIdentityRun
+            if (type(identity_run) is not SeparatedIdentityRun or identity_run.offline!=offline
+                or identity_run.root!=self.root or identity_run.run_id!=run_id
+                or identity_run.phase!='online' or identity_run.reference!=reference
+                or task_id!=PRIMARY or identity_run.clock is not clock):
+                raise LiveAdmissionDenied('separated_parent_scope_mismatch')
+            identity_run.check()
+        self.identity_run=identity_run
         self.started=clock();self.commit=git_head(self.root)
         self.registry=AnswerContracts(self.root);self.dependencies=dependency_hashes(self.root)
         self.cases=load_saved_cases(self.root)
@@ -75,11 +85,12 @@ class D7Session:
         from .final_answer_contract import wire_for_domain
         self.expected_wire_schema_hash=canonical_hash(wire_for_domain(case.task.domain,self.contract))
         self.digest=canonical_hash({'run':run_id,'reference':reference,'commit':self.commit,'task':task_id,
-             'contract':self.contract.digest,'dependencies':self.dependencies,'offline':offline,'worker':case.worker_id})
+             'contract':self.contract.digest,'dependencies':self.dependencies,'offline':offline,'worker':case.worker_id,
+             'separated_preparation':identity_run.preparation_hash if identity_run is not None else None})
         self.bindings=[D7Binding(case,run_id,canonical_hash(self.dependencies),self.contract.digest)]
         self._binding=self.bindings[0].commitment
         self._identity_digest=canonical_hash(configuration_identity(self.settings,case.worker_id))
-        self._scope=(self.root,self.output,self.run_id,self.commit,self.settings,self.reference,self.offline,self.digest)
+        self._scope=(self.root,self.output,self.run_id,self.commit,self.settings,self.reference,self.offline,self.digest,self.identity_run)
         self.quota=DurableQuota(output/'single_task_quota.json',limits={'model_requests':10,'joint_tokens':50000,'tool_calls':12,'wall_seconds':900},scope=self.digest)
         ledger.claim_record('p2d7:approval:'+reference,self.digest);ledger.claim_record('p2d7:run:'+run_id,self.digest)
         self.active=None;self.index=0;self.failed=self.closed=False;self.last_phase_budget_failure=None
@@ -87,9 +98,10 @@ class D7Session:
     def check(self) -> None:
         self.ledger.validate_storage()
         if (self.closed or self.failed or self.clock()-self.started>=1050 or
-            self._scope!=(self.root,self.output,self.run_id,self.commit,self.settings,self.reference,self.offline,self.digest)
+            self._scope!=(self.root,self.output,self.run_id,self.commit,self.settings,self.reference,self.offline,self.digest,self.identity_run)
             or len(self.bindings)!=1 or self.bindings[0].commitment!=self._binding):
             self.abort();raise LiveAdmissionDenied('d7_scope_closed_failed_expired_or_changed')
+        if self.identity_run is not None:self.identity_run.check()
         case=self.bindings[0].case
         if (self.contract.digest!=self.bindings[0].answer_contract_hash or canonical_hash(self.dependencies)!=self.bindings[0].cohort_manifest_sha256
             or canonical_hash(task_to_dict(case.task))!=case.hashes['task_spec_hash']
@@ -119,7 +131,9 @@ class D7Session:
         binding=self.bindings[0]
         if not self.offline:
             from .d7_preflight import D7Preflight
-            if type(getattr(self,'_preflight',None)) is not D7Preflight:raise LiveAdmissionDenied('d7_sealed_preflight_required')
+            from .separated_identity_preflight import SeparatedD7Preflight
+            expected=SeparatedD7Preflight if self.identity_run is not None else D7Preflight
+            if type(getattr(self,'_preflight',None)) is not expected:raise LiveAdmissionDenied('d7_sealed_preflight_required')
             self._preflight.verify_task_receipt(binding,prerequisites)
         self.quota.reserve('task',{'model_requests':10,'joint_tokens':50000,'tool_calls':12,'wall_seconds':900})
         effective=AuthorizationClock(self.output/'task_clock.jsonl',monotonic=self.clock,on_failure=self.abort)

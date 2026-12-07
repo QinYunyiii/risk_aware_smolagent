@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "OFFLINE_SEPARATED_IDENTITY_V1",
+  "next_state": "AWAITING_SEPARATED_STAGE3_APPROVAL",
+  "date": "2026-12-07",
+  "baseline_commit": "39274a61edcf7f32364053c534f2aa1373fddb79",
+  "dependency_hash": "de03b04c0817b592da301f5d5cd0a6b2203dcf906676c58f560a91eeba5b0d17",
+  "tests": {
+    "passed": 519,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 0,
+    "new_separated_identity": 81,
+    "existing_D7_authorization_wire": 419,
+    "existing_progress": 19,
+    "private_receipt": "runs/phase2_p2_d7_separated_offline/p2_d7_separated_20261207_001/accepted_tests.json"
+  },
+  "coverage": {
+    "complete_hash_and_metadata_only_refresh": true,
+    "exact_file_read_bytes": true,
+    "file_changes_before_during_after_rejected": true,
+    "symlink_replacement_rejected": true,
+    "original_metadata_validator_preserved": true,
+    "new_composite_proof_not_old_receipt": true,
+    "full_scan_timestamp_not_refreshed": true,
+    "age_expiry_and_nonce_replay_rejected": true,
+    "preparation_and_online_caps_independent": true,
+    "shared_source_continue_budget_preserved": true,
+    "Fake_SSH_actual_production_path": true,
+    "Mock_GET_strict_TLS_and_peer": true,
+    "Mock_full_Source_CP_Restore_CONTINUE": true,
+    "six_hashes_and_first_input": true,
+    "audit_failure_still_releases_proxy": true,
+    "resource_release_failure_stops": true,
+    "unauthorized_live_no_storage_or_network": true
+  },
+  "protection": {
+    "initial_tracked_files": 715,
+    "only_original_code_change": "src/risk_agent/collection/d7_admission.py",
+    "frozen_v3_files_matching": 38,
+    "old_manifest_SHA_unchanged": true,
+    "old_gate_runs_unchanged": true,
+    "original_collector_and_Verifier_unchanged": true,
+    "answer_schemas_and_task_budgets_unchanged": true
+  },
+  "operations": {
+    "real_SSH": 0,
+    "authenticated_GET": 0,
+    "Qwen": 0,
+    "full_weight_scan": 0,
+    "real_Checkpoint": 0,
+    "GPU_vllm": 0
+  },
+  "research_dataset_eligible": false,
+  "initial_development_test": {
+    "passed": 49,
+    "failed": 1,
+    "reason": "Test incorrectly forbade python3 text appearing in original collector shebang embedded in generated program; removed that assertion. No production bypass."
+  },
+  "test_file_sha256": "6c117466d50a0745bbe72316c16709ede0eccfc3680e12047aba0651aacd3f96"
+}
