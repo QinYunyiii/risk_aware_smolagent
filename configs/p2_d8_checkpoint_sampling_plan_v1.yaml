@@ -1,0 +1,48 @@
+# DESIGN ONLY; this is not an execution authorization.
+status: PROPOSED_NOT_APPROVED_NOT_EXECUTABLE
+approved: false
+executable: false
+execution_entrypoint: null
+run_id: null
+research_dataset_eligible: false
+protocol_id: p2-d8-public-primary-cp-v1
+seed: 20261208
+scope: new_D8_instances_only_no_historical_rewrites
+primary_cp_max: 1
+source_stops_after_capture: true
+future_labels_for_selection: false
+boundary: settled_nonterminal_ActionStep_tool_batch_before_next_model_request
+priority:
+- first_public_tool_error
+- first_public_repeat_or_visible_no_progress
+- first_boundary_with_at_least_3_completed_business_tool_attempts
+repeat_definition: same_tool_and_canonical_public_args_and_observation_hash_seen_twice
+source_cap:
+  model_requests: 3
+  joint_tokens: 27648
+  tool_attempts: 6
+  agent_steps: 3
+  wall_seconds: 180
+source_total_cap:
+  model_requests: 10
+  joint_tokens: 50000
+  tool_attempts: 12
+  agent_steps: 10
+  wall_seconds: 900
+all_boundary_triggers_recorded_before_priority_tie_break: true
+batch_partial_capture_allowed: false
+parallel_tool_batch_fully_reserved_first: true
+missing_cp: NO_CP_WITH_REASON_NO_REPLACEMENT
+source_final_before_cp: SOURCE_TERMINAL_NO_CP_NOT_A_CONTINUE_LABEL
+branch_order_manifest_field: branch_order
+order_randomization_seed: 20261208
+skipped_action_preserves_relative_order: true
+branch_order_six_permutations_balanced_globally: true
+independent_restore_for_each_applicable_action: true
+pin_source_worker_for_all_branches: true
+retry_public_predicate: model_backed_actions.public_retry_target
+retry_scope:
+- unambiguous_latest_single_timeout
+- unambiguous_latest_single_503
+f6_internal_not_committed_is_not_public_retry_applicability: true
+feature_cutoff: immutable_checkpoint_event_sequence_before_action_delta

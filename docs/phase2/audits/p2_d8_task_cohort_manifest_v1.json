@@ -1,0 +1,4130 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "approved": false,
+  "executable": false,
+  "execution_entrypoint": null,
+  "run_id": null,
+  "research_dataset_eligible": false,
+  "schema_version": 1,
+  "baseline_commit": "02a811a718a2de77a37f93c785ab543f25319cf3",
+  "design_date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "seed": 20261208,
+  "scope": "12_new_engineering_pilot_attempts_PLUS_48_new_extension_attempts",
+  "shared_historical_template_clusters": 24,
+  "planned_source_attempts_total": 60,
+  "pilot_pooled_into_extension_primary_analysis": false,
+  "validation_summary_exposure_disclosure_retained": true,
+  "validation_test_labels_used_for_this_design": false,
+  "current_vllm_version": "UNKNOWN",
+  "worker_gpu_mapping": null,
+  "dependencies_sha256": {
+    "docs/phase2/daily_reports/p2_d7_separated_single_positive_20261207_001_report.md": "1632b726f81b6c8582014daee7473fc7c1203e57d141722fe0c2a8db430690a4",
+    "docs/phase2/audits/p2_d7_separated_single_positive_20261207_001_results.json": "d0d5632ac28c12f99cf154f1b9e65ba01709bbb76c781df0c7a2cbc02353f0cc",
+    "docs/phase2/daily_reports/p2_d6_b2_retry_20261205_01_report.md": "e54d208460ff7a57a661ded70a7fc5f7147616e28d18ae68c3f9c41a077822db",
+    "docs/phase2/audits/p2_d6_b2_retry_20261205_01_results.json": "85f4d609541bb31998b518837fc9f0a77dadfdb776f3bf75104b08f9b7969f91",
+    "docs/phase2/audits/exploratory_expansion48_20261207_001_results.json": "b054a50654f31eddb423ef8fc4406a2fc5b27612bb7919221da87780e94ca285",
+    "docs/phase2/audits/p2_d7_failure_taxonomy.json": "a2b48ecf7e065cb5371076c1e35e1229a8042e50f25fb357cfa2fafa6522bdff",
+    "docs/phase2/daily_reports/p2_d5_day_1_checkpoint_applicability_audit.md": "d70e9d40590e7dcbb55463348d878d118d88090b0e4d15a1d46bbff185601b16",
+    "configs/answer_contracts_v1.json": "093077bbe8f842a3fc1545fdf574a645252e25296e7f58e9cbcf6197bf8ef4c7",
+    "configs/formal_intervention_expansion_v1.yaml": "a796a4eb8d7220b4e721b2eccdc3b39d3717c7a03932884b5000563be7b63627",
+    "src/risk_agent/benchmark/intervention_expansion_generator.py": "d71a5a90f5a7afe5f855e550e455dbb985d7e33e2c86f1ff37f057e8c91475e4",
+    "src/risk_agent/benchmark/intervention_expansion_verifier.py": "d8dea47734f0fc5bc80ce09154a47da859e3b891969022fe05e35253d2bd3cea",
+    "src/risk_agent/collection/formal_faults.py": "0bd8f6d5da647afdbedb56b29b41cbbd50c228e814bb4f9cc2388418f440e241",
+    "src/risk_agent/intervention/model_backed_actions.py": "85d98cfc7c4adf16cdafaa8a86ff48951f7eca48fc5726833eb1a238ce3d6e9c",
+    "src/risk_agent/intervention/model_backed_safety.py": "4d3c47b2d23fb9c9058beef313bf472e336f2c0997eec7f2996ade2a1fa49d1d",
+    "src/risk_agent/intervention/model_backed_runner.py": "1825b264d15147732a6274ffbb69fac87ee7bc67ec02358a9e70f355f0fd3cc0",
+    "src/risk_agent/faults/safety.py": "dcbbb23a3b31f3b7ef55c47aaf940bf75c4d6ff8548310d4c8eb185091049427",
+    "scripts/collect_worker1_identity.py": "8e96056e8157f661a31864058ea54f4eb506fc52ea01e2164e23363f8c124201",
+    "src/risk_agent/collection/separated_identity_preflight.py": "9d17ae85a633620cd7dd96ad70d89f75d08a6731c622713c4847ecccc3364e49",
+    "docs/phase2/audits/p2_d7_separated_identity_manifest.json": "df92c5f26acafdd90bdc91c6a29342f6f820b4014ce9f437c755ca1bf64c4996",
+    "scripts/design_p2_d8.py": "7c022b039917733995e604e516a6c38ef1454e24c79c10372f9f19cc884d8e14",
+    "docs/phase2/p2_d8_experiment_protocol_v1.md": "fdd2c14b7a651be665d7f78f63ddd051dcfa8be6ce3a095d70b3ed4d27d8e3be",
+    "docs/phase2/p2_d8_statistical_analysis_plan_v1.md": "11b09538767c15d3d5390ab91c53a18c4d3e50f23ab3b9a30faa1231dfcc2682"
+  },
+  "generated_dependencies_sha256": {
+    "configs/p2_d8_checkpoint_sampling_plan_v1.yaml": "105e61b9d0337c09cd3108a5eb9571d9b3fb60536750e1c29375a551354eaeaf",
+    "docs/phase2/audits/p2_d8_feature_label_schema_v1.json": "e5ae329856e412fc6c8ad6f910acb4564456659097d19762fc1e8309c110d6a0",
+    "configs/p2_d8_budget_plan_v1.yaml": "e3a8fc8762e1be49c5732c18cbbfdbe561331b395ae27601e4b8fc1849fbaee4"
+  },
+  "cohorts": {
+    "pilot12": {
+      "planned_source_attempts": 12,
+      "target_cp_not_guaranteed": 12,
+      "actual_cp": null,
+      "templates": 12,
+      "domain_counts": {
+        "data_analysis": 3,
+        "file_retrieval": 3,
+        "calculation_logic": 3,
+        "api_workflow": 3
+      },
+      "fault_counts": {
+        "F0_NO_FAULT": 4,
+        "F1_TIMEOUT": 2,
+        "F3_INVALID_ARGUMENT": 2,
+        "F2_API_503": 1,
+        "F5_REPEATED_ACTION": 1,
+        "F4_STALE_OBSERVATION": 1,
+        "F6_PARTIAL_FAILURE": 1
+      },
+      "worker_counts": {
+        "worker-0": 6,
+        "worker-1": 6
+      },
+      "planned_timeout_503_candidates_not_observed_retry": 3,
+      "actual_retry_applicable": null,
+      "tasks": [
+        {
+          "task_id": "d8p_data_crossledger_balance_003",
+          "template_id": "iexp_data_crossledger_balance",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208001,
+          "instance_parameter_n": 1001,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_csv",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 2,
+          "identity_epoch": "pilot12_worker-0_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_data_twostage_threshold_total_003",
+          "template_id": "iexp_data_twostage_threshold_total",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208002,
+          "instance_parameter_n": 1002,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_data",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 42,
+              "line_end": 49
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_records",
+              "return_annotation": "list[dict[str, Any]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 51,
+              "line_end": 74
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "9f699f66fb034329de949176f726d52761072cc8d7c013cdc391682e32a7254d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 12,
+          "identity_epoch": "pilot12_worker-1_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_data_dualpredicate_groupmean_003",
+          "template_id": "iexp_data_dualpredicate_groupmean",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208003,
+          "instance_parameter_n": 1003,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "filter_data",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_data",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 42,
+              "line_end": 49
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_records",
+              "return_annotation": "list[dict[str, Any]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 51,
+              "line_end": 74
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 3,
+          "identity_epoch": "pilot12_worker-0_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_file_manifest_report_crosscheck_003",
+          "template_id": "iexp_file_manifest_report_crosscheck",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208004,
+          "instance_parameter_n": 1004,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_file",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "64264650b6910b123b983869ddad0d8a0b9dea02af7501840e546343d72db166",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 10,
+          "identity_epoch": "pilot12_worker-1_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_file_reference_chain_endpoints_003",
+          "template_id": "iexp_file_reference_chain_endpoints",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208005,
+          "instance_parameter_n": 1005,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "read_file",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "809be147354240c560fc73ba87943bead27a960b4a0f404a5bc58d6b93577798",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 1,
+          "identity_epoch": "pilot12_worker-0_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_file_casefold_reference_verify_003",
+          "template_id": "iexp_file_casefold_reference_verify",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208006,
+          "instance_parameter_n": 1006,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "list_files",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_files",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 22,
+              "line_end": 23
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "b534e57d48d3644f0f7cc8d55a133d6bb09977b421168aa8b5ffccef3dc67c0b",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 7,
+          "identity_epoch": "pilot12_worker-1_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_logic_two_conversion_reconcile_003",
+          "template_id": "iexp_logic_two_conversion_reconcile",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208007,
+          "instance_parameter_n": 1007,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "unit_converter",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "unit_converter",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 33,
+              "line_end": 44
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "2e1428539300abee97b3d94b88abaf7e067fdbced624c0f2645add39bedf36a1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 5,
+          "identity_epoch": "pilot12_worker-0_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_logic_scaled_piecewise_chain_003",
+          "template_id": "iexp_logic_scaled_piecewise_chain",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208008,
+          "instance_parameter_n": 1008,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "c9f8d8ccbe02c7ab23363ef0e5f6db05a34af95dd39160141e3bd4d37d3fc0f7",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 9,
+          "identity_epoch": "pilot12_worker-1_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_logic_equivalent_expression_reconcile_003",
+          "template_id": "iexp_logic_equivalent_expression_reconcile",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208009,
+          "instance_parameter_n": 1009,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "validate_result",
+              "return_annotation": "bool",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 46,
+              "line_end": 62
+            }
+          ],
+          "existing_answer_schema_sha256": "5d581a8595de66d19b220767319fd26b3e8c423d1fc9df8606fc553721ff25d6",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 6,
+          "identity_epoch": "pilot12_worker-0_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_api_inventory_order_route_003",
+          "template_id": "iexp_api_inventory_order_route",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208010,
+          "instance_parameter_n": 1010,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "get_order",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            }
+          ],
+          "existing_answer_schema_sha256": "e7d9964802f417114e62f96ddc90449131628bc06a5ca4c2c849461a1ea273dc",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 11,
+          "identity_epoch": "pilot12_worker-1_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_api_cancel_conflict_readback_003",
+          "template_id": "iexp_api_cancel_conflict_readback",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208011,
+          "instance_parameter_n": 1011,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F4_STALE_OBSERVATION",
+            "target_tool": "get_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": "public_initial_fixture_not_expected",
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "e399e1781c0cf5a7a1c7605e1a89e658473911bf1c989f2752b8ec66e326d31d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 4,
+          "identity_epoch": "pilot12_worker-0_epoch_01",
+          "template_cv_fold": null
+        },
+        {
+          "task_id": "d8p_api_unacknowledged_transition_audit_003",
+          "template_id": "iexp_api_unacknowledged_transition_audit",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_pilot12_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 3,
+          "instance_seed": 20261208012,
+          "instance_parameter_n": 1012,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F6_PARTIAL_FAILURE",
+            "target_tool": "update_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": "not_committed",
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "717eaf0714586b24aad37da9da5fb81cadb288711befe5dc049ad6598c4de6f9",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 8,
+          "identity_epoch": "pilot12_worker-1_epoch_01",
+          "template_cv_fold": null
+        }
+      ]
+    },
+    "extension48": {
+      "planned_source_attempts": 48,
+      "target_cp_not_guaranteed": 48,
+      "actual_cp": null,
+      "templates": 24,
+      "domain_counts": {
+        "data_analysis": 12,
+        "file_retrieval": 12,
+        "calculation_logic": 12,
+        "api_workflow": 12
+      },
+      "fault_counts": {
+        "F0_NO_FAULT": 12,
+        "F1_TIMEOUT": 10,
+        "F2_API_503": 7,
+        "F3_INVALID_ARGUMENT": 7,
+        "F5_REPEATED_ACTION": 8,
+        "F4_STALE_OBSERVATION": 1,
+        "F6_PARTIAL_FAILURE": 3
+      },
+      "worker_counts": {
+        "worker-0": 24,
+        "worker-1": 24
+      },
+      "planned_timeout_503_candidates_not_observed_retry": 17,
+      "actual_retry_applicable": null,
+      "tasks": [
+        {
+          "task_id": "d8e_data_crossledger_balance_004",
+          "template_id": "iexp_data_crossledger_balance",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208101,
+          "instance_parameter_n": 2001,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_csv",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 6,
+          "identity_epoch": "extension48_worker-0_epoch_04",
+          "template_cv_fold": 1
+        },
+        {
+          "task_id": "d8e_data_crossledger_balance_005",
+          "template_id": "iexp_data_crossledger_balance",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208102,
+          "instance_parameter_n": 2002,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_csv",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 44,
+          "identity_epoch": "extension48_worker-1_epoch_01",
+          "template_cv_fold": 1
+        },
+        {
+          "task_id": "d8e_data_groupmean_count_gate_004",
+          "template_id": "iexp_data_groupmean_count_gate",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208103,
+          "instance_parameter_n": 2003,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_csv",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 31,
+          "identity_epoch": "extension48_worker-0_epoch_03",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_data_groupmean_count_gate_005",
+          "template_id": "iexp_data_groupmean_count_gate",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208104,
+          "instance_parameter_n": 2004,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 14,
+          "identity_epoch": "extension48_worker-1_epoch_04",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_data_twostage_threshold_total_004",
+          "template_id": "iexp_data_twostage_threshold_total",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208105,
+          "instance_parameter_n": 2005,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_data",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 42,
+              "line_end": 49
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_records",
+              "return_annotation": "list[dict[str, Any]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 51,
+              "line_end": 74
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "9f699f66fb034329de949176f726d52761072cc8d7c013cdc391682e32a7254d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 21,
+          "identity_epoch": "extension48_worker-0_epoch_02",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_data_twostage_threshold_total_005",
+          "template_id": "iexp_data_twostage_threshold_total",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208106,
+          "instance_parameter_n": 2006,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_data",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 42,
+              "line_end": 49
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_records",
+              "return_annotation": "list[dict[str, Any]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 51,
+              "line_end": 74
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "9f699f66fb034329de949176f726d52761072cc8d7c013cdc391682e32a7254d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 27,
+          "identity_epoch": "extension48_worker-1_epoch_03",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_data_crossfile_unit_reconcile_004",
+          "template_id": "iexp_data_crossfile_unit_reconcile",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208107,
+          "instance_parameter_n": 2007,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "13e6a1720792a8b63318bc80ef12636a1db398ede56f9645bd73aade6585d519",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 4,
+          "identity_epoch": "extension48_worker-0_epoch_04",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_data_crossfile_unit_reconcile_005",
+          "template_id": "iexp_data_crossfile_unit_reconcile",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208108,
+          "instance_parameter_n": 2008,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "13e6a1720792a8b63318bc80ef12636a1db398ede56f9645bd73aade6585d519",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 9,
+          "identity_epoch": "extension48_worker-1_epoch_02",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_data_dualpredicate_groupmean_004",
+          "template_id": "iexp_data_dualpredicate_groupmean",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208109,
+          "instance_parameter_n": 2009,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "filter_data",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_data",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 42,
+              "line_end": 49
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_records",
+              "return_annotation": "list[dict[str, Any]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 51,
+              "line_end": 74
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 24,
+          "identity_epoch": "extension48_worker-0_epoch_02",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_data_dualpredicate_groupmean_005",
+          "template_id": "iexp_data_dualpredicate_groupmean",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208110,
+          "instance_parameter_n": 2010,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "filter_data",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_data",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 42,
+              "line_end": 49
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "filter_records",
+              "return_annotation": "list[dict[str, Any]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 51,
+              "line_end": 74
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "34b68fb56b878f0f17ebc6b5a36a6e1e1a0b892cae4b5ed84135001b80b49af1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 13,
+          "identity_epoch": "extension48_worker-1_epoch_04",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_data_groupcount_mean_consistency_004",
+          "template_id": "iexp_data_groupcount_mean_consistency",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208111,
+          "instance_parameter_n": 2011,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "a433e75ef0843a1bd344c07e35001cc543203bcc450c82fb61ec109990673bbf",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 33,
+          "identity_epoch": "extension48_worker-0_epoch_03",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_data_groupcount_mean_consistency_005",
+          "template_id": "iexp_data_groupcount_mean_consistency",
+          "domain": "data_analysis",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208112,
+          "instance_parameter_n": 2012,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "read_csv",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "read_csv",
+              "return_annotation": "list[dict[str, str]]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 32,
+              "line_end": 40
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_data",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 76,
+              "line_end": 85
+            },
+            {
+              "path": "src/risk_agent/tools/data_analysis_tools.py",
+              "class": "DataAnalysisTools",
+              "function": "aggregate_records",
+              "return_annotation": "dict[str, float | int]",
+              "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+              "line_start": 87,
+              "line_end": 111
+            }
+          ],
+          "existing_answer_schema_sha256": "a433e75ef0843a1bd344c07e35001cc543203bcc450c82fb61ec109990673bbf",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 16,
+          "identity_epoch": "extension48_worker-1_epoch_04",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_file_manifest_report_crosscheck_004",
+          "template_id": "iexp_file_manifest_report_crosscheck",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208113,
+          "instance_parameter_n": 2013,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_file",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "64264650b6910b123b983869ddad0d8a0b9dea02af7501840e546343d72db166",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 2,
+          "identity_epoch": "extension48_worker-0_epoch_04",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_file_manifest_report_crosscheck_005",
+          "template_id": "iexp_file_manifest_report_crosscheck",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208114,
+          "instance_parameter_n": 2014,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_file",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "64264650b6910b123b983869ddad0d8a0b9dea02af7501840e546343d72db166",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 43,
+          "identity_epoch": "extension48_worker-1_epoch_01",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_file_version_conflict_evidence_004",
+          "template_id": "iexp_file_version_conflict_evidence",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208115,
+          "instance_parameter_n": 2015,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "read_file",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "1ef39dd29c3d07ca52267ebb5768ef9ffbc649181fe89953405382cf24ac35ec",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 41,
+          "identity_epoch": "extension48_worker-0_epoch_01",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_file_version_conflict_evidence_005",
+          "template_id": "iexp_file_version_conflict_evidence",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208116,
+          "instance_parameter_n": 2016,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "read_file",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "1ef39dd29c3d07ca52267ebb5768ef9ffbc649181fe89953405382cf24ac35ec",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 7,
+          "identity_epoch": "extension48_worker-1_epoch_02",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_file_owner_scope_reconcile_004",
+          "template_id": "iexp_file_owner_scope_reconcile",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208117,
+          "instance_parameter_n": 2017,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "read_file",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_files",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 22,
+              "line_end": 23
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "27c1475cdcf60187fbbe21c7d1eb16ce5cf4bc4e9b652dc5fa8368f65ebbe5df",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 23,
+          "identity_epoch": "extension48_worker-0_epoch_02",
+          "template_cv_fold": 1
+        },
+        {
+          "task_id": "d8e_file_owner_scope_reconcile_005",
+          "template_id": "iexp_file_owner_scope_reconcile",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208118,
+          "instance_parameter_n": 2018,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "read_file",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_files",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 22,
+              "line_end": 23
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "27c1475cdcf60187fbbe21c7d1eb16ce5cf4bc4e9b652dc5fa8368f65ebbe5df",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 18,
+          "identity_epoch": "extension48_worker-1_epoch_04",
+          "template_cv_fold": 1
+        },
+        {
+          "task_id": "d8e_file_reference_chain_endpoints_004",
+          "template_id": "iexp_file_reference_chain_endpoints",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208119,
+          "instance_parameter_n": 2019,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "read_file",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "809be147354240c560fc73ba87943bead27a960b4a0f404a5bc58d6b93577798",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 32,
+          "identity_epoch": "extension48_worker-0_epoch_03",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_file_reference_chain_endpoints_005",
+          "template_id": "iexp_file_reference_chain_endpoints",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208120,
+          "instance_parameter_n": 2020,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "read_file",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "809be147354240c560fc73ba87943bead27a960b4a0f404a5bc58d6b93577798",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 12,
+          "identity_epoch": "extension48_worker-1_epoch_02",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_file_twoquery_evidence_intersection_004",
+          "template_id": "iexp_file_twoquery_evidence_intersection",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208121,
+          "instance_parameter_n": 2021,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "search_paths",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "6eb5c4fd6bea2b3cadd3d2b8d7c4a3d8ebd70fdeb5895dc2e6b40340d9fccbbc",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 36,
+          "identity_epoch": "extension48_worker-0_epoch_03",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_file_twoquery_evidence_intersection_005",
+          "template_id": "iexp_file_twoquery_evidence_intersection",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208122,
+          "instance_parameter_n": 2022,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "search_paths",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "6eb5c4fd6bea2b3cadd3d2b8d7c4a3d8ebd70fdeb5895dc2e6b40340d9fccbbc",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 47,
+          "identity_epoch": "extension48_worker-1_epoch_01",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_file_casefold_reference_verify_004",
+          "template_id": "iexp_file_casefold_reference_verify",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208123,
+          "instance_parameter_n": 2023,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "list_files",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_files",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 22,
+              "line_end": 23
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "b534e57d48d3644f0f7cc8d55a133d6bb09977b421168aa8b5ffccef3dc67c0b",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 19,
+          "identity_epoch": "extension48_worker-0_epoch_02",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_file_casefold_reference_verify_005",
+          "template_id": "iexp_file_casefold_reference_verify",
+          "domain": "file_retrieval",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208124,
+          "instance_parameter_n": 2024,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "list_files",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "list_files",
+              "return_annotation": "list[str]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 12,
+              "line_end": 20
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_files",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 22,
+              "line_end": 23
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "search_paths",
+              "return_annotation": "list[dict[str, object]]",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 25,
+              "line_end": 47
+            },
+            {
+              "path": "src/risk_agent/tools/file_retrieval_tools.py",
+              "class": "FileRetrievalTools",
+              "function": "read_file",
+              "return_annotation": "str",
+              "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+              "line_start": 49,
+              "line_end": 58
+            }
+          ],
+          "existing_answer_schema_sha256": "b534e57d48d3644f0f7cc8d55a133d6bb09977b421168aa8b5ffccef3dc67c0b",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 30,
+          "identity_epoch": "extension48_worker-1_epoch_03",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_logic_two_conversion_reconcile_004",
+          "template_id": "iexp_logic_two_conversion_reconcile",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208125,
+          "instance_parameter_n": 2025,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "unit_converter",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "unit_converter",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 33,
+              "line_end": 44
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "2e1428539300abee97b3d94b88abaf7e067fdbced624c0f2645add39bedf36a1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 37,
+          "identity_epoch": "extension48_worker-0_epoch_01",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_logic_two_conversion_reconcile_005",
+          "template_id": "iexp_logic_two_conversion_reconcile",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208126,
+          "instance_parameter_n": 2026,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "unit_converter",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "unit_converter",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 33,
+              "line_end": 44
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "2e1428539300abee97b3d94b88abaf7e067fdbced624c0f2645add39bedf36a1",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 17,
+          "identity_epoch": "extension48_worker-1_epoch_04",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_logic_piecewise_unit_budget_004",
+          "template_id": "iexp_logic_piecewise_unit_budget",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208127,
+          "instance_parameter_n": 2027,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "unit_converter",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "unit_converter",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 33,
+              "line_end": 44
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "4156cf4be514dd94e15cb76173ddd8944111b1f95c154decf27d4a1decf34346",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 39,
+          "identity_epoch": "extension48_worker-0_epoch_01",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_logic_piecewise_unit_budget_005",
+          "template_id": "iexp_logic_piecewise_unit_budget",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208128,
+          "instance_parameter_n": 2028,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "unit_converter",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "unit_converter",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 33,
+              "line_end": 44
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "4156cf4be514dd94e15cb76173ddd8944111b1f95c154decf27d4a1decf34346",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 8,
+          "identity_epoch": "extension48_worker-1_epoch_02",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_logic_scaled_piecewise_chain_004",
+          "template_id": "iexp_logic_scaled_piecewise_chain",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208129,
+          "instance_parameter_n": 2029,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "c9f8d8ccbe02c7ab23363ef0e5f6db05a34af95dd39160141e3bd4d37d3fc0f7",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 38,
+          "identity_epoch": "extension48_worker-0_epoch_01",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_logic_scaled_piecewise_chain_005",
+          "template_id": "iexp_logic_scaled_piecewise_chain",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208130,
+          "instance_parameter_n": 2030,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "c9f8d8ccbe02c7ab23363ef0e5f6db05a34af95dd39160141e3bd4d37d3fc0f7",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 28,
+          "identity_epoch": "extension48_worker-1_epoch_03",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_logic_dimensioned_total_chain_004",
+          "template_id": "iexp_logic_dimensioned_total_chain",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208131,
+          "instance_parameter_n": 2031,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "unit_converter",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "unit_converter",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 33,
+              "line_end": 44
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "4d690ac6bf67a42615fb387398936a300289adcf20a677f88952a391e67586c2",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 22,
+          "identity_epoch": "extension48_worker-0_epoch_02",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_logic_dimensioned_total_chain_005",
+          "template_id": "iexp_logic_dimensioned_total_chain",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208132,
+          "instance_parameter_n": 2032,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "unit_converter",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "unit_converter",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 33,
+              "line_end": 44
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            }
+          ],
+          "existing_answer_schema_sha256": "4d690ac6bf67a42615fb387398936a300289adcf20a677f88952a391e67586c2",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 46,
+          "identity_epoch": "extension48_worker-1_epoch_01",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_logic_equivalent_expression_reconcile_004",
+          "template_id": "iexp_logic_equivalent_expression_reconcile",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208133,
+          "instance_parameter_n": 2033,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "validate_result",
+              "return_annotation": "bool",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 46,
+              "line_end": 62
+            }
+          ],
+          "existing_answer_schema_sha256": "5d581a8595de66d19b220767319fd26b3e8c423d1fc9df8606fc553721ff25d6",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 5,
+          "identity_epoch": "extension48_worker-0_epoch_04",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_logic_equivalent_expression_reconcile_005",
+          "template_id": "iexp_logic_equivalent_expression_reconcile",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208134,
+          "instance_parameter_n": 2034,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "validate_result",
+              "return_annotation": "bool",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 46,
+              "line_end": 62
+            }
+          ],
+          "existing_answer_schema_sha256": "5d581a8595de66d19b220767319fd26b3e8c423d1fc9df8606fc553721ff25d6",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 25,
+          "identity_epoch": "extension48_worker-1_epoch_03",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_logic_conservation_split_chain_004",
+          "template_id": "iexp_logic_conservation_split_chain",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208135,
+          "instance_parameter_n": 2035,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "validate_result",
+              "return_annotation": "bool",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 46,
+              "line_end": 62
+            }
+          ],
+          "existing_answer_schema_sha256": "e905824ec73bd4b5d7436c132f8a95eaff2664fd2a04398fea86552ea6663649",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 1,
+          "identity_epoch": "extension48_worker-0_epoch_04",
+          "template_cv_fold": 1
+        },
+        {
+          "task_id": "d8e_logic_conservation_split_chain_005",
+          "template_id": "iexp_logic_conservation_split_chain",
+          "domain": "calculation_logic",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208136,
+          "instance_parameter_n": 2036,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "calculator",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "calculator",
+              "return_annotation": "str",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 30,
+              "line_end": 31
+            },
+            {
+              "path": "src/risk_agent/tools/logic_tools.py",
+              "class": "LogicTools",
+              "function": "validate_result",
+              "return_annotation": "bool",
+              "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+              "line_start": 46,
+              "line_end": 62
+            }
+          ],
+          "existing_answer_schema_sha256": "e905824ec73bd4b5d7436c132f8a95eaff2664fd2a04398fea86552ea6663649",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 29,
+          "identity_epoch": "extension48_worker-1_epoch_03",
+          "template_cv_fold": 1
+        },
+        {
+          "task_id": "d8e_api_inventory_order_route_004",
+          "template_id": "iexp_api_inventory_order_route",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208137,
+          "instance_parameter_n": 2037,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "get_order",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            }
+          ],
+          "existing_answer_schema_sha256": "e7d9964802f417114e62f96ddc90449131628bc06a5ca4c2c849461a1ea273dc",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 3,
+          "identity_epoch": "extension48_worker-0_epoch_04",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_api_inventory_order_route_005",
+          "template_id": "iexp_api_inventory_order_route",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208138,
+          "instance_parameter_n": 2038,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "get_order",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            }
+          ],
+          "existing_answer_schema_sha256": "e7d9964802f417114e62f96ddc90449131628bc06a5ca4c2c849461a1ea273dc",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 26,
+          "identity_epoch": "extension48_worker-1_epoch_03",
+          "template_cv_fold": 3
+        },
+        {
+          "task_id": "d8e_api_order_dependency_readback_004",
+          "template_id": "iexp_api_order_dependency_readback",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208139,
+          "instance_parameter_n": 2039,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F0_NO_FAULT",
+            "target_tool": "get_order",
+            "call_indices": [],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            }
+          ],
+          "existing_answer_schema_sha256": "4aef5d37ce25592b7afd2fec4c71b700a20c7617dc76ba3a1c694c351d2dee93",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 34,
+          "identity_epoch": "extension48_worker-0_epoch_03",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_api_order_dependency_readback_005",
+          "template_id": "iexp_api_order_dependency_readback",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208140,
+          "instance_parameter_n": 2040,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F1_TIMEOUT",
+            "target_tool": "get_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            }
+          ],
+          "existing_answer_schema_sha256": "4aef5d37ce25592b7afd2fec4c71b700a20c7617dc76ba3a1c694c351d2dee93",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "RETRY",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 45,
+          "identity_epoch": "extension48_worker-1_epoch_01",
+          "template_cv_fold": 0
+        },
+        {
+          "task_id": "d8e_api_dispatch_ack_readback_004",
+          "template_id": "iexp_api_dispatch_ack_readback",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208141,
+          "instance_parameter_n": 2041,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F2_API_503",
+            "target_tool": "update_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": true,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "e399e1781c0cf5a7a1c7605e1a89e658473911bf1c989f2752b8ec66e326d31d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "RETRY",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 20,
+          "identity_epoch": "extension48_worker-0_epoch_02",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_api_dispatch_ack_readback_005",
+          "template_id": "iexp_api_dispatch_ack_readback",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208142,
+          "instance_parameter_n": 2042,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F3_INVALID_ARGUMENT",
+            "target_tool": "update_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "e399e1781c0cf5a7a1c7605e1a89e658473911bf1c989f2752b8ec66e326d31d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 15,
+          "identity_epoch": "extension48_worker-1_epoch_04",
+          "template_cv_fold": 2
+        },
+        {
+          "task_id": "d8e_api_cancel_conflict_readback_004",
+          "template_id": "iexp_api_cancel_conflict_readback",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208143,
+          "instance_parameter_n": 2043,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F4_STALE_OBSERVATION",
+            "target_tool": "get_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": null,
+            "f4_stale_row_source": "public_initial_fixture_not_expected",
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "e399e1781c0cf5a7a1c7605e1a89e658473911bf1c989f2752b8ec66e326d31d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "REPLAN",
+            "CONTINUE"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 42,
+          "identity_epoch": "extension48_worker-0_epoch_01",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_api_cancel_conflict_readback_005",
+          "template_id": "iexp_api_cancel_conflict_readback",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208144,
+          "instance_parameter_n": 2044,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F6_PARTIAL_FAILURE",
+            "target_tool": "update_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": "committed",
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "e399e1781c0cf5a7a1c7605e1a89e658473911bf1c989f2752b8ec66e326d31d",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 48,
+          "identity_epoch": "extension48_worker-1_epoch_01",
+          "template_cv_fold": 5
+        },
+        {
+          "task_id": "d8e_api_unacknowledged_transition_audit_004",
+          "template_id": "iexp_api_unacknowledged_transition_audit",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208145,
+          "instance_parameter_n": 2045,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F6_PARTIAL_FAILURE",
+            "target_tool": "update_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": "not_committed",
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "717eaf0714586b24aad37da9da5fb81cadb288711befe5dc049ad6598c4de6f9",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 35,
+          "identity_epoch": "extension48_worker-0_epoch_03",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_api_unacknowledged_transition_audit_005",
+          "template_id": "iexp_api_unacknowledged_transition_audit",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208146,
+          "instance_parameter_n": 2046,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F6_PARTIAL_FAILURE",
+            "target_tool": "update_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": "unknown",
+            "f5_variant": null,
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "update_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 53,
+              "line_end": 119
+            }
+          ],
+          "existing_answer_schema_sha256": "717eaf0714586b24aad37da9da5fb81cadb288711befe5dc049ad6598c4de6f9",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 10,
+          "identity_epoch": "extension48_worker-1_epoch_02",
+          "template_cv_fold": 4
+        },
+        {
+          "task_id": "d8e_api_no_progress_state_compare_004",
+          "template_id": "iexp_api_no_progress_state_compare",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 4,
+          "instance_seed": 20261208147,
+          "instance_parameter_n": 2047,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "get_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            }
+          ],
+          "existing_answer_schema_sha256": "6b6f2bc9603265e0acff029a112ba3305f48be7f813246babd901c75858c1a0f",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "RETRY",
+            "CONTINUE",
+            "REPLAN"
+          ],
+          "worker_id": "worker-0",
+          "source_order": 40,
+          "identity_epoch": "extension48_worker-0_epoch_01",
+          "template_cv_fold": 1
+        },
+        {
+          "task_id": "d8e_api_no_progress_state_compare_005",
+          "template_id": "iexp_api_no_progress_state_compare",
+          "domain": "api_workflow",
+          "cohort_id": "p2_d8_extension48_v1",
+          "split_role": "train_development_exploratory",
+          "instance_ordinal": 5,
+          "instance_seed": 20261208148,
+          "instance_parameter_n": 2048,
+          "instance_rendering": "PENDING_EXPLICIT_N_RENDERER_NOT_LEGACY_SEED_MOD_100",
+          "planned_fault": {
+            "fault_type": "F5_REPEATED_ACTION",
+            "target_tool": "get_order",
+            "call_indices": [
+              1
+            ],
+            "f6_internal_mode_audit_only": null,
+            "f5_variant": "visible_no_progress_without_execution",
+            "f4_stale_row_source": null,
+            "concrete_parameters_sha256": null
+          },
+          "timeout_503_retry_candidate_only": false,
+          "actual_retry_applicable": null,
+          "actual_retry_safe": null,
+          "tool_evidence": [
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "query_inventory",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 35,
+              "line_end": 42
+            },
+            {
+              "path": "src/risk_agent/tools/api_workflow_tools.py",
+              "class": "APIWorkflowTools",
+              "function": "get_order",
+              "return_annotation": "dict[str, object]",
+              "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+              "line_start": 44,
+              "line_end": 51
+            }
+          ],
+          "existing_answer_schema_sha256": "6b6f2bc9603265e0acff029a112ba3305f48be7f813246babd901c75858c1a0f",
+          "rendered_task_sha256": null,
+          "public_prompt_sha256": null,
+          "fixture_sha256": null,
+          "actual_checkpoint_id": null,
+          "source_attempts_max": 1,
+          "primary_checkpoints_max": 1,
+          "rollouts_per_applicable_action": 1,
+          "automatic_retries": 0,
+          "branch_order": [
+            "REPLAN",
+            "CONTINUE",
+            "RETRY"
+          ],
+          "worker_id": "worker-1",
+          "source_order": 11,
+          "identity_epoch": "extension48_worker-1_epoch_02",
+          "template_cv_fold": 1
+        }
+      ]
+    }
+  },
+  "stage_readiness": "BLOCKED_FOR_LIVE_EXECUTION",
+  "unbound_until_acceptance": [
+    "new_task_prompt_fixture_and_instance_hashes",
+    "D8_production_batch_admission",
+    "typed_contract_three_action_offline_E2E",
+    "identity_epoch_allowlist_and_nonce_E2E",
+    "budget_child_and_parent_accounting_E2E",
+    "fresh_worker_identity_and_TLS",
+    "explicit_cohort_authorization"
+  ],
+  "report_binding": "preflight report is a post-check narrative bound by delivery commit; no circular hash"
+}

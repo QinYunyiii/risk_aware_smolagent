@@ -1,0 +1,674 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "approved": false,
+  "executable": false,
+  "execution_entrypoint": null,
+  "run_id": null,
+  "research_dataset_eligible": false,
+  "title": "D8 checkpoint feature provenance and paired outcome design",
+  "type": "object",
+  "required": [
+    "checkpoint_id",
+    "prefix_end_sequence",
+    "X_t",
+    "actions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "checkpoint_id": {
+      "type": "string"
+    },
+    "prefix_end_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "X_t": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completed_agent_steps",
+        "business_tool_attempts",
+        "distinct_tools",
+        "public_error_count",
+        "timeout_count",
+        "http503_count",
+        "invalid_argument_count",
+        "visible_no_progress_count",
+        "same_argument_repeats",
+        "same_observation_repeats",
+        "steps_since_public_error",
+        "last_tool",
+        "last_tool_readonly",
+        "last_batch_call_count",
+        "unique_failed_call",
+        "public_retry_applicable",
+        "requests_used",
+        "joint_tokens_used",
+        "requests_remaining",
+        "joint_tokens_remaining",
+        "tool_attempts_remaining",
+        "baseline_input_tokens",
+        "public_history_chars",
+        "capture_reason",
+        "domain"
+      ],
+      "properties": {
+        "completed_agent_steps": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "business_tool_attempts": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "distinct_tools": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "public_error_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "timeout_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "http503_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "invalid_argument_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "visible_no_progress_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "same_argument_repeats": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "same_observation_repeats": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "steps_since_public_error": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "last_tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_tool_readonly": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "last_batch_call_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "unique_failed_call": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "public_retry_applicable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "requests_used": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "joint_tokens_used": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "requests_remaining": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "joint_tokens_remaining": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tool_attempts_remaining": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "baseline_input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "public_history_chars": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "capture_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "actions": {
+      "type": "object",
+      "required": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "CONTINUE": {
+          "$ref": "#/$defs/action_outcome"
+        },
+        "RETRY": {
+          "$ref": "#/$defs/action_outcome"
+        },
+        "REPLAN": {
+          "$ref": "#/$defs/action_outcome"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "action_outcome": {
+      "type": "object",
+      "required": [
+        "applicability",
+        "safety",
+        "outcome_type",
+        "y",
+        "cost",
+        "budget_exhaustion_kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "enum": [
+            "APPLICABLE",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "safety": {
+          "enum": [
+            "ALLOWED",
+            "VETO",
+            "NOT_EVALUATED",
+            "UNKNOWN"
+          ]
+        },
+        "outcome_type": {
+          "enum": [
+            "SUCCESS",
+            "MODEL_PLANNING_FAILURE",
+            "TOOL_EXECUTION_FAILURE",
+            "VERIFICATION_FAILURE",
+            "BUDGET_EXHAUSTION",
+            "NOT_APPLICABLE",
+            "SAFETY_VETO",
+            "INFRASTRUCTURE_CENSORING",
+            "INTEGRITY_STOP",
+            "NOT_RUN"
+          ]
+        },
+        "y": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "budget_exhaustion_kind": {
+          "enum": [
+            null,
+            "MODEL_REQUEST_LIMIT_EXHAUSTION",
+            "JOINT_TOKEN_LIMIT",
+            "TOOL_ATTEMPT_LIMIT",
+            "AGENT_STEP_LIMIT",
+            "TASK_WALL_LIMIT",
+            "CONTEXT_LIMIT"
+          ]
+        },
+        "cost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "prompt_tokens",
+            "completion_tokens",
+            "joint_tokens",
+            "model_requests",
+            "tool_attempts",
+            "recovery_latency_seconds"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "prompt_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "completion_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "joint_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "model_requests": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "tool_attempts": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "recovery_latency_seconds": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome_type": {
+                "const": "SUCCESS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "y": {
+                "const": 1
+              },
+              "applicability": {
+                "const": "APPLICABLE"
+              },
+              "safety": {
+                "const": "ALLOWED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome_type": {
+                "enum": [
+                  "MODEL_PLANNING_FAILURE",
+                  "TOOL_EXECUTION_FAILURE",
+                  "VERIFICATION_FAILURE",
+                  "BUDGET_EXHAUSTION"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "y": {
+                "const": 0
+              },
+              "applicability": {
+                "const": "APPLICABLE"
+              },
+              "safety": {
+                "const": "ALLOWED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome_type": {
+                "enum": [
+                  "NOT_APPLICABLE",
+                  "SAFETY_VETO",
+                  "INFRASTRUCTURE_CENSORING",
+                  "INTEGRITY_STOP",
+                  "NOT_RUN"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "y": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome_type": {
+                "const": "SAFETY_VETO"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "safety": {
+                "const": "VETO"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome_type": {
+                "const": "NOT_APPLICABLE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "applicability": {
+                "const": "NOT_APPLICABLE"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome_type": {
+                "const": "BUDGET_EXHAUSTION"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "budget_exhaustion_kind": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "budget_exhaustion_kind": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "feature_provenance": {
+    "completed_agent_steps": {
+      "source": "public ActionStep prefix",
+      "definition": "count completed ActionSteps",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "business_tool_attempts": {
+      "source": "public tool-call prefix",
+      "definition": "count attempted business calls",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "distinct_tools": {
+      "source": "public tool-call prefix",
+      "definition": "number of distinct tool names",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "public_error_count": {
+      "source": "public errors prefix",
+      "definition": "count visible errors",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "timeout_count": {
+      "source": "public errors prefix",
+      "definition": "count exact public Timeout markers",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "http503_count": {
+      "source": "public errors prefix",
+      "definition": "count exact public 503 markers",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "invalid_argument_count": {
+      "source": "public errors prefix",
+      "definition": "count public invalid-argument messages",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "visible_no_progress_count": {
+      "source": "public observations prefix",
+      "definition": "count visible No progress markers",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "same_argument_repeats": {
+      "source": "public call arguments prefix",
+      "definition": "count duplicates of canonical tool+args",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "same_observation_repeats": {
+      "source": "public observation prefix",
+      "definition": "count duplicate tool+args+observation hashes",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "steps_since_public_error": {
+      "source": "public ActionSteps prefix",
+      "definition": "distance to last visible error; null if absent",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "last_tool": {
+      "source": "public last tool-call",
+      "definition": "tool name; null when absent",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "last_tool_readonly": {
+      "source": "public tool schema",
+      "definition": "registered public operation class",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "last_batch_call_count": {
+      "source": "public last ActionStep",
+      "definition": "number of tool calls in latest settled batch",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "unique_failed_call": {
+      "source": "public history",
+      "definition": "single uniquely identified latest failed call",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "public_retry_applicable": {
+      "source": "public predicate",
+      "definition": "existing Timeout/503 predicate, no internal safety data",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "requests_used": {
+      "source": "prefix request ledger",
+      "definition": "observed requests consumed before checkpoint",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "joint_tokens_used": {
+      "source": "prefix provider usage ledger",
+      "definition": "prefix prompt+completion usage only",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "requests_remaining": {
+      "source": "public configured limits and prefix ledger",
+      "definition": "10 minus prefix requests",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "joint_tokens_remaining": {
+      "source": "public configured limits and prefix ledger",
+      "definition": "50000 minus prefix joint tokens",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "tool_attempts_remaining": {
+      "source": "public configured limits and prefix ledger",
+      "definition": "12 minus prefix attempts",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "baseline_input_tokens": {
+      "source": "baseline canonical model input",
+      "definition": "same pinned tokenizer estimate; null if unavailable",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "public_history_chars": {
+      "source": "public message prefix",
+      "definition": "canonical public message character count",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "capture_reason": {
+      "source": "public capture event",
+      "definition": "registered public trigger category",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    },
+    "domain": {
+      "source": "public task domain",
+      "definition": "domain category; preregistered ablation without domain",
+      "availability": "PROPOSED_EXTRACTION_NOT_ACCEPTED",
+      "cutoff": "<= prefix_end_sequence"
+    }
+  },
+  "provenance_sidecar_required": [
+    "task_id",
+    "template_id",
+    "cohort_id",
+    "event_ids",
+    "source_artifact_hashes",
+    "feature_extractor_commit",
+    "feature_extractor_hash",
+    "checkpoint_six_hashes"
+  ],
+  "provenance_sidecar_is_not_X": true,
+  "forbidden_predictors": [
+    "expected",
+    "reference_steps",
+    "verifier_result",
+    "future_trajectory",
+    "hidden_fault_type",
+    "hidden_commit_status",
+    "internal_safety_receipt",
+    "worker_id",
+    "gpu_id",
+    "task_id",
+    "template_id",
+    "instance_seed",
+    "wall_timestamp",
+    "future_rescue_or_harm"
+  ],
+  "paired_derived_labels": {
+    "Y_continue": "actions.CONTINUE.y",
+    "Y_retry": "actions.RETRY.y",
+    "Y_replan": "actions.REPLAN.y",
+    "Rescue_a": "C.y == 0 and a.y == 1 on complete eligible pairs only",
+    "Harm_a": "C.y == 1 and a.y == 0 on complete eligible pairs only",
+    "Token_Cost_a": "branch delta only, source separate",
+    "Recovery_Latency_a": "restore start to verifier end"
+  },
+  "missing_is_zero": false,
+  "fit_or_training_authorized": false
+}

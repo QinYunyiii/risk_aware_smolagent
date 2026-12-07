@@ -1,0 +1,123 @@
+# DESIGN ONLY; this is not an execution authorization.
+status: PROPOSED_NOT_APPROVED_NOT_EXECUTABLE
+approved: false
+executable: false
+execution_entrypoint: null
+run_id: null
+research_dataset_eligible: false
+schema_version: 1
+derived_from_original_task_limits:
+  model_requests: 10
+  joint_tokens: 50000
+  tool_attempts: 12
+  agent_steps: 10
+  wall_seconds: 900
+source_phase_subcap:
+  model_requests: 3
+  joint_tokens: 27648
+  tool_attempts: 6
+  agent_steps: 3
+  wall_seconds: 180
+minimum_remaining_per_branch:
+  model_requests: 7
+  joint_tokens: 22352
+  tool_attempts: 6
+  agent_steps: 7
+  wall_seconds: 720
+per_request:
+  max_context_tokens: 8192
+  max_completion_tokens: 1024
+  timeout_seconds: 120
+  seed: 20261118
+  temperature: 0.0
+  enable_thinking: false
+  model_id: Qwen/Qwen3-8B
+physical_cost_formula: source + sum(branch_delta) <= a*B - (a-1)*source
+source_cost_counted_once: true
+runtime_counters_reset_on_restore: false
+equal_initial_remaining_for_all_actions: true
+child_ledgers_independent: true
+cohort_physical_ledger_required: true
+unknown_usage_conservative_reservation: true
+unused_reservation_authorizes_extra_rollouts: false
+identity_epoch_proposal:
+  implemented_and_accepted: false
+  receipt_cp_allowlist_required: true
+  per_cp_persistent_nonce_required: true
+  cp_admission_max_receipt_age_seconds: 600
+  receipt_lifetime_seconds: 3600
+  minimum_validity_remaining_at_admission_seconds: 3000
+  automatic_refresh_on_expiry: false
+  automatic_retry: false
+  expiry_policy: STOP_PRESERVE_PARTIAL_NO_REPLACEMENT
+plans:
+  pilot12:
+    hard_authorization_ceiling:
+      source_attempts: 12
+      branch_slots: 36
+      model_requests: 336
+      joint_tokens: 1800000
+      tool_attempts: 408
+      agent_steps: 336
+      agent_wall_seconds: 32400
+      completion_tokens_upper: 344064
+      prompt_tokens_upper: 1800000
+    conditional_only_if_retry_at_planned_transients:
+      source_attempts: 12
+      branch_slots: 27
+      model_requests: 255
+      joint_tokens: 1350000
+      tool_attempts: 309
+      agent_steps: 255
+      agent_wall_seconds: 24300
+    empirical_expected_cost: UNKNOWN
+    actual_retry_applicable: null
+    planned_timeout_503_candidates: 3
+    identity_epochs: 2
+    max_cp_per_identity_epoch: 6
+    readonly_ssh_max: 14
+    authenticated_get_max: 12
+    identity_preparation_seconds_max: 28800
+    fresh_cp_preflight_seconds_max: 1800
+    cp_control_seconds_max: 36000
+    cohort_wall_seconds_max: 64800
+    weight_hash_read_bytes_max: 32763100764
+    metadata_qualification_ssh_included: false
+  extension48:
+    hard_authorization_ceiling:
+      source_attempts: 48
+      branch_slots: 144
+      model_requests: 1344
+      joint_tokens: 7200000
+      tool_attempts: 1632
+      agent_steps: 1344
+      agent_wall_seconds: 129600
+      completion_tokens_upper: 1376256
+      prompt_tokens_upper: 7200000
+    conditional_only_if_retry_at_planned_transients:
+      source_attempts: 48
+      branch_slots: 113
+      model_requests: 1065
+      joint_tokens: 5650000
+      tool_attempts: 1291
+      agent_steps: 1065
+      agent_wall_seconds: 101700
+    empirical_expected_cost: UNKNOWN
+    actual_retry_applicable: null
+    planned_timeout_503_candidates: 17
+    identity_epochs: 8
+    max_cp_per_identity_epoch: 6
+    readonly_ssh_max: 56
+    authenticated_get_max: 48
+    identity_preparation_seconds_max: 115200
+    fresh_cp_preflight_seconds_max: 7200
+    cp_control_seconds_max: 144000
+    cohort_wall_seconds_max: 259200
+    weight_hash_read_bytes_max: 131052403056
+    metadata_qualification_ssh_included: false
+additional_metadata_probe_proposal:
+  ssh_max: 1
+  timeout_seconds: 20
+  weight_reads: 0
+  http_requests: 0
+  separate_authorization_required: true
