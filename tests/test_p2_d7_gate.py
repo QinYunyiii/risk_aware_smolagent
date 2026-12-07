@@ -44,6 +44,20 @@ def setup(tmp_path,task_id=PRIMARY,kind='valid',answer=None):
     parent=open_offline_session(root=ROOT,output=tmp_path/'authorization',run_id='d7_fixture',task_id=task_id,
         ledger=NonceLedger(tmp_path/'nonce.sqlite3'))
     collector=D7Collector(batch=parent,directory=tmp_path/'collection',fixture_provider=provider)
+    open_task=parent.open_task
+    def aligned_fixture_identity(*args,**kwargs):
+        binding,session=open_task(*args,**kwargs)
+        proof=kwargs.get('prerequisites')
+        if proof is not None:
+            # Fixture identity and authorization must use the same logical UTC.
+            # Independent datetime.now samples can diverge on this host when
+            # UTC is corrected. This changes no production identity policy.
+            now=session._utc_clock()
+            proof['evidence']=replace(proof['evidence'],
+                observed_at=(now-timedelta(seconds=1)).isoformat(),
+                expires_at=(now+timedelta(hours=1)).isoformat())
+        return binding,session
+    parent.open_task=aligned_fixture_identity
     return collector,parent,provider
 
 def test_positive_source_restore_continue(tmp_path):

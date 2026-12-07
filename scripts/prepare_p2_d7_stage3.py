@@ -42,6 +42,11 @@ def prepare(root,frozen_code_commit):
   'continue_minimum_reserve':CONTINUE_RESERVE,
   'shared_total':TOTAL,
   'preflight':{'ssh':1,'authenticated_get':1,'wall_seconds':150},'whole_wall_seconds':1050,
+  'ssh_preflight_cleanup':{'scope':'current_SSH_local_Windows_TCP_proxy_only',
+   'ownership_receipt':'RISK_WINDOWS_TCP_PROXY in this SSH stderr',
+   'require_pid_and_start_time_match':True,'on_pid_reuse':'NO_ACTION',
+   'other_processes_touched':False,'existing_tunnel_untouched':True,
+   'cleanup_timeout_seconds':15,'preflight_budget_extension':False},
   'model_id':model.model_id,'model_version':model.model_version,'seed':model.inference['seed'],
   'generation_config':model.inference,'context_window':8192,'request_timeout_seconds':120,
   'temperature':model.inference['temperature'],'completion_tokens_per_request':model.inference['max_tokens'],
@@ -52,11 +57,16 @@ def prepare(root,frozen_code_commit):
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--frozen-code-commit',required=True)
+ parser.add_argument('--replace-proposed-manifest',action='store_true')
  args=parser.parse_args()
  if len(args.frozen_code_commit)!=40 or any(c not in '0123456789abcdef' for c in args.frozen_code_commit):parser.error('full code commit required')
  value=prepare(ROOT,args.frozen_code_commit)
  path=ROOT/'docs/phase2/audits/p2_d7_single_positive_manifest.json'
- with path.open('x') as f:json.dump(value,f,indent=2,ensure_ascii=False);f.write('\n')
+ if args.replace_proposed_manifest:
+  old=json.loads(path.read_text())
+  if old.get('status')!='AWAITING_STAGE3_APPROVAL' or old.get('execution_authorized') is not False:
+   parser.error('only an unapproved proposal may be regenerated')
+ with path.open('w' if args.replace_proposed_manifest else 'x') as f:json.dump(value,f,indent=2,ensure_ascii=False);f.write('\n')
  print(json.dumps({'status':value['status'],'manifest_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'network_operations':0}))
 
 if __name__=='__main__':main()

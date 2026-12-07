@@ -9,7 +9,7 @@
 
 P2-D7 Stage 1/2 已完成离线验收：按公开定义审计 24 模板/48 任务的答案根类型，
 新增严格 typed final_answer 合同、首次非法答案停机和 Source/CONTINUE 共享预算保护。
-145 项新增测试及 391 项相关回归通过，实验网络请求为 0。
+工具证据溯源已按 24 模板整改；本次 419 项离线测试通过（32 项新增），实验网络请求为 0。
 当前状态 **AWAITING_STAGE3_APPROVAL**，真实正例尚未验证；vLLM UNKNOWN，研究资格保持 false。
 见[离线验收](docs/phase2/daily_reports/p2_d7_stage2_offline_acceptance.md)和
 [独立单任务授权申请](docs/phase2/p2_d7_stage3_authorization_request.md)。

@@ -1,8 +1,8 @@
 """Offline P2-D7 audit. Reads existing evidence; never runs an Agent or network."""
 from pathlib import Path
 from collections import Counter,defaultdict
-import hashlib,json,sys
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
+import argparse,hashlib,json,sys
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'));sys.path.insert(0,str(ROOT))
 from risk_agent.collection.answer_contracts import AnswerContracts,PublicAnswerTask,validate_answer,REGISTRY
 from risk_agent.collection.saved_expansion_cases import load_saved_cases
 from risk_agent.benchmark.intervention_expansion_verifier import strict_json_equal
@@ -101,10 +101,35 @@ def audit(root):
  return inv,taxonomy
 
 
-def write_reports(root):
- inv,tax=audit(root)
- for name,value in [('p2_d7_answer_contract_inventory.json',inv),('p2_d7_failure_taxonomy.json',tax)]:
-  (root/'docs/phase2/audits'/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+def refresh_public_provenance(root):
+ """Regenerate only public provenance; reuse the sealed historical analysis.
+
+ No expected/result lookup, Provider parsing or historical Agent/CP execution.
+ Existing consistency checks remain valid only when every schema is identical.
+ """
+ from scripts.build_p2_d7_public_contracts import load_public_tasks
+ path=root/'docs/phase2/audits/p2_d7_answer_contract_inventory.json'
+ previous=json.loads(path.read_text());registry=AnswerContracts(root)
+ if set(previous['template_contracts'])!=set(registry.templates):raise ValueError('template_scope_changed')
+ for name,entry in registry.templates.items():
+  if entry['schema']!=previous['template_contracts'][name]['schema']:raise ValueError('schema_change_requires_substantive_audit')
+ public={p.task_id:p for p in load_public_tasks(root)}
+ for task in previous['task_contracts']:
+  p=public[task['task_id']];bound=registry.bind(p)
+  if (bound.schema!=task['schema'] or p.template_id!=task['template_id'] or p.domain!=task['domain']
+      or hashlib.sha256(p.prompt.encode()).hexdigest()!=task['public_prompt_sha256']):
+   raise ValueError('public_task_or_schema_changed')
+  task['answer_contract_hash']=bound.digest
+ previous['provenance_revision']={'reason':'Correct cross-domain tool evidence; answer schemas unchanged.',
+  'prior_registry_sha256':previous['public_registry_sha256'],'schema_changes':0,
+  'expected_used_to_supplement_public_evidence':False,'historical_analysis_reused_not_rerun':True}
+ previous['public_registry_sha256']=hashlib.sha256((root/REGISTRY).read_bytes()).hexdigest()
+ previous['template_contracts']=registry.templates
+ taxonomy=json.loads((root/'docs/phase2/audits/p2_d7_failure_taxonomy.json').read_text())
+ return previous,taxonomy
+
+
+def write_stage1_report(root,inv,tax):
  lines=['# P2-D7 Stage 1 — Final Answer Contract Audit','',
  '日期：2026-12-07。Status: PASS。仅离线读取当前问题所需真实证据；没有重跑历史审计或改标签。','',
  '## Findings','',
@@ -120,6 +145,13 @@ def write_reports(root):
   task=next(x for x in inv['task_contracts'] if x['template_id']==template);s=entry['schema']
   nested='typed dynamic map' if isinstance(s.get('additionalProperties'),dict) else ', '.join(k for k,v in s.get('properties',{}).items() if v['type'] in ('object','array')) or 'scalar fields'
   lines.append(f"| {template} | {task['domain']} | {s['type']} | {', '.join(s.get('required',[])) or 'data-dependent keys'} | {nested} | 2 |")
+ lines+=['','## Domain/template tool provenance','',
+ '原生成器将全部模板写成 API 工具证据，本次按公开任务和实际工具实现修正。答案 Schema、Task Prompt、原 Verifier 和预算未改变。',
+ '每项 tool_sources 保存真实文件 SHA-256、类/函数、返回注解和代码行范围；不使用 expected.result 补充公开证据。',
+ '以下仅说明可用工具的公开返回语义，不规定参考执行计划，也不把工具原始返回值等同于最终答案。API update_order 的 idempotent_replay 不属于 get_order 最终 readback 三字段。','',
+ '| Template | Actual tool implementation and return types |','|---|---|']
+ for template,entry in inv['template_contracts'].items():
+  lines.append(f"| {template} | {entry['public_evidence']['tool_shape_evidence'].replace('|',' / ')} |")
  lines+=['','## Failure taxonomy','', '36 OUTPUT_TYPE_ERROR、1 OUTPUT_SCHEMA_ERROR、8 MODEL_REQUEST_LIMIT_EXHAUSTION；另 3 SAFETY_VETO 保持无标签。逐项响应 Hash、校验路径与工具错误证据见 taxonomy JSON。','',
  '## Eight request-limit cases','', '| Task | Requests | Joint Tokens | Token limit reached | Repeated same error | Observed prompt max |','|---|---:|---:|---|---:|---:|']
  for x in tax['cases']:
@@ -128,8 +160,20 @@ def write_reports(root):
  '## Minimal repair / Stage 2 entry','',
  '采用独立、公开溯源的 typed answer Schema；局部修订最终答案示例和描述；Source/Restore/C 同合同。首次错误立即结束，不解码/修复答案，不增加预算。',
  '48/48 expected 仅作为一致性检查通过，原 Verifier 与旧 Manifest 均不修改。允许进入 Stage 2 离线验收；Stage 3 仍禁止执行。',
- '复用既有历史 Manifest 审计收据；本次仅新增派生分析，原始 48 Run、Checkpoint、Train95 和标签未写入。']
+ '复用既有历史 Manifest 审计收据；本次仅新增派生分析，原始 48 Run、Checkpoint、Train95 和标签未写入。',
+ '证据溯源整改重生成 inventory/report 时仅读取公开投影并比对所有 Schema 不变；复用原 48/48 一致性检查和历史失败分类，不重新运行历史审计。']
  (root/'docs/phase2/daily_reports/p2_d7_stage1_answer_contract_audit.md').write_text('\n'.join(lines)+'\n')
  print(json.dumps({'stage1':'PASS','templates':24,'tasks':48,'counts':tax['counts']}))
 
-if __name__=='__main__':write_reports(ROOT)
+def write_reports(root,*,provenance_only=False):
+ inv,tax=refresh_public_provenance(root) if provenance_only else audit(root)
+ (root/'docs/phase2/audits/p2_d7_answer_contract_inventory.json').write_text(json.dumps(inv,ensure_ascii=False,indent=2)+'\n')
+ if not provenance_only:
+  (root/'docs/phase2/audits/p2_d7_failure_taxonomy.json').write_text(json.dumps(tax,ensure_ascii=False,indent=2)+'\n')
+ write_stage1_report(root,inv,tax)
+
+
+if __name__=='__main__':
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--refresh-public-provenance',action='store_true')
+ write_reports(ROOT,provenance_only=parser.parse_args().refresh_public_provenance)

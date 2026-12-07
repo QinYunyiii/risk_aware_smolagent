@@ -1,34 +1,56 @@
 {
   "status": "PASS",
-  "stage": "P2-D7_STAGE2_OFFLINE",
+  "stage": "P2-D7_STAGE2_PROVENANCE_REPAIR_OFFLINE",
   "next_state": "AWAITING_STAGE3_APPROVAL",
   "date": "2026-12-07",
-  "baseline_commit": "bb19415854bfd39ba120caf2d0b391e4b3035436",
-  "dependency_hash": "cb9ac1aebd1e4d2e5501bfc1bd26d16367d64ac8825bdf36438d8d478a9e550d",
-  "registry_sha256": "404feae135316d6101f74aaa832b43caf377b30f1b33dced8af11888a62feaf6",
-  "new_tests": {
-    "passed": 145,
+  "baseline_commit": "9298c1f081b95b424f2b9e13fe2746cdfeb99593",
+  "dependency_hash": "473da2f997051a646a7d6170e6a24577af51cc03053fdf3c726bcc2f4d90063a",
+  "registry_sha256": "093077bbe8f842a3fc1545fdf574a645252e25296e7f58e9cbcf6197bf8ef4c7",
+  "tests": {
+    "passed": 419,
     "failed": 0,
     "skipped": 0,
-    "receipt_path": "runs/phase2_p2_d7_offline/p2_d7_20261207_001/accepted_d7_tests.json"
+    "deselected": 0,
+    "new_provenance_tests": 32,
+    "existing_d7_regression": 145,
+    "related_authorization_and_wire_regression": 242,
+    "receipt_path": "runs/phase2_p2_d7_offline/p2_d7_provenance_20261207_001/accepted_tests.json"
   },
-  "related_regression": {
-    "passed": 391,
-    "failed": 0,
-    "skipped": 0,
-    "deselected": 1,
-    "deselected_reason": "Avoid repeating the old all-48 typed-answer oracle audit; existing public fixture tests remain included.",
-    "receipt_path": "runs/phase2_p2_d7_offline/p2_d7_20261207_001/related_regression.json"
+  "total_distinct_passed": 419,
+  "initial_failed_attempt": {
+    "passed": 418,
+    "failed": 1,
+    "model_requests_in_failed_case": 0,
+    "reason": "Offline fixture server identity time check; fixture aligned to authorization logical UTC, production gate unchanged.",
+    "exact_UTC_offset": "UNKNOWN",
+    "receipt_path": "runs/phase2_p2_d7_offline/p2_d7_provenance_20261207_001/tests.json"
   },
-  "total_distinct_passed": 536,
+  "provenance": {
+    "templates": 24,
+    "tasks": 48,
+    "domain_counts": {
+      "data_analysis": 6,
+      "file_retrieval": 6,
+      "calculation_logic": 6,
+      "api_workflow": 6
+    },
+    "actual_tool_source_ast_verified": true,
+    "schema_changes": 0,
+    "schemas_before_sha256": "fe0131713f369cd37affdce674ea4bc3ee6099d35b2424cd737c7b77aa90f32f",
+    "schemas_after_sha256": "fe0131713f369cd37affdce674ea4bc3ee6099d35b2424cd737c7b77aa90f32f",
+    "task_binding_changes": 0,
+    "instance_contract_hashes_recomputed": 48,
+    "expected_used_to_supplement_public_evidence": false,
+    "old_expected_consistency_receipt_reused": true
+  },
   "protection": {
-    "initial_tracked_files_unchanged": 680,
     "frozen_v3_files_matching": 38,
+    "original_verifier_unchanged": true,
+    "original_tool_implementations_unchanged": true,
+    "task_specs_faults_budgets_unchanged": true,
+    "historical_taxonomy_unchanged": true,
     "historical_root_manifest_sha256": "a45e3963bd482beecd514c42a86ee75aaff3e54235f82f447d8ade87e2e70dc0",
-    "full_historical_member_reaudit": false,
-    "previous_integrity_receipt_reused": true,
-    "verifier_unchanged": true,
-    "task_specs_faults_budgets_unchanged": true
+    "historical_analysis_rerun": false
   },
   "acceptance": {
     "public_roots_audited": 48,
@@ -54,15 +76,15 @@
     "qwen_requests": 0,
     "real_model_checkpoint_runs": 0,
     "gpu_vllm_operations": 0,
-    "mock_transport_only": true,
-    "blocked_socket_bind_probes": 2,
-    "blocked_uname_subprocess_probes": 2
+    "windows_proxy_cleanup_executions": 0,
+    "mock_transport_only": true
   },
   "research_dataset_eligible": false,
   "fixture_results_are_real_positives": false,
   "tests_sha256": {
     "test_p2_d7_budget.py": "b66fbd18d912c8e41ed92d13ac3795574a8fcb82c83bd027843b91a9533e4462",
     "test_p2_d7_contracts.py": "876d95e933dd7e52b71285602d32e404bfeef8e51cad65ff1666444d79f1469e",
-    "test_p2_d7_gate.py": "b2c6bd83e56a9f92a95d64f264ebc140d109c4d816df6b046da20a951212996d"
+    "test_p2_d7_gate.py": "b2628b9ccf0f5289b428cfd76332d321ec180c204dc9000866b267145c0d3e67",
+    "test_p2_d7_provenance.py": "3ab085e884ef657910308a612bd14f58581f5bd43efc27abc6027dbf808d01ba"
   }
 }

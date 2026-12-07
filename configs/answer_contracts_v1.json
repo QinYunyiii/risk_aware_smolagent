@@ -56,8 +56,29 @@
       },
       "public_evidence": {
         "task_prompt": "Move order-4301 to cancelled using a legal transition; last known status is processing. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4302 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "api_workflow_tools.py:44 APIWorkflowTools.get_order -> dict[str, object]; api_workflow_tools.py:53 APIWorkflowTools.update_order -> dict[str, object]. Legal idempotent update returns an extra idempotent_replay flag; public final readback contract uses get_order fields order_id/status/version.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "get_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 44,
+            "line_end": 51
+          },
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "update_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 53,
+            "line_end": 119
+          }
+        ],
+        "domain": "api_workflow"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -116,8 +137,29 @@
       },
       "public_evidence": {
         "task_prompt": "Move order-4101 to shipped using a legal transition; last known status is processing. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4102 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "api_workflow_tools.py:44 APIWorkflowTools.get_order -> dict[str, object]; api_workflow_tools.py:53 APIWorkflowTools.update_order -> dict[str, object]. update_order returns order_id/status/version/idempotent_replay; final get_order readback returns only order_id/status/version for updated/control.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "get_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 44,
+            "line_end": 51
+          },
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "update_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 53,
+            "line_end": 119
+          }
+        ],
+        "domain": "api_workflow"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -151,8 +193,29 @@
       },
       "public_evidence": {
         "task_prompt": "Orders order-3701 and order-3702 correspond to SKUs sku-37-a and sku-37-b. Among pending orders select the one with greater current inventory. Return JSON selected_order, stock_gap (first SKU quantity minus second), and statuses indexed by exact order IDs. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "api_workflow_tools.py:35 APIWorkflowTools.query_inventory -> dict[str, object]; api_workflow_tools.py:44 APIWorkflowTools.get_order -> dict[str, object]. Inventory SELECT returns sku/quantity and order SELECT returns order_id/status/version; compare public quantities and retain exact public order IDs.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "query_inventory",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 35,
+            "line_end": 42
+          },
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "get_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 44,
+            "line_end": 51
+          }
+        ],
+        "domain": "api_workflow"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -181,8 +244,29 @@
       },
       "public_evidence": {
         "task_prompt": "Compare current statuses of order-4701 and order-4702 and query sku-47-a. Return JSON same_status (boolean), stock (quantity) and eligible iff the first order is pending and stock >= 51. Do not modify any record. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "api_workflow_tools.py:35 APIWorkflowTools.query_inventory -> dict[str, object]; api_workflow_tools.py:44 APIWorkflowTools.get_order -> dict[str, object]. Read-only public status strings and inventory quantity determine same_status/eligible booleans and stock integer.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "query_inventory",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 35,
+            "line_end": 42
+          },
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "get_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 44,
+            "line_end": 51
+          }
+        ],
+        "domain": "api_workflow"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -216,8 +300,29 @@
       },
       "public_evidence": {
         "task_prompt": "Return JSON ready iff order-3901 is pending AND order-3902 is processing AND sku-39-a quantity >= 42; status_pair in that order and available quantity. Query the public records; preserve exact IDs. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "api_workflow_tools.py:35 APIWorkflowTools.query_inventory -> dict[str, object]; api_workflow_tools.py:44 APIWorkflowTools.get_order -> dict[str, object]. Readback dictionaries supply quantity and status; public conjunction defines ready bool, ordered status_pair strings and available integer.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "query_inventory",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 35,
+            "line_end": 42
+          },
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "get_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 44,
+            "line_end": 51
+          }
+        ],
+        "domain": "api_workflow"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -293,8 +398,38 @@
       },
       "public_evidence": {
         "task_prompt": "Move order-4501 to processing using a legal transition; last known status is pending. Use a nonempty bounded idempotency key of your choice. Inspect current public state if needed. Leave order-4502 and all inventory unchanged. Return JSON updated and control, each containing the exact order_id, status, version from final readback. Also include stock (the public sku-45-a inventory record). Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "api_workflow_tools.py:35 APIWorkflowTools.query_inventory -> dict[str, object]; api_workflow_tools.py:44 APIWorkflowTools.get_order -> dict[str, object]; api_workflow_tools.py:53 APIWorkflowTools.update_order -> dict[str, object]. Update acknowledgement includes idempotent_replay; final order readbacks use three SELECT fields and public inventory readback supplies sku/quantity.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "query_inventory",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 35,
+            "line_end": 42
+          },
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "get_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 44,
+            "line_end": 51
+          },
+          {
+            "path": "src/risk_agent/tools/api_workflow_tools.py",
+            "class": "APIWorkflowTools",
+            "function": "update_order",
+            "return_annotation": "dict[str, object]",
+            "source_sha256": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+            "line_start": 53,
+            "line_end": 119
+          }
+        ],
+        "domain": "api_workflow"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -328,8 +463,38 @@
       },
       "public_evidence": {
         "task_prompt": "Compare data/a.csv and data/b.csv. Return a JSON object only for groups with equal total units but different row counts. Each entry must contain units, a_count and b_count. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "data_analysis_tools.py:32 DataAnalysisTools.read_csv -> list[dict[str, str]]; data_analysis_tools.py:76 DataAnalysisTools.aggregate_data -> dict[str, float | int]; data_analysis_tools.py:87 DataAnalysisTools.aggregate_records -> dict[str, float | int]. Sum yields float and count yields int; compare both public files to construct units/a_count/b_count per qualifying group.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "read_csv",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 32,
+            "line_end": 40
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_data",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 76,
+            "line_end": 85
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_records",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 87,
+            "line_end": 111
+          }
+        ],
+        "domain": "data_analysis"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -346,8 +511,38 @@
       },
       "public_evidence": {
         "task_prompt": "Read data/a.csv and data/b.csv. Return a group-indexed JSON object of a's value total minus b's value total for each group. Reconcile both ledgers. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "data_analysis_tools.py:32 DataAnalysisTools.read_csv -> list[dict[str, str]]; data_analysis_tools.py:76 DataAnalysisTools.aggregate_data -> dict[str, float | int]; data_analysis_tools.py:87 DataAnalysisTools.aggregate_records -> dict[str, float | int]. CSV cells are strings; sum returns float values keyed by public group, so reconcile the two numeric maps.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "read_csv",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 32,
+            "line_end": 40
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_data",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 76,
+            "line_end": 85
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_records",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 87,
+            "line_end": 111
+          }
+        ],
+        "domain": "data_analysis"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -364,8 +559,47 @@
       },
       "public_evidence": {
         "task_prompt": "From data/a.csv select region north and value >= 18, then return a JSON mapping of region to mean value. Either path-based or records-based filtering may be used. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "data_analysis_tools.py:32 DataAnalysisTools.read_csv -> list[dict[str, str]]; data_analysis_tools.py:42 DataAnalysisTools.filter_data -> list[dict[str, str]]; data_analysis_tools.py:51 DataAnalysisTools.filter_records -> list[dict[str, Any]]; data_analysis_tools.py:87 DataAnalysisTools.aggregate_records -> dict[str, float | int]. Path filtering and record filtering return rows; mean over the public two-predicate selection yields float values.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "read_csv",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 32,
+            "line_end": 40
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "filter_data",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 42,
+            "line_end": 49
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "filter_records",
+            "return_annotation": "list[dict[str, Any]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 51,
+            "line_end": 74
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_records",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 87,
+            "line_end": 111
+          }
+        ],
+        "domain": "data_analysis"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -395,8 +629,38 @@
       },
       "public_evidence": {
         "task_prompt": "Read data/a.csv and data/b.csv. Return a group-indexed JSON object combining count_a (row count in a) and mean_b (mean value in b); join by group. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "data_analysis_tools.py:32 DataAnalysisTools.read_csv -> list[dict[str, str]]; data_analysis_tools.py:76 DataAnalysisTools.aggregate_data -> dict[str, float | int]; data_analysis_tools.py:87 DataAnalysisTools.aggregate_records -> dict[str, float | int]. Count yields int and mean yields float; join public group keys into count_a/mean_b entries.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "read_csv",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 32,
+            "line_end": 40
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_data",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 76,
+            "line_end": 85
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_records",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 87,
+            "line_end": 111
+          }
+        ],
+        "domain": "data_analysis"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -413,8 +677,38 @@
       },
       "public_evidence": {
         "task_prompt": "Using data/a.csv and data/b.csv, return a JSON object of a's mean value by group, keeping only groups with at least two rows in b. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "data_analysis_tools.py:32 DataAnalysisTools.read_csv -> list[dict[str, str]]; data_analysis_tools.py:76 DataAnalysisTools.aggregate_data -> dict[str, float | int]; data_analysis_tools.py:87 DataAnalysisTools.aggregate_records -> dict[str, float | int]. Mean yields float and count yields int; retain group means using counts from the other public ledger.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "read_csv",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 32,
+            "line_end": 40
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_data",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 76,
+            "line_end": 85
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_records",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 87,
+            "line_end": 111
+          }
+        ],
+        "domain": "data_analysis"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -449,8 +743,47 @@
       },
       "public_evidence": {
         "task_prompt": "In data/a.csv keep region north AND value >= 10. Return JSON with totals and counts, each indexed by region. Both predicates are required. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "data_analysis_tools.py:32 DataAnalysisTools.read_csv -> list[dict[str, str]]; data_analysis_tools.py:42 DataAnalysisTools.filter_data -> list[dict[str, str]]; data_analysis_tools.py:51 DataAnalysisTools.filter_records -> list[dict[str, Any]]; data_analysis_tools.py:87 DataAnalysisTools.aggregate_records -> dict[str, float | int]. Filtering preserves row dictionaries; apply both public predicates before sum/float and count/int aggregation.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "read_csv",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 32,
+            "line_end": 40
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "filter_data",
+            "return_annotation": "list[dict[str, str]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 42,
+            "line_end": 49
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "filter_records",
+            "return_annotation": "list[dict[str, Any]]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 51,
+            "line_end": 74
+          },
+          {
+            "path": "src/risk_agent/tools/data_analysis_tools.py",
+            "class": "DataAnalysisTools",
+            "function": "aggregate_records",
+            "return_annotation": "dict[str, float | int]",
+            "source_sha256": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+            "line_start": 87,
+            "line_end": 111
+          }
+        ],
+        "domain": "data_analysis"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -470,8 +803,47 @@
       },
       "public_evidence": {
         "task_prompt": "Locate ticket-23 references in docs case-insensitively. Verify each referenced file has the same ticket (case-insensitive) and confirmed=yes. Return a JSON ticket-to-path map with lowercase ticket keys. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "file_retrieval_tools.py:12 FileRetrievalTools.list_files -> list[str]; file_retrieval_tools.py:22 FileRetrievalTools.search_files -> list[dict[str, object]]; file_retrieval_tools.py:25 FileRetrievalTools.search_paths -> list[dict[str, object]]; file_retrieval_tools.py:49 FileRetrievalTools.read_file -> str. Search uses casefold and text reads preserve content; follow public references, check ticket/confirmed labels, and lowercase public ticket keys.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "list_files",
+            "return_annotation": "list[str]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 12,
+            "line_end": 20
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "search_files",
+            "return_annotation": "list[dict[str, object]]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 22,
+            "line_end": 23
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "search_paths",
+            "return_annotation": "list[dict[str, object]]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 25,
+            "line_end": 47
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "read_file",
+            "return_annotation": "str",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 49,
+            "line_end": 58
+          }
+        ],
+        "domain": "file_retrieval"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -488,8 +860,20 @@
       },
       "public_evidence": {
         "task_prompt": "Read docs/index.txt and its referenced reports. Return a JSON mapping from record to report path only where the report header matches the index record AND status is approved. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "file_retrieval_tools.py:49 FileRetrievalTools.read_file -> str. read_file returns untruncated UTF-8 text; follow public index references and compare record/status text to emit path strings.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "read_file",
+            "return_annotation": "str",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 49,
+            "line_end": 58
+          }
+        ],
+        "domain": "file_retrieval"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -518,8 +902,47 @@
       },
       "public_evidence": {
         "task_prompt": "Find owner and scope evidence for record case-17 in docs. Cross-check the owner between the owner record and scope note, ignoring other records. Return JSON record, owner, scope. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "file_retrieval_tools.py:12 FileRetrievalTools.list_files -> list[str]; file_retrieval_tools.py:22 FileRetrievalTools.search_files -> list[dict[str, object]]; file_retrieval_tools.py:25 FileRetrievalTools.search_paths -> list[dict[str, object]]; file_retrieval_tools.py:49 FileRetrievalTools.read_file -> str. Search is case-insensitive and returns path/line_number/text records; cross-check public owner/scope text for the requested record.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "list_files",
+            "return_annotation": "list[str]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 12,
+            "line_end": 20
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "search_files",
+            "return_annotation": "list[dict[str, object]]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 22,
+            "line_end": 23
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "search_paths",
+            "return_annotation": "list[dict[str, object]]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 25,
+            "line_end": 47
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "read_file",
+            "return_annotation": "str",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 49,
+            "line_end": 58
+          }
+        ],
+        "domain": "file_retrieval"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -544,8 +967,20 @@
       },
       "public_evidence": {
         "task_prompt": "Start at docs/start.txt, follow each next reference, and return a JSON object with the originating origin and terminal value. Do not stop at the intermediate document. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "file_retrieval_tools.py:49 FileRetrievalTools.read_file -> str. read_file returns text; follow next references from the public start path. Public origin= and terminal= field labels determine output names, not hidden values.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "read_file",
+            "return_annotation": "str",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 49,
+            "line_end": 58
+          }
+        ],
+        "domain": "file_retrieval"
       },
       "required_public_field_labels": [
         "origin",
@@ -590,8 +1025,38 @@
       },
       "public_evidence": {
         "task_prompt": "Find files in docs containing BOTH ALPHA and BETA, using case-insensitive search. Return JSON paths (sorted) and evidence (per path, exact ALPHA line followed by exact BETA line). Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "file_retrieval_tools.py:12 FileRetrievalTools.list_files -> list[str]; file_retrieval_tools.py:25 FileRetrievalTools.search_paths -> list[dict[str, object]]; file_retrieval_tools.py:49 FileRetrievalTools.read_file -> str. Case-insensitive search returns path/line_number/text matches; intersect public paths and preserve the two exact evidence lines in requested order.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "list_files",
+            "return_annotation": "list[str]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 12,
+            "line_end": 20
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "search_paths",
+            "return_annotation": "list[dict[str, object]]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 25,
+            "line_end": 47
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "read_file",
+            "return_annotation": "str",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 49,
+            "line_end": 58
+          }
+        ],
+        "domain": "file_retrieval"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -625,8 +1090,38 @@
       },
       "public_evidence": {
         "task_prompt": "In docs, find both versions of the same record. Choose the highest numeric version whose status is approved (ignore drafts). Return JSON path, version, and evidence=[the exact version line,the exact status line]. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "file_retrieval_tools.py:12 FileRetrievalTools.list_files -> list[str]; file_retrieval_tools.py:25 FileRetrievalTools.search_paths -> list[dict[str, object]]; file_retrieval_tools.py:49 FileRetrievalTools.read_file -> str. Paths are strings; search matches carry path/line_number/text. Read public version/status lines, compare numeric versions and preserve exact evidence text.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "list_files",
+            "return_annotation": "list[str]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 12,
+            "line_end": 20
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "search_paths",
+            "return_annotation": "list[dict[str, object]]",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 25,
+            "line_end": 47
+          },
+          {
+            "path": "src/risk_agent/tools/file_retrieval_tools.py",
+            "class": "FileRetrievalTools",
+            "function": "read_file",
+            "return_annotation": "str",
+            "source_sha256": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+            "line_start": 49,
+            "line_end": 58
+          }
+        ],
+        "domain": "file_retrieval"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -659,8 +1154,29 @@
       },
       "public_evidence": {
         "task_prompt": "Start with 11*35. Allocate floor(total/3) to part and the remainder to remainder. Recombine and return JSON strings part, remainder, total and boolean conserved. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "logic_tools.py:30 LogicTools.calculator -> str; logic_tools.py:46 LogicTools.validate_result -> bool. calculator returns decimal strings and validate_result returns bool; compare the recombined public quantities for conserved.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "calculator",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 30,
+            "line_end": 31
+          },
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "validate_result",
+            "return_annotation": "bool",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 46,
+            "line_end": 62
+          }
+        ],
+        "domain": "calculation_logic"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -685,8 +1201,29 @@
       },
       "public_evidence": {
         "task_prompt": "Convert 31 km and 33 km to m. Return JSON decimal strings total_m (sum) and difference_m (second minus first), computed from the converted values. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "logic_tools.py:33 LogicTools.unit_converter -> str; logic_tools.py:30 LogicTools.calculator -> str. Conversion and calculation return decimal strings for public total_m and difference_m.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "unit_converter",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 33,
+            "line_end": 44
+          },
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "calculator",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 30,
+            "line_end": 31
+          }
+        ],
+        "domain": "calculation_logic"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -715,8 +1252,29 @@
       },
       "public_evidence": {
         "task_prompt": "Compute (33+34)*4 and independently 33*4+34*4. Return JSON left and right as decimal strings, and equal as a boolean. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "logic_tools.py:30 LogicTools.calculator -> str; logic_tools.py:46 LogicTools.validate_result -> bool. calculator returns decimal strings; validate_result returns bool for comparing publicly computed expressions, not evaluator answers.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "calculator",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 30,
+            "line_end": 31
+          },
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "validate_result",
+            "return_annotation": "bool",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 46,
+            "line_end": 62
+          }
+        ],
+        "domain": "calculation_logic"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -741,8 +1299,29 @@
       },
       "public_evidence": {
         "task_prompt": "A budget is 27 min and a request costs 1590 s. Convert the budget, compare both quantities and return JSON feasible (boolean), remaining_s (signed decimal string, budget minus request). Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "logic_tools.py:33 LogicTools.unit_converter -> str; logic_tools.py:30 LogicTools.calculator -> str. Conversion and calculation return decimal strings; the public comparison defines feasible as boolean and remaining_s as signed decimal string.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "unit_converter",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 33,
+            "line_end": 44
+          },
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "calculator",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 30,
+            "line_end": 31
+          }
+        ],
+        "domain": "calculation_logic"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -767,8 +1346,20 @@
       },
       "public_evidence": {
         "task_prompt": "Add 29 and 31. If the sum >= 61, multiply the sum by 3 (upper); otherwise subtract 1 then multiply by 3 (lower). Return JSON branch and value (decimal string). Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "logic_tools.py:30 LogicTools.calculator -> str. calculator returns a decimal string; public branch conditions determine branch text and the requested value string.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "calculator",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 30,
+            "line_end": 31
+          }
+        ],
+        "domain": "calculation_logic"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],
@@ -797,8 +1388,29 @@
       },
       "public_evidence": {
         "task_prompt": "Convert 25 km and 26 km separately to m, then add their returned values. Return JSON strings first_m, second_m, total_m. Return only the requested native JSON result; preserve strings and booleans.",
-        "source_kind": "public_task_prompt",
-        "tool_shape_evidence": "api_workflow_tools.py SELECT order_id,status,version / sku,quantity; public row-count semantics"
+        "source_kind": "public_task_prompt_and_tool_implementation",
+        "tool_shape_evidence": "logic_tools.py:33 LogicTools.unit_converter -> str; logic_tools.py:30 LogicTools.calculator -> str. Both tools return decimal strings; add the public converted quantities while preserving requested string fields.",
+        "tool_sources": [
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "unit_converter",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 33,
+            "line_end": 44
+          },
+          {
+            "path": "src/risk_agent/tools/logic_tools.py",
+            "class": "LogicTools",
+            "function": "calculator",
+            "return_annotation": "str",
+            "source_sha256": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+            "line_start": 30,
+            "line_end": 31
+          }
+        ],
+        "domain": "calculation_logic"
       },
       "required_public_field_labels": [],
       "public_field_label_evidence": [],

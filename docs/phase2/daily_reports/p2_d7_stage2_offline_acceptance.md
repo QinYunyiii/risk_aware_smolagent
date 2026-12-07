@@ -3,6 +3,10 @@
 Date: 2026-12-07, Asia/Shanghai. Status: **PASS (offline only)**.
 Next state: **AWAITING_STAGE3_APPROVAL**.
 
+本报告下方保留初版验收记录。本次证据溯源整改及重新运行结果见新增的
+[整改报告](p2_d7_stage2_provenance_repair.md)；机器可读验收收据已更新为本次结果，
+不得将初版 536 项称为本次重新运行数量。
+
 ## Objectives
 
 落实用户批准的五项修订：按公开任务推导根类型；区分请求数与 Token 耗尽；
