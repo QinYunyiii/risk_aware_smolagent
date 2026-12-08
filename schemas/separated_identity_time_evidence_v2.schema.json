@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:recovery-bench:separated_identity_time_evidence_v2",
+  "title": "separated_identity_time_evidence_v2",
+  "type": "object",
+  "description": "Raw clocks remain separate; offset is to local anchored timeline, not certified external UTC. V1 cannot upgrade.",
+  "required": [
+    "evidence_id",
+    "challenge_nonce",
+    "phase",
+    "binding_hash",
+    "remote_hostname",
+    "remote_host_boot_id",
+    "remote_process_start_time",
+    "remote_process_start_ticks",
+    "remote_wall_utc",
+    "local_send_wall_utc",
+    "local_receive_wall_utc",
+    "local_host_boot_id",
+    "local_clock_domain_id",
+    "local_wall_clock_source",
+    "local_anchor_wall_utc",
+    "evidence_created_at",
+    "evidence_received_at",
+    "original_document_sha256",
+    "remote_worker_pid",
+    "remote_monotonic_ns",
+    "local_send_monotonic_ns",
+    "local_receive_monotonic_ns",
+    "local_anchor_monotonic_ns",
+    "local_send_anchored_utc_ns",
+    "local_receive_anchored_utc_ns",
+    "local_effective_receive_utc_ns",
+    "schema",
+    "remote_clock_sync_status",
+    "remote_reported_clock_offset",
+    "remote_reported_clock_uncertainty",
+    "local_wall_correction_ns",
+    "clock_sync_required",
+    "raw_local_wall_used_for_cross_host_order",
+    "mtime_used",
+    "remote_clock_offset",
+    "remote_clock_uncertainty"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "challenge_nonce": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "phase": {
+      "enum": [
+        "prepare",
+        "refresh"
+      ]
+    },
+    "binding_hash": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "remote_hostname": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_host_boot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_process_start_time": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_process_start_ticks": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_wall_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_send_wall_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_receive_wall_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_host_boot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_clock_domain_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_wall_clock_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "local_anchor_wall_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_received_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_document_sha256": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "remote_worker_pid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "remote_monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_send_monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_receive_monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_anchor_monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_send_anchored_utc_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_receive_anchored_utc_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_effective_receive_utc_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "schema": {
+      "const": "separated_identity_time_evidence_v2"
+    },
+    "remote_clock_sync_status": {
+      "const": "UNKNOWN"
+    },
+    "remote_reported_clock_offset": {
+      "const": "UNKNOWN"
+    },
+    "remote_reported_clock_uncertainty": {
+      "const": "UNKNOWN"
+    },
+    "local_wall_correction_ns": {
+      "type": "integer"
+    },
+    "clock_sync_required": {
+      "const": false
+    },
+    "raw_local_wall_used_for_cross_host_order": {
+      "const": false
+    },
+    "mtime_used": {
+      "const": false
+    },
+    "remote_clock_offset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lower_ns",
+        "upper_ns",
+        "reference",
+        "source"
+      ],
+      "properties": {
+        "lower_ns": {
+          "type": "integer"
+        },
+        "upper_ns": {
+          "type": "integer"
+        },
+        "reference": {
+          "const": "LOCAL_ANCHORED_UTC_MONOTONIC"
+        },
+        "source": {
+          "const": "FRESH_CHALLENGE_CAUSAL_ROUNDTRIP_BOUND"
+        }
+      }
+    },
+    "remote_clock_uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bound_width_ns",
+        "maximum_distance_from_midpoint_ns",
+        "absolute_UTC_accuracy"
+      ],
+      "properties": {
+        "bound_width_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_distance_from_midpoint_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "absolute_UTC_accuracy": {
+          "const": "UNKNOWN"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
