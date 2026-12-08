@@ -1,0 +1,134 @@
+{
+  "final_gate": "CONDITIONAL PASS — budget-compliant stop, 27/28 continuation tasks",
+  "execution_commit": "6ff21d108905c4b48114b5ad4e2d5831d72fd4f3",
+  "manifest_sha256": "b15f8c87ecd3283db83ad4cb1a91085c14f46cff463468dcdac3c80959e83bec",
+  "integrity": {
+    "parent": {
+      "manifest_sha256": "d1eb378926ed7719afff098fc3f3277d2ddc91ad7de0b13453a98987b3f5bc48",
+      "verified_members": 2355,
+      "all_match": true
+    },
+    "child": {
+      "manifest_sha256": "bef97df904544c6798095e46c343deb9ec30a4cb948db9e3373e4d6f73445633",
+      "verified_members": 3197,
+      "all_match": true
+    }
+  },
+  "boundary_audit": {
+    "completed_task_sessions": 27,
+    "source_attempts": 27,
+    "CP": 27,
+    "branches_checked": 81,
+    "artifact_hashes_match": true,
+    "charged": {
+      "joint_tokens": 819577,
+      "model_requests": 309,
+      "tool_calls": 258,
+      "wall_seconds": 709.5228950598976
+    },
+    "quota_within_limits": true,
+    "research_dataset_eligible": false
+  },
+  "actual_state_checks": {
+    "restores": 81,
+    "six_hash_matches": 81,
+    "first_input_contracts_verified": 63,
+    "first_model_input_NOT_REQUESTED_NA": 18,
+    "unique_workspaces": 81,
+    "unique_SQLite_states": 81,
+    "unchanged_source_checks": 81,
+    "source_clients_closed": 27,
+    "branch_clients_closed": 81
+  },
+  "time_evidence": {
+    "schema": "separated_identity_time_evidence_v2",
+    "accepted": 32,
+    "rejected": 0,
+    "unique_nonces": 32,
+    "local_clock_domains": 1,
+    "remote_boot_ids": 1,
+    "file_mtime_used": false,
+    "raw_cross_host_UTC_order_used": false
+  },
+  "preflight": {
+    "actual_ssh": 32,
+    "actual_get": 27,
+    "full_preparations": 5,
+    "weight_read_bytes": 81907751910,
+    "all_SSH_resources_released": true,
+    "new_auxiliary_connections": 0,
+    "existing_tunnel_preserved": true
+  },
+  "decision_time_features_checked": 27,
+  "future_or_hidden_feature_use": false,
+  "raw_child_results_sha256": "91e1dee290a3cbec0a03b0c9e36d71b3440defc2df142329a07dabf79cbd81e7",
+  "scope_no_duplicate_or_replacement": true,
+  "research_dataset_eligible": false,
+  "tests_this_turn": {
+    "command": ".venv/bin/python -m pytest -q tests/test_p2_d93_production.py tests/test_p2_d93_connection.py",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 63.71,
+    "external_requests": 0
+  },
+  "frozen_code_acceptance": {
+    "passed": 282,
+    "new_tests": 13,
+    "source": "docs/phase2/audits/p2_d93_production_acceptance.json",
+    "rerun_this_turn": false
+  },
+  "remaining_task": {
+    "task_id": "d9e_file_version_conflict_evidence_004",
+    "source_attempts": 0,
+    "label": null,
+    "reason": "INSUFFICIENT_NEXT_PAIR_RESERVATION:joint_tokens",
+    "required_full_group_reservation": {
+      "model_requests": 28,
+      "joint_tokens": 150000,
+      "tool_calls": 34,
+      "wall_seconds": 2700
+    },
+    "available_after_settlement": {
+      "joint_tokens": 136285,
+      "model_requests": 87,
+      "tool_calls": 72,
+      "wall_seconds": 125780.4771049401
+    },
+    "minimum_additional_joint_tokens_to_reserve": 13715,
+    "current_authorization_closed": true,
+    "new_authorization_required": true,
+    "no_future_Run_or_nonce_created": true,
+    "next_fresh_identity_preparation_required": true,
+    "unused_auxiliary_connection_authority_not_repurposed": true
+  },
+  "delivery_checks": {
+    "compileall": "PASS",
+    "git_diff_check": "PASS",
+    "sensitive_information_scan": "PASS",
+    "public_files_scanned": 6,
+    "credential_matches": 0,
+    "production_dependency_closure_unchanged": true,
+    "baseline_hash_check_performed_before_delivery_document_edits": true,
+    "intentional_tracked_document_changes": [
+      "README.md"
+    ],
+    "new_public_document_files": 5,
+    "no_production_code_or_task_changes": true,
+    "no_remaining_task_attempted": true,
+    "unused_auxiliary_connection_authority_closed_with_batch": true
+  },
+  "durable_batch_claim_verification": {
+    "status": "PASS",
+    "lookup_form": "sha256(label), per NonceLedger.claim_record",
+    "durable_claim_counts": [
+      1,
+      1,
+      1
+    ],
+    "digests_match_native_batch": true,
+    "earlier_literal_label_query": "INVALID_LOOKUP_FORM_NOT_EVIDENCE_OF_MISSING_CLAIM",
+    "ledger_writes": 0,
+    "network_requests": 0
+  }
+}

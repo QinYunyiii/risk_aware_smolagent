@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "EXECUTED_AND_CLOSED",
+  "user_approval_text": "确认",
+  "prior_budget_approval": "批准",
+  "reference": "USER_CONFIRMED_P2_D9_CONTINUATION28_V2_20261209_01",
+  "approved_execution_commit": "6ff21d108905c4b48114b5ad4e2d5831d72fd4f3",
+  "approved_manifest_sha256": "b15f8c87ecd3283db83ad4cb1a91085c14f46cff463468dcdac3c80959e83bec",
+  "approval_mode": "USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED",
+  "nonce_claimed": true,
+  "new_auxiliary_connection_approved": true,
+  "new_auxiliary_connection_executed": false,
+  "actual_native_production_invocations": 1,
+  "source_attempts": 27,
+  "checkpoint_count": 27,
+  "action_checks": 81,
+  "batch_closed": true,
+  "batch_failed": false,
+  "stop_reason": "INSUFFICIENT_NEXT_PAIR_RESERVATION:joint_tokens",
+  "research_dataset_eligible": false,
+  "pre_network_local_precheck": {
+    "result": "STOPPED_BEFORE_NETWORK",
+    "reason": "port_8000_was_valid_existing_tunnel_in_actual_execution_context",
+    "ssh_attempts": 0,
+    "get_requests": 0,
+    "provider_requests": 0,
+    "nonce_claimed": false
+  },
+  "existing_connection_revalidated": true,
+  "existing_connection_preserved": true,
+  "raw_evidence_ref": "runs/phase2_p2_d93_execution/d93_approved_20261209_001/explicit_approval_record.json",
+  "unused_auxiliary_connection_authority_closed_with_batch": true
+}

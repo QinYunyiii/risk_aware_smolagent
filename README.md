@@ -4,7 +4,16 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
-**2026-12-08：P2-D9 Expansion-48 已执行20/48，状态 BLOCKED。**
+**2026-12-09：D9续批按预算安全结束，原48任务累计完成47/48。**
+新Run完成27/28 Source、27 CP、81次独立Restore/动作检查；最后一任务在启动前因完整配对Token预留不足停止，未赋失败标签。
+本次309请求、819,577 Joint Tokens、258工具；32份新版时间证据通过，身份/TLS/隔离/Hash/清理核验通过。
+合并原20任务得到47 CP、141次动作检查、102二元标签、34 RETRY NA及5 Safety Veto。
+CONTINUE33/44、REPLAN26/45、RETRY7/13；配对REPLAN Rescue0/Harm7、RETRY Rescue0/Harm2，未观察到恢复率提升。
+vLLM仍UNKNOWN、研究资格false；原Run及标签不变，未训练或自动启动剩余任务。
+见[续批报告](docs/phase2/daily_reports/p2_d93_continuation28_final_report.md)、
+[配对分析](docs/phase2/p2_d93_continuation28_paired_analysis.md)和[质量审计](docs/phase2/audits/p2_d93_continuation28_quality_audit.json)。
+
+**2026-12-08历史：P2-D9 Expansion-48 执行20/48，状态 BLOCKED。**
 获得20个真实CP、60次独立Restore/动作检查；44条分支发模型，42条有二元Y，16条RETRY NA、2条Safety Veto。
 CONTINUE 14/19、REPLAN 11/19、RETRY 2/4；REPLAN Rescue0/Harm3，RETRY Rescue/Harm均0。
 实际206请求、524,258 Joint Tokens、167工具尝试；4个RETRY配对平均少2,097.5 Tokens，仅为小样本观测。
@@ -90,7 +99,7 @@ Source 0/48、CP 0，[其历史报告](docs/phase2/daily_reports/exploratory_exp
 | 历史正式 Train | 95 有效主 Checkpoint、48 模板；CONTINUE 成功 85、失败 10 |
 | 风险特征 | 原有 18 个公开决策时刻特征，不含隐藏故障、未来或最终状态 |
 | 模型比较 | 3 折 template OOF：Majority、LR、Random Forest、Gradient Boosting |
-| 最新真实三动作 | D8：11 CP / 11 模板 / 25 真实模型分支，另8 RETRY NA；含Source共140请求、362,249 Tokens；C/RP各6/11，R2/3 |
+| 最新真实三动作 | D9两Run累计47 CP / 24模板 / 141动作检查；C33/44、RP26/45、RT7/13；34 RETRY NA、5 Veto；47/48任务，研究资格false |
 | 冻结 B2 | 12 CP、27 适用分支、9 RETRY NA 全部完成；C 与 RP 均 11/12，RT 3/3 |
 | 轨迹扩充 | 新版 Source 48/48、113 CP / 24 模板；48 独立 C，45 验证失败、3 安全否决；工程完成，格式问题待审，不训练 |
 | 风险策略 | 五策略共同观测 12/12 CP，均 11/12 成功；未观察到成功率收益 |
