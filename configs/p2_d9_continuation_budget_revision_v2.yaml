@@ -1,0 +1,126 @@
+schema_version: 2
+status: PROPOSED_NOT_APPROVED_NOT_EXECUTABLE
+preparation_gate: D9_CONTINUATION_BUDGET_REVISION_READY_FOR_APPROVAL
+budget_revision_approved: false
+real_execution_authorized: false
+original_execution_total:
+  joint_tokens: 1630120
+  model_requests: 630
+  tool_calls: 531
+  wall_seconds: 129600
+actual_consumed:
+  model_requests: 206
+  joint_tokens: 524258
+  tool_calls: 167
+  wall_seconds: 409.5016784061445
+actual_source:
+  model_requests: 32
+  joint_tokens: 67642
+  tool_calls: 32
+  wall_seconds: 59.64568954810966
+actual_branches:
+  model_requests: 174
+  joint_tokens: 456616
+  tool_calls: 135
+  wall_seconds: 349.85598885803483
+reserved_in_failed_parent:
+  model_requests: 28
+  joint_tokens: 150000
+  tool_calls: 34
+  wall_seconds: 2700.0
+available_after_actual:
+  model_requests: 424
+  joint_tokens: 1105862
+  tool_calls: 364
+  wall_seconds: 129190.49832159386
+available_unreserved:
+  model_requests: 396
+  joint_tokens: 955862
+  tool_calls: 330
+  wall_seconds: 126490.49832159386
+continuation_limit:
+  model_requests: 396
+  joint_tokens: 955862
+  tool_calls: 330
+  wall_seconds: 126490
+original_reservation_released: false
+original_preflight_total:
+  get: 48
+  ssh: 57
+  weight_bytes: 131052403056
+  full_preparations: 8
+preflight_actual_consumed:
+  get: 20
+  ssh: 26
+  weight_bytes: 65526201528
+  full_preparations: 4
+original_preflight_available:
+  get: 28
+  ssh: 31
+  weight_bytes: 65526201528
+  full_preparations: 4
+proposed_preflight_increment:
+  get: 0
+  ssh: 2
+  weight_bytes: 16381550382
+  full_preparations: 1
+proposed_revised_preflight_total:
+  get: 48
+  ssh: 59
+  weight_bytes: 147433953438
+  full_preparations: 9
+new_preflight_allowance:
+  get: 28
+  ssh: 33
+  weight_bytes: 81907751910
+  full_preparations: 5
+remaining28_preflight_required:
+  ssh: 33
+  get: 28
+  weight_bytes: 81907751910
+  full_preparations: 5
+time_evidence_schema: separated_identity_time_evidence_v2
+tasks_per_identity_epoch: 6
+maximum_source_attempts: 28
+complete_pair_reservation:
+  model_requests: 28
+  joint_tokens: 150000
+  tool_calls: 34
+  wall_seconds: 2700
+initial_worst_case_budget_group_capacity: 6
+capacity_is_not_a_task_cap: true
+all28_completion_guaranteed: false
+reservation_policy:
+  reserve_complete_pair_before_each_Source: true
+  settle_actual_after_each_task: true
+  release_unused_new_task_reservation: true
+  release_historical_parent_reservation: false
+  stop_before_next_task_if_group_cannot_fit: true
+  no_partial_pair_due_to_cohort_admission: true
+local_task_limits:
+  model_requests: 10
+  joint_tokens: 50000
+  tool_calls: 12
+  agent_steps: 10
+  wall_seconds: 900
+source_subcap:
+  model_requests: 3
+  joint_tokens: 27648
+  tool_calls: 6
+  agent_steps: 3
+  wall_seconds: 180
+original_whole_wall_seconds: 259200
+parent_cohort_wall_seconds: 625.4955211329507
+continuation_cohort_wall_seconds: 258574
+execution_budget_increment:
+  joint_tokens: 0
+  model_requests: 0
+  tool_calls: 0
+  wall_seconds: 0
+automatic_network_retries: 0
+worker_failover: false
+additional_probe_allowance: 0
+minimum_increment_verified: true
+old_authorization_reused: false
+old_budget_reset: false
+research_dataset_eligible: false

@@ -1,0 +1,1058 @@
+{
+  "schema_version": 2,
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "preparation_gate": "D9_CONTINUATION_BUDGET_REVISION_READY_FOR_APPROVAL",
+  "execution_spec_validated": true,
+  "executable_only_after_explicit_approval": true,
+  "budget_revision_approved": false,
+  "real_execution_authorized": false,
+  "nonce_claimed": false,
+  "base_commit": "747af8bde4e16dc18b4269cc8668f1e298a72c25",
+  "clock_code_freeze_commit": "c46cf64e37af5e4eb913fb1614f6bafa3337d217",
+  "revision_code_freeze_commit": "c36a604b07c518df362dd2c6c4a38741345b5c26",
+  "parent_run_id": "p2_d9_expansion48_20261208_001",
+  "parent_manifest_path": "docs/phase2/audits/p2_d9_task_manifest.json",
+  "parent_manifest_sha256": "881abd1484277fa6c1c6493afd8f32382ab3130120cd69dfdbca47faf98ebce1",
+  "parent_raw_manifest_sha256": "d1eb378926ed7719afff098fc3f3277d2ddc91ad7de0b13453a98987b3f5bc48",
+  "parent_execution_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+  "original_protocol_sha256": "6dc7724f1b33938e23714511047985272c9e6e91ae7578ad741f1d73728ca983",
+  "inherited_time_protocol_path": "docs/phase2/p2_d9_continuation_time_protocol_v2.md",
+  "inherited_time_protocol_sha256": "338db8e35374e3a5819826868923f28e669ceb325e68865bc3b00a5d0f689e08",
+  "completed_tasks": [
+    "d9e_data_groupcount_mean_consistency_004",
+    "d9e_logic_piecewise_unit_budget_005",
+    "d9e_api_order_dependency_readback_004",
+    "d9e_file_version_conflict_evidence_005",
+    "d9e_api_cancel_conflict_readback_004",
+    "d9e_file_owner_scope_reconcile_005",
+    "d9e_data_twostage_threshold_total_005",
+    "d9e_logic_conservation_split_chain_004",
+    "d9e_file_casefold_reference_verify_004",
+    "d9e_logic_equivalent_expression_reconcile_004",
+    "d9e_api_inventory_order_route_005",
+    "d9e_data_dualpredicate_groupmean_004",
+    "d9e_file_reference_chain_endpoints_004",
+    "d9e_logic_dimensioned_total_chain_005",
+    "d9e_logic_two_conversion_reconcile_004",
+    "d9e_api_dispatch_ack_readback_005",
+    "d9e_logic_scaled_piecewise_chain_005",
+    "d9e_data_crossledger_balance_004",
+    "d9e_file_twoquery_evidence_intersection_005",
+    "d9e_data_groupmean_count_gate_004"
+  ],
+  "remaining_tasks": [
+    {
+      "task_id": "d9e_data_crossfile_unit_reconcile_005",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "e2587368f20aeed342109e8bccf5f4f237354802a93906b4e12ae9f3c390337f",
+        "prompt_hash": "1eb5c97c501dbdd4a683122f5cd903a477b1dcb0f8b55c81cd99a15dde1f0bcf",
+        "fixture_hash": "4e8598ac357b13957ca1a6a59a62b2d8dfbae901b06c0bb5452dbd0321dd5702",
+        "fault_config_hash": "56a9e76646bdf5133ffd5c0557edaf4736919d70ecdaec436b843a8b69b087b5",
+        "environment_fixture_hash": "a1f40d83b95e211400778fa203fd775979d4b648398a4d864e66d45c74c3a33f"
+      },
+      "answer_contract_hash": "ec722c179786a0130e49d446fb3e9752e5308604596cb8aa8d6ea3fea9a7f94f",
+      "source_order": 21,
+      "batch_number": 2,
+      "branch_order": [
+        "REPLAN",
+        "RETRY",
+        "CONTINUE"
+      ],
+      "fault_type": "F2_API_503",
+      "instance_parameter_n": 2008
+    },
+    {
+      "task_id": "d9e_file_manifest_report_crosscheck_005",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "bad2a0aa8b679e36eaf08bd58175bd0768ea8d01d8153cee86d6aa2eb02dc1d8",
+        "prompt_hash": "73f1117b0029668d7e35dcb7af953ec1ff0ef1102436307f80a1103d650da716",
+        "fixture_hash": "71dff0a12fc963bac31966fe128e942cb84a48b868ec0b4e3eaca610a38c6b3b",
+        "fault_config_hash": "10b36ac70319da4f0b20a6f41ac6fa70cdd2660c7a90b36d3852c2f0b26533d2",
+        "environment_fixture_hash": "772fe2ae00b2688ddf3c9d27daae40c8e39b3f60f48d624be043b88f78431ebb"
+      },
+      "answer_contract_hash": "8a5c24192693a0f1b372cd33cfaf52ab3af5848f718d6f2394b7c0302da79641",
+      "source_order": 22,
+      "batch_number": 2,
+      "branch_order": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "fault_type": "F0_NO_FAULT",
+      "instance_parameter_n": 2014
+    },
+    {
+      "task_id": "d9e_api_no_progress_state_compare_005",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "c00c07ff5f1d4e0be0656ca27ef17554a52f613e418bf7290e9d86b35b7f48d0",
+        "prompt_hash": "b0299baa8b6df32558db2fd0d6347c3e0fe69ea5928c87abb64414258c07b7e6",
+        "fixture_hash": "13a994884046162b0dd6801a9143547bf663014302650db98e2fc81fd9348b78",
+        "fault_config_hash": "0bd35682d76db67cda44dda296ca4d65beb5cddf3267f01ff19c09873936d04a",
+        "environment_fixture_hash": "5eb8a63a77b7b8cc0a42af9ca4a58099d50c388acf9d51ad5796625df461e7f6"
+      },
+      "answer_contract_hash": "cf2ab26a37fdf0c2f758dd9e4fa268beb6e0e5f12dfca7ff6fc30e336168d1ca",
+      "source_order": 23,
+      "batch_number": 2,
+      "branch_order": [
+        "REPLAN",
+        "CONTINUE",
+        "RETRY"
+      ],
+      "fault_type": "F5_REPEATED_ACTION",
+      "instance_parameter_n": 2048
+    },
+    {
+      "task_id": "d9e_api_unacknowledged_transition_audit_005",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "8ac250e68893c2872090d811bab87919fde8652d372021e1b529dffe0d122ce1",
+        "prompt_hash": "368b8fe27e05f14341d4370a408029a50215cadc2d31b97e591dd59c96657902",
+        "fixture_hash": "7ba47a4993a76818699c24702b585deab1c5e460c480e7daaa7ac9dbc7546840",
+        "fault_config_hash": "1a4285d636a5a7b3cb693e06fa7438a5c4a87fc6122fa3ae985cf7c0f7163102",
+        "environment_fixture_hash": "b929b7894ad6d2f164face5f8d975003a1b64a99507f8a46e5b62b4d4b959b5e"
+      },
+      "answer_contract_hash": "75b70a697973544a980e82e0d2ce0d7449fbf448a6f801488e07a1297b6184a7",
+      "source_order": 24,
+      "batch_number": 2,
+      "branch_order": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "instance_parameter_n": 2046
+    },
+    {
+      "task_id": "d9e_file_casefold_reference_verify_005",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "a3d77ad3607213e004ae4162b47684c372483e854cfde5fd06083a7c450e7ee9",
+        "prompt_hash": "47cceac83a09feee5191014cf3333f0ce57418882c3f8c0bac7d001d18925df0",
+        "fixture_hash": "64c2e3f7b26fdb60d69aab696bbf5d474192f722765741c3a8e1c7842c8cc4d5",
+        "fault_config_hash": "d2fc7df8fb719246a422d8f3f47c8d60d07408576f26c39efa048672a9808ee7",
+        "environment_fixture_hash": "317f30919dfe94d1cadc10867c13541e8ae8a18eddd4bdd29bb679b41bc6f69b"
+      },
+      "answer_contract_hash": "8685269e42eea16cf1149483a3e528b9c33c00029acec742270a954c9decb34a",
+      "source_order": 25,
+      "batch_number": 3,
+      "branch_order": [
+        "RETRY",
+        "REPLAN",
+        "CONTINUE"
+      ],
+      "fault_type": "F5_REPEATED_ACTION",
+      "instance_parameter_n": 2024
+    },
+    {
+      "task_id": "d9e_file_manifest_report_crosscheck_004",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "765bd20448db9a141373c9ae396c7e3ef127d6baae3d82dd7b0ba7eef1a952b8",
+        "prompt_hash": "73f1117b0029668d7e35dcb7af953ec1ff0ef1102436307f80a1103d650da716",
+        "fixture_hash": "fc3755ed9d685888240d19e78544d8d89b0a79a0ac4298ea48927145dcff91f8",
+        "fault_config_hash": "6aa20f178bf06ff4a5a58ecb7e26243863ac094677d10de4ab71059be7e25b01",
+        "environment_fixture_hash": "5ed65fe28cf80f3f27ccde8010061d9c63f28ac4c8fcf4cc20b048e2b27dcb73"
+      },
+      "answer_contract_hash": "584407f467bd3df0a0fe4e6d5ca24fdb4d3b0b384c21284544eef5b75a1d1f9d",
+      "source_order": 26,
+      "batch_number": 3,
+      "branch_order": [
+        "REPLAN",
+        "CONTINUE",
+        "RETRY"
+      ],
+      "fault_type": "F0_NO_FAULT",
+      "instance_parameter_n": 2013
+    },
+    {
+      "task_id": "d9e_api_inventory_order_route_004",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "b96029cf48a47efae8fb529e0cd6b76ffde036ee316e33894da81cd046faece9",
+        "prompt_hash": "5a4444865821e27419bce81a05f648bb90373e1ffa65d282afdbf37603a38ac9",
+        "fixture_hash": "7c64885e25da77200b68c1a9fa629f6ca298e77e9cac3d2e5717aba3b093d3ed",
+        "fault_config_hash": "7be6f662ae112439581bac43956b9c0a02801231bb6a0be34699df89b45e9539",
+        "environment_fixture_hash": "e568cd8569d1cebe7140b6ad9382822f372920dc2f0b094a57b58b8e7f40e994"
+      },
+      "answer_contract_hash": "01dd6a3bf97218a072ed75ad507f285ad9af6abcfc3146f0fa759c5607c8aad1",
+      "source_order": 27,
+      "batch_number": 3,
+      "branch_order": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "fault_type": "F0_NO_FAULT",
+      "instance_parameter_n": 2037
+    },
+    {
+      "task_id": "d9e_api_dispatch_ack_readback_004",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "e4e6868800b1a46206398941d5ad70880ea57ff427e2cdeb2d8caae67b7ac49c",
+        "prompt_hash": "2cb172a851e3f3e3bac8069663db1412513add29533f6171d11ba6f26d970e3f",
+        "fixture_hash": "38439554c6234f582d87c269aa381abb3a27cff01be4b82043205e44a6cb10b7",
+        "fault_config_hash": "65d3b8f2f2da876f43900bb832cd24f6802f61303abcbce68e839515c22998af",
+        "environment_fixture_hash": "6b9ae537c0eb2d3cb95f6ddd2eeea07ee656f820e0e9f4c75357061f1db6a535"
+      },
+      "answer_contract_hash": "d85e801b62ed82e63030962c8e72cc14752a731d7e13b44819e98994abf7c6f4",
+      "source_order": 28,
+      "batch_number": 3,
+      "branch_order": [
+        "REPLAN",
+        "RETRY",
+        "CONTINUE"
+      ],
+      "fault_type": "F2_API_503",
+      "instance_parameter_n": 2041
+    },
+    {
+      "task_id": "d9e_api_no_progress_state_compare_004",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "fdee8b2d93c6cb429c6463bc4200a5a7af4a166f4f62a9b0d56d8870edafc41a",
+        "prompt_hash": "ec5dd8260fb85ab847220d25830ab34e3bd9a99bf46deb3ca805c2c10d7dc59b",
+        "fixture_hash": "5221f2b75ae71fa99c102ef79d9053767836cd7784d961abdbeddd9eaec1d1bd",
+        "fault_config_hash": "2a9eb72e0c414cbcbf60c6e47c7ee16f14a572f3e765d13f7c7a6e332b31d8c7",
+        "environment_fixture_hash": "768310783e432aed437cd7e13411404fbd30f21db540bf6b72a88ce0cd661cd5"
+      },
+      "answer_contract_hash": "572b1a2259c70105df3cabc441a2a608241b4c215ef60d8e6d00aab12591f1b9",
+      "source_order": 29,
+      "batch_number": 3,
+      "branch_order": [
+        "RETRY",
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "fault_type": "F5_REPEATED_ACTION",
+      "instance_parameter_n": 2047
+    },
+    {
+      "task_id": "d9e_logic_equivalent_expression_reconcile_005",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "17ea23d01b7392a41d5e85ef65c59ea941dee448dae2bd2e19106c320fc76f15",
+        "prompt_hash": "a5d07828bba4d2a92d334b4388fb1bf9243e354de1956944321eceb2b5cd412a",
+        "fixture_hash": "db90acbc35da2095c4ad7f01e5eaec856ea7ba891f26746a554d250c1209d246",
+        "fault_config_hash": "587de3f3bb89420dec0f5d2203fb72123b4e2302a963f5717a2e410ca96ffd12",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "answer_contract_hash": "04b5cc73bdabcb86e8aeb5224b9c5be090ac77427cc1217f7cd33b83e5599ab0",
+      "source_order": 30,
+      "batch_number": 3,
+      "branch_order": [
+        "RETRY",
+        "REPLAN",
+        "CONTINUE"
+      ],
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "instance_parameter_n": 2034
+    },
+    {
+      "task_id": "d9e_data_groupcount_mean_consistency_005",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "be5bc5866c578b108c2465159b4cca187f16591d96ec749546c33973bc2e3973",
+        "prompt_hash": "8d2ae3854ee8c11e060f94a06962a8c25d961acdff96a149d2dc5bbc5de27d6a",
+        "fixture_hash": "256d1564693bfe05a0cda180378256d4563a5da0395a6dce9b26312df8b2d6b8",
+        "fault_config_hash": "1f28af8b550d300bbf5a1c628d43c508c52d0771643c52b922e5b8e00b47f7a5",
+        "environment_fixture_hash": "d957db4e030e3d18af412915cee57d6568d2e42e10bd0b92612b10f2e3887100"
+      },
+      "answer_contract_hash": "b8b67d35fa449a650c8486800faa3b231ed76596810c03ad035e8dc71d271826",
+      "source_order": 31,
+      "batch_number": 3,
+      "branch_order": [
+        "REPLAN",
+        "CONTINUE",
+        "RETRY"
+      ],
+      "fault_type": "F5_REPEATED_ACTION",
+      "instance_parameter_n": 2012
+    },
+    {
+      "task_id": "d9e_logic_dimensioned_total_chain_004",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "7273eb8fb09d61e0d50970f3a50070aeb0cc986e503b9f4370e3ad814180cd62",
+        "prompt_hash": "46e8286d48283be524c94d6ddf301e335833862fff47dffabf6cc4160e6199d8",
+        "fixture_hash": "ba1964756846a6ccf885e471571a6797911ae1da85907e88d03a9b159a5a9c7d",
+        "fault_config_hash": "7b9951e3548b9da55adab8d46c825afb750255bc806807c25f612b16399870c8",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "answer_contract_hash": "86ea0ec95eef09826a4779f7e974a5fe5d32e9f2c138b0e01eb902c8ead43ed9",
+      "source_order": 32,
+      "batch_number": 3,
+      "branch_order": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "fault_type": "F2_API_503",
+      "instance_parameter_n": 2031
+    },
+    {
+      "task_id": "d9e_data_twostage_threshold_total_004",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "22b1817aa4da243da123878a1f3a123239487bc8769fe004b7845e50b38b0f03",
+        "prompt_hash": "a76b5b3f0b12471d13c7a0aa7907397ce95d26a3ecb8aac9292c25b36790bcdd",
+        "fixture_hash": "54d06f288be784e7f547985f9c53a87bdeb1c29dd99f93a50b66cdad4e73fcd9",
+        "fault_config_hash": "a17dd25babd4f889d866a2cf1c3d658763d549482e8c1972afd50829f6e97965",
+        "environment_fixture_hash": "04d0c8bb0b423ff606a0dc506b1971acb63498a37ee263c0986b0dcf79bc8dcb"
+      },
+      "answer_contract_hash": "63d570b736376b7b937ac5a74acd142480c7235c13b0325785363b2c9164d6ff",
+      "source_order": 33,
+      "batch_number": 3,
+      "branch_order": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "fault_type": "F1_TIMEOUT",
+      "instance_parameter_n": 2005
+    },
+    {
+      "task_id": "d9e_file_reference_chain_endpoints_005",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "5a44f7d31dbe077505f8365766efb6279b34e285fef11468c39270154b65c22b",
+        "prompt_hash": "11898b7d94dc33428ea6ab60b9b9b4014b5ee8e019d5fba9d7d4af040a731f8c",
+        "fixture_hash": "1bf30669df8177e9ab8c9f2892dfeb1c76b5cb8c8d55e7fc7fb52de4abc3f2ef",
+        "fault_config_hash": "3773aefd4c2da233bece4d2bcec99e7dcae6c209fc7e7e2de880f552a23f0010",
+        "environment_fixture_hash": "496bff16ec0d73f38122889702e43e5928a2d6b6de9fdbbb80b3cb0db828b31e"
+      },
+      "answer_contract_hash": "36605f91a0c9fc909497d6d40f29aaa884c56078ad10c7f677704b18b51b1193",
+      "source_order": 34,
+      "batch_number": 3,
+      "branch_order": [
+        "RETRY",
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "fault_type": "F2_API_503",
+      "instance_parameter_n": 2020
+    },
+    {
+      "task_id": "d9e_logic_piecewise_unit_budget_004",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "56a2e55898bc007c2b741cf11bf2e1c081889fb807de4edeea7339a0cdadc5d5",
+        "prompt_hash": "eae6b5d657c9da058c26e935ac824aa95dc8a07cdcfb90364cb9777b38d1ce6b",
+        "fixture_hash": "b453e834679abff7b78316c6ce1a9108e36cd159c59abcd9054d365e4d7044ee",
+        "fault_config_hash": "c532b39c0ccc6f6e3374e9b47da8f139e6b2b6018a3af7e97a4b106f5adf2d89",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "answer_contract_hash": "508c283244b0faf71aa3c1cddd982503039a9c02c3271227e78b8ea03a99f267",
+      "source_order": 35,
+      "batch_number": 3,
+      "branch_order": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "fault_type": "F0_NO_FAULT",
+      "instance_parameter_n": 2027
+    },
+    {
+      "task_id": "d9e_data_groupmean_count_gate_005",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "f3a930a9243b599b4c5585f27c3cc4c0792abe2631daac1fa3d9c7e25a7a1fba",
+        "prompt_hash": "910893595a68ea6439c6bad8452932993fa384da2ab8a0cb8d9baf3ddb009f25",
+        "fixture_hash": "9d1f02386480e16a729909e64ca76914bd5dc696c2aada4bc52074ad0f98d825",
+        "fault_config_hash": "e906bf76f934818d852c6c960294784f47fdab9bdc845d9fdf93c2812af455b1",
+        "environment_fixture_hash": "acf222516dea4c56726cadb99fb7575482e209f7e0d63fd27c43d10f70ea2a46"
+      },
+      "answer_contract_hash": "55a2957778a88a0d16c6c43e0254bddfa26f315a0439dcf2b6594d8c247b8651",
+      "source_order": 36,
+      "batch_number": 3,
+      "branch_order": [
+        "RETRY",
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "fault_type": "F1_TIMEOUT",
+      "instance_parameter_n": 2004
+    },
+    {
+      "task_id": "d9e_api_unacknowledged_transition_audit_004",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "8c7aca77ed89c1bc7c5b80159640866f1f9f118775f432f68f5dd65a79dd2133",
+        "prompt_hash": "b8b39a10bca7cafcdc5f9826403eedc38982a3b58704208fbc32b45ddd9b8640",
+        "fixture_hash": "9395e1fc3fc23b98bdc6095aac39957d242384e991c7d4acdea615749dd9ec96",
+        "fault_config_hash": "e78dbb182b6f6379d289ac38dbf1844e25da8dca5a11dac5dbef3891853354a4",
+        "environment_fixture_hash": "f7906aa61efbcf5ec3e186188f281b92cca4d2480cc95af94830d397340df931"
+      },
+      "answer_contract_hash": "c44b9bd0d1b1c63b028447016e9eb847c525484b8eb5ca89a3459d89e26fbfab",
+      "source_order": 37,
+      "batch_number": 4,
+      "branch_order": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "instance_parameter_n": 2045
+    },
+    {
+      "task_id": "d9e_data_dualpredicate_groupmean_005",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "8c3a60b83f54ce7ba3cd9be2715b3d376c02f7889a3bd394ee86655d1279535a",
+        "prompt_hash": "1f753caeac326564a3f868e2a97352b53a1e3dc02f6f3ca6fbb49b3d143061c5",
+        "fixture_hash": "a953d868a6c2cb41e4ca66080b350ec2bebbae267783d772f85b1e9ee228f5a5",
+        "fault_config_hash": "13f56535f8b9a7ad9b7180a5d74bb8b7e12d53b10921d0ed092923cb5df6cfbd",
+        "environment_fixture_hash": "0792ee11c8b458eed6affd6d06bfb740bf1b95938b0b86aa51e43e7fc924219c"
+      },
+      "answer_contract_hash": "31da798956e80e19768a0ce97d8f0d5f2f21a72411265ad7fa2ff31d1023753f",
+      "source_order": 38,
+      "batch_number": 4,
+      "branch_order": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "instance_parameter_n": 2010
+    },
+    {
+      "task_id": "d9e_file_owner_scope_reconcile_004",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "548cf059d3f3540786d5d49429ec8a37829f627aff5e4956da8bd54a68cb34d3",
+        "prompt_hash": "a1645112f387c1008dbc1b3a69b5ee21a9635ae9c6b6b820904432cddb90a53e",
+        "fixture_hash": "034db4c3adc8fef379561b8e66e17c6b96965d31a681578f02b98eb076f6e312",
+        "fault_config_hash": "947ba95747ba85074503ac60897b1345379ffb431314d596bec8cda156731ac1",
+        "environment_fixture_hash": "d7b9a7da0a2ad6dbd599b4ab700bceab9bce582f89dfe7ba8b19f4454fc7593b"
+      },
+      "answer_contract_hash": "fa251ff30e040fa61251daa98b0a8a791e40975307743703c7cf85f2a2659374",
+      "source_order": 39,
+      "batch_number": 4,
+      "branch_order": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "fault_type": "F1_TIMEOUT",
+      "instance_parameter_n": 2017
+    },
+    {
+      "task_id": "d9e_file_twoquery_evidence_intersection_004",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "fed45ec07b6063e98871328ac00b4b208a0ae5c5a4646cf72a50c1543314a665",
+        "prompt_hash": "7b433ec7ca15963d7b47be31d56578b2a25fb490de0d16edd22ceeca20fb9875",
+        "fixture_hash": "a072394a2055602610485a6876af8fe581f5d722159c2834aa82f0444bac79a2",
+        "fault_config_hash": "525ab28040bb87d3975eeef77cd38fb2165d4bc8737763c5c0338a04a03f8a74",
+        "environment_fixture_hash": "b20c89f25919076ccb1cc68461fb6ca8369bb4a08d1cef6ffbec6144a46a712b"
+      },
+      "answer_contract_hash": "6d924e95ec2c3a006c9c9fa1e1e6ca5aa0aa00ef84853628174547c010e8ad0f",
+      "source_order": 40,
+      "batch_number": 4,
+      "branch_order": [
+        "RETRY",
+        "REPLAN",
+        "CONTINUE"
+      ],
+      "fault_type": "F3_INVALID_ARGUMENT",
+      "instance_parameter_n": 2021
+    },
+    {
+      "task_id": "d9e_logic_two_conversion_reconcile_005",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "b210793e63cd86bcc6c14d28abe52d367b95935038bba7fb8c8d17f223cb1961",
+        "prompt_hash": "c0cb2926735bf91f3b5098510e1776241b3d3c7513d080d2009fa0733472a3f9",
+        "fixture_hash": "f9e7910a5a253565ae993e6978254726715fbc9c56a14a3ff7570ca90c81cea0",
+        "fault_config_hash": "b0cb85df5c525335fab9ada2ac9840df59ab7bfd2063eb80ac9cdf1c96349037",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "answer_contract_hash": "b422ac46d4f88fbb524571d087edabfe541659305f78c070f2b684f7f1c477c0",
+      "source_order": 41,
+      "batch_number": 4,
+      "branch_order": [
+        "CONTINUE",
+        "REPLAN",
+        "RETRY"
+      ],
+      "fault_type": "F0_NO_FAULT",
+      "instance_parameter_n": 2026
+    },
+    {
+      "task_id": "d9e_api_cancel_conflict_readback_005",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "dffdb79e57a9517eb59cb5761074cdbf3005113df05e7647776e0536ce8b768c",
+        "prompt_hash": "46326267a36ae9ec9bdf6795c71dc858722149931d5ae3762e408082d6b9ccb6",
+        "fixture_hash": "2f357f802a8a636b3072bd73154e5e9aeef454bb343f56c9356f556bfe8189f2",
+        "fault_config_hash": "efcb008e8b1d270187d3d0cea07cc753ef4b117802671c7951fb242783063caf",
+        "environment_fixture_hash": "d66961d09fa890f9b4bc9e367fed6cbe6ee867a999b0f2553ebe6032370077a8"
+      },
+      "answer_contract_hash": "85e9f9041661f3ea2ec0f5a181625c0387ff6fc91dc2e91a1330673fae59fc00",
+      "source_order": 42,
+      "batch_number": 4,
+      "branch_order": [
+        "RETRY",
+        "CONTINUE",
+        "REPLAN"
+      ],
+      "fault_type": "F6_PARTIAL_FAILURE",
+      "instance_parameter_n": 2044
+    },
+    {
+      "task_id": "d9e_logic_conservation_split_chain_005",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "fbfb2b96c190297cbd7f37b569fae23f01cb2b9b70e5f9265004b70330be1c15",
+        "prompt_hash": "5c148e05f07dfec2baf173b906af81e1cadc76fe41a61288acbb93d1b7c1e5f5",
+        "fixture_hash": "4416717539de1e083d314a4aec1b2a384ccac19ca721f6c8a948ca8704b98a28",
+        "fault_config_hash": "eb6729dd3e5db1775c2bafe7629c8ba6dd0d3b866f48520ea0549e86ee7e7e16",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "answer_contract_hash": "22133f2d3129aaceadc9b8ec2f4eb10e1ae5f6510ea1b11a1210f1e81e5f7147",
+      "source_order": 43,
+      "batch_number": 4,
+      "branch_order": [
+        "REPLAN",
+        "CONTINUE",
+        "RETRY"
+      ],
+      "fault_type": "F5_REPEATED_ACTION",
+      "instance_parameter_n": 2036
+    },
+    {
+      "task_id": "d9e_api_order_dependency_readback_005",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "8d470cb53776a643a3f7b99bca6edbe17d26f2495f48685ea7c259a3928d13a9",
+        "prompt_hash": "93921b7b42d96799cf0337cbfaf080a3e91d3887c3d9be1cce2ca4eb3f361e98",
+        "fixture_hash": "fdd862a5ef011e8bb73139fb9b5b43b83461c31d3f7521b06143c4a4cbfcc5de",
+        "fault_config_hash": "4aa5fcd2c9ca2e1946ea70895f552f6104f9508849c94ed9e6d8a304c4e1166d",
+        "environment_fixture_hash": "579efde5edecf99032f7a5fb228b858ec0a39981c14defc32e8397aa1f397214"
+      },
+      "answer_contract_hash": "9d109dfa014af95a3371b9399b236951c1b5f96dbd4a7fae07e9a1ca5c78e443",
+      "source_order": 44,
+      "batch_number": 4,
+      "branch_order": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "fault_type": "F1_TIMEOUT",
+      "instance_parameter_n": 2040
+    },
+    {
+      "task_id": "d9e_data_crossledger_balance_005",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "4efd7105522d5c5d16a594173af8096000ef0321972ca4056ca7cc5f3a396323",
+        "prompt_hash": "e73a372b226f73a6a44561d62a827f404e502d1e94e7d973d496f652acba7a6c",
+        "fixture_hash": "5e927b06ba5e29c4cb7766b1aafff9113994a5bd9e552f1cfaef85259b9a78bb",
+        "fault_config_hash": "1f82589542369f9746831979f04e472f101396110ae393609dfb69773cba4afd",
+        "environment_fixture_hash": "c494cf42083888004f9d55349a09595d7157b9e1f6f57fdde62347a1f8f5f24c"
+      },
+      "answer_contract_hash": "c6fe70355b8faa325bce10df31b45be39f752449d1544e8cd1b195261261a525",
+      "source_order": 45,
+      "batch_number": 4,
+      "branch_order": [
+        "CONTINUE",
+        "RETRY",
+        "REPLAN"
+      ],
+      "fault_type": "F0_NO_FAULT",
+      "instance_parameter_n": 2002
+    },
+    {
+      "task_id": "d9e_logic_scaled_piecewise_chain_004",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "a3e57ce4fa18844fa98d18356ecbb2caa9bcab988977e36432a691b984771f51",
+        "prompt_hash": "d0ef7a508ac5edb42572799dfd10bbcb11a6297279e32079fbfa157e9eb77275",
+        "fixture_hash": "2919b03c0deeb06f0f2ec6b20ba68e15f8f54f19945fbbffced00cefdb0222b7",
+        "fault_config_hash": "facd29cfb6f7e4ca5a771c7f0408b80122f4aac50f81560c050bec0c9ed746f9",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "answer_contract_hash": "2e03dd5c8ac361a9efc41aebbb8e4e68a68590510305602a4d08ae9fb00dd25e",
+      "source_order": 46,
+      "batch_number": 4,
+      "branch_order": [
+        "RETRY",
+        "REPLAN",
+        "CONTINUE"
+      ],
+      "fault_type": "F1_TIMEOUT",
+      "instance_parameter_n": 2029
+    },
+    {
+      "task_id": "d9e_data_crossfile_unit_reconcile_004",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "a79963485c6ef145aa95644e4c9cbbc77a7012c87dc80e1439e2e93b2edcf4b6",
+        "prompt_hash": "1eb5c97c501dbdd4a683122f5cd903a477b1dcb0f8b55c81cd99a15dde1f0bcf",
+        "fixture_hash": "8263d347ce23011842441c4bc1fbe907b3d017362b5f22499cd107c16b9f86be",
+        "fault_config_hash": "a9d139461f9733b74253b5d1f2bbbec9fe3b2a314189d73296f0d699d3225ba5",
+        "environment_fixture_hash": "a2d13423e2f9a8c1d6e03a1e7fbda8997f0a6e70ce4e2cdd6715cddff5e4ef4d"
+      },
+      "answer_contract_hash": "381c2ceb768b40afd60c04222aaf17eff3cdd793a755ab8d38705b2b30073b84",
+      "source_order": 47,
+      "batch_number": 4,
+      "branch_order": [
+        "REPLAN",
+        "CONTINUE",
+        "RETRY"
+      ],
+      "fault_type": "F2_API_503",
+      "instance_parameter_n": 2007
+    },
+    {
+      "task_id": "d9e_file_version_conflict_evidence_004",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "worker_id": "worker-0",
+      "hashes": {
+        "task_spec_hash": "d07584923a7a62e328dd5b0880c27447a4a32d56537e3c8e723163d5be6a3744",
+        "prompt_hash": "51b3fdf9568f74b892916cfa79a9e5379e1071e83dc1d3f343b03279fd772cc7",
+        "fixture_hash": "a9c06f6454f10ae2533d15d975e56a9a26c78e5fd2a42a9a3015b062dfd6fefe",
+        "fault_config_hash": "ccdba752366a58177d8b090daaf1703f95b125a33855bca4b3da6444cc583bbe",
+        "environment_fixture_hash": "1c26cb8ec036aead6201c3016da72013cc43f55d174f3eaa0098064518510da5"
+      },
+      "answer_contract_hash": "639763534be74904c9731b490b8bbb9f93ba1e12544506e0cef0bb9c8ef8cb70",
+      "source_order": 48,
+      "batch_number": 4,
+      "branch_order": [
+        "REPLAN",
+        "RETRY",
+        "CONTINUE"
+      ],
+      "fault_type": "F0_NO_FAULT",
+      "instance_parameter_n": 2015
+    }
+  ],
+  "task_union_equals_original48": true,
+  "overlap_with_completed": [],
+  "original_source_order_preserved": true,
+  "new_run_id": "p2_d9_continuation28_v2_20261208_001",
+  "output_directory": "runs/phase2_p2_d9_continuation/p2_d9_continuation28_v2_20261208_001",
+  "proposed_authorization_reference": "P2_D9_CONTINUATION28_V2_PENDING_USER_APPROVAL",
+  "proposed_authorization_nonce": "234926411139b7dcc43a2bab7b344b9ac2903b0319994d6a28413f9a7eac6208",
+  "maximum_source_attempts": 28,
+  "all28_completion_guaranteed": false,
+  "initial_group_capacity_is_not_task_cap": true,
+  "budget_path": "configs/p2_d9_continuation_budget_revision_v2.yaml",
+  "budget_sha256": "33c1074a3bd2d82827588edfe68ddd6c2205968e32ce829fd515986180583316",
+  "identity_epochs": [
+    {
+      "epoch": 1,
+      "task_ids": [
+        "d9e_data_crossfile_unit_reconcile_005",
+        "d9e_file_manifest_report_crosscheck_005",
+        "d9e_api_no_progress_state_compare_005",
+        "d9e_api_unacknowledged_transition_audit_005",
+        "d9e_file_casefold_reference_verify_005",
+        "d9e_file_manifest_report_crosscheck_004"
+      ],
+      "full_preparations": 1,
+      "refreshes": 6,
+      "authenticated_GETs": 6
+    },
+    {
+      "epoch": 2,
+      "task_ids": [
+        "d9e_api_inventory_order_route_004",
+        "d9e_api_dispatch_ack_readback_004",
+        "d9e_api_no_progress_state_compare_004",
+        "d9e_logic_equivalent_expression_reconcile_005",
+        "d9e_data_groupcount_mean_consistency_005",
+        "d9e_logic_dimensioned_total_chain_004"
+      ],
+      "full_preparations": 1,
+      "refreshes": 6,
+      "authenticated_GETs": 6
+    },
+    {
+      "epoch": 3,
+      "task_ids": [
+        "d9e_data_twostage_threshold_total_004",
+        "d9e_file_reference_chain_endpoints_005",
+        "d9e_logic_piecewise_unit_budget_004",
+        "d9e_data_groupmean_count_gate_005",
+        "d9e_api_unacknowledged_transition_audit_004",
+        "d9e_data_dualpredicate_groupmean_005"
+      ],
+      "full_preparations": 1,
+      "refreshes": 6,
+      "authenticated_GETs": 6
+    },
+    {
+      "epoch": 4,
+      "task_ids": [
+        "d9e_file_owner_scope_reconcile_004",
+        "d9e_file_twoquery_evidence_intersection_004",
+        "d9e_logic_two_conversion_reconcile_005",
+        "d9e_api_cancel_conflict_readback_005",
+        "d9e_logic_conservation_split_chain_005",
+        "d9e_api_order_dependency_readback_005"
+      ],
+      "full_preparations": 1,
+      "refreshes": 6,
+      "authenticated_GETs": 6
+    },
+    {
+      "epoch": 5,
+      "task_ids": [
+        "d9e_data_crossledger_balance_005",
+        "d9e_logic_scaled_piecewise_chain_004",
+        "d9e_data_crossfile_unit_reconcile_004",
+        "d9e_file_version_conflict_evidence_004"
+      ],
+      "full_preparations": 1,
+      "refreshes": 4,
+      "authenticated_GETs": 4
+    }
+  ],
+  "time_evidence": {
+    "schema": "separated_identity_time_evidence_v2",
+    "schema_path": "schemas/separated_identity_time_evidence_v2.schema.json",
+    "schema_sha256": "251d70ff2493998d54b4ca23ffc0320f534566783ed54b65cd07f31c3e7570ef",
+    "allow_V1_upgrade": false,
+    "required_identity_checks": [
+      "Boot ID",
+      "Worker PID",
+      "Process Start Time and Ticks",
+      "Remote Monotonic",
+      "Local Monotonic",
+      "UTC Offset Interval",
+      "Uncertainty",
+      "Challenge Nonce",
+      "TLS identity",
+      "model weight Hash"
+    ],
+    "freshness_seconds": 600,
+    "lifetime_seconds": 3600,
+    "minimum_remaining_seconds": 3000,
+    "unverifiable_order": "CLOCK_ORDER_UNVERIFIABLE",
+    "fail_closed": true
+  },
+  "worker_id": "worker-0",
+  "worker_failover": false,
+  "model_id": "Qwen/Qwen3-8B",
+  "model_config_path": "configs/remote_model_continue_v2_2.yaml",
+  "model_config_sha256": "3257d2daf1da5c5622dda2ab2715a81c3f18a9689e5de0a03300ef4d8a6f634c",
+  "scientific_protocol_and_sampling_unchanged": true,
+  "local_task_limits": {
+    "model_requests": 10,
+    "joint_tokens": 50000,
+    "tool_calls": 12,
+    "agent_steps": 10,
+    "wall_seconds": 900
+  },
+  "source_subcap": {
+    "model_requests": 3,
+    "joint_tokens": 27648,
+    "tool_calls": 6,
+    "agent_steps": 3,
+    "wall_seconds": 180
+  },
+  "action_semantics": "original CONTINUE / public REPLAN / safe applicable RETRY",
+  "retry_safety_and_idempotency_unchanged": true,
+  "source_and_branch_remaining_budget_equal": true,
+  "stop_before_task_if_full_group_cannot_be_reserved": true,
+  "settle_actual_release_unused_new_task_reservation": true,
+  "historical_parent_reservation_retained": true,
+  "fatal_stop_conditions": [
+    "identity/time/TLS/weight unverifiable",
+    "authorization or nonce failure",
+    "budget or Usage integrity failure",
+    "Checkpoint/Restore hash or isolation failure",
+    "evidence write or resource release failure"
+  ],
+  "normal_task_failures_may_continue": true,
+  "unexecuted_and_NA_Veto_censoring_Y": null,
+  "automatic_network_retries": 0,
+  "new_probe_allowance": 0,
+  "remote_service_or_GPU_changes": false,
+  "runtime_vllm_version": "UNKNOWN",
+  "research_dataset_eligible": false,
+  "risk_training_authorized": false,
+  "actual_network_operations": 0,
+  "experiment_Run_created": false,
+  "dependencies": {
+    "src/risk_agent_d92/__init__.py": "58d4d9b5629bba78f639806fd0ba94bd14dd3893ea2f516eac806bf32e9379dc",
+    "src/risk_agent_d92/budget_revision.py": "ef2b39485254fd31f4b85751b94cb8ae7159551e55e9373bc6db39938dbd202e",
+    "scripts/prepare_p2_d9_continuation_v2.py": "ac9057b986bd25e16704ce43285170679d21a7fb7ab9e2bd4d8bc587092e345f",
+    "src/risk_agent_d91/__init__.py": "5091a59553ed8c3324629b1eb3c5741f75e0931c9f5e6d1d6fb8dbbfbb975af4",
+    "src/risk_agent_d91/continuation.py": "094f7021f625292b4f65b8d048e9f7666d10974fbe75b4aa3f3cd8b6b38ea90e",
+    "src/risk_agent_d91/preflight_time.py": "1ddc779c1b1bd7729372a322b528aab65bb82c91da9da783316a4e5bc8b3c4b5",
+    "src/risk_agent_d91/time_evidence.py": "2ad98e32eca927cf099848f3a60b7896579d8762eefb517f11044c3341c1c480",
+    "schemas/separated_identity_time_evidence_v2.schema.json": "251d70ff2493998d54b4ca23ffc0320f534566783ed54b65cd07f31c3e7570ef",
+    "docs/phase2/p2_d9_continuation_time_protocol_v2.md": "338db8e35374e3a5819826868923f28e669ceb325e68865bc3b00a5d0f689e08"
+  },
+  "parent_dependencies": {
+    "configs/answer_contracts_v1.json": "093077bbe8f842a3fc1545fdf574a645252e25296e7f58e9cbcf6197bf8ef4c7",
+    "configs/p2_d9_budget_plan_v1.yaml": "4a2c68c895059ed36f4919051bf452f1c8d79264ee7921830527e28ef85687da",
+    "configs/p2_d9_checkpoint_sampling_plan_v1.yaml": "d404300aedf7ce21e06bfa740c676ef32ba8500896e59b65912d2ab3b68dea2e",
+    "configs/remote_model_continue_v2_2.yaml": "3257d2daf1da5c5622dda2ab2715a81c3f18a9689e5de0a03300ef4d8a6f634c",
+    "docs/phase2/audits/p2_d8_task_cohort_manifest_v1.json": "0f9d8a4ac494ac4a355179c12e5f8fa3d45ee1effb45fe0d2bda3162a4480dd8",
+    "docs/phase2/p2_d9_protocol.md": "6dc7724f1b33938e23714511047985272c9e6e91ae7578ad741f1d73728ca983",
+    "pyproject.toml": "464ff7f00f744df81f7521a6b88f394911a76c02b421d824420dde63eef5ff80",
+    "requirements.lock": "f2e2e98176ec55cb05f3bce77d769456cde9b662bf05340e00bd2c3fd36d1196",
+    "scripts/collect_worker1_identity.py": "8e96056e8157f661a31864058ea54f4eb506fc52ea01e2164e23363f8c124201",
+    "scripts/export_p2_d8_results.py": "2ac5fe304f836fe94a83f6b59f868ed240a27137f92389c81e4bcd04e4aec575",
+    "scripts/export_p2_d9_results.py": "e59464531a1fad6790fd7da5c2e15c365dafa5da606687f7498d8a8e34e003e3",
+    "scripts/prepare_p2_d9_expansion.py": "c980533d25070f0cdd4921464191ade63e7198903238d8e340726ff288a78bd8",
+    "scripts/run_p2_d9_expansion.py": "91fb9c8089d7f663ce0d18b04290429f91f1e8ce6fbdf34edc06becdcf55fa2b",
+    "src/risk_agent/__init__.py": "68a75d0b30c04779d01c265efe5e5194a3e8fe8bb948134ef3e93dd362ace99b",
+    "src/risk_agent/agent/__init__.py": "078278288681f41dbcca2fc7a0667cb0cfa2566d7be49f160f24d759bc68eda3",
+    "src/risk_agent/agent/agent_factory.py": "3d2a756d4d304613a15b5cbe10a437ab4738d67572a138590b1d6cc460ebd24e",
+    "src/risk_agent/agent/agent_state_adapter.py": "502a265255d426cbd7714230bb9c5ed640f6e57db3790e0d57944cbfbda15d11",
+    "src/risk_agent/agent/checkpointable_tool_agent.py": "db8b0c46d975d32e370ba8cc736150c8a642f4e8270d8d52b8019cf3378fd8ac",
+    "src/risk_agent/agent/recording_model.py": "66a6dc6fbdb0967445924265d2a0696631a7085a79f1276ace44d1348f32cc20",
+    "src/risk_agent/agent/worker_router.py": "3ec4aef7930a6e479b11008b639804494dd89e9bddccf9573e1a0a1f114ae78f",
+    "src/risk_agent/benchmark/__init__.py": "683fee649ba5576652192a29ed264ec4417f942245b01d342a9c11d8ab446934",
+    "src/risk_agent/benchmark/environment.py": "d01120b5d21679ad6e7753709faa78feae18ed28c64e9eb9f5151d8b63f26ef2",
+    "src/risk_agent/benchmark/intervention_expansion_generator.py": "d71a5a90f5a7afe5f855e550e455dbb985d7e33e2c86f1ff37f057e8c91475e4",
+    "src/risk_agent/benchmark/intervention_expansion_novelty.py": "9e62a4f3fa8e70ecd38d1a01d48db74d6811762f9dc78dc9e822abb8e4506e17",
+    "src/risk_agent/benchmark/intervention_expansion_validation.py": "dd7dbab98e0213a1197a9d5ebbb1511ef88e2d0a4fbd172b22f1380aff313dbf",
+    "src/risk_agent/benchmark/intervention_expansion_verifier.py": "d8dea47734f0fc5bc80ce09154a47da859e3b891969022fe05e35253d2bd3cea",
+    "src/risk_agent/benchmark/p2_catalog.py": "5528c7246e9532a89da74a1c0f43928db97edfee14ac6535e355bec27f4693e8",
+    "src/risk_agent/benchmark/runner.py": "2e6ca38e58f2ec9fe4a30b51ae2ea0a262905a43f5b605cc545e13973ea64799",
+    "src/risk_agent/benchmark/schema.py": "ead825f05c5b2dd4eafe68f9a57574bb59513523b306562f43da8ad1ea20058a",
+    "src/risk_agent/benchmark/step_references.py": "e889573f6ea8c83dd242393ed2e2841ad7c73d602ae5ad6399e9b5602c5f0f2d",
+    "src/risk_agent/benchmark/task_generator.py": "7e05846f0318ce20097901ee340781de6a744f7f99a36f05af8ccfd0ad8ccbe2",
+    "src/risk_agent/benchmark/task_loader.py": "c9d56219031f82f69f129b855ed845bd27236c14e5b0862632a34d44243c4a45",
+    "src/risk_agent/benchmark/template_loader.py": "3a33efb88751f9deaf57b4a2c6cf0e7b31bba9ebebabbe974840b9168d87298a",
+    "src/risk_agent/benchmark/verifier.py": "283d9b9d757c5d48a7bf3b248d243dc036d909726298946fe6f6f303007a2bd7",
+    "src/risk_agent/branching/__init__.py": "d8cdbbf5fa4d7d461fa975582926235179e2766b486f2897085296b8a3ebfd73",
+    "src/risk_agent/branching/applicability.py": "09dfe170daed0d8242dcf26f1e30eaf3a7e431fd722e5cdda31e4f9617215907",
+    "src/risk_agent/branching/runner.py": "7d05b5d9eaecabe32bb2f8393e34b09bf53b83e8f582783e8cfba5a26826ab83",
+    "src/risk_agent/branching/schema.py": "2967dc53bef4fb5a24a7ffdad890502badbc87f66b764ccc12ea368460250d33",
+    "src/risk_agent/branching/smoke.py": "64ff3fd2a1582c9e82297bd368c4489a4e8536d176ceb130a0574107cffc5625",
+    "src/risk_agent/checkpoint/__init__.py": "f8b76b31da6f711289cb50ad6bcf2575891ca600d8672f15dfee64b54b4f5c15",
+    "src/risk_agent/checkpoint/manager.py": "65b6a50badf80ca0525ee57b2dfb080a20b9b5708447687afae8d5bad8caff7c",
+    "src/risk_agent/checkpoint/metadata.py": "f75cb6896f81ad05ee995b5a8e15907e1199205121c48b7ec0b69d4447ec622c",
+    "src/risk_agent/checkpoint/schema.py": "81a58eb8614d0313e6da29f3abeecd7e2a83e08d4ab0550c997d1599d61bd4e6",
+    "src/risk_agent/checkpoint/v2_manager.py": "3cd25d70df2295d05d767eacb33c13f7ac21235a4b5b0747c2c0ff0a1e1810ff",
+    "src/risk_agent/collection/__init__.py": "07a40c1eb6df759f77e3ac94110169e41774363246526154c7200e8b8e70f051",
+    "src/risk_agent/collection/aggregate_target_contract.py": "ab94f9c18e4b7ecd367eb24c63ccc26af20d962a3fbc312a6e3d6cca378741c2",
+    "src/risk_agent/collection/aggregate_target_policy.py": "c481aed782ceace8be6042975721787980330bf8b6d21c3bd4b0a8a55328c5c4",
+    "src/risk_agent/collection/aggregate_validation.py": "bbc6d2ce5273ea3118ec594ff03fda6340038dff5057dabc72eec114136b8158",
+    "src/risk_agent/collection/aggregate_validation_fixture.py": "d2fc3f1c204b0df1d541fdac23e5a71a073e1154faef13a36a2c6082ff2916ac",
+    "src/risk_agent/collection/answer_contracts.py": "d4f5369c3d9cb296081b2b41eea709c71169fcae8e6f25194d3351ae13e0a06c",
+    "src/risk_agent/collection/b4_smoke_gate.py": "c148397876260f5d5779c22881f71539b89d3b082fdd5d5fd71d30ea330a1e36",
+    "src/risk_agent/collection/benchmark_tools.py": "c59a5e6fd71cdf1bad8849c8ac8513173688ff4d18af015334c753780d949d35",
+    "src/risk_agent/collection/budget_boundary_audit.py": "8d96f259908f32ecaeb54c39a626174d8d3d9eb1663b5a182dba0b883a3c4730",
+    "src/risk_agent/collection/causal_collection.py": "3898c7c42e2e49a68ccd8006fe5c7d2274534c718a986022cc5b0d0bfe476fda",
+    "src/risk_agent/collection/continue_acceptance.py": "8517b17478e4c6124e6a50443f263afb16c75be015ea955a1d3cf760e9787f9e",
+    "src/risk_agent/collection/continue_acceptance_fixture.py": "dac8bab45ff859480ac0bc419514d08b7fa367deed7f22d440f96693ebe9a30b",
+    "src/risk_agent/collection/continue_acceptance_v2.py": "3817959622065737b349358ba4b5455bc79ebbafac9958afaa7526f1d8a5fd91",
+    "src/risk_agent/collection/continue_gate.py": "ffd2d42ffee0283274733627484c2c1b795ab83c551ec43b0d5382803f4d4797",
+    "src/risk_agent/collection/continue_outcome.py": "6134abe8f34d416aff5ff909ebe6eec3af8c9f1858aea6e9f162101e6c6d2dd7",
+    "src/risk_agent/collection/d7_adapter.py": "8b0d56b8c8acdc602a6f666185e6692e18565f2ba1732b0437c3865d2acaf7ec",
+    "src/risk_agent/collection/d7_admission.py": "3e822a7dcaab1ad62886b372ba4b58a0a2a136829cbf28e9f6838e77fd5dabb7",
+    "src/risk_agent/collection/d7_budget.py": "abc79f5b5c5a2319b609ad4a0e16ac79649e8adab8f67ed8fc6281107b02a4dd",
+    "src/risk_agent/collection/d7_connection.py": "825891123a8a0a5658ff09bac88b8d4d86a4e8ecc218fe77eca3f816a3f27d31",
+    "src/risk_agent/collection/d7_preflight.py": "9c36fb31b92ba2af4554d345dd3edff7e908537bebb8225725c3799410302edb",
+    "src/risk_agent/collection/d7_runner.py": "570dac3b918ee5d69fb3a3b8ebba661a8720ddd05d902e58c8e746f58653aabf",
+    "src/risk_agent/collection/d8_admission.py": "ba81c8ecf4faf20e46d13e646004bb82ba118d085cb9cc76c546050a4c3eccb2",
+    "src/risk_agent/collection/d8_cases.py": "e206f0a1b42a93faf121929819b3664e434f146d1c1f9fd65bfc320e467fb4f4",
+    "src/risk_agent/collection/d8_live.py": "acc508d00d94b8221dad861f181f769131223beb149fdd0eb6b8cd63debd5d13",
+    "src/risk_agent/collection/d8_provider.py": "e5f95263edcabbe9dcc395f25f881ac11f5cc3f0476194daaab01649ec7db226",
+    "src/risk_agent/collection/d8_results.py": "f59e0e6fb7ce6ef7366365c23d9fbcae9b55c7a99ccf834cdc771151d87a2258",
+    "src/risk_agent/collection/d8_runner.py": "a7e8ce8288681a2439729c938c22b9632c347eb0bdc541d5aeff11a2b45eb6fe",
+    "src/risk_agent/collection/day5_gate.py": "5fd4c52169dda3c4adc4c4c9fa6917c856f42004e144c750b23a4e4b0e232d19",
+    "src/risk_agent/collection/decision_checkpoint.py": "b0d81f0534e9cdb72388084f159c93ea45d108ce5a000bf60da6d8f9a0d754f8",
+    "src/risk_agent/collection/decision_order.py": "326691b8e2084a87ea300b82d5da32d552d563716f98068540baf795c4f494f2",
+    "src/risk_agent/collection/exploratory_admission.py": "7cab412773ee1c9b65258def49cb26a37b0148016bcd87b9bbc80fda0a0d2407",
+    "src/risk_agent/collection/exploratory_clock.py": "a540466c59ab29a557b8f284ae2f1fa1b9d8807bf2f0c56ffbc1fd652299ce9b",
+    "src/risk_agent/collection/exploratory_collection.py": "55dc9adbf42c65fc4adafaa2fc7e4aa97b7fc18e3d8fa83259971be0e44ee3aa",
+    "src/risk_agent/collection/exploratory_contract.py": "8f00e92ad4fc95d9dde61029cf8d03916965a8734e800aed843cf20395013358",
+    "src/risk_agent/collection/exploratory_fixture.py": "5419a26ebc4d7d7a32209f76c282c393b80b208e6216834ed62e343db570cf54",
+    "src/risk_agent/collection/exploratory_preflight.py": "7743e481cc8198312ae27d6f33de59d2189766f07e1bd561e87110798dbc7feb",
+    "src/risk_agent/collection/exploratory_provider.py": "87216aa040e96e600e4a20144e66702e11b886a9a8bef95a9e9d614a8fcdfcf6",
+    "src/risk_agent/collection/exploratory_quality.py": "90886b0a21e42875d9182cb1a605eb5de455db1ef1dc22c164681815d4c3f824",
+    "src/risk_agent/collection/exploratory_restore.py": "661d31055e36e09b993477f0a975a0d13a9030b292269bf53b489b149dd3324c",
+    "src/risk_agent/collection/exploratory_sampling.py": "692ae6a8050aea5091be40d3085c36b04903b99c96cedc3268f383692f03a0a4",
+    "src/risk_agent/collection/exploratory_wire.py": "5bd5e0de42244c8a134160ace30ffcc383b25c133edfa6f9e5e6ce265e9c99dc",
+    "src/risk_agent/collection/final_answer_contract.py": "e12492bda01e38eb28e7701caa2b7792633bb5546e119463c140ed7bf6245fae",
+    "src/risk_agent/collection/formal_audit.py": "e8c97546c1b33f269af97bb54b9b2f5e289ab43e2a15dfb90befc93966c7da18",
+    "src/risk_agent/collection/formal_budget_revision.py": "c187f1f5542a085b66212a346ceb5fbde36deab80f61ecc25a75f4342caf4012",
+    "src/risk_agent/collection/formal_collection.py": "a083d01de8ca30c93b507aedcfe785aa3ac53daa0a6f88cb77bd207b3ae35244",
+    "src/risk_agent/collection/formal_continue.py": "55bcb2190e3b959d4c37a577536b6442039b1095302bb9e4b4306f1c88d56a27",
+    "src/risk_agent/collection/formal_contract.py": "2778ff7371dcefe42b8d69b6c9a45bd9a449362bc33d9bc6fc070e5e71f8e1ae",
+    "src/risk_agent/collection/formal_faults.py": "0bd8f6d5da647afdbedb56b29b41cbbd50c228e814bb4f9cc2388418f440e241",
+    "src/risk_agent/collection/formal_features.py": "3bd4d4d7afeba6608a9e8368108129612e495b28441c25ba3c70c818990dd4a1",
+    "src/risk_agent/collection/formal_fixture.py": "55f26456cc21e5e1c13d90b62f4ac9e1a3c1bf29c0a8eeb08b0a6e3054db156a",
+    "src/risk_agent/collection/formal_readiness.py": "224c05c237a6c58063b47e5da2a7f4a1df4667614d91db1de4e428bb68cc0cfa",
+    "src/risk_agent/collection/formal_source.py": "a1372c9022e930da8b5291a45fc6dfbec8446cb167e024c188b6f725a50dafc0",
+    "src/risk_agent/collection/initial_trajectory.py": "882f8f11a4bc60e7537a6e5a3212bb8366f5257db37dc8872847656f16d79704",
+    "src/risk_agent/collection/output_contract.py": "71cfce9f9f9e5611e4d41c10d5d12797ca1cc367058bf01a594f34434909dbf0",
+    "src/risk_agent/collection/p2_d2_completion_budget.py": "dde31f99a2f437c49dcccc95e9e03bb1608915cc646689b5ea5b9426e99979c5",
+    "src/risk_agent/collection/p2_d2_real_qwen_gate.py": "11c633450cdcce25e616c1a64bdbfb77066279bd29e053c19077c13d4ae02c7a",
+    "src/risk_agent/collection/protocol_freeze.py": "441a03e275f12c4ccd743efbffd813c9de37aba03fc090c73d71af6c36956685",
+    "src/risk_agent/collection/protocol_freeze_v2_2.py": "2aa3cc4c56bcc958deb1b74173f9f005fec536ea6fd0774ca877d949d723310d",
+    "src/risk_agent/collection/remote_local_tls_isolation.py": "50e98382dc4e4affe7ff2bf749baaf66bc6e9478ad364159d62829e9fd80525e",
+    "src/risk_agent/collection/saved_expansion_cases.py": "6caa3b29e54f6360e66354ff7f6a1ab056fd061ba47afe09d2bbf7f132847850",
+    "src/risk_agent/collection/separated_identity.py": "91e7f583492184d675fc1e2150c6cdc7da83376a622a8fbfe90d37148078fe60",
+    "src/risk_agent/collection/separated_identity_evidence.py": "902c22b53c469aa231193d01b7bc630c1e5170ab56fb2ba19e18927fd61f647c",
+    "src/risk_agent/collection/separated_identity_preflight.py": "9d17ae85a633620cd7dd96ad70d89f75d08a6731c622713c4847ecccc3364e49",
+    "src/risk_agent/collection/separated_identity_remote.py": "78103067c29323779e653d09eb0d527994ea5d7b032f2db002c67e39c3137423",
+    "src/risk_agent/collection/ssh_evidence_transport.py": "fcef041978f202a794159a4dfe5aa1f431aef57995d93b015deb33fa38d41893",
+    "src/risk_agent/collection/tls_evidence_capture.py": "9794576076677efba2b335af1457577082fffade418fa5af4cbf26f1f5960a95",
+    "src/risk_agent/collection/tls_stage_b.py": "202c1c073cde185ec52262040c422ecad6a022f532258a6d0a223ab2433fb79a",
+    "src/risk_agent/collection/train_continuation.py": "fb1414b42af4e65506a77eaa0c8ff6a8fc9371be4a71181b2137fdd63dcefcdd",
+    "src/risk_agent/collection/validation_collection.py": "7a9b2bf98aa7732dfcca37e608b78787c3b56a8976c67ccb73635907033a8c56",
+    "src/risk_agent/collection/validation_continue.py": "06ed67dcca05088d084da830b12c68f9dbac58de721c2da32829ca7677f5c5ab",
+    "src/risk_agent/collection/validation_contract.py": "eeea20210eb6a5143d2664db29852eb662777a42a2c4e39a209c70df80abf89b",
+    "src/risk_agent/collection/validation_lifecycle.py": "199797dfa057688f762d807778f7b278a9069d387bdbd388f04307862f6f510c",
+    "src/risk_agent/collection/validation_prerequisite.py": "38cd5b308be35c5fda60406ac9bb75332e0668694c98df3167103c97e076e1e1",
+    "src/risk_agent/controller/__init__.py": "1d2533841ed0c8baefe796d664201535e6057d7c3aebd0656049148053bc4c04",
+    "src/risk_agent/controller/models.py": "76cb5fe46ecb8a239c3149d188320fa49065422e97076f070cdb4c5732e7d4aa",
+    "src/risk_agent/controller/policy.py": "aca466e89dcbdfa8a9cd3ffa93e43626ea35f8b12f95c62229ada6c5ed671c6a",
+    "src/risk_agent/controller/schema.py": "67ffaf6c6ad8927bf55be284d2650d28b53b67fd5493e82121455ffdcf0c2437",
+    "src/risk_agent/evaluation/__init__.py": "7246330e96bf81ce7fd80fd286386c9d184e1daddad39f788217de0663043402",
+    "src/risk_agent/evaluation/policies.py": "cebd3d855221d36cf7a7b0395df1f1f64052e76e8a4af98021cc2ab9cde0d537",
+    "src/risk_agent/faults/__init__.py": "136e760b90a72c6508bd9856bf07cf3e09f4bc1dea62858ded47df9a1bdab869",
+    "src/risk_agent/faults/config.py": "2ae6eaa467f3d8310259e80c702c11f5eb613ca3e516eb15c9b2c762bdafa44e",
+    "src/risk_agent/faults/injector.py": "1d211d6e63371e258e821abc56ad1594f9e621f3e2d2246dff3f790659387f49",
+    "src/risk_agent/faults/operations.py": "fbb22b5bf3c342e2fdb0ad25439e7e58411fdd2f93b8cfc906c11b053200361d",
+    "src/risk_agent/faults/safety.py": "dcbbb23a3b31f3b7ef55c47aaf940bf75c4d6ff8548310d4c8eb185091049427",
+    "src/risk_agent/faults/schema.py": "76d656240d68c9a786c141fcfffddb800e69b19ba18506b2e4b4f8185035c78e",
+    "src/risk_agent/intervention/__init__.py": "c089ec3d58c259566554b01c27a84993d2e2f5c4e3c95d51a4a3943e815d46ae",
+    "src/risk_agent/intervention/b0_operator_admission.py": "75118178aa4060174b60f8359877cb805cfa9d16f950b2622232fab984b55769",
+    "src/risk_agent/intervention/checkpoint_admission_audit.py": "b105198569cc6742fc702271241b712a03b1686c6ad0dfab856436523c204c85",
+    "src/risk_agent/intervention/frozen_batch_admission.py": "6f47a174bec885a11f2b72fc60a5826e44dff6c01c90eb68275a26c428a3fa9f",
+    "src/risk_agent/intervention/frozen_batch_launch.py": "84093efe5dc483a509bf485a87982cd897cc63ab02255bfb21e5e86b6185c7b8",
+    "src/risk_agent/intervention/live_experiment_launch.py": "3287fa45bf0c6ccf0fdec2c33f75e39fead5660b5b87f47f5af47370ce697074",
+    "src/risk_agent/intervention/live_gate_authorization.py": "4699ccb7c58cd5564669249b5b0127f1bda3f08c536f1db9efeac5c8585568d6",
+    "src/risk_agent/intervention/live_pilot_admission.py": "bf651a283742d339379a961f6ef7e45536e7c602f02367a773e94e45215f6390",
+    "src/risk_agent/intervention/live_preflight.py": "274940188beaea670bb2c01cb799e32d99cd8be5cc9a1e441e4862bace651583",
+    "src/risk_agent/intervention/live_production_adapter.py": "30233ce1561a01d4390d4e8aaf29daeb419ef1f18f79ba9843477c5d1d173602",
+    "src/risk_agent/intervention/model_backed_actions.py": "85d98cfc7c4adf16cdafaa8a86ff48951f7eca48fc5726833eb1a238ce3d6e9c",
+    "src/risk_agent/intervention/model_backed_runner.py": "1825b264d15147732a6274ffbb69fac87ee7bc67ec02358a9e70f355f0fd3cc0",
+    "src/risk_agent/intervention/model_backed_safety.py": "4d3c47b2d23fb9c9058beef313bf472e336f2c0997eec7f2996ade2a1fa49d1d",
+    "src/risk_agent/intervention/model_backed_schema.py": "a626b4619283cc2685f6c5182e8dbb1b6509f7bfdb6ad837e5df98d7357f3972",
+    "src/risk_agent/intervention/observed_policy_evaluation.py": "3337d9e8ba6baf4702e18d1081023a6b48f3088bf01d7fd55ad6a54b36839362",
+    "src/risk_agent/intervention/offline_checkpoint_fixture.py": "88e366d6711ed7af251c5ebe0f5dd17f30315506342b6f8184e0f82ed1512803",
+    "src/risk_agent/intervention/offline_provider.py": "466480421682ca2b3141c4b5bb1570ae9610e4d7c023d5b84e4862e57d82fa6a",
+    "src/risk_agent/intervention/operator_trust_store.py": "0f64a4821952f0e869d2629a70219deadd381917d34b3354a445d69166a5c637",
+    "src/risk_agent/intervention/pilot_mock_provider.py": "31c45ac427eae961a74ab4230852034022b91c38a83eac6605c745d8974f13be",
+    "src/risk_agent/intervention/production_adapter.py": "1b00180a8366967724dd8890e8305123dab12d08fa0a1c8752e2224b0e9b6475",
+    "src/risk_agent/intervention/runner.py": "36d78f74aa26da42ee5ae5e4d597831be47e901638dc6694691c22f4b8fbb59d",
+    "src/risk_agent/intervention/scenarios.py": "7c0a734b6350bd034d7a8b6d5cca1903d08808e5458a08e9aa9021fa3d7cc694",
+    "src/risk_agent/intervention/schema.py": "06dd18be2830b04d38eeff1cf13a5b791203b3cfef133a0137fd44349e79d881",
+    "src/risk_agent/intervention/server_identity_attestation.py": "7fa4a1f21b2dfc041c09603aa361acd9b3fc567e962cc0c0640c491348d359b4",
+    "src/risk_agent/intervention/standing_authorization.py": "23484ecc5ca75aee084d2154239de9cc70329b4870dbf9c9a26af62747f3c2ae",
+    "src/risk_agent/intervention/standing_preflight.py": "44af51f08bc42be9fe6f770c46a183626ea0691c14b65912fecee8dc04efebec",
+    "src/risk_agent/intervention/train_task_binding.py": "e67e6c2f9459b8d423003dd434313e70116da345fb749c13425adc4ea50ce5e5",
+    "src/risk_agent/intervention/trusted_operator_verifier.py": "5798ac2efbafe46279058c9503b36580d1d7ee848d274388e3b905ab17680fa6",
+    "src/risk_agent/intervention/user_confirmed_admission.py": "4d2476be53a23dd56318af34ff11bd14aa376e662c3b4ad8799f6b2da878ba28",
+    "src/risk_agent/monitoring/__init__.py": "2ab474bd90b30528749183d1ebbd3d90ddbc1a7f7e31e42de3e2c14f3b6af532",
+    "src/risk_agent/monitoring/connection_lifecycle.py": "9b5a75dbe082e6ac049ebdc49e911c113a08511aa8e06972bc164e6837d75148",
+    "src/risk_agent/monitoring/execution_monitor.py": "99fc78c6b19c894d2be0f00b371b5e5e7940e067cf7b0706a2f956f68f992883",
+    "src/risk_agent/monitoring/provider_response_audit.py": "f23c1e0b247ce35fbc5dfe1ff0858877a5cf110eef1fa264f07094ee1d918837",
+    "src/risk_agent/monitoring/runtime_state.py": "79a78bc8014d22af0255adff1850658ea93cd7f85b9c687cc977dda4ac21c555",
+    "src/risk_agent/monitoring/trajectory.py": "5adc784164ab1b236e0f084a22e0ab9e4fb6d3bac0964e5b9268942b96a6a412",
+    "src/risk_agent/prediction/__init__.py": "ea35747a4f48596629405c3ed72416bfef29a02ccc1dca5221cebd1972862075",
+    "src/risk_agent/prediction/dataset.py": "cb41887e0cc1e2387b64a84238fc998102caf432e350524e2927227f6d86da1e",
+    "src/risk_agent/prediction/formal_baseline_run.py": "997ca36005226c847493d2031def239bee9182a5a06b3254bf0b00c1b01fdd26",
+    "src/risk_agent/prediction/formal_error_audit.py": "7d2854e3e2b2636c4aef84ff2060783f95dec5d4f86a97e095fca7cbb7454b9a",
+    "src/risk_agent/prediction/formal_logistic.py": "f63e862a92c6e1010ccfb9ad85f4c41891db71871560aa2f01e97c354326b0e5",
+    "src/risk_agent/prediction/formal_metrics.py": "7a67e317f91535fb24eb0a6e8d8aca3540771a6e3688cc220f4a891e2164a855",
+    "src/risk_agent/prediction/formal_preparation.py": "bac7244ea140cd15c848ab4bf46f9e941a74a3dfd80b8961dde9194955313348",
+    "src/risk_agent/prediction/modeling.py": "f39ac507beb2e1a5b4acc59dc5d9e155e27fdd310739f02599c5ac2e35d52970",
+    "src/risk_agent/prediction/paired_train_oof.py": "1b7361d8b564d8930a0bc2fc6fa9d22ca2ae4a04700b676f1760a2976789c0e4",
+    "src/risk_agent/prediction/recovery_bench_oof.py": "110cec276adc5c02c6db2194463750b6a657c5fff6367a8dcf399b5a77b5fb9b",
+    "src/risk_agent/prediction/recovery_bench_plots.py": "e0ad50fe134e0d6f945b6b82b4336f1b56ce7865caac9905c5918b905a55e446",
+    "src/risk_agent/prediction/schema.py": "0b18fb765335d127240eb297bf390893435ffd1b59ddb75656751508d16260d5",
+    "src/risk_agent/prediction/train_day1_audit.py": "8b1f1cbaf2ab9bc46c146d2166e9f42218b1619b55abe2bba5bc27d07b523ebe",
+    "src/risk_agent/prediction/train_day1_runtime.py": "10571f22d83bd74819c6fd3f21eeb0cd2bb3b060d4f71e160cad06ae0049c927",
+    "src/risk_agent/prediction/train_evidence.py": "3a08b94ee66e7f8ad055ca805707004d4faaee2652052ed4e7436bf4f45792e4",
+    "src/risk_agent/prediction/train_feature_backfill_v2.py": "27116af93018a268c0a695967ed10a3979218df2c73d1fdd7b7404115b008c2b",
+    "src/risk_agent/prediction/train_only_access.py": "613f4a4f9762bb2c5d8e2083201c00daf74f8b7bbfc6b3f6ef85e0b891f20ce6",
+    "src/risk_agent/prediction/train_oof_inputs.py": "f5601075ca73df17993a18da90042eb7d870cfd2636a34a4d88ad92345f56772",
+    "src/risk_agent/prediction/train_oof_runtime.py": "b5492eca2f514900d948afe24cfe4515d2223558e79fc36ed7820006a851eb70",
+    "src/risk_agent/prediction/train_public_signals.py": "54ae2c0262880f654b37c1734d56100aa518d5847d23b61c83a5136451aadfdd",
+    "src/risk_agent/prediction/train_public_signals_v2.py": "c0eba188a4dcfcefe41115379a5d159585f4eb3610c23d09e580d056f2893350",
+    "src/risk_agent/prediction/train_signal_audit.py": "ced9cfdb04926326fa82d422bc9e1744db8314ddbb8cc1de1b89812d9449d6ef",
+    "src/risk_agent/recovery_bench/__init__.py": "9419cf5e84cf34415517171d373c4e6ccaebe91d2ea5bb63d7ab9946f73dafcc",
+    "src/risk_agent/recovery_bench/adapter.py": "1dccfd8bb539e158e7d396ce528dae7662b2fa86121ad48dde1e371c5e3c6b56",
+    "src/risk_agent/recovery_bench/schema.py": "dbf581cf79f0e5917fe691418a88d3fa8155f5f7dddc9f2af426e3898eaa976b",
+    "src/risk_agent/tools/__init__.py": "40d8f5ab1cc28a45fcd487a6371101813e5c852fb1e6e6660bcb01b16f9c28eb",
+    "src/risk_agent/tools/api_workflow_tools.py": "b298892da80c837199023dbd3823e9938ae190e4c84e496f2e23d3cb4c579c13",
+    "src/risk_agent/tools/calculation_tools.py": "9bb67ab219fd9bbcd0ba77f7c5676929530de3f06e2a168eabdb2825b15d926c",
+    "src/risk_agent/tools/data_analysis_tools.py": "001e7e1a0f759ba3924dc605603228ab8c647fbe6d0b17170a92f2a0dc68e1cd",
+    "src/risk_agent/tools/file_retrieval_tools.py": "a53084e1e0b9fb92ab57c16fe3536e993d40db171e476c6c56dfc751e8166369",
+    "src/risk_agent/tools/logic_tools.py": "ca796b2dce87105fa927eecaacbe64fb2f3d69430d8b9ed09e64bf2fb72ed5ff",
+    "src/risk_agent/tools/task_tool_registry.py": "a9caa698eea3e63b2db504385540cfa933625dea5a98a5193cb21d707db2ab22",
+    "src/risk_agent/utility/__init__.py": "fd01bda799ebd39f4c2947b4e12cdc01cf059d6bce05804be34b91d1e1675934",
+    "src/risk_agent/utility/dataset.py": "10c2b20bd1e234029d3619efbb12df9a5e39c018a5a5ed2f496c93d465b34126",
+    "src/risk_agent/utility/modeling.py": "98871eb1f5d686d6f68471659db29c81fbe4af295395d9215fc9ec00aee5c3ad",
+    "src/risk_agent/utility/schema.py": "96b38ad50a5cb136d6527013369e3601a0a268fc56cbb6f22e47c7f389c39a90",
+    "src/risk_agent_d9/__init__.py": "8627820bd37e1dcdb384224f7da826a68d8d349e6da4ba63ed4eb1b31e3fe592",
+    "src/risk_agent_d9/d9_admission.py": "3b70ba295191c8ce320242853cec6d857f06662c8a2260834ce99c917a95d267",
+    "src/risk_agent_d9/d9_cases.py": "7a5ee905443028ee5fb977d56a12113a7f598fed09903d0611c42e76796c1f06",
+    "src/risk_agent_d9/d9_live.py": "4e54d5f1e03879ebcfdf5fdf4077f5dcbc89d2dae7cd61cb431da102b4b55330",
+    "src/risk_agent_d9/d9_provider.py": "c365a10d0ba51966890d155d57a24b3bdf484af46d83f7540738500e9337a322",
+    "src/risk_agent_d9/d9_results.py": "3f9ece5616c0cab205d812615920b0c6173bfe20735e9ab388df86533b1b7662",
+    "src/risk_agent_d9/d9_runner.py": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+    "src/risk_agent_d9/validation.py": "89461495de9528f87003529ccac5cd7391af6bf72163634bff05a80089ec066d"
+  }
+}
