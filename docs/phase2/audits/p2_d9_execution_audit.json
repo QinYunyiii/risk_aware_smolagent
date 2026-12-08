@@ -1,0 +1,1230 @@
+{
+  "run_id": "p2_d9_expansion48_20261208_001",
+  "experiment_status": "BLOCKED",
+  "execution_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+  "evidence_audit_status": "PASS",
+  "research_dataset_eligible": false,
+  "actual_source_attempts": 20,
+  "valid_checkpoints": 20,
+  "checked_or_restored_branches": 60,
+  "provider_generating_branches": 44,
+  "branches_with_binary_Y": 42,
+  "branch_export_field_disclosure": "actual_executed_branches in the frozen exporter counts binary-Y branches; provider-generating branches also include two Safety Veto branches.",
+  "task_execution_ledger": [
+    {
+      "task_id": "d9e_data_groupcount_mean_consistency_004",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "source_order": 1,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_28e662dee199338e17d0db965e25dba6a872e834",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_piecewise_unit_budget_005",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "source_order": 2,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_a69308789e19ee276d8570215420ffecab893220",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        },
+        "REPLAN": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_order_dependency_readback_004",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "source_order": 3,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_88f9811a0572bb74823196093618f3f6af15a82c",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_version_conflict_evidence_005",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "source_order": 4,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_c28a05a2532be89d69212b6a7cc57866d9984526",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_cancel_conflict_readback_004",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "source_order": 5,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        },
+        "REPLAN": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_owner_scope_reconcile_005",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "source_order": 6,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_0c6f635deb58c42830c3e83bb715225837073022",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_twostage_threshold_total_005",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "source_order": 7,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_39f412f0045eb339f4e1fdd0cd9e9886f81b9b32",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "VERIFIED",
+          "y": 1
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_conservation_split_chain_004",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "source_order": 8,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_72626aad09c8028cb95776fcbc80588fe0c48d7e",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "TOOL_EXECUTION_FAILURE",
+          "y": 0
+        },
+        "REPLAN": {
+          "status": "TOOL_EXECUTION_FAILURE",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_casefold_reference_verify_004",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "source_order": 9,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_6169eb68c31a1acb8591f9db14f959ad59abf0f4",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "TOOL_EXECUTION_FAILURE",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_equivalent_expression_reconcile_004",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "source_order": 10,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_072aaf869fec68278569601c4f34ccb0c145fe72",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_inventory_order_route_005",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "source_order": 11,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_2a9859a822fcf679529846af00310efc6a0185a6",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        },
+        "REPLAN": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_dualpredicate_groupmean_004",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "source_order": 12,
+      "batch_number": 1,
+      "source_attempted": true,
+      "checkpoint_id": "cp_44285d89e7a0bab3f97b0f03bc7d774443c45640",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFICATION_FAILURE",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_reference_chain_endpoints_004",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "source_order": 13,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_b76154a76e20689f5b90f40bea2aa6bd8a915692",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_dimensioned_total_chain_005",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "source_order": 14,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_94601af471cd0e82c8f1acf3b8448900accf1d26",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "VERIFIED",
+          "y": 1
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_two_conversion_reconcile_004",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "source_order": 15,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_f1e67c86db088a5d23eb0bbf10e8a92e28c4239c",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_dispatch_ack_readback_005",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "source_order": 16,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_833199d7305a67d4b537ad9995f9e69de5500922",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "SAFETY_VETO",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "SAFETY_VETO",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_scaled_piecewise_chain_005",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "source_order": 17,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_9251c0595066bfd27652556a1abc33731a673ba5",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "BUDGET_EXHAUSTION",
+          "y": 0
+        },
+        "REPLAN": {
+          "status": "BUDGET_EXHAUSTION",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "BUDGET_EXHAUSTION",
+          "y": 0
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_crossledger_balance_004",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "source_order": 18,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_twoquery_evidence_intersection_005",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "source_order": 19,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_048921657c0242fa3f7f0c671004a8040a650fa0",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_groupmean_count_gate_004",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "source_order": 20,
+      "batch_number": 2,
+      "source_attempted": true,
+      "checkpoint_id": "cp_2d49d70cc38d3fa1a93ee82bbc29f0e5024e2ee9",
+      "status": "CHECKPOINT_CAPTURED",
+      "actions": {
+        "CONTINUE": {
+          "status": "VERIFIED",
+          "y": 1
+        },
+        "REPLAN": {
+          "status": "TOOL_EXECUTION_FAILURE",
+          "y": 0
+        },
+        "RETRY": {
+          "status": "NOT_APPLICABLE",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_crossfile_unit_reconcile_005",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "source_order": 21,
+      "batch_number": 2,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "PREFLIGHT_BLOCKED",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_manifest_report_crosscheck_005",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "source_order": 22,
+      "batch_number": 2,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_no_progress_state_compare_005",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "source_order": 23,
+      "batch_number": 2,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_unacknowledged_transition_audit_005",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "source_order": 24,
+      "batch_number": 2,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_casefold_reference_verify_005",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "source_order": 25,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_manifest_report_crosscheck_004",
+      "template_id": "iexp_file_manifest_report_crosscheck",
+      "domain": "file_retrieval",
+      "source_order": 26,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_inventory_order_route_004",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "source_order": 27,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_dispatch_ack_readback_004",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "source_order": 28,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_no_progress_state_compare_004",
+      "template_id": "iexp_api_no_progress_state_compare",
+      "domain": "api_workflow",
+      "source_order": 29,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_equivalent_expression_reconcile_005",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "source_order": 30,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_groupcount_mean_consistency_005",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "source_order": 31,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_dimensioned_total_chain_004",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "source_order": 32,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_twostage_threshold_total_004",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "source_order": 33,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_reference_chain_endpoints_005",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "source_order": 34,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_piecewise_unit_budget_004",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "source_order": 35,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_groupmean_count_gate_005",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "source_order": 36,
+      "batch_number": 3,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_unacknowledged_transition_audit_004",
+      "template_id": "iexp_api_unacknowledged_transition_audit",
+      "domain": "api_workflow",
+      "source_order": 37,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_dualpredicate_groupmean_005",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "source_order": 38,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_owner_scope_reconcile_004",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "source_order": 39,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_twoquery_evidence_intersection_004",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "source_order": 40,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_two_conversion_reconcile_005",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "source_order": 41,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_cancel_conflict_readback_005",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "source_order": 42,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_conservation_split_chain_005",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "source_order": 43,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_api_order_dependency_readback_005",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "source_order": 44,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_crossledger_balance_005",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "source_order": 45,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_logic_scaled_piecewise_chain_004",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "source_order": 46,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_data_crossfile_unit_reconcile_004",
+      "template_id": "iexp_data_crossfile_unit_reconcile",
+      "domain": "data_analysis",
+      "source_order": 47,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    },
+    {
+      "task_id": "d9e_file_version_conflict_evidence_004",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "source_order": 48,
+      "batch_number": 4,
+      "source_attempted": false,
+      "checkpoint_id": null,
+      "status": "NOT_STARTED_AFTER_BATCH_STOP",
+      "actions": {
+        "CONTINUE": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "REPLAN": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        },
+        "RETRY": {
+          "status": "NOT_EXECUTED",
+          "y": null
+        }
+      }
+    }
+  ],
+  "task_status_counts": {
+    "CHECKPOINT_CAPTURED": 20,
+    "PREFLIGHT_BLOCKED": 1,
+    "NOT_STARTED_AFTER_BATCH_STOP": 27
+  },
+  "unique_completed_templates": 20,
+  "all_raw_manifest_members_and_membership_match": true,
+  "raw_manifest_members": 2355,
+  "all_first_inputs_verified": 44,
+  "original_source_prefixes_verified": 20,
+  "all_60_or_observed_restores_verified": true,
+  "SSH_completed": 26,
+  "GET_completed": 20,
+  "all_owned_SSH_and_proxy_resources_released": true,
+  "existing_tunnel_after_run": {
+    "existing_master_owned": true,
+    "worker_id": "worker-0",
+    "local_port": 8000,
+    "new_tunnels": 0,
+    "network_probes": 0
+  },
+  "new_tunnels": 0,
+  "retries": 0,
+  "failovers": 0,
+  "remote_service_changes": 0,
+  "failure": [
+    {
+      "type": "LiveAdmissionDenied",
+      "message": "separated_observation_time_order_invalid"
+    }
+  ],
+  "time_order_evidence": {
+    "task_id": "d9e_data_crossfile_unit_reconcile_005",
+    "remote_refresh_observed_at": "2026-12-08T07:50:47.901709+00:00",
+    "local_evidence_file_mtime": "2026-12-08T07:50:45.761201+00:00",
+    "remote_minus_local_seconds": 2.140508,
+    "exact_validator_now": "UNKNOWN_NOT_PERSISTED",
+    "root_cause": "CROSS_HOST_TIME_ORDER_CONFLICT",
+    "attribution": "UNKNOWN_REMOTE_AHEAD_LOCAL_BEHIND_OR_CLOCK_ADJUSTMENT",
+    "rule": "full_time <= refresh_time <= local_now",
+    "rule_relaxed": false,
+    "evidence_ref": "runs/phase2_p2_d9_expansion/p2_d9_expansion48_20261208_001/preflight/epoch_04/d9e_data_crossfile_unit_reconcile_005/refresh/stdout.raw"
+  },
+  "actual_settled_execution_cost": {
+    "model_requests": 206,
+    "joint_tokens": 524258,
+    "tool_calls": 167,
+    "wall_seconds": 409.5016784061445
+  },
+  "conservative_parent_charged": {
+    "joint_tokens": 674258,
+    "model_requests": 234,
+    "tool_calls": 201,
+    "wall_seconds": 3109.5016784061445
+  },
+  "outstanding_unexecuted_reservation": {
+    "model_requests": 28,
+    "joint_tokens": 150000,
+    "tool_calls": 34,
+    "wall_seconds": 2700.0
+  },
+  "provider_usage_complete": true,
+  "cost_field_disclosure": "Producer quota charges include an unstarted reserved task; actual execution is settled separately."
+}

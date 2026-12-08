@@ -4,6 +4,15 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-08：P2-D9 Expansion-48 已执行20/48，状态 BLOCKED。**
+获得20个真实CP、60次独立Restore/动作检查；44条分支发模型，42条有二元Y，16条RETRY NA、2条Safety Veto。
+CONTINUE 14/19、REPLAN 11/19、RETRY 2/4；REPLAN Rescue0/Harm3，RETRY Rescue/Harm均0。
+实际206请求、524,258 Joint Tokens、167工具尝试；4个RETRY配对平均少2,097.5 Tokens，仅为小样本观测。
+第21任务因跨主机身份时间顺序冲突停止，后28任务未执行，不记为失败；原始证据完整、资源释放通过。
+vLLM加载版本UNKNOWN、研究资格false；不训练、不宣称恢复率提升，不自动续批。
+见[最终报告](docs/phase2/daily_reports/p2_d9_final_report.md)、[配对分析](docs/phase2/p2_d9_analysis.md)、
+[48任务执行与成本对账](docs/phase2/audits/p2_d9_execution_audit.json)。下列D8描述为其当时的历史状态。
+
 **2026-12-08：P2-D8 四域真实配对 Pilot 完成（PILOT_COMPLETE_RESEARCH_INELIGIBLE）。**
 12次新Source获得11个主Checkpoint；25条真实模型分支、8条RETRY NA检查。
 CONTINUE与REPLAN均6/11成功，安全适用RETRY为2/3；Rescue/Harm均0，未观察到成功率提升。

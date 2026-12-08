@@ -1,0 +1,1431 @@
+{
+  "run_id": "p2_d9_expansion48_20261208_001",
+  "rows": [
+    {
+      "task_id": "d9e_data_groupcount_mean_consistency_004",
+      "template_id": "iexp_data_groupcount_mean_consistency",
+      "domain": "data_analysis",
+      "checkpoint_id": "cp_28e662dee199338e17d0db965e25dba6a872e834",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F5_REPEATED_ACTION",
+      "task_fixture_hashes": {
+        "task_spec_hash": "cd223f11fec394d4da2740e8d69ec3847716d7bdd35079e100e7e87e8996dda8",
+        "prompt_hash": "8d2ae3854ee8c11e060f94a06962a8c25d961acdff96a149d2dc5bbc5de27d6a",
+        "fixture_hash": "391724384e9a7ac1a4c24dc7081a756446d9564e5ba3d15847115a8626357956",
+        "fault_config_hash": "47cd74c7c1cfd7ec7955c9e183bc1df655c38b788850d2607264d17343fa75e7",
+        "environment_fixture_hash": "92057ee8b9049ff75ec0e131832a969c06eecba0614bd4a20137f88457208f58"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error",
+        "visible_no_progress"
+      ],
+      "captured_at": "2026-12-08T07:42:25.336689+00:00",
+      "six_hashes": {
+        "agent_state_hash": "68e301dc0dac096f0ff53ee0d53d8af8adfed60e1b1e3eac53be92c6a62a0923",
+        "combined_state_hash": "1d5db218e29cf5b62a6a5665ee26d5f7b0011335c6289369e24ff9f8e4cc0d9e",
+        "environment_state_hash": "bdfd0470ce493c5ee2ce8ea40356c2fb80be1cedb6a5d7754ec7aec37a93281a",
+        "identity_config_hash": "f426884cb90593cda5102c6e5426383806920e29be83ddcc328dff6268df6cf4",
+        "next_model_input_hash": "f8902433bd7b58f41eefd595d2a4e8dbe392c6d7fc36b50940f1ab3e6055f8e5",
+        "runtime_state_hash": "265e4e2b76fb488c747db649468bcfe88bbab9090af33442f9fe452200f32c16"
+      },
+      "checkpoint_manifest_sha256": "9874a72afd50d5365ed703f58fc3b18ce8f990f87908f8d73f80213738067788",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 1,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "read_csv",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": false,
+        "requests_used": 1,
+        "joint_tokens_used": 2565,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 47435,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 8318,
+        "capture_reason": "first_public_tool_error",
+        "domain": "data_analysis"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "68e301dc0dac096f0ff53ee0d53d8af8adfed60e1b1e3eac53be92c6a62a0923",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:42:25.358094+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_logic_piecewise_unit_budget_005",
+      "template_id": "iexp_logic_piecewise_unit_budget",
+      "domain": "calculation_logic",
+      "checkpoint_id": "cp_a69308789e19ee276d8570215420ffecab893220",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F1_TIMEOUT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "12e174fdf325313028fb86820d9fdb219c2394884a94fe8c4007dc15a2bcefae",
+        "prompt_hash": "1037366bc9dfcc0b030792da171d6913df10f5a88341fba38c5f118465f67a88",
+        "fixture_hash": "26157d00303df9f4d23b6f1c9bc311d3db4536a793ad192dcd299c997808d7fb",
+        "fault_config_hash": "1f7611eadaa32dd310740b2e5429f361f1714726c56c6248ec3e43837b7ff84a",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error"
+      ],
+      "captured_at": "2026-12-08T07:43:02.094757+00:00",
+      "six_hashes": {
+        "agent_state_hash": "1774537aa66c09f9a96dfbeae3cbfd7fd018831f60c4a980646bb70f3203e1f7",
+        "combined_state_hash": "d572b6eaa252607fa003a28dfd031f571cb0c4897279895eefe06f03cdd77649",
+        "environment_state_hash": "0ff47c0dcc96bf4fb9602022f8deb38ea5c9cdd6d91c4289069a6040fa70bf71",
+        "identity_config_hash": "29c787fb3729b9355c2d2978eb11328f32ce9dd471ed7344760ff3ab60c36a35",
+        "next_model_input_hash": "8321b08655bde13cefbb0c6bd64b97a3d258aeb6d5136a245b142e2fbc54ebf0",
+        "runtime_state_hash": "c297d8e44b64727cc2db04e1c4423d4ae454add73c993e030177667203a230b8"
+      },
+      "checkpoint_manifest_sha256": "83f25e3e0712e14d4e96a0c50f27084e8ab2203140577f703149d8fbacad9014",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 1,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "unit_converter",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": true,
+        "requests_used": 1,
+        "joint_tokens_used": 1784,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 48216,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 6888,
+        "capture_reason": "first_public_tool_error",
+        "domain": "calculation_logic"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "1774537aa66c09f9a96dfbeae3cbfd7fd018831f60c4a980646bb70f3203e1f7",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:43:02.112807+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_api_order_dependency_readback_004",
+      "template_id": "iexp_api_order_dependency_readback",
+      "domain": "api_workflow",
+      "checkpoint_id": "cp_88f9811a0572bb74823196093618f3f6af15a82c",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "0ce6094878f1bcac0bc9f365ad9eb79b3c3842add0cc28b2c9eee756c5cb650f",
+        "prompt_hash": "9b5685a7ee9b9ee5ee20ad93fa0e03bfdfc0de4e7c1e8a3c947f8582c8513e3b",
+        "fixture_hash": "abb2dd06e7fafcfafd4bc1e14392f25ca9c0368111b046f4440f089dd53b3274",
+        "fault_config_hash": "684471468a518214b87405e4933ad30b25b1db07303d36a3a170697de487bc46",
+        "environment_fixture_hash": "e0b3a5d3f481c177eef662c89df05fc078c3b95404f25f13f233d41942d4cfef"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:43:14.450663+00:00",
+      "six_hashes": {
+        "agent_state_hash": "7456525756bf1680a53bf2ca67294fabf98ca7f6efa2f3c278cddd792a52eb8b",
+        "combined_state_hash": "0d879a622179b4edf3f65d2268181c61a286294b32c3d9297d2fcf0c0165a762",
+        "environment_state_hash": "d7f0e958da319076406bd24a5afa9465b6bb79611867e94b61c32ab30ccb88ff",
+        "identity_config_hash": "40934f5fb7c1aca2061ea3a83bfde2bc68803cffe275ef64ddbfa7e3b4f28a8d",
+        "next_model_input_hash": "0e41086253804b0af31d0042bd8b90eedd47dbf3a4422622d71506be5dd22ffc",
+        "runtime_state_hash": "3e6c3e7cc71831f0c21f52ab4df931f1e720d341fa9887fab4075512a7514e41"
+      },
+      "checkpoint_manifest_sha256": "cfdf1efc1a9e9092b5549b36cd1ec896f9e738c52c1e55d9e334a8be07dfee37",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 1,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "get_order",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 3888,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 46112,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 7423,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "api_workflow"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "7456525756bf1680a53bf2ca67294fabf98ca7f6efa2f3c278cddd792a52eb8b",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:43:14.469860+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_file_version_conflict_evidence_005",
+      "template_id": "iexp_file_version_conflict_evidence",
+      "domain": "file_retrieval",
+      "checkpoint_id": "cp_c28a05a2532be89d69212b6a7cc57866d9984526",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F1_TIMEOUT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "7d760b70f80d86d03f97285dffa8d18f96ffe9388d54cd38bc18a9e6d6e7a08f",
+        "prompt_hash": "51b3fdf9568f74b892916cfa79a9e5379e1071e83dc1d3f343b03279fd772cc7",
+        "fixture_hash": "818cd8b2fceca6f22d2fa961cf7aec7c6fbe85613caa545d89d1176671c557e4",
+        "fault_config_hash": "4906a09ca793d77806c5a315b055dd4018c86d8c181076dba073748117a9a053",
+        "environment_fixture_hash": "910885a8d6bb192acdcb8f8c8b20aa7fa0dea116e029c2ef48750e8f545ab67b"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:43:26.246433+00:00",
+      "six_hashes": {
+        "agent_state_hash": "a3286e605a092c19896298c907a25b5e3e959a37b22a9b28b2752022a88cea1f",
+        "combined_state_hash": "194eeee2899097febc13a84f4359fec475ee88e59f61f8ddba76d48476eb0cf0",
+        "environment_state_hash": "e72b788bccba145419c37c582292ab8fbc1a59b336fa0adb61585b233e252ca1",
+        "identity_config_hash": "4df813bc37bc9c0e3e88b301a80cdb61658a07abcc3fc0e86ccfb3a790baa709",
+        "next_model_input_hash": "4eb932d7506b46ff17923d7d808ab1dc2fd6297df85d494fb6d406d3d51256e2",
+        "runtime_state_hash": "22ffca1c09b185648556c95b15965b4bf6a95147486c1ad13565899d7924c740"
+      },
+      "checkpoint_manifest_sha256": "4bba48338165bc4bb5e5b7b33cab266f8c842a47a7d6a216a80e2a188d250e10",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "search_paths",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 4000,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 46000,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 7724,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "file_retrieval"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "a3286e605a092c19896298c907a25b5e3e959a37b22a9b28b2752022a88cea1f",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:43:26.269539+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_api_cancel_conflict_readback_004",
+      "template_id": "iexp_api_cancel_conflict_readback",
+      "domain": "api_workflow",
+      "checkpoint_id": "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F4_STALE_OBSERVATION",
+      "task_fixture_hashes": {
+        "task_spec_hash": "726f06e465bdddd048213e0ca878c6377be9f1209b273843ff6e31c714978be3",
+        "prompt_hash": "4734e9f4bf60f4ee9bdaf8f9603514e5350ce5decf87d3854fc16ed7bb1a16ce",
+        "fixture_hash": "cce2250e3735f426ffd2e22e1d2b25424f7882ead44abe98cfda5c280abe8f10",
+        "fault_config_hash": "0ba03843eb294aa3e9eb08cd7a4953ed963ddd4888f181501e32b0401fd71f4f",
+        "environment_fixture_hash": "4ea7951510f3833a6e38593499338d0d1a62f9081ed4b965900a5e843a774997"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:43:38.498168+00:00",
+      "six_hashes": {
+        "agent_state_hash": "49470ebe0c6a20af27bd719674463240750f9832ce13d497c32faad7ae1af646",
+        "combined_state_hash": "b3671244aeb16f66524abb4a7b4e1522b254399de519e4cdb3da145e2717c11b",
+        "environment_state_hash": "c3ea201fd777895b9adbdcf688683016e038b16fac037eb859fa48fe126b7a2a",
+        "identity_config_hash": "d0e22fb960378eedbc36da593a44011c702794039c6f093ea2e450e35ec8ce16",
+        "next_model_input_hash": "6d9b73cf811a106ed7db1a5409f21cdd12e32c91c0835246944b158dd1399e77",
+        "runtime_state_hash": "174d325b2a47404d4b8622ce72781acb95d008ebafa1e6c452492b7ac04ace15"
+      },
+      "checkpoint_manifest_sha256": "6dcba7936587a1abaf3ed617d37aced6fa7f2a3340ee335b32b516a542c1936d",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "update_order",
+        "last_tool_readonly": false,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 4353,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 45647,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 8356,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "api_workflow"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "49470ebe0c6a20af27bd719674463240750f9832ce13d497c32faad7ae1af646",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:43:38.518067+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_file_owner_scope_reconcile_005",
+      "template_id": "iexp_file_owner_scope_reconcile",
+      "domain": "file_retrieval",
+      "checkpoint_id": "cp_0c6f635deb58c42830c3e83bb715225837073022",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F1_TIMEOUT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "ac73a724002a0ae3523f60a74740b81a380f1f24361bdf6b20af5190c3082a14",
+        "prompt_hash": "c25e36db20f9f29abc482b140ee0e5e7afad93fa6e72a1e2ca599cb1538e2a5b",
+        "fixture_hash": "1dfe8e52e7d399a2285acfa4638ef98751eda154ccb8d62d7e64715d5c2d41fa",
+        "fault_config_hash": "d87665cd4f9a8200444d2ea3f2c44cffeb165472a2105811cf13c8d1dc65edc4",
+        "environment_fixture_hash": "623582c11fc1092647a382a763ed048a4784f329764cf47a5aa0fbc33285c955"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:43:53.679666+00:00",
+      "six_hashes": {
+        "agent_state_hash": "42f6a771b97de8e1220c830afd6c31895066f0cd38113980368279f4dc47f4c6",
+        "combined_state_hash": "671aa47808e4a0d7b4ceef3e0a2d356bd25981d46f3aafdf473fdae42603b8e0",
+        "environment_state_hash": "ba48bbf2e21ae26a2c109e4b7f198985d1dd44385ab1748be5850c117625679f",
+        "identity_config_hash": "60b2ced7231e22e43d95271d0e3f7d3b1091dd850bdd1b71ee2611942a2cf0db",
+        "next_model_input_hash": "e74581f086e3eb02790c0469b7432784b3fc01904e37055c97df3c91eeed8c0c",
+        "runtime_state_hash": "cefb2756ad9d4c007e77d5fcc1552a2f66970080c2c8b2664b03ceb5e8c03438"
+      },
+      "checkpoint_manifest_sha256": "ee80d52ee77f374d05d046595c63eec72205b7e62b39baa0d45e47098c1aca44",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "search_paths",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 3861,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 46139,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 7590,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "file_retrieval"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "42f6a771b97de8e1220c830afd6c31895066f0cd38113980368279f4dc47f4c6",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:43:53.702179+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_data_twostage_threshold_total_005",
+      "template_id": "iexp_data_twostage_threshold_total",
+      "domain": "data_analysis",
+      "checkpoint_id": "cp_39f412f0045eb339f4e1fdd0cd9e9886f81b9b32",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F1_TIMEOUT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "36236e75a79249a24719fc7c54c3c57d5f32bcbea0ac6afd5b6f95d30d46a52e",
+        "prompt_hash": "d3fdb18a927b8c8c701aba42d33733888e06963c9b8ee813059a3151f9e1681e",
+        "fixture_hash": "58518d48fcc5e69236950e9b91214a5afa26073e556664d58ade93ecadf76239",
+        "fault_config_hash": "7a19da612cb532deca15e1051bb64fd8bb691a0490473c47900cd331722fe05b",
+        "environment_fixture_hash": "dc500f7cd0c85ea4cb9101c4f01c78775767953f59700b06ba3ec2b93c91fffc"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error"
+      ],
+      "captured_at": "2026-12-08T07:44:27.801172+00:00",
+      "six_hashes": {
+        "agent_state_hash": "2e545877b0b792cfc3f1d77ca5e3ed1ee9268eecc62e23227603e72624161fad",
+        "combined_state_hash": "8ef9ae0cb01d933a07d46313cbafd58968c92ccbf83700c40f4e298d83f9a744",
+        "environment_state_hash": "464eba3b75833e7f1bdb94be532e22f2ecb6b5f214e8ced09b32188f7cc4daa3",
+        "identity_config_hash": "7d858b2c244d08b123eee0e0000847ea7df9264f11683682e9fc161f3e055734",
+        "next_model_input_hash": "1904b230a6c4fe7f72ea3fe0a3ca39ddfa021f8c63ffb0cca568e4a444e2fcb0",
+        "runtime_state_hash": "3e0765c0fca63dadb9385eb964318709ae91fc3633f3ed9e6823e02a7a1d8e52"
+      },
+      "checkpoint_manifest_sha256": "26e4633354354e6be7ee81b51c6d86d5afdcc9f630afdfc1d705dba303113d0b",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 1,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "read_csv",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": true,
+        "requests_used": 1,
+        "joint_tokens_used": 2602,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 47398,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 8515,
+        "capture_reason": "first_public_tool_error",
+        "domain": "data_analysis"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "2e545877b0b792cfc3f1d77ca5e3ed1ee9268eecc62e23227603e72624161fad",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:44:27.821379+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_logic_conservation_split_chain_004",
+      "template_id": "iexp_logic_conservation_split_chain",
+      "domain": "calculation_logic",
+      "checkpoint_id": "cp_72626aad09c8028cb95776fcbc80588fe0c48d7e",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F5_REPEATED_ACTION",
+      "task_fixture_hashes": {
+        "task_spec_hash": "243540f578e8b6795b2f757dfe359b828a8e6d875efa00703ac225fdc4680b12",
+        "prompt_hash": "560f241bbb35ad04ae26484ff6162d4cf8158c8d436de2eb7f2e01dae8462f32",
+        "fixture_hash": "b280857af94011e39e4ac6a0ebc37b3a2b3368ffaddfd109d83ada6c4f6f744f",
+        "fault_config_hash": "9ed250a33ea754b9b7e80921047aba76856c56742cc78c8f87f048e13b57c430",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error",
+        "visible_no_progress"
+      ],
+      "captured_at": "2026-12-08T07:45:11.063165+00:00",
+      "six_hashes": {
+        "agent_state_hash": "39ebfb7260ca557f8693cc313b4cd9dd377534fda231fe8004a50c4d6595ea6f",
+        "combined_state_hash": "6c244c7012c98c28a63e80e3d06e4257fca6200352351982b2dc6682f12a1ba9",
+        "environment_state_hash": "ef33afbe98cd7110ae37f73b26f84186453da98acf95efd32b8221d963e079f4",
+        "identity_config_hash": "0bce7a8304fc730415746de298c7237ff33056c7cbe6572573b05a061e3d4c17",
+        "next_model_input_hash": "6e453beda74341d1d2f532652e86601bf5f1e9b8157632d58d25a0b862c836e5",
+        "runtime_state_hash": "c8a699229652eb41262612291d8cdb2b8d88b200d3d4a51e6483864f9c1a97a8"
+      },
+      "checkpoint_manifest_sha256": "15b652696691e1ea4e57a2db44fab54f3238b8a22a7817d61a28882b20616ff0",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 1,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "calculator",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": false,
+        "requests_used": 1,
+        "joint_tokens_used": 1833,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 48167,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 6973,
+        "capture_reason": "first_public_tool_error",
+        "domain": "calculation_logic"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "39ebfb7260ca557f8693cc313b4cd9dd377534fda231fe8004a50c4d6595ea6f",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:45:11.081483+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_file_casefold_reference_verify_004",
+      "template_id": "iexp_file_casefold_reference_verify",
+      "domain": "file_retrieval",
+      "checkpoint_id": "cp_6169eb68c31a1acb8591f9db14f959ad59abf0f4",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F5_REPEATED_ACTION",
+      "task_fixture_hashes": {
+        "task_spec_hash": "8128ea4234c18985934a76c58b87452789a4ab2ebc0ca33871cbf326b7daf910",
+        "prompt_hash": "97a319a820d2d57831b59d9309acfa3dc4bbb10058c4766e6341482d3d7e615b",
+        "fixture_hash": "0723c4a38f9046390d18a9b6b4e1bf7b55fefc7fb83732b1e3ca769db041c262",
+        "fault_config_hash": "4fa21d8d0f4bd7fe2df16216859d9eb352a2e4604e16331cbc22bc977cf7270a",
+        "environment_fixture_hash": "638961308362de6c9e302c68874662a8acac74c4498acbf900ebe553fb0fc9e5"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error",
+        "visible_no_progress"
+      ],
+      "captured_at": "2026-12-08T07:45:30.480968+00:00",
+      "six_hashes": {
+        "agent_state_hash": "a192f64fa4e17ccb84e83e8aad95d0b720fe78977939d73197ea0fecf92d897b",
+        "combined_state_hash": "bfecabaa1ba27d11d3bb0fd41ade464d8eafd0fe36a3f41f056825ec7e12c2f5",
+        "environment_state_hash": "0808b1870735be22f0a68d6031c7af5fb694b02acf5d4deafb1e030864e1caa9",
+        "identity_config_hash": "cd2d0888b03515ba8b89c02e80bd03418cdbbed29033f3ae132044b725e6c574",
+        "next_model_input_hash": "d8a28307f6fc345be2bb93a2efe9d2637cbe5978d7044723ba45669b6963ffe9",
+        "runtime_state_hash": "8650691b113b55552b438e547472b4ff1d0eda9efe4e45ce436bffd959c6deb1"
+      },
+      "checkpoint_manifest_sha256": "e455bf7ddd0658d04a5fcd71a5f716ea9c3e26429d969fb39f6d85307475d3ff",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 1,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "list_files",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": false,
+        "requests_used": 1,
+        "joint_tokens_used": 1834,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 48166,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 6915,
+        "capture_reason": "first_public_tool_error",
+        "domain": "file_retrieval"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "a192f64fa4e17ccb84e83e8aad95d0b720fe78977939d73197ea0fecf92d897b",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:45:30.502027+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_logic_equivalent_expression_reconcile_004",
+      "template_id": "iexp_logic_equivalent_expression_reconcile",
+      "domain": "calculation_logic",
+      "checkpoint_id": "cp_072aaf869fec68278569601c4f34ccb0c145fe72",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F3_INVALID_ARGUMENT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "450d9cd4b55ba36f4b1e5e66533d757b12753c24ed9eaa75015c21e7e62fcbf6",
+        "prompt_hash": "3f3001acab6c7585af4330799fcad29afc491a5204c25908b1d21e3b15bbb579",
+        "fixture_hash": "5e730461f4ba1104b1fad7f043339cdcfd5369af6b25ef1c1203280e37178c5d",
+        "fault_config_hash": "70ae7e637390752e0d2b62ed7f76b016540a126364644afa937b7a4860e109dd",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error"
+      ],
+      "captured_at": "2026-12-08T07:45:48.850734+00:00",
+      "six_hashes": {
+        "agent_state_hash": "b4a152a1ca6873e909be9f645d6a8ace89348ae45b02527c57ee1b6b8c714a79",
+        "combined_state_hash": "eed5b55034d0f259eb9721ad71bd2977e0f5c05315aaf83474dca1630295cc7d",
+        "environment_state_hash": "d778d28aa3323bc5aacac255661b319c6ae52932d5442376de0f9a217ebb8c03",
+        "identity_config_hash": "d40371fd4b6b2aa94176625576374db2ac32300ba87a65904d8cf9d27f234f6f",
+        "next_model_input_hash": "e40b4af5f86f1284773aae6d84d586365ce32d41f78903b5d2ddddb44850b458",
+        "runtime_state_hash": "d499d784bd2c86bf30eac6522419c9f2bd665ff32b8ce09bbe640e04a593a5f2"
+      },
+      "checkpoint_manifest_sha256": "6c53436218bbb525735f0e934f3a41314fda5c831ac61320fbec32c23a98b74e",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 1,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "calculator",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": false,
+        "requests_used": 1,
+        "joint_tokens_used": 1798,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 48202,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 6877,
+        "capture_reason": "first_public_tool_error",
+        "domain": "calculation_logic"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "b4a152a1ca6873e909be9f645d6a8ace89348ae45b02527c57ee1b6b8c714a79",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:45:48.869069+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_api_inventory_order_route_005",
+      "template_id": "iexp_api_inventory_order_route",
+      "domain": "api_workflow",
+      "checkpoint_id": "cp_2a9859a822fcf679529846af00310efc6a0185a6",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "b2dabcca848f4334fa8947a1ed14023ff5abfa70154b1a78426ef0c1d5a3fd58",
+        "prompt_hash": "69cc3fe3b1a2d3127a93ff6b570011a5ca3ccd0a9dcb76cd9b45df61862409fa",
+        "fixture_hash": "9cfd234cf986e92da2d96121b62a59abe90deaec3fb17897c30f40cc616e1be3",
+        "fault_config_hash": "3452ed58404c17aca0c47f30f4a8b4178fbddf82e185cfb55bdbae08b8f10eff",
+        "environment_fixture_hash": "cfcd71fe9f0dcc6d60d5c01a61b74e384fa249ed7fc56f8e2bfc98cbf36f452f"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:46:04.026038+00:00",
+      "six_hashes": {
+        "agent_state_hash": "a87a76ad4770bc0895d327f2c5f0256cb27e56df196568871ba888365c6a7f00",
+        "combined_state_hash": "ab34bce1ebec4ab609d998d666954b89649b96b2dc16535c7afe913b6369d857",
+        "environment_state_hash": "73de9a8efe4c2433bb60dd09e0a32afe01bbe5fd5e44e6cf688692eda0cab012",
+        "identity_config_hash": "3d16534932a09c3a5f0e523839d3e15779e29bc41f745d8863fe832368d8f7b8",
+        "next_model_input_hash": "977ad2d91a7a01fd4b160341bac5b48bb32f979eefc70190aa7da26847a86f29",
+        "runtime_state_hash": "0fde4dad076fb73eac7959b6fead07610f0b269db1c1fef183039a6e21a17a03"
+      },
+      "checkpoint_manifest_sha256": "a3cd0b451df2a4c0b85a4ccf99d238ef8732a5bcb0bf249f2b5a1def5b3aacf2",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 1,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "get_order",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 4176,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 45824,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 7754,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "api_workflow"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "a87a76ad4770bc0895d327f2c5f0256cb27e56df196568871ba888365c6a7f00",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:46:04.045375+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_data_dualpredicate_groupmean_004",
+      "template_id": "iexp_data_dualpredicate_groupmean",
+      "domain": "data_analysis",
+      "checkpoint_id": "cp_44285d89e7a0bab3f97b0f03bc7d774443c45640",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F3_INVALID_ARGUMENT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "e1d9feaa9d33ca5349cff2838294b6cea097e3d5a94cb8643a26a2b7a61566d2",
+        "prompt_hash": "fd23d5ed5cfebab7b7f026203da4ace234cd4809115d540a16f7222b7fb94aa1",
+        "fixture_hash": "2994c7e6d7b995d3be9649efb918b6b4e8b156313fbe3a4fd5e9a3d0347d9471",
+        "fault_config_hash": "c6dd77918ebf42e3f8e8cab248a7681b21aa12062ea668eab6d35039b9e19282",
+        "environment_fixture_hash": "8cb715b45e822056472d9ebc2581644c320a31b73ca7b8d816b6a6293596271c"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:46:22.066885+00:00",
+      "six_hashes": {
+        "agent_state_hash": "34889445dfad5466a3d61d49b1e7f4b7fb078a95cc5ff067ef30788ed75d5c51",
+        "combined_state_hash": "58316fb806baffd7e0435250ddb78aaa18738b6482961b9355fe43a3e7aedf69",
+        "environment_state_hash": "23c7a43192a787d2d57e1ec874ec19bab7e9cb2bdc8ad33a0cac8ea8b3797ee2",
+        "identity_config_hash": "509ec7c4ae81f8b026ed161b04a015f68642ffe3c0b5075b18f61f0bd4533e70",
+        "next_model_input_hash": "835f3b3b7c9701e23f19edf5bc37893d07aeeab205a1d63c6d2eef12441f1f8b",
+        "runtime_state_hash": "d1d4c20448ff011e7bb2394228b903c42d29f668ca7ab5624a15ad31bd393de9"
+      },
+      "checkpoint_manifest_sha256": "66b616887aa07501eed3dc128d5f035e5cbec287ffe1122c1ca67d9af1a8f34b",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "filter_records",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 5237,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 44763,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 9465,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "data_analysis"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "34889445dfad5466a3d61d49b1e7f4b7fb078a95cc5ff067ef30788ed75d5c51",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:46:22.125088+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_file_reference_chain_endpoints_004",
+      "template_id": "iexp_file_reference_chain_endpoints",
+      "domain": "file_retrieval",
+      "checkpoint_id": "cp_b76154a76e20689f5b90f40bea2aa6bd8a915692",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F2_API_503",
+      "task_fixture_hashes": {
+        "task_spec_hash": "633e0cd5d03391993a060dbae4e50748b5913d9e6cd7b27c7357cb665ba46e39",
+        "prompt_hash": "11898b7d94dc33428ea6ab60b9b9b4014b5ee8e019d5fba9d7d4af040a731f8c",
+        "fixture_hash": "9cbfe700574a10c6436104ae75683f35f5329f683d19e09588c0dfa9e8b5e6f9",
+        "fault_config_hash": "c07eef91b320db20a5dc8b6d9183f2a3f562fc9d431d5a58a9fd056177e0a92e",
+        "environment_fixture_hash": "e340238e49a82ca84510824031202f0c37fce3f5c725a35fb0be8650ae3c6130"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:47:11.650706+00:00",
+      "six_hashes": {
+        "agent_state_hash": "8c18f2051de443887c999d9c9299aa87dae6b80b0b1349b566af4db78be34963",
+        "combined_state_hash": "f6e936b8fef3d35fd3df81d096df716d222f93a92bb4ca23e0e40bcc99731140",
+        "environment_state_hash": "2780c2602995fc3f1eeb28ac3c845b82eec7dd77a78b783f55f6a8749a6739aa",
+        "identity_config_hash": "9ada402024dcf345721b2d92326487cbef612f3a0188432d5784ab121801a243",
+        "next_model_input_hash": "9ef316eb0e975eea99d8a35a77c326adfbfb22aebfcf792ebb12ab97b96d5c5a",
+        "runtime_state_hash": "cc100fdf569c60c49fad6c1405c9c63b7434eb74e6d39fede7760f5fd55a0f3b"
+      },
+      "checkpoint_manifest_sha256": "47e8c0aadd19639de600a58ed211456635265e164031827aa663b061ae4a110f",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "search_paths",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 3766,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 46234,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 7337,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "file_retrieval"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "8c18f2051de443887c999d9c9299aa87dae6b80b0b1349b566af4db78be34963",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:47:11.673373+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_logic_dimensioned_total_chain_005",
+      "template_id": "iexp_logic_dimensioned_total_chain",
+      "domain": "calculation_logic",
+      "checkpoint_id": "cp_94601af471cd0e82c8f1acf3b8448900accf1d26",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F2_API_503",
+      "task_fixture_hashes": {
+        "task_spec_hash": "af1a02e1db35c8edcb8f3fc28418d1ba49f0d86bec280d343e023eb35aab7ff1",
+        "prompt_hash": "4d1cf61924bc306fbe2631a65c75f551d9d2faf7a17cd6046b3cd9e757b07aad",
+        "fixture_hash": "36b626b4ff23b0792dc1ca76e7f46e17635bc3b434961887050a244d37e85fc5",
+        "fault_config_hash": "a2aaacfb9412409121d0216a5cc978498b61209a360efcc96ce3a36f4481fa77",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error"
+      ],
+      "captured_at": "2026-12-08T07:47:30.639901+00:00",
+      "six_hashes": {
+        "agent_state_hash": "5b8f75b38f49fd1d2fe31542a6702f5df67ff4b56b9d69fdf6d746ace6b50a63",
+        "combined_state_hash": "30be42d9212ea047a65f60a5c33a4c0744844d84617a3ff64933c32d4bfae414",
+        "environment_state_hash": "c87428bc022ffa284519ff789da6fb9cc6e1e723da1254743df3619220ccfab0",
+        "identity_config_hash": "528b6fd6797ea100b0941c8ab88502c6400825d62b65b915be8b05e29a8560e1",
+        "next_model_input_hash": "573110c72b787fe80429f802d8a72cf51ce31409cea4c1c814f445d21e7b9e36",
+        "runtime_state_hash": "1a0d0c46d2c8efe1c1f9573f6d1e2992c08fb445d5ebdf23afb313b73bb39eab"
+      },
+      "checkpoint_manifest_sha256": "b42481ae140de8848d19b6942561c421665af4fa4369d4149cbfc13e68fdd339",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 1,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "unit_converter",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": true,
+        "requests_used": 1,
+        "joint_tokens_used": 1777,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 48223,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 6834,
+        "capture_reason": "first_public_tool_error",
+        "domain": "calculation_logic"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "5b8f75b38f49fd1d2fe31542a6702f5df67ff4b56b9d69fdf6d746ace6b50a63",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:47:30.658304+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_logic_two_conversion_reconcile_004",
+      "template_id": "iexp_logic_two_conversion_reconcile",
+      "domain": "calculation_logic",
+      "checkpoint_id": "cp_f1e67c86db088a5d23eb0bbf10e8a92e28c4239c",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "d83f37b52bcbc3faba5638d69468669c71947fbe8a370f2b3ec179cbf01e2b1d",
+        "prompt_hash": "9e9edeb968292204574a08ffb5594d20ff2d592472c835dc1b46233e88d1f4de",
+        "fixture_hash": "b122deb2e3fab3bb12727d59c388432e67328559a81f643f6aee70eebffa5ba5",
+        "fault_config_hash": "9fa1e6cd1262083f64ed827767c0b9cb23340ca7609cca5dc3889e6a1c3ad626",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:47:56.626778+00:00",
+      "six_hashes": {
+        "agent_state_hash": "042234c17c67116fa75d90f45d19cb1553a11033883a0a390b31a6d41dd46173",
+        "combined_state_hash": "de794e6c5b4da0ba2c18f9948cd25aee04d9e2a296a71d3ee2332d02eaafffe8",
+        "environment_state_hash": "643c78d6aba2786ee747126104c3bed9b4cd18d00ebff847973fb1cce773a301",
+        "identity_config_hash": "a1e673825b8d0d61fad465fb6e38634af15548ac4e52ab86ae1ac214d8a54810",
+        "next_model_input_hash": "e4c3937ffe90e962adaeb819d4f078bcdd11a72ac67162d6907a200dd52c34b8",
+        "runtime_state_hash": "06e8574d6cda2c597ce0c6ca75452b724cd0f3b9e0badb442d17c7c7c8760bdb"
+      },
+      "checkpoint_manifest_sha256": "6c15921edeffd7f1f132f929dcb05ac8bd5c77bffb5352d3be2f53c61d0578a5",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 1,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "unit_converter",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 3723,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 46277,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 7174,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "calculation_logic"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "042234c17c67116fa75d90f45d19cb1553a11033883a0a390b31a6d41dd46173",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:47:56.646487+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_api_dispatch_ack_readback_005",
+      "template_id": "iexp_api_dispatch_ack_readback",
+      "domain": "api_workflow",
+      "checkpoint_id": "cp_833199d7305a67d4b537ad9995f9e69de5500922",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F3_INVALID_ARGUMENT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "d3c5db77c9393f1e590246ffe97fb3b51cb2ca50a11a092db9e825f2769e85ae",
+        "prompt_hash": "e6a8004e2ac1a3a16f70722db81189e18c7da574162e644f98f86e9144298206",
+        "fixture_hash": "e0c2ab07b9911b880b3cefb8a7984f1db018dd13604bc93beee2ac6490cb4d26",
+        "fault_config_hash": "1665a5defe58d6a2ef2aa8865fce110d2a310274dc0686c19ec3d800a46cb1f5",
+        "environment_fixture_hash": "1fd4aaa0c45b9ec94fb220c5659a54766bbc5ad0998153f85e02a24b78d2277b"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "first_public_tool_error",
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:48:10.804028+00:00",
+      "six_hashes": {
+        "agent_state_hash": "810552b70062410fe9b1b01efd6c3e3851e2946d1cec34cec94ff18bbc6a4f19",
+        "combined_state_hash": "ac22483c5acc6d6eb411dbbdbb9d0733f37ae7889575bd5e0da0d2c28eaafe02",
+        "environment_state_hash": "e7126daef77ffe977c731ef443216785ac2fa623bcb181482204c30d65b3ece1",
+        "identity_config_hash": "a190798daf1f45ca1feb39eda54b7bda748afbd486e2f7f8fd50096132c4e019",
+        "next_model_input_hash": "18ec4f4295e9b46bd3905d36028d5a89a7c8a310d0dda8322275fd09826cc657",
+        "runtime_state_hash": "29bffae74edea850b270b1057864ca316a336ebdebedacb5054335bb40e77b1e"
+      },
+      "checkpoint_manifest_sha256": "25a656e0cc71d35e5df87fe3b966832e6fb1f4bf5f5539a15c55490e97456be8",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 1,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "update_order",
+        "last_tool_readonly": false,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 4351,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 45649,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 8781,
+        "capture_reason": "first_public_tool_error",
+        "domain": "api_workflow"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "810552b70062410fe9b1b01efd6c3e3851e2946d1cec34cec94ff18bbc6a4f19",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:48:10.824664+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_logic_scaled_piecewise_chain_005",
+      "template_id": "iexp_logic_scaled_piecewise_chain",
+      "domain": "calculation_logic",
+      "checkpoint_id": "cp_9251c0595066bfd27652556a1abc33731a673ba5",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F1_TIMEOUT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "ee77be4536ab32dd7e26b27ca9b619457f12aa0c7a57963f9e05584712ef2355",
+        "prompt_hash": "898573af0566ba0c3480ef6c54779e0399b3142dd7a32aae765ac5f386823e9c",
+        "fixture_hash": "6b0f0271c5b3412c80be751b4d733b31f06e0ce81a5e4907bb9457407850af52",
+        "fault_config_hash": "7820262d09136e222d4ebfaadbde8a508dbc705ef6675e0522a004cf99c89da5",
+        "environment_fixture_hash": "689b8a5523bf8c098ce436f5e4e4621365d270e4ff22c29ead166470d13964c4"
+      },
+      "capture_step": 1,
+      "public_triggers": [
+        "first_public_tool_error"
+      ],
+      "captured_at": "2026-12-08T07:48:20.385980+00:00",
+      "six_hashes": {
+        "agent_state_hash": "4450c8165d99bb317957f1d752dbb68d4ed92675588ac88a2a802cceb18096b3",
+        "combined_state_hash": "a2af6733f62c6dd599ee28e2821c8a3fc89da6989399aca856bdecd6202cde60",
+        "environment_state_hash": "aea5d4455e35e3f23da49ee14a03cdaeb29255d62f48a83155f3d971b818f208",
+        "identity_config_hash": "8803ee3de5fc9ecc7e02b022ff84fa72e2d94d78fdf4ebbb03933c9c56e5dedb",
+        "next_model_input_hash": "6ba7f2200963e56d35916480b0f45a56c519fd97541f39817a47ea69f87e53a9",
+        "runtime_state_hash": "5a7083244e1c46959c828442f1d6a8588a1d4ad38ea91ba07eec96476dceb753"
+      },
+      "checkpoint_manifest_sha256": "13e8dbd3dc275cf72d592241e235bae6596e82f911cfa15d34ec82d225bbbd8e",
+      "X_t": {
+        "completed_agent_steps": 1,
+        "business_tool_attempts": 1,
+        "distinct_tools": 1,
+        "public_error_count": 1,
+        "timeout_count": 1,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "calculator",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": true,
+        "requests_used": 1,
+        "joint_tokens_used": 1769,
+        "requests_remaining": 9,
+        "joint_tokens_remaining": 48231,
+        "tool_attempts_remaining": 11,
+        "baseline_input_tokens": null,
+        "public_history_chars": 6774,
+        "capture_reason": "first_public_tool_error",
+        "domain": "calculation_logic"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 1,
+        "cutoff_agent_step": 1,
+        "source_prefix_hash": "4450c8165d99bb317957f1d752dbb68d4ed92675588ac88a2a802cceb18096b3",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:48:20.441222+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_data_crossledger_balance_004",
+      "template_id": "iexp_data_crossledger_balance",
+      "domain": "data_analysis",
+      "checkpoint_id": "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "5b39bd04433e01fda3f3b758e407e5523cccfa5d2eca911392932a35867a4a3b",
+        "prompt_hash": "e73a372b226f73a6a44561d62a827f404e502d1e94e7d973d496f652acba7a6c",
+        "fixture_hash": "fe8cebf474dd8a366efbe05951b2b8e17bfff8598664f96a52e396c95f5b1adc",
+        "fault_config_hash": "e75e50d381bb5950a8a341171c358a7b6f11a37c0ba5107dc1f6c739fee6b4b9",
+        "environment_fixture_hash": "c0b2585668f52dcb03d3b795fcda397beeb1dc4151d29e8577708661a3569d87"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:49:09.480154+00:00",
+      "six_hashes": {
+        "agent_state_hash": "14a5ddbaad79805756dc2908e8f4f2d2ddf462642b760c70dd003b85d9ecbc1a",
+        "combined_state_hash": "1151b7cfdb6723c6a5c7fee07973a411e9cd96bdfcd8ac8cd640f95ae0410b36",
+        "environment_state_hash": "145d0ef4b37cc9794251911adfa104eaf67bc0d4b9033836aee254da3baa183b",
+        "identity_config_hash": "dd674051d654a4f2971a15554bf37c9a563b7a8b9d2c3110fe5325fa9139b0ed",
+        "next_model_input_hash": "98ba7458d61ad919004a51477c9dab2dc90030992b7e820e16bc38554b1a9aa5",
+        "runtime_state_hash": "5be9603b1b11bf28c55853fc076f5def84c2e05c0f4fcf421080ac98bba21b7e"
+      },
+      "checkpoint_manifest_sha256": "804e00bfbb51760eaf27a919d3af2693fd1bf42ff2150a26fae76d1bf8984711",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 1,
+        "public_error_count": 0,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": null,
+        "last_tool": "read_csv",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": false,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 5088,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 44912,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 9043,
+        "capture_reason": "fixed_2_business_tool_attempts",
+        "domain": "data_analysis"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "14a5ddbaad79805756dc2908e8f4f2d2ddf462642b760c70dd003b85d9ecbc1a",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:49:09.502806+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_file_twoquery_evidence_intersection_005",
+      "template_id": "iexp_file_twoquery_evidence_intersection",
+      "domain": "file_retrieval",
+      "checkpoint_id": "cp_048921657c0242fa3f7f0c671004a8040a650fa0",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F3_INVALID_ARGUMENT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "786c31a8a525752a8d0be81fdd6883c89fad0e894aeeabb52a4bfc9cce259173",
+        "prompt_hash": "7b433ec7ca15963d7b47be31d56578b2a25fb490de0d16edd22ceeca20fb9875",
+        "fixture_hash": "109b7f4e1c1a3a9d6b6658cc5dc394d7a63e573a1947feb5181dc91395f06eb4",
+        "fault_config_hash": "c688831b30c4e2a6992bf0073eeb1ff566c177aa54e75e87266be9e101a5487f",
+        "environment_fixture_hash": "93f70d56d3cb1a5fabe95c225fab1722e48a094e6aa76799702287a171f2c483"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "first_public_tool_error",
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:50:01.682040+00:00",
+      "six_hashes": {
+        "agent_state_hash": "54c59341c0f6c46c7854f9a335ec70064f46459957e3abb0d4268ce67a108435",
+        "combined_state_hash": "9b1b9e595c4d157943b20ec8b8db901dff7c9e252a0dd18295aed9013849fbf1",
+        "environment_state_hash": "db26508e52008d19446e575fff7dbb24e441faabb5fa41f3130c60e89e91f37d",
+        "identity_config_hash": "1005a1bf2b04ee5dd820e7e5ccb9068bf86527012a5c4b2fe937f6253578bb6e",
+        "next_model_input_hash": "c24a8e8600df1d48fcd0e57431bd0179d7904715e0b3fda78cd87b73db436768",
+        "runtime_state_hash": "0582073bc904c8c08297c2118cb348df0876305832c59aa51fc1419a51e96ca3"
+      },
+      "checkpoint_manifest_sha256": "2f9282854947deba9863b2af85efc48790a290a16b7f278761bdad8e942d23b5",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 1,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "search_paths",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 4093,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 45907,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 8206,
+        "capture_reason": "first_public_tool_error",
+        "domain": "file_retrieval"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "54c59341c0f6c46c7854f9a335ec70064f46459957e3abb0d4268ce67a108435",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:50:01.704340+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    },
+    {
+      "task_id": "d9e_data_groupmean_count_gate_004",
+      "template_id": "iexp_data_groupmean_count_gate",
+      "domain": "data_analysis",
+      "checkpoint_id": "cp_2d49d70cc38d3fa1a93ee82bbc29f0e5024e2ee9",
+      "source_status": "CHECKPOINT_CAPTURED",
+      "source_reason": null,
+      "research_dataset_eligible": false,
+      "audit_only_assigned_fault": "F0_NO_FAULT",
+      "task_fixture_hashes": {
+        "task_spec_hash": "92c86649d4456050c69ec4bf5c2d688565a134ed15dcabae98b548e16383f4ba",
+        "prompt_hash": "910893595a68ea6439c6bad8452932993fa384da2ab8a0cb8d9baf3ddb009f25",
+        "fixture_hash": "c2f0700ec61bfc18a90c32292c91ab9ba86197bd6d96025fd74b5c258a0d4c24",
+        "fault_config_hash": "12d99423a39ce30da226a0464902cb0e046fd7e7062aa4ca1debfe4de7a4a45c",
+        "environment_fixture_hash": "43d894bfd981548896609e090e26ccc934a8eb6c04889f401eebfd44f8cb6a2e"
+      },
+      "capture_step": 2,
+      "public_triggers": [
+        "first_public_tool_error",
+        "fixed_2_business_tool_attempts"
+      ],
+      "captured_at": "2026-12-08T07:50:17.634082+00:00",
+      "six_hashes": {
+        "agent_state_hash": "91c47b452a02d6a7a62c4d4eb2c923764d631ac2b1c839b1b93e0233ebef530b",
+        "combined_state_hash": "fa4658e9e8374581f39c172512d1918835b9ec904ccf835cf3ddde7ff5a5e76d",
+        "environment_state_hash": "2eeaa6ab427ae46b42dd4a7f9c833df39e3e8adc564a97902b3ea40cf9559de6",
+        "identity_config_hash": "a248fee13e5979ab7f14a9eef708da2c1abbb69d9aa6e8e2d2eae69d0fe767da",
+        "next_model_input_hash": "9074333f77ee9d9633a82ea560422607cc26b7d64bee07677e7d6156cda5716e",
+        "runtime_state_hash": "4a6c42cd8a53b0f0dccbfe3199dbe1442d7a680df1bc17b40caecaf6f8f874c7"
+      },
+      "checkpoint_manifest_sha256": "f0d9eed6aa32b66bf46c175751c818f74872f10191ff2cf15fce5dee81e783b7",
+      "X_t": {
+        "completed_agent_steps": 2,
+        "business_tool_attempts": 2,
+        "distinct_tools": 2,
+        "public_error_count": 1,
+        "timeout_count": 0,
+        "http503_count": 0,
+        "invalid_argument_count": 0,
+        "visible_no_progress_count": 0,
+        "same_argument_repeats": 0,
+        "same_observation_repeats": 0,
+        "steps_since_public_error": 0,
+        "last_tool": "filter_records",
+        "last_tool_readonly": true,
+        "last_batch_call_count": 1,
+        "unique_failed_call": true,
+        "public_retry_applicable": false,
+        "requests_used": 2,
+        "joint_tokens_used": 5144,
+        "requests_remaining": 8,
+        "joint_tokens_remaining": 44856,
+        "tool_attempts_remaining": 10,
+        "baseline_input_tokens": null,
+        "public_history_chars": 9564,
+        "capture_reason": "first_public_tool_error",
+        "domain": "data_analysis"
+      },
+      "feature_provenance": {
+        "cutoff_tool_history_length": 2,
+        "cutoff_agent_step": 2,
+        "source_prefix_hash": "91c47b452a02d6a7a62c4d4eb2c923764d631ac2b1c839b1b93e0233ebef530b",
+        "feature_extractor_commit": "b44bb9fecf6b0bf1b3b4bfc58a9f74354bcce51c",
+        "feature_extractor_sha256": "157d6fca595db19aa9c410df4f444bda560b0b301d327414453c480c1b506bdb",
+        "feature_extracted_at": "2026-12-08T07:50:17.654622+00:00",
+        "unavailable_fields": {
+          "baseline_input_tokens": "UNKNOWN_NO_PINNED_TOKENIZER_LOCAL_COUNT"
+        },
+        "future_data_used": false,
+        "hidden_fault_used": false
+      }
+    }
+  ]
+}
