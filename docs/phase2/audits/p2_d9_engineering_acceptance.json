@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "critical_gates_passed": true,
+  "manifest_sha256": "881abd1484277fa6c1c6493afd8f32382ab3130120cd69dfdbca47faf98ebce1",
+  "dependencies_sha256": "5b9b0501678e1e01fadba5e08b921c8237ce686ca27f37274ffe8d3864dfaedc",
+  "approval_reference": "USER_CONFIRMED_P2_D9_EXPANSION48_20261208_01",
+  "tests": {
+    "exit_code": 0,
+    "collected": 2565,
+    "passed": 2565,
+    "failed": 0,
+    "skipped": 0,
+    "external_experiment_requests": 0,
+    "guard": "D9 socket audit hook; Python fixture subprocesses allowed; real SSH/TLS/HTTP denied"
+  },
+  "specialist_tests": {
+    "exit_code": 0,
+    "collected": 57,
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0,
+    "external_experiment_requests": 0,
+    "guard": "D9 socket audit hook; Python fixture subprocesses allowed; real SSH/TLS/HTTP denied"
+  },
+  "new_D9_tests": 57,
+  "critical_gates": {
+    "48_independent_inputs_original_contracts_and_verifier": true,
+    "four_domain_F0_F6_tool_support": true,
+    "full48_Mock_production_E2E": true,
+    "three_independent_restores_six_hashes": true,
+    "workspace_sqlite_isolation": true,
+    "same_source_budget_inheritance": true,
+    "cumulative_parent_quotas": true,
+    "complete_pair_before_next_Source": true,
+    "unknown_usage_conservative_charge_no_resend": true,
+    "persistent_nonce_and_candidate_action_bounds": true,
+    "corrupted_checkpoint_blocks_requests": true,
+    "public_prefix_feature_boundary": true,
+    "export_roundtrip_and_mutation_rejection": true,
+    "historical_regression": true
+  },
+  "compileall": "PASS",
+  "git_diff_check": "PASS",
+  "original_tracked_files_unchanged": 759,
+  "D8_historical_manifest_verified_files": 1230,
+  "sensitive_value_scan": "PASS",
+  "external_experiment_requests": 0,
+  "real_expansion_started": false,
+  "research_dataset_eligible": false,
+  "offline_receipts": [
+    "runs/phase2_p2_d9_engineering/p2_d9_engineering_20261208_001/full_final_receipt.json",
+    "runs/phase2_p2_d9_engineering/p2_d9_engineering_20261208_001/d9_final_receipt.json"
+  ]
+}

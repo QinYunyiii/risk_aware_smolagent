@@ -1,0 +1,18 @@
+protocol_id: p2-d9-public-primary-cp-v1
+seed: 20261208
+max_source_attempts: 48
+max_primary_checkpoints_per_task: 1
+fixed_business_tool_attempt_threshold: 2
+boundary: fully_settled_nonterminal_ActionStep_before_next_request
+priority:
+  - first_public_tool_error
+  - repeated_public_tool_arguments
+  - repeated_public_observation
+  - visible_no_progress
+  - fixed_2_business_tool_attempts
+terminal_answer_precedes_source_limit_classification: true
+future_or_hidden_information_for_sampling: false
+replacement_tasks: 0
+automatic_network_retries: 0
+worker_id: worker-0
+research_dataset_eligible: false

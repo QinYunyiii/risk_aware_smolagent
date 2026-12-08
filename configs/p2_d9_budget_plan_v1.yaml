@@ -1,0 +1,43 @@
+cohort_id: p2_d9_expansion48_v1
+priority: COMPLETE_PAIRING_BEFORE_NEXT_SOURCE
+maximum_source_attempts: 48
+maximum_requests: 630
+maximum_joint_tokens: 1630120
+maximum_tool_attempts: 531
+maximum_agent_wall_seconds: 129600
+maximum_cohort_wall_seconds: 259200
+warning_fraction: 0.8
+task_pair_reservation:
+  model_requests: 28
+  joint_tokens: 150000
+  tool_calls: 34
+  wall_seconds: 2700
+source_and_each_branch_total:
+  model_requests: 10
+  joint_tokens: 50000
+  tool_calls: 12
+  agent_steps: 10
+  wall_seconds: 900
+source_subcap:
+  model_requests: 3
+  joint_tokens: 27648
+  tool_calls: 6
+  agent_steps: 3
+  wall_seconds: 180
+preflight:
+  max_ssh: 57
+  max_authenticated_get: 48
+  max_full_preparations: 8
+  max_cp_per_epoch: 6
+  max_weight_bytes: 131052403056
+  metadata_probe_seconds: 20
+  full_preparation_seconds: 14400
+  refresh_seconds: 120
+  GET_seconds: 30
+  evidence_max_age_at_admission: 600
+  evidence_validity_seconds: 3600
+  minimum_remaining_validity_at_admission: 3000
+worker_failover: false
+runtime_budget_reset: false
+unknown_usage_kept_at_reserved_cost: true
+unexecuted_is_failure: false
