@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "AWAITING_PRODUCTION_HEAD_AND_AUXILIARY_CONNECTION_APPROVAL",
+  "approved_manifest_sha256": "b15f8c87ecd3283db83ad4cb1a91085c14f46cff463468dcdac3c80959e83bec",
+  "approved_proposal_head": "8153fbe24af2d44630ad041bb1ef4afaf79b47bb",
+  "requested_production_commit": "FULL_DELIVERY_HEAD_REPORTED_WITH_THIS_REQUEST",
+  "approval_reference_if_confirmed": "USER_CONFIRMED_P2_D9_CONTINUATION28_V2_20261209_01",
+  "original_budget_and_task_scope_unchanged": true,
+  "reapprove_identity_preflight_budget": false,
+  "requested_additional_auxiliary_ssh_connections": 1,
+  "auxiliary_maximum_connection_attempts": 1,
+  "auxiliary_localforward": [
+    "127.0.0.1:8000:127.0.0.1:8000"
+  ],
+  "worker1_forward": false,
+  "auxiliary_remote_commands": 0,
+  "auxiliary_HTTP_or_model_requests": 0,
+  "proposed_connection_directory": "runs/connection_repairs/d93_worker0_20261209_001",
+  "reviewed_worker0_argv_hash": "8d09ca13a3ea19e2f57353d8a385800b69a913193db66b7e410a5e8229cf3dd5",
+  "original_identity_preflight_ssh_allowance": 33,
+  "original_global_identity_preflight_total": 59,
+  "projected_global_SSH_including_single_auxiliary_connection": 60,
+  "connection_repair_executed": false,
+  "run_created": false,
+  "nonce_claimed": false,
+  "network_operations_so_far": 0,
+  "research_dataset_eligible": false,
+  "reviewed_worker0_argv_private_ref": "runs/phase2_p2_d93_engineering/d93_offline_20261209_001/worker0_connection_plan.json"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "BUDGET_AND_PROPOSAL_SCOPE_APPROVED_PRODUCTION_HEAD_PENDING",
+  "user_message": "\u6279\u51c6",
+  "user_message_local_date": "2026-12-09",
+  "exact_message_timestamp": "UNKNOWN",
+  "approval_mode": "CONVERSATION_USER_CONFIRMED_LOCAL_TRUST_NOT_INDEPENDENT_SIGNATURE",
+  "approved_proposal_head": "8153fbe24af2d44630ad041bb1ef4afaf79b47bb",
+  "approved_manifest_sha256": "b15f8c87ecd3283db83ad4cb1a91085c14f46cff463468dcdac3c80959e83bec",
+  "budget_revision_approved": true,
+  "proposal_task_scope_approved": true,
+  "remaining_task_scope": 28,
+  "approved_continuation_limits": {
+    "model_requests": 396,
+    "joint_tokens": 955862,
+    "tool_calls": 330,
+    "wall_seconds": 126490
+  },
+  "approved_identity_preflight": {
+    "ssh": 33,
+    "get": 28,
+    "full_preparations": 5,
+    "weight_bytes": 81907751910
+  },
+  "historical_reservation_released": false,
+  "production_code_binding_approved": false,
+  "new_auxiliary_connection_approved": false,
+  "real_execution_started": false,
+  "production_nonce_claimed": false,
+  "reason": "8153fbe contains the budget planner only; the new production implementation changes HEAD and the previous connection is absent."
+}
