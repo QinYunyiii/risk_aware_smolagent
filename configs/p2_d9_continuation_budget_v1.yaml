@@ -1,0 +1,109 @@
+schema_version: 1
+status: BLOCKED_FULL28_PREFLIGHT_BUDGET
+original_total:
+  joint_tokens: 1630120
+  model_requests: 630
+  tool_calls: 531
+  wall_seconds: 129600
+actual_consumed:
+  model_requests: 206
+  joint_tokens: 524258
+  tool_calls: 167
+  wall_seconds: 409.5016784061445
+actual_source:
+  model_requests: 32
+  joint_tokens: 67642
+  tool_calls: 32
+  wall_seconds: 59.64568954810966
+actual_branches:
+  model_requests: 174
+  joint_tokens: 456616
+  tool_calls: 135
+  wall_seconds: 349.85598885803483
+reserved_in_failed_parent: &id001
+  model_requests: 28
+  joint_tokens: 150000
+  tool_calls: 34
+  wall_seconds: 2700.0
+available_after_actual:
+  model_requests: 424
+  joint_tokens: 1105862
+  tool_calls: 364
+  wall_seconds: 129190.49832159386
+available_unreserved:
+  model_requests: 396
+  joint_tokens: 955862
+  tool_calls: 330
+  wall_seconds: 126490.49832159386
+new_continuation_limit:
+  model_requests: 396
+  joint_tokens: 955862
+  tool_calls: 330
+  wall_seconds: 126490
+parent_reservation_policy: RETAINED_NOT_RECLAIMED_NOT_ACTUAL_USAGE
+safety_margin: *id001
+all28_worst_case:
+  model_requests: 784
+  joint_tokens: 4200000
+  tool_calls: 952
+  wall_seconds: 75600
+complete_pair_reservation:
+  model_requests: 28
+  joint_tokens: 150000
+  tool_calls: 34
+  wall_seconds: 2700
+guaranteed_complete_task_groups: 6
+capacity_is_budget_only_not_execution_guarantee: true
+guaranteed_groups_by_axis:
+  model_requests: 14
+  joint_tokens: 6
+  tool_calls: 9
+  wall_seconds: 46
+adaptive_target_tasks: 28
+all28_pair_completion_guaranteed: false
+full_pair_reservation_before_any_Source: true
+ordinary_failures_do_not_add_attempts: true
+original_preflight_total:
+  get: 48
+  ssh: 57
+  weight_bytes: 131052403056
+preflight_actual_consumed:
+  get: 20
+  ssh: 26
+  weight_bytes: 65526201528
+preflight_available:
+  get: 28
+  ssh: 31
+  weight_bytes: 65526201528
+all28_preflight_required:
+  ssh: 33
+  get: 28
+  weight_bytes: 81907751910
+preflight_deficit:
+  ssh: 2
+  get: 0
+  weight_bytes: 16381550382
+preflight_maximum_startable_prefix: 24
+original_tasks_per_identity_epoch: 6
+original_maximum_preparations: 8
+parent_preparations: 4
+all28_requires_new_preparations: 5
+extra_probe_allowance: 0
+full_scans_executed_now: 0
+original_whole_wall_seconds: 259200
+parent_cohort_wall_seconds: 625.4955211329507
+new_cohort_wall_seconds: 258574
+pending_authorization_not_executable: true
+reset_any_global_budget: false
+local_task_limits:
+  model_requests: 10
+  joint_tokens: 50000
+  tool_calls: 12
+  agent_steps: 10
+  wall_seconds: 900
+source_subcap:
+  model_requests: 3
+  joint_tokens: 27648
+  tool_calls: 6
+  agent_steps: 3
+  wall_seconds: 180

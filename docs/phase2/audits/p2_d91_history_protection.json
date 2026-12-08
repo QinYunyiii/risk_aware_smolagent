@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "raw_manifest_sha256": "d1eb378926ed7719afff098fc3f3277d2ddc91ad7de0b13453a98987b3f5bc48",
+  "raw_members": 2355,
+  "source_rows_sha256": "a2f8ff99df462b577d4de7126be24da34be802ba3c3c75defa512007a914dcde",
+  "branch_rows_sha256": "3c5f3a8856d1d5da9089cab3e4aa70522d7b7b0d97e19c9ea7e1ee5b31d33a3f",
+  "binary_labels_sha256": "a44d013f4a54a53f7cb50e6552a42e749d195e563e073816d7801e80984a7985",
+  "source_artifacts_sha256": "06d9cdb908b013577b7dfde7fc28312470fd3bc24bbab68d705fe1228180dbde",
+  "Source": 20,
+  "CP": 20,
+  "restored_action_checks": 60,
+  "binary_labels": 42,
+  "RETRY_NA": 16,
+  "Safety_Veto": 2,
+  "historical_Nonce_store_opened": false,
+  "authorization_and_nonce_reused": false,
+  "original_Run_rewritten": false
+}

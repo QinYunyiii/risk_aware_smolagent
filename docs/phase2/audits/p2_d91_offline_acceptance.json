@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "clock_engineering_status": "PASS",
+  "final_gate": "D9_CLOCK_EVIDENCE_BLOCKED",
+  "reason": "FULL28_PREFLIGHT_BUDGET_INFEASIBLE_WITHOUT_CHANGE",
+  "tests": {
+    "exit_code": 0,
+    "collected": 245,
+    "passed": 245,
+    "failed": 0,
+    "skipped": 0,
+    "external_experiment_requests": 0,
+    "guard": "D9 socket audit hook; Python fixture subprocesses allowed; real SSH/TLS/HTTP denied"
+  },
+  "new_tests": 36,
+  "legacy_regression_tests": 209,
+  "full_repository_pytest": "NOT_RUN_THIS_STAGE; unchanged frozen producer, scoped regressions run",
+  "compileall": "PASS",
+  "diff_check": "PASS",
+  "code_freeze_commit": "c46cf64e37af5e4eb913fb1614f6bafa3337d217",
+  "manifest_sha256": "b7d9da5e6842f1e8ab56ef6fd54e8a384aec832578ec11e8190f8b587d34c03f",
+  "protocol_sha256": "338db8e35374e3a5819826868923f28e669ceb325e68865bc3b00a5d0f689e08",
+  "history_protection_status": "PASS",
+  "historical_source_hash_unchanged": true,
+  "historical_labels_unchanged": true,
+  "actual_experiment_network_calls": 0,
+  "real_continuation_started": false,
+  "nonce_claimed": false,
+  "research_dataset_eligible": false
+}
