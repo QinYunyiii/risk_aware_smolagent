@@ -1,0 +1,2775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:risk-agent:p2-d10b-epr:v1",
+  "description": "Offline candidate validator interfaces and sanitized artifacts; ACCEPT is not Agent success.",
+  "$defs": {
+    "predicate": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "eq",
+            "ne",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "UNKNOWN"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "column",
+        "operator",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "obligation": {
+      "type": "object",
+      "properties": {
+        "obligation_id": {
+          "type": "string"
+        },
+        "public_constraint_ref": {
+          "type": "string"
+        },
+        "predicate": {
+          "type": "string"
+        },
+        "required_source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        },
+        "required_semantics": {
+          "type": "string"
+        },
+        "column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "completion_criteria": {
+          "enum": [
+            "SYMBOLIC_OPERATION",
+            "FINAL_PUBLIC_RELATION",
+            "UNKNOWN"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "obligation_id",
+        "public_constraint_ref",
+        "predicate",
+        "required_source",
+        "required_scope",
+        "required_semantics",
+        "column",
+        "group_by",
+        "dependencies",
+        "completion_criteria",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "obligation_state": {
+      "type": "object",
+      "properties": {
+        "obligation_id": {
+          "type": "string"
+        },
+        "public_constraint_ref": {
+          "type": "string"
+        },
+        "predicate": {
+          "type": "string"
+        },
+        "required_source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        },
+        "required_semantics": {
+          "type": "string"
+        },
+        "column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "completion_criteria": {
+          "enum": [
+            "SYMBOLIC_OPERATION",
+            "FINAL_PUBLIC_RELATION",
+            "UNKNOWN"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supporting_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "UNRESOLVED",
+            "PARTIALLY_SUPPORTED",
+            "PUBLICLY_SUPPORTED",
+            "CONFLICTED",
+            "UNKNOWN"
+          ]
+        },
+        "status_scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "obligation_id",
+        "public_constraint_ref",
+        "predicate",
+        "required_source",
+        "required_scope",
+        "required_semantics",
+        "column",
+        "group_by",
+        "dependencies",
+        "completion_criteria",
+        "unit",
+        "supporting_evidence_ids",
+        "status",
+        "status_scope"
+      ],
+      "additionalProperties": false
+    },
+    "obligation_snapshot": {
+      "type": "object",
+      "properties": {
+        "evidence_revision_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/obligation_state"
+          }
+        }
+      },
+      "required": [
+        "evidence_revision_hash",
+        "step",
+        "obligations"
+      ],
+      "additionalProperties": false
+    },
+    "public_view": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "domain": {
+          "enum": [
+            "data_analysis",
+            "file_retrieval",
+            "calculation_logic",
+            "api_workflow"
+          ]
+        },
+        "view_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "goal_kind": {
+          "type": "string"
+        },
+        "extraction_status": {
+          "enum": [
+            "SUPPORTED_PUBLIC_FORM",
+            "UNKNOWN"
+          ]
+        },
+        "public_definition_ref": {
+          "type": "string"
+        },
+        "answer_contract_ref": {
+          "type": "string"
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/obligation"
+          }
+        },
+        "unknown_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_scope_definitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_operations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "task_id",
+        "template_id",
+        "domain",
+        "view_hash",
+        "goal_kind",
+        "extraction_status",
+        "public_definition_ref",
+        "answer_contract_ref",
+        "obligations",
+        "unknown_fields",
+        "source_scope_definitions",
+        "allowed_operations"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_event_ref": {
+          "type": "string"
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "available_at_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data_owner": {
+          "type": "string"
+        },
+        "file_version": {
+          "type": "string"
+        },
+        "source_scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metric_semantics": {
+          "type": "string"
+        },
+        "column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transformation_lineage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "TOOL_REPORTED",
+            "PUBLIC_RELATION_CHECKED",
+            "ERROR_ONLY",
+            "CONFLICTED",
+            "INVALIDATED",
+            "UNKNOWN"
+          ]
+        },
+        "lock_eligibility": {
+          "enum": [
+            "VERIFIED_PRESERVE",
+            "NOT_LOCKABLE",
+            "UNKNOWN"
+          ]
+        },
+        "verification_scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_since": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalidation_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "selection_completeness": {
+          "enum": [
+            "REPORTED_FULL_SOURCE",
+            "PUBLIC_TRANSFORM_COMPLETE",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "required": [
+        "evidence_id",
+        "revision",
+        "source_event_ref",
+        "source_hash",
+        "available_at_step",
+        "event_sequence",
+        "data_owner",
+        "file_version",
+        "source_scope",
+        "columns",
+        "unit",
+        "metric_semantics",
+        "column",
+        "group_by",
+        "transformation_lineage",
+        "status",
+        "lock_eligibility",
+        "verification_scope",
+        "valid_since",
+        "invalidation_ref",
+        "operation_fingerprint",
+        "payload_sha256",
+        "selection_completeness"
+      ],
+      "additionalProperties": false
+    },
+    "ledger": {
+      "type": "object",
+      "properties": {
+        "revision_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "public_view_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checkpoint_id": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "current": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "raw_payloads_exported": {
+          "const": false
+        }
+      },
+      "required": [
+        "revision_hash",
+        "public_view_hash",
+        "checkpoint_id",
+        "event_count",
+        "current",
+        "revisions",
+        "raw_payloads_exported"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "step_id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "predicates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        },
+        "metric_semantics": {
+          "type": "string"
+        },
+        "column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_output_type": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_payload_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "step_id",
+        "operation",
+        "source",
+        "depends_on",
+        "predicates",
+        "metric_semantics",
+        "column",
+        "group_by",
+        "unit",
+        "obligation_ids",
+        "expected_output_type",
+        "reason",
+        "reason_evidence_ids",
+        "input_payload_hash"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "plan_id": {
+          "type": "string"
+        },
+        "checkpoint_id": {
+          "type": "string"
+        },
+        "public_view_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "preserved_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "addressed_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "budget_ledger_id": {
+          "type": "string"
+        },
+        "consumed_budget": {
+          "type": "object",
+          "properties": {
+            "model_requests": {
+              "type": "number",
+              "minimum": 0
+            },
+            "joint_tokens": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tool_attempts": {
+              "type": "number",
+              "minimum": 0
+            },
+            "wall_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "agent_steps": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "budget_estimate": {
+          "type": "object",
+          "properties": {
+            "model_requests": {
+              "type": "number",
+              "minimum": 0
+            },
+            "joint_tokens": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tool_attempts": {
+              "type": "number",
+              "minimum": 0
+            },
+            "wall_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "agent_steps": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "phase": {
+          "enum": [
+            "PROPOSED",
+            "OBSERVED_IN_PROGRESS",
+            "OBSERVED_TERMINAL"
+          ]
+        },
+        "final_output_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "plan_id",
+        "checkpoint_id",
+        "public_view_hash",
+        "preserved_evidence_ids",
+        "addressed_obligation_ids",
+        "steps",
+        "budget_ledger_id",
+        "consumed_budget",
+        "budget_estimate",
+        "phase",
+        "final_output_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "json_value": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/json_value"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          }
+        }
+      ]
+    },
+    "candidate_input_step": {
+      "type": "object",
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!E)"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "predicates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        },
+        "metric_semantics": {
+          "type": "string"
+        },
+        "column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_output_type": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_payload_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "step_id",
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    "candidate_input": {
+      "type": "object",
+      "properties": {
+        "plan_id": {
+          "type": "string"
+        },
+        "checkpoint_id": {
+          "type": "string"
+        },
+        "public_view_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "preserved_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "addressed_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate_input_step"
+          }
+        },
+        "budget_ledger_id": {
+          "type": "string"
+        },
+        "consumed_budget": {
+          "type": "object",
+          "properties": {
+            "model_requests": {
+              "type": "number",
+              "minimum": 0
+            },
+            "joint_tokens": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tool_attempts": {
+              "type": "number",
+              "minimum": 0
+            },
+            "wall_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "agent_steps": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "budget_estimate": {
+          "type": "object",
+          "properties": {
+            "model_requests": {
+              "type": "number",
+              "minimum": 0
+            },
+            "joint_tokens": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tool_attempts": {
+              "type": "number",
+              "minimum": 0
+            },
+            "wall_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "agent_steps": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "phase": {
+          "const": "PROPOSED"
+        },
+        "final_output": {
+          "$ref": "#/$defs/json_value"
+        }
+      },
+      "required": [
+        "plan_id",
+        "checkpoint_id",
+        "public_view_hash",
+        "preserved_evidence_ids",
+        "addressed_obligation_ids",
+        "steps",
+        "budget_ledger_id",
+        "consumed_budget",
+        "budget_estimate"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "violation_code": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "affected_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING"
+          ]
+        }
+      },
+      "required": [
+        "violation_code",
+        "explanation",
+        "affected_evidence_ids",
+        "affected_obligation_ids",
+        "affected_step_ids",
+        "source_refs",
+        "uncertainty",
+        "severity"
+      ],
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "enum": [
+            "ACCEPT",
+            "REJECT",
+            "UNKNOWN",
+            "NEEDS_REFRESH",
+            "BLOCKED_BUDGET"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "covered_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ledger_revision_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "decision",
+        "issues",
+        "covered_obligation_ids",
+        "ledger_revision_hash"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool": {
+          "type": "string"
+        },
+        "arguments_json": {
+          "type": "string"
+        },
+        "result_json": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "error": {
+          "type": "boolean"
+        },
+        "file_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "sequence",
+        "step",
+        "tool",
+        "arguments_json",
+        "result_json",
+        "source_ref",
+        "source_hash",
+        "error",
+        "file_version"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "ledger_id": {
+          "type": "string"
+        },
+        "limits_json": {
+          "type": "string"
+        },
+        "consumed_json": {
+          "type": "string"
+        },
+        "reserved_json": {
+          "type": "string"
+        },
+        "minimum_followup_json": {
+          "type": "string"
+        },
+        "inherited_consumed_json": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ledger_id",
+        "limits_json",
+        "consumed_json",
+        "reserved_json",
+        "minimum_followup_json",
+        "inherited_consumed_json"
+      ],
+      "additionalProperties": false
+    },
+    "public_input": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "public_goal": {
+          "type": "string"
+        },
+        "public_tool_contracts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "inputs": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "output_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_schema": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "description",
+              "inputs",
+              "output_type",
+              "output_schema"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "public_definition_ref": {
+          "type": "string"
+        },
+        "answer_contract_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "template_id",
+        "domain",
+        "public_goal",
+        "public_tool_contracts",
+        "public_definition_ref",
+        "answer_contract_ref"
+      ],
+      "additionalProperties": false
+    },
+    "oracle": {
+      "type": "object",
+      "properties": {
+        "fixture_id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "ACCEPT",
+            "REJECT",
+            "UNKNOWN",
+            "NEEDS_REFRESH",
+            "BLOCKED_BUDGET"
+          ]
+        },
+        "violation_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fixture_id",
+        "category",
+        "decision",
+        "violation_codes",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "synthetic_candidate": {
+      "type": "object",
+      "properties": {
+        "fixture_id": {
+          "type": "string"
+        },
+        "fixture_type": {
+          "const": "SYNTHETIC_NOT_EXPERIMENTAL"
+        },
+        "public_input": {
+          "$ref": "#/$defs/public_input"
+        },
+        "synthetic_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "at_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate": {
+          "$ref": "#/$defs/plan"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "oracle": {
+          "$ref": "#/$defs/oracle"
+        }
+      },
+      "required": [
+        "fixture_id",
+        "fixture_type",
+        "public_input",
+        "synthetic_events",
+        "at_step",
+        "candidate",
+        "budget",
+        "oracle"
+      ],
+      "additionalProperties": false
+    },
+    "prefix": {
+      "type": "object",
+      "properties": {
+        "checkpoint_id": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "public_view": {
+          "$ref": "#/$defs/public_view"
+        },
+        "source_prefix_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence": {
+          "$ref": "#/$defs/ledger"
+        },
+        "obligations": {
+          "$ref": "#/$defs/obligation_snapshot"
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "ledger_id": {
+              "type": "string"
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "model_requests": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "joint_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tool_attempts": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "wall_seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "agent_steps": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "model_requests",
+                "joint_tokens",
+                "tool_attempts",
+                "wall_seconds",
+                "agent_steps"
+              ],
+              "additionalProperties": false
+            },
+            "consumed": {
+              "type": "object",
+              "properties": {
+                "model_requests": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "joint_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tool_attempts": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "wall_seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "agent_steps": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "model_requests",
+                "joint_tokens",
+                "tool_attempts",
+                "wall_seconds",
+                "agent_steps"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ledger_id",
+            "limits",
+            "consumed"
+          ],
+          "additionalProperties": false
+        },
+        "immutable_source_only": {
+          "const": true
+        }
+      },
+      "required": [
+        "checkpoint_id",
+        "task_id",
+        "template_id",
+        "public_view",
+        "source_prefix_hash",
+        "evidence",
+        "obligations",
+        "budget",
+        "immutable_source_only"
+      ],
+      "additionalProperties": false
+    },
+    "event_check": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "event_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "before_observation": {
+          "$ref": "#/$defs/validation"
+        },
+        "after_evidence_status": {
+          "type": "string"
+        },
+        "after_lock_eligibility": {
+          "type": "string"
+        },
+        "after_ledger_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "event_id",
+        "source_ref",
+        "event_hash",
+        "sequence",
+        "step",
+        "before_observation",
+        "after_evidence_status",
+        "after_lock_eligibility",
+        "after_ledger_hash"
+      ],
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "object",
+      "properties": {
+        "path_id": {
+          "type": "string"
+        },
+        "checkpoint_id": {
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ]
+        },
+        "candidate_kind": {
+          "const": "OBSERVED_ACTION_PATH_NOT_A_VERBAL_PLAN"
+        },
+        "source_prefix_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "candidate": {
+          "$ref": "#/$defs/plan"
+        },
+        "event_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event_check"
+          }
+        },
+        "output_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "budget_scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path_id",
+        "checkpoint_id",
+        "action",
+        "candidate_kind",
+        "source_prefix_hash",
+        "candidate",
+        "event_checks",
+        "output_ref",
+        "budget_scope"
+      ],
+      "additionalProperties": false
+    },
+    "prediction": {
+      "type": "object",
+      "properties": {
+        "path_id": {
+          "type": "string"
+        },
+        "checkpoint_id": {
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ]
+        },
+        "source_prefix_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result": {
+          "$ref": "#/$defs/validation"
+        },
+        "rolling_check_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "detected_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_revision_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "final_obligation_snapshot": {
+          "$ref": "#/$defs/obligation_snapshot"
+        },
+        "prediction_frozen_before_labels": {
+          "const": true
+        },
+        "labels_used_by_algorithm": {
+          "const": false
+        }
+      },
+      "required": [
+        "path_id",
+        "checkpoint_id",
+        "action",
+        "source_prefix_hash",
+        "result",
+        "rolling_check_count",
+        "detected_codes",
+        "evidence_revision_count",
+        "final_obligation_snapshot",
+        "prediction_frozen_before_labels",
+        "labels_used_by_algorithm"
+      ],
+      "additionalProperties": false
+    },
+    "synthetic_prediction": {
+      "type": "object",
+      "properties": {
+        "fixture_id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/validation"
+        },
+        "latency_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ledger_serialized_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation_input_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ledger_summary_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "constraint_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "oracle_match": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fixture_id",
+        "category",
+        "result",
+        "latency_ns",
+        "ledger_serialized_bytes",
+        "observation_input_bytes",
+        "ledger_summary_bytes",
+        "constraint_count",
+        "oracle_match"
+      ],
+      "additionalProperties": false
+    },
+    "check_summary": {
+      "type": "object",
+      "properties": {
+        "path_id": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "ACCEPT",
+            "REJECT",
+            "UNKNOWN",
+            "NEEDS_REFRESH",
+            "BLOCKED_BUDGET"
+          ]
+        },
+        "detected_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "path_id",
+        "decision",
+        "detected_codes"
+      ],
+      "additionalProperties": false
+    },
+    "fraction": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator",
+        "value",
+        "unit",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "historical_evaluation": {
+      "type": "object",
+      "properties": {
+        "prediction_hash_before_labels": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "original_labels_unchanged": {
+          "const": true
+        },
+        "harm_comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "checkpoint_id": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "REPLAN",
+                  "RETRY"
+                ]
+              },
+              "historical_y": {
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "check": {
+                "$ref": "#/$defs/check_summary"
+              }
+            },
+            "required": [
+              "checkpoint_id",
+              "action",
+              "historical_y",
+              "check"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unique_harm_checkpoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frozen_control_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "match_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "harm_checkpoint_id": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "REPLAN",
+                  "RETRY"
+                ]
+              },
+              "stratum": {
+                "enum": [
+                  "BOTH_SUCCESS",
+                  "BOTH_FAILURE"
+                ]
+              },
+              "control_checkpoint_id": {
+                "type": "string"
+              },
+              "baseline_check": {
+                "$ref": "#/$defs/check_summary"
+              },
+              "action_check": {
+                "$ref": "#/$defs/check_summary"
+              },
+              "historical_outcomes": {
+                "type": "object",
+                "additionalProperties": {
+                  "enum": [
+                    0,
+                    1
+                  ]
+                }
+              },
+              "original_match_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "match_index",
+              "harm_checkpoint_id",
+              "action",
+              "stratum",
+              "control_checkpoint_id",
+              "baseline_check",
+              "action_check",
+              "historical_outcomes",
+              "original_match_hash"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "control_match_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_control_checkpoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_coincidence_negatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "checkpoint_id": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "CONTINUE",
+                  "RETRY"
+                ]
+              },
+              "check": {
+                "$ref": "#/$defs/check_summary"
+              },
+              "interpretation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "checkpoint_id",
+              "action",
+              "check",
+              "interpretation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "harm_decisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "matched_control_action_decisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "inferential_scope": {
+          "type": "string"
+        },
+        "historical_success_is_not_fixture_validity_oracle": {
+          "const": true
+        }
+      },
+      "required": [
+        "prediction_hash_before_labels",
+        "original_labels_unchanged",
+        "harm_comparisons",
+        "unique_harm_checkpoints",
+        "frozen_control_matches",
+        "control_match_count",
+        "unique_control_checkpoints",
+        "source_coincidence_negatives",
+        "harm_decisions",
+        "matched_control_action_decisions",
+        "inferential_scope",
+        "historical_success_is_not_fixture_validity_oracle"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "constraint_coverage": {
+          "$ref": "#/$defs/fraction"
+        },
+        "unfinished_obligation_omission_detection": {
+          "$ref": "#/$defs/fraction"
+        },
+        "provenance_violation_detection": {
+          "$ref": "#/$defs/fraction"
+        },
+        "semantic_type_violation_detection": {
+          "$ref": "#/$defs/fraction"
+        },
+        "invalid_candidate_rejection_rate": {
+          "$ref": "#/$defs/fraction"
+        },
+        "valid_alternative_acceptance_rate": {
+          "$ref": "#/$defs/fraction"
+        },
+        "evidence_invalidation_correctness": {
+          "$ref": "#/$defs/fraction"
+        },
+        "unknown_handling_accuracy": {
+          "$ref": "#/$defs/fraction"
+        },
+        "false_positive_rate": {
+          "$ref": "#/$defs/fraction"
+        },
+        "false_negative_rate": {
+          "$ref": "#/$defs/fraction"
+        },
+        "valid_fixture_abstentions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "average_validation_latency_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latency_scope": {
+          "type": "string"
+        },
+        "ledger_storage_overhead": {
+          "type": "object",
+          "properties": {
+            "ledger_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "public_event_input_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "additional_bytes": {
+              "type": "integer"
+            },
+            "ledger_to_input_ratio": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "hash_summary_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ledger_bytes",
+            "public_event_input_bytes",
+            "additional_bytes",
+            "ledger_to_input_ratio",
+            "hash_summary_bytes",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "fixture_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixture_oracle_matches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixture_decisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "historical_harm_comparisons": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_harm_checkpoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_control_matches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_control_checkpoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "real_EPR_rollouts": {
+          "const": 0
+        },
+        "EPR_recovery_success_rate": {
+          "type": "null"
+        },
+        "no_model_effectiveness_claim": {
+          "const": true
+        },
+        "research_dataset_eligible": {
+          "const": false
+        }
+      },
+      "required": [
+        "constraint_coverage",
+        "unfinished_obligation_omission_detection",
+        "provenance_violation_detection",
+        "semantic_type_violation_detection",
+        "invalid_candidate_rejection_rate",
+        "valid_alternative_acceptance_rate",
+        "evidence_invalidation_correctness",
+        "unknown_handling_accuracy",
+        "false_positive_rate",
+        "false_negative_rate",
+        "valid_fixture_abstentions",
+        "average_validation_latency_ms",
+        "latency_scope",
+        "ledger_storage_overhead",
+        "fixture_count",
+        "fixture_oracle_matches",
+        "fixture_decisions",
+        "historical_harm_comparisons",
+        "historical_harm_checkpoints",
+        "historical_control_matches",
+        "historical_control_checkpoints",
+        "real_EPR_rollouts",
+        "EPR_recovery_success_rate",
+        "no_model_effectiveness_claim",
+        "research_dataset_eligible"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10b_epr_v1"
+        },
+        "analysis": {
+          "const": "P2-D10-B"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "status": {
+          "enum": [
+            "D10B_COMPLETE_OFFLINE_PASS",
+            "D10B_COMPLETE_PARTIAL",
+            "D10B_BLOCKED"
+          ]
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "experiment_operations": {
+          "type": "object",
+          "properties": {
+            "SSH": {
+              "const": 0
+            },
+            "authenticated_GET": {
+              "const": 0
+            },
+            "Qwen": {
+              "const": 0
+            },
+            "Source": {
+              "const": 0
+            },
+            "Checkpoint": {
+              "const": 0
+            },
+            "Restore": {
+              "const": 0
+            },
+            "CONTINUE": {
+              "const": 0
+            },
+            "RETRY": {
+              "const": 0
+            },
+            "REPLAN": {
+              "const": 0
+            },
+            "GPU": {
+              "const": 0
+            },
+            "training": {
+              "const": 0
+            }
+          },
+          "required": [
+            "SSH",
+            "authenticated_GET",
+            "Qwen",
+            "Source",
+            "Checkpoint",
+            "Restore",
+            "CONTINUE",
+            "RETRY",
+            "REPLAN",
+            "GPU",
+            "training"
+          ],
+          "additionalProperties": false
+        },
+        "GitHub_delivery_separate": {
+          "const": true
+        },
+        "raw_historical_payloads_exported": {
+          "const": false
+        },
+        "input_artifact_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "algorithm_source_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "document_type": {
+          "const": "evidence_ledger_fixtures"
+        },
+        "synthetic": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fixture_id": {
+                "type": "string"
+              },
+              "public_view": {
+                "$ref": "#/$defs/public_view"
+              },
+              "evidence": {
+                "$ref": "#/$defs/ledger"
+              }
+            },
+            "required": [
+              "fixture_id",
+              "public_view",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "historical_prefixes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/prefix"
+          }
+        },
+        "protected_history": {
+          "type": "object",
+          "properties": {
+            "all_match": {
+              "const": true
+            },
+            "members": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "manifest_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "members": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "path",
+                  "manifest_sha256",
+                  "members"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "all_match",
+            "members",
+            "runs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis",
+        "base_commit",
+        "status",
+        "research_dataset_eligible",
+        "experiment_operations",
+        "GitHub_delivery_separate",
+        "raw_historical_payloads_exported",
+        "input_artifact_hashes",
+        "algorithm_source_hashes",
+        "document_type",
+        "synthetic",
+        "historical_prefixes",
+        "protected_history"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10b_epr_v1"
+        },
+        "analysis": {
+          "const": "P2-D10-B"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "status": {
+          "enum": [
+            "D10B_COMPLETE_OFFLINE_PASS",
+            "D10B_COMPLETE_PARTIAL",
+            "D10B_BLOCKED"
+          ]
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "experiment_operations": {
+          "type": "object",
+          "properties": {
+            "SSH": {
+              "const": 0
+            },
+            "authenticated_GET": {
+              "const": 0
+            },
+            "Qwen": {
+              "const": 0
+            },
+            "Source": {
+              "const": 0
+            },
+            "Checkpoint": {
+              "const": 0
+            },
+            "Restore": {
+              "const": 0
+            },
+            "CONTINUE": {
+              "const": 0
+            },
+            "RETRY": {
+              "const": 0
+            },
+            "REPLAN": {
+              "const": 0
+            },
+            "GPU": {
+              "const": 0
+            },
+            "training": {
+              "const": 0
+            }
+          },
+          "required": [
+            "SSH",
+            "authenticated_GET",
+            "Qwen",
+            "Source",
+            "Checkpoint",
+            "Restore",
+            "CONTINUE",
+            "RETRY",
+            "REPLAN",
+            "GPU",
+            "training"
+          ],
+          "additionalProperties": false
+        },
+        "GitHub_delivery_separate": {
+          "const": true
+        },
+        "raw_historical_payloads_exported": {
+          "const": false
+        },
+        "input_artifact_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "algorithm_source_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "document_type": {
+          "const": "obligation_ledger_fixtures"
+        },
+        "synthetic": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fixture_id": {
+                "type": "string"
+              },
+              "snapshot": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/obligation_state"
+                }
+              }
+            },
+            "required": [
+              "fixture_id",
+              "snapshot"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "historical_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "checkpoint_id": {
+                "type": "string"
+              },
+              "source_prefix_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "snapshot": {
+                "$ref": "#/$defs/obligation_snapshot"
+              }
+            },
+            "required": [
+              "checkpoint_id",
+              "source_prefix_hash",
+              "snapshot"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis",
+        "base_commit",
+        "status",
+        "research_dataset_eligible",
+        "experiment_operations",
+        "GitHub_delivery_separate",
+        "raw_historical_payloads_exported",
+        "input_artifact_hashes",
+        "algorithm_source_hashes",
+        "document_type",
+        "synthetic",
+        "historical_prefixes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10b_epr_v1"
+        },
+        "analysis": {
+          "const": "P2-D10-B"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "status": {
+          "enum": [
+            "D10B_COMPLETE_OFFLINE_PASS",
+            "D10B_COMPLETE_PARTIAL",
+            "D10B_BLOCKED"
+          ]
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "experiment_operations": {
+          "type": "object",
+          "properties": {
+            "SSH": {
+              "const": 0
+            },
+            "authenticated_GET": {
+              "const": 0
+            },
+            "Qwen": {
+              "const": 0
+            },
+            "Source": {
+              "const": 0
+            },
+            "Checkpoint": {
+              "const": 0
+            },
+            "Restore": {
+              "const": 0
+            },
+            "CONTINUE": {
+              "const": 0
+            },
+            "RETRY": {
+              "const": 0
+            },
+            "REPLAN": {
+              "const": 0
+            },
+            "GPU": {
+              "const": 0
+            },
+            "training": {
+              "const": 0
+            }
+          },
+          "required": [
+            "SSH",
+            "authenticated_GET",
+            "Qwen",
+            "Source",
+            "Checkpoint",
+            "Restore",
+            "CONTINUE",
+            "RETRY",
+            "REPLAN",
+            "GPU",
+            "training"
+          ],
+          "additionalProperties": false
+        },
+        "GitHub_delivery_separate": {
+          "const": true
+        },
+        "raw_historical_payloads_exported": {
+          "const": false
+        },
+        "input_artifact_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "algorithm_source_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "document_type": {
+          "const": "candidate_plan_fixtures"
+        },
+        "oracle_table_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "synthetic": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/synthetic_candidate"
+          }
+        },
+        "historical_paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "original_verbal_plans": {
+          "const": "UNKNOWN_NOT_RECORDED"
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis",
+        "base_commit",
+        "status",
+        "research_dataset_eligible",
+        "experiment_operations",
+        "GitHub_delivery_separate",
+        "raw_historical_payloads_exported",
+        "input_artifact_hashes",
+        "algorithm_source_hashes",
+        "document_type",
+        "oracle_table_sha256",
+        "synthetic",
+        "historical_paths",
+        "original_verbal_plans"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10b_epr_v1"
+        },
+        "analysis": {
+          "const": "P2-D10-B"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "status": {
+          "enum": [
+            "D10B_COMPLETE_OFFLINE_PASS",
+            "D10B_COMPLETE_PARTIAL",
+            "D10B_BLOCKED"
+          ]
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "experiment_operations": {
+          "type": "object",
+          "properties": {
+            "SSH": {
+              "const": 0
+            },
+            "authenticated_GET": {
+              "const": 0
+            },
+            "Qwen": {
+              "const": 0
+            },
+            "Source": {
+              "const": 0
+            },
+            "Checkpoint": {
+              "const": 0
+            },
+            "Restore": {
+              "const": 0
+            },
+            "CONTINUE": {
+              "const": 0
+            },
+            "RETRY": {
+              "const": 0
+            },
+            "REPLAN": {
+              "const": 0
+            },
+            "GPU": {
+              "const": 0
+            },
+            "training": {
+              "const": 0
+            }
+          },
+          "required": [
+            "SSH",
+            "authenticated_GET",
+            "Qwen",
+            "Source",
+            "Checkpoint",
+            "Restore",
+            "CONTINUE",
+            "RETRY",
+            "REPLAN",
+            "GPU",
+            "training"
+          ],
+          "additionalProperties": false
+        },
+        "GitHub_delivery_separate": {
+          "const": true
+        },
+        "raw_historical_payloads_exported": {
+          "const": false
+        },
+        "input_artifact_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "algorithm_source_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "document_type": {
+          "const": "validator_results"
+        },
+        "synthetic": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/synthetic_prediction"
+          }
+        },
+        "historical_predictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/prediction"
+          }
+        },
+        "prediction_freeze": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "prediction_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "prediction_hash"
+          ],
+          "additionalProperties": false
+        },
+        "historical_evaluation": {
+          "$ref": "#/$defs/historical_evaluation"
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis",
+        "base_commit",
+        "status",
+        "research_dataset_eligible",
+        "experiment_operations",
+        "GitHub_delivery_separate",
+        "raw_historical_payloads_exported",
+        "input_artifact_hashes",
+        "algorithm_source_hashes",
+        "document_type",
+        "synthetic",
+        "historical_predictions",
+        "prediction_freeze",
+        "historical_evaluation"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10b_epr_v1"
+        },
+        "analysis": {
+          "const": "P2-D10-B"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "status": {
+          "enum": [
+            "D10B_COMPLETE_OFFLINE_PASS",
+            "D10B_COMPLETE_PARTIAL",
+            "D10B_BLOCKED"
+          ]
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "experiment_operations": {
+          "type": "object",
+          "properties": {
+            "SSH": {
+              "const": 0
+            },
+            "authenticated_GET": {
+              "const": 0
+            },
+            "Qwen": {
+              "const": 0
+            },
+            "Source": {
+              "const": 0
+            },
+            "Checkpoint": {
+              "const": 0
+            },
+            "Restore": {
+              "const": 0
+            },
+            "CONTINUE": {
+              "const": 0
+            },
+            "RETRY": {
+              "const": 0
+            },
+            "REPLAN": {
+              "const": 0
+            },
+            "GPU": {
+              "const": 0
+            },
+            "training": {
+              "const": 0
+            }
+          },
+          "required": [
+            "SSH",
+            "authenticated_GET",
+            "Qwen",
+            "Source",
+            "Checkpoint",
+            "Restore",
+            "CONTINUE",
+            "RETRY",
+            "REPLAN",
+            "GPU",
+            "training"
+          ],
+          "additionalProperties": false
+        },
+        "GitHub_delivery_separate": {
+          "const": true
+        },
+        "raw_historical_payloads_exported": {
+          "const": false
+        },
+        "input_artifact_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "algorithm_source_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "document_type": {
+          "const": "epr_metrics"
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "analysis",
+        "base_commit",
+        "status",
+        "research_dataset_eligible",
+        "experiment_operations",
+        "GitHub_delivery_separate",
+        "raw_historical_payloads_exported",
+        "input_artifact_hashes",
+        "algorithm_source_hashes",
+        "document_type",
+        "metrics",
+        "limitations"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

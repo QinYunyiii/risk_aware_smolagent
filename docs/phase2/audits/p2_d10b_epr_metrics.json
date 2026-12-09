@@ -1,0 +1,162 @@
+{
+  "schema_version": "p2_d10b_epr_v1",
+  "analysis": "P2-D10-B",
+  "base_commit": "1ed8dd56e0dd61b9e06f08c9fc446293030e1594",
+  "status": "D10B_COMPLETE_OFFLINE_PASS",
+  "research_dataset_eligible": false,
+  "experiment_operations": {
+    "SSH": 0,
+    "authenticated_GET": 0,
+    "Qwen": 0,
+    "Source": 0,
+    "Checkpoint": 0,
+    "Restore": 0,
+    "CONTINUE": 0,
+    "RETRY": 0,
+    "REPLAN": 0,
+    "GPU": 0,
+    "training": 0
+  },
+  "GitHub_delivery_separate": true,
+  "raw_historical_payloads_exported": false,
+  "input_artifact_hashes": {
+    "docs/phase2/p2_d10a_harm_mechanism_audit.md": "84906619f4e23aca7626c01bda715ad0cf45e0c86933f4f116b5914ab8976666",
+    "docs/phase2/p2_d10a_evidence_preserving_replanning_design.md": "b469c49ae630877fcb6b433e3d5991c3b39e24f1f08bb0410d066cef6c061634",
+    "schemas/p2_d10a_deliverables_v1.schema.json": "470e96da58b6e403364cba4a19b76265159305f802ed440e4e0fc525b2c4e840",
+    "configs/p2_d9_budget_plan_v1.yaml": "4a2c68c895059ed36f4919051bf452f1c8d79264ee7921830527e28ef85687da",
+    "docs/phase2/audits/p2_d10a_harm_case_matrix.json": "fd8fd2384485fab232323a2ce8641dd3fd01f03955abcbf3ae8901dd11f1af07",
+    "docs/phase2/audits/p2_d10a_control_comparison.json": "a4a62460a3489d0d9135bfffab3e12f2ab4e20266fa5668e85c413874dbdb0c6",
+    "docs/phase2/audits/p2_d10a_evidence_preservation.json": "9738cfaf8464092d5abe8507fa30b8bd70f9bbe530fe4f081fbf72cddade4a34",
+    "docs/phase2/audits/p2_d10a_failure_mechanism_summary.json": "6bad0be71bf872d3f52ea79977eda39b42664168d4fa1ad16b48108403b8addb"
+  },
+  "algorithm_source_hashes": {
+    "schemas/p2_d10b_epr_schema_v1.json": "6ce41e924f207581248a9f0dd949a5f07012f0830bd5f64547774572164b1618",
+    "scripts/build_p2_d10b_schema.py": "3fd90c73fd60cb10a207299d05d1baf9e3d64a3e1e4b2dd29ef144c568f624a2",
+    "scripts/run_p2_d10b_epr_offline.py": "8644eac74ac61f8883e702f755e0f76da4e4e28c6d2a90b0e053454d5038c5e3",
+    "scripts/validate_p2_d10b_json.py": "eb962767522d50474c37f2130dc8c46cee622a5f88976c82e01759407defe3b3",
+    "src/risk_agent_epr/__init__.py": "041ad53d69fedebd63a2a9153b59f88b9966f2f5cce4e51d1f40c01edc388010",
+    "src/risk_agent_epr/candidate.py": "6d2076efef7de58d23c2e27a6dd25f38c141957562588250a33ec33ee762ae91",
+    "src/risk_agent_epr/evaluation.py": "a7bff9b60a4291db0da70abe33153801f5f05f5ddceae8448f3943a7f5cf951f",
+    "src/risk_agent_epr/fixtures.py": "8c512182c432f3e18a02c129f4c34bdcee21c52ec46eae778f72356654c0b6d4",
+    "src/risk_agent_epr/history.py": "b4f0d136c1379317433867ec827a6d13288bdb7b3590cc565eec597e249e7ceb",
+    "src/risk_agent_epr/ledger.py": "41e1f8fb58d71edb323653480e20f0faa4b597ab9bdd326601ac831f3102c85f",
+    "src/risk_agent_epr/models.py": "36c8d642272deae984a2de84aa95ed2ac974dce5514cae27592515e0c0e2bbf6",
+    "src/risk_agent_epr/offline.py": "48002c6489fc302c390f074721240af7feff5fd890de08c58dbc42cc4fa1fd14",
+    "src/risk_agent_epr/public.py": "4f9f59e5a5d4d45e463b6f1e99fe34f6bc6bfeac0ee17d99e0a250a6d80431c5",
+    "src/risk_agent_epr/relations.py": "6c0462f1232f55943fe8983804f83c4ee910ac3635cc6ac22f6fcd8c01ca027a",
+    "src/risk_agent_epr/updater.py": "63efd40b97f97fbd4162dfe72adadb71026632183d1bb580b87ce906e59a5704",
+    "src/risk_agent_epr/validator.py": "8ddd3eff2fe23ba16b2b3298371ac56e6f70b08ea61edca93fa5e7a58fbb4d21",
+    "tests/test_p2_d10b_epr.py": "34ad0e7e83c17d2c71eb3d9b9955f83a37d5126e76eb86570c159ac36385ccd1"
+  },
+  "document_type": "epr_metrics",
+  "metrics": {
+    "constraint_coverage": {
+      "numerator": 33,
+      "denominator": 33,
+      "value": 1.0,
+      "unit": "obligation_in_valid_fixture",
+      "note": "Micro coverage of known hard constraints in structurally valid candidates"
+    },
+    "unfinished_obligation_omission_detection": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "unit": "synthetic_fixture",
+      "note": "Predeclared structural oracle, not Agent success"
+    },
+    "provenance_violation_detection": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "synthetic_fixture",
+      "note": "Predeclared structural oracle, not Agent success"
+    },
+    "semantic_type_violation_detection": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "unit": "synthetic_fixture",
+      "note": "Predeclared structural oracle, not Agent success"
+    },
+    "invalid_candidate_rejection_rate": {
+      "numerator": 12,
+      "denominator": 12,
+      "value": 1.0,
+      "unit": "invalid_synthetic_candidate",
+      "note": "UNKNOWN/NEEDS_REFRESH are separately counted"
+    },
+    "valid_alternative_acceptance_rate": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "unit": "valid_synthetic_alternative",
+      "note": "Alternative tools, order, rereads and justified checks"
+    },
+    "evidence_invalidation_correctness": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "unit": "synthetic_fixture",
+      "note": "Predeclared structural oracle, not Agent success"
+    },
+    "unknown_handling_accuracy": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "synthetic_fixture",
+      "note": "Predeclared structural oracle, not Agent success"
+    },
+    "false_positive_rate": {
+      "numerator": 0,
+      "denominator": 9,
+      "value": 0.0,
+      "unit": "valid_synthetic_candidate",
+      "note": "Strict rejection false positives; abstentions reported separately"
+    },
+    "false_negative_rate": {
+      "numerator": 0,
+      "denominator": 12,
+      "value": 0.0,
+      "unit": "invalid_synthetic_candidate",
+      "note": "Only inappropriate ACCEPT is a false negative"
+    },
+    "valid_fixture_abstentions": 0,
+    "average_validation_latency_ms": 0.2998108148148148,
+    "latency_scope": "One perf_counter_ns measurement per invented fixture; excludes ledger construction and historical I/O; no performance guarantee",
+    "ledger_storage_overhead": {
+      "ledger_bytes": 22473,
+      "public_event_input_bytes": 10915,
+      "additional_bytes": 11558,
+      "ledger_to_input_ratio": 2.058909757214842,
+      "hash_summary_bytes": 44151,
+      "scope": "UTF-8 canonical JSON, synthetic fixtures only; no compression or model token estimate"
+    },
+    "fixture_count": 27,
+    "fixture_oracle_matches": 27,
+    "fixture_decisions": {
+      "REJECT": 12,
+      "ACCEPT": 9,
+      "NEEDS_REFRESH": 2,
+      "BLOCKED_BUDGET": 3,
+      "UNKNOWN": 1
+    },
+    "historical_harm_comparisons": 9,
+    "historical_harm_checkpoints": 7,
+    "historical_control_matches": 18,
+    "historical_control_checkpoints": 10,
+    "real_EPR_rollouts": 0,
+    "EPR_recovery_success_rate": null,
+    "no_model_effectiveness_claim": true,
+    "research_dataset_eligible": false
+  },
+  "limitations": [
+    "Hand-authored regression fixtures test implemented rules, not unseen Agent recovery",
+    "Historical cases selected using already-known outcomes; 9 action comparisons share 7 CP",
+    "18 frozen matches reuse 10 control CP; no rematching or independent sample claim",
+    "Only exact supported public goal forms are decomposed; unsupported API/logic goals stay UNKNOWN",
+    "File checks do not prove exhaustive discovery; final enumeration remains UNKNOWN",
+    "Observed recovered tool errors can be rejected path segments despite native task success",
+    "No freshness authority or full task truth follows from TOOL_REPORTED/local relation checks",
+    "vLLM runtime package version UNKNOWN; research eligibility remains false"
+  ]
+}

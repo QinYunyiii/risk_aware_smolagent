@@ -1,0 +1,3389 @@
+{
+  "schema_version": "p2_d10b_epr_v1",
+  "analysis": "P2-D10-B",
+  "base_commit": "1ed8dd56e0dd61b9e06f08c9fc446293030e1594",
+  "status": "D10B_COMPLETE_OFFLINE_PASS",
+  "research_dataset_eligible": false,
+  "experiment_operations": {
+    "SSH": 0,
+    "authenticated_GET": 0,
+    "Qwen": 0,
+    "Source": 0,
+    "Checkpoint": 0,
+    "Restore": 0,
+    "CONTINUE": 0,
+    "RETRY": 0,
+    "REPLAN": 0,
+    "GPU": 0,
+    "training": 0
+  },
+  "GitHub_delivery_separate": true,
+  "raw_historical_payloads_exported": false,
+  "input_artifact_hashes": {
+    "docs/phase2/p2_d10a_harm_mechanism_audit.md": "84906619f4e23aca7626c01bda715ad0cf45e0c86933f4f116b5914ab8976666",
+    "docs/phase2/p2_d10a_evidence_preserving_replanning_design.md": "b469c49ae630877fcb6b433e3d5991c3b39e24f1f08bb0410d066cef6c061634",
+    "schemas/p2_d10a_deliverables_v1.schema.json": "470e96da58b6e403364cba4a19b76265159305f802ed440e4e0fc525b2c4e840",
+    "configs/p2_d9_budget_plan_v1.yaml": "4a2c68c895059ed36f4919051bf452f1c8d79264ee7921830527e28ef85687da",
+    "docs/phase2/audits/p2_d10a_harm_case_matrix.json": "fd8fd2384485fab232323a2ce8641dd3fd01f03955abcbf3ae8901dd11f1af07",
+    "docs/phase2/audits/p2_d10a_control_comparison.json": "a4a62460a3489d0d9135bfffab3e12f2ab4e20266fa5668e85c413874dbdb0c6",
+    "docs/phase2/audits/p2_d10a_evidence_preservation.json": "9738cfaf8464092d5abe8507fa30b8bd70f9bbe530fe4f081fbf72cddade4a34",
+    "docs/phase2/audits/p2_d10a_failure_mechanism_summary.json": "6bad0be71bf872d3f52ea79977eda39b42664168d4fa1ad16b48108403b8addb"
+  },
+  "algorithm_source_hashes": {
+    "schemas/p2_d10b_epr_schema_v1.json": "6ce41e924f207581248a9f0dd949a5f07012f0830bd5f64547774572164b1618",
+    "scripts/build_p2_d10b_schema.py": "3fd90c73fd60cb10a207299d05d1baf9e3d64a3e1e4b2dd29ef144c568f624a2",
+    "scripts/run_p2_d10b_epr_offline.py": "8644eac74ac61f8883e702f755e0f76da4e4e28c6d2a90b0e053454d5038c5e3",
+    "scripts/validate_p2_d10b_json.py": "eb962767522d50474c37f2130dc8c46cee622a5f88976c82e01759407defe3b3",
+    "src/risk_agent_epr/__init__.py": "041ad53d69fedebd63a2a9153b59f88b9966f2f5cce4e51d1f40c01edc388010",
+    "src/risk_agent_epr/candidate.py": "6d2076efef7de58d23c2e27a6dd25f38c141957562588250a33ec33ee762ae91",
+    "src/risk_agent_epr/evaluation.py": "a7bff9b60a4291db0da70abe33153801f5f05f5ddceae8448f3943a7f5cf951f",
+    "src/risk_agent_epr/fixtures.py": "8c512182c432f3e18a02c129f4c34bdcee21c52ec46eae778f72356654c0b6d4",
+    "src/risk_agent_epr/history.py": "b4f0d136c1379317433867ec827a6d13288bdb7b3590cc565eec597e249e7ceb",
+    "src/risk_agent_epr/ledger.py": "41e1f8fb58d71edb323653480e20f0faa4b597ab9bdd326601ac831f3102c85f",
+    "src/risk_agent_epr/models.py": "36c8d642272deae984a2de84aa95ed2ac974dce5514cae27592515e0c0e2bbf6",
+    "src/risk_agent_epr/offline.py": "48002c6489fc302c390f074721240af7feff5fd890de08c58dbc42cc4fa1fd14",
+    "src/risk_agent_epr/public.py": "4f9f59e5a5d4d45e463b6f1e99fe34f6bc6bfeac0ee17d99e0a250a6d80431c5",
+    "src/risk_agent_epr/relations.py": "6c0462f1232f55943fe8983804f83c4ee910ac3635cc6ac22f6fcd8c01ca027a",
+    "src/risk_agent_epr/updater.py": "63efd40b97f97fbd4162dfe72adadb71026632183d1bb580b87ce906e59a5704",
+    "src/risk_agent_epr/validator.py": "8ddd3eff2fe23ba16b2b3298371ac56e6f70b08ea61edca93fa5e7a58fbb4d21",
+    "tests/test_p2_d10b_epr.py": "34ad0e7e83c17d2c71eb3d9b9955f83a37d5126e76eb86570c159ac36385ccd1"
+  },
+  "document_type": "obligation_ledger_fixtures",
+  "synthetic": [
+    {
+      "fixture_id": "subset_regression",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "PUBLICLY_SUPPORTED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [
+            "E0002"
+          ],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "unfinished_second_predicate",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "PUBLICLY_SUPPORTED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [
+            "E0002"
+          ],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "legal_existing_subset",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "PUBLICLY_SUPPORTED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [
+            "E0002"
+          ],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "legal_reverse_filter_order",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "necessary_reread",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "PUBLICLY_SUPPORTED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [
+            "E0002"
+          ],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "empty_ledger",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "error_only_refresh_plan",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "error_cannot_be_data",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "valid_multi_source_plan",
+      "snapshot": [
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "mean value from A",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count from B",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": null,
+          "obligation_id": "O003",
+          "predicate": "B row count at least two gates A means",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "B.row_count",
+              "operator": "gte",
+              "value": "2"
+            }
+          ],
+          "required_semantics": "count_gate",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "A_B_source_swap",
+      "snapshot": [
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "mean value from A",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count from B",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": null,
+          "obligation_id": "O003",
+          "predicate": "B row count at least two gates A means",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "B.row_count",
+              "operator": "gte",
+              "value": "2"
+            }
+          ],
+          "required_semantics": "count_gate",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "numeric_coincidence_wrong_source",
+      "snapshot": [
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "mean value from A",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count from B",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": null,
+          "obligation_id": "O003",
+          "predicate": "B row count at least two gates A means",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "B.row_count",
+              "operator": "gte",
+              "value": "2"
+            }
+          ],
+          "required_semantics": "count_gate",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "category_is_not_count",
+      "snapshot": [
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "mean value from A",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count from B",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": null,
+          "obligation_id": "O003",
+          "predicate": "B row count at least two gates A means",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "B.row_count",
+              "operator": "gte",
+              "value": "2"
+            }
+          ],
+          "required_semantics": "count_gate",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "row_count_is_not_group_count",
+      "snapshot": [
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "mean value from A",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count from B",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": null,
+          "obligation_id": "O003",
+          "predicate": "B row count at least two gates A means",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "B.row_count",
+              "operator": "gte",
+              "value": "2"
+            }
+          ],
+          "required_semantics": "count_gate",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "valid_crossfile_sum_count",
+      "snapshot": [
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O003",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O004",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/4",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002",
+            "O003",
+            "O004"
+          ],
+          "group_by": null,
+          "obligation_id": "O005",
+          "predicate": "equal units and different counts",
+          "public_constraint_ref": "synthetic://public_goal#constraint/5",
+          "required_scope": [
+            {
+              "column": "A.units_sum",
+              "operator": "eq",
+              "value": "B.units_sum"
+            },
+            {
+              "column": "A.row_count",
+              "operator": "ne",
+              "value": "B.row_count"
+            }
+          ],
+          "required_semantics": "reconciliation",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "value_is_not_units",
+      "snapshot": [
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O003",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O004",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/4",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002",
+            "O003",
+            "O004"
+          ],
+          "group_by": null,
+          "obligation_id": "O005",
+          "predicate": "equal units and different counts",
+          "public_constraint_ref": "synthetic://public_goal#constraint/5",
+          "required_scope": [
+            {
+              "column": "A.units_sum",
+              "operator": "eq",
+              "value": "B.units_sum"
+            },
+            {
+              "column": "A.row_count",
+              "operator": "ne",
+              "value": "B.row_count"
+            }
+          ],
+          "required_semantics": "reconciliation",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "mean_is_not_sum",
+      "snapshot": [
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O003",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O004",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/4",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002",
+            "O003",
+            "O004"
+          ],
+          "group_by": null,
+          "obligation_id": "O005",
+          "predicate": "equal units and different counts",
+          "public_constraint_ref": "synthetic://public_goal#constraint/5",
+          "required_scope": [
+            {
+              "column": "A.units_sum",
+              "operator": "eq",
+              "value": "B.units_sum"
+            },
+            {
+              "column": "A.row_count",
+              "operator": "ne",
+              "value": "B.row_count"
+            }
+          ],
+          "required_semantics": "reconciliation",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "version_invalidation",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "same_version_conflict",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "CONFLICTED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "future_evidence",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "exhausted_budget",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "followup_reserve",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "restore_budget_reset",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "unsupported_public_prompt",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "UNKNOWN",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "UNKNOWN_PUBLIC_CONSTRAINT_DECOMPOSITION",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "UNKNOWN",
+          "required_source": [],
+          "status": "UNKNOWN",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "redundant_aggregate_warning",
+      "snapshot": [
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O003",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O004",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/4",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002",
+            "O003",
+            "O004"
+          ],
+          "group_by": null,
+          "obligation_id": "O005",
+          "predicate": "equal units and different counts",
+          "public_constraint_ref": "synthetic://public_goal#constraint/5",
+          "required_scope": [
+            {
+              "column": "A.units_sum",
+              "operator": "eq",
+              "value": "B.units_sum"
+            },
+            {
+              "column": "A.row_count",
+              "operator": "ne",
+              "value": "B.row_count"
+            }
+          ],
+          "required_semantics": "reconciliation",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "justified_reverification",
+      "snapshot": [
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O001",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O002",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "units",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O003",
+          "predicate": "total units",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [],
+          "required_semantics": "sum",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": "units"
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": "group",
+          "obligation_id": "O004",
+          "predicate": "row count",
+          "public_constraint_ref": "synthetic://public_goal#constraint/4",
+          "required_scope": [],
+          "required_semantics": "row_count",
+          "required_source": [
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [
+            "O001",
+            "O002",
+            "O003",
+            "O004"
+          ],
+          "group_by": null,
+          "obligation_id": "O005",
+          "predicate": "equal units and different counts",
+          "public_constraint_ref": "synthetic://public_goal#constraint/5",
+          "required_scope": [
+            {
+              "column": "A.units_sum",
+              "operator": "eq",
+              "value": "B.units_sum"
+            },
+            {
+              "column": "A.row_count",
+              "operator": "ne",
+              "value": "B.row_count"
+            }
+          ],
+          "required_semantics": "reconciliation",
+          "required_source": [
+            "data/a.csv",
+            "data/b.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "explicit_obligation_omission",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "region predicate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": null,
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O002",
+          "predicate": "both predicates",
+          "public_constraint_ref": "synthetic://public_goal#constraint/2",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "filtered_records",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        },
+        {
+          "column": "value",
+          "completion_criteria": "SYMBOLIC_OPERATION",
+          "dependencies": [
+            "O001",
+            "O002"
+          ],
+          "group_by": "region",
+          "obligation_id": "O003",
+          "predicate": "requested aggregate",
+          "public_constraint_ref": "synthetic://public_goal#constraint/3",
+          "required_scope": [
+            {
+              "column": "region",
+              "operator": "eq",
+              "value": "north"
+            },
+            {
+              "column": "value",
+              "operator": "gte",
+              "value": "10"
+            }
+          ],
+          "required_semantics": "mean",
+          "required_source": [
+            "data/a.csv"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fixture_id": "rolling_file_identity_conflict",
+      "snapshot": [
+        {
+          "column": null,
+          "completion_criteria": "FINAL_PUBLIC_RELATION",
+          "dependencies": [],
+          "group_by": null,
+          "obligation_id": "O001",
+          "predicate": "discover references then verify each ticket and confirmation",
+          "public_constraint_ref": "synthetic://public_goal#constraint/1",
+          "required_scope": [],
+          "required_semantics": "file_identity",
+          "required_source": [
+            "docs"
+          ],
+          "status": "UNRESOLVED",
+          "status_scope": "local public relation only; not task completion or evaluator outcome",
+          "supporting_evidence_ids": [],
+          "unit": null
+        }
+      ]
+    }
+  ],
+  "historical_prefixes": [
+    {
+      "checkpoint_id": "cp_28e662dee199338e17d0db965e25dba6a872e834",
+      "source_prefix_hash": "2169680523ef966c28b0caad95b21cf1fa2241b8dacab4a0aeb0614e50ccf959",
+      "snapshot": {
+        "evidence_revision_hash": "9b67cb868525ace3650fce41df093ed5a4d936d4de662f5a280d7a82dfe1700f",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O001",
+            "predicate": "count A",
+            "public_constraint_ref": "R_4c44897a5410dcdb60b7fa87#constraint/1",
+            "required_scope": [],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O002",
+            "predicate": "mean B",
+            "public_constraint_ref": "R_4c44897a5410dcdb60b7fa87#constraint/2",
+            "required_scope": [],
+            "required_semantics": "mean",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [
+              "O001",
+              "O002"
+            ],
+            "group_by": null,
+            "obligation_id": "O003",
+            "predicate": "join count A and mean B",
+            "public_constraint_ref": "R_4c44897a5410dcdb60b7fa87#constraint/3",
+            "required_scope": [],
+            "required_semantics": "join",
+            "required_source": [
+              "data/a.csv",
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_2a9859a822fcf679529846af00310efc6a0185a6",
+      "source_prefix_hash": "f2a5fb587a961b3cf7bc972ca0059104fbf845b0d840fa88732bc80abe5b2c11",
+      "snapshot": {
+        "evidence_revision_hash": "77f1fa734da81730826c4e2804a9974d0c3ca6927351a77cbfcf27daaf25acb2",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "UNKNOWN",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "UNKNOWN_PUBLIC_CONSTRAINT_DECOMPOSITION",
+            "public_constraint_ref": "R_8faa1c006c782ba4ed605031#constraint/1",
+            "required_scope": [],
+            "required_semantics": "UNKNOWN",
+            "required_source": [],
+            "status": "UNKNOWN",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 2
+      }
+    },
+    {
+      "checkpoint_id": "cp_2d49d70cc38d3fa1a93ee82bbc29f0e5024e2ee9",
+      "source_prefix_hash": "59f323e024805cc0c2e431012cf60302a6e4b76f279be4ce1fc48ddd26c3e0b2",
+      "snapshot": {
+        "evidence_revision_hash": "a2eed6e403f3fc1b6ed6dab47b5db43d52f82edc550385231c2bcfb16a7e6191",
+        "obligations": [
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O001",
+            "predicate": "mean value from A",
+            "public_constraint_ref": "R_9eec379c15e352c3cc419886#constraint/1",
+            "required_scope": [],
+            "required_semantics": "mean",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O002",
+            "predicate": "row count from B",
+            "public_constraint_ref": "R_9eec379c15e352c3cc419886#constraint/2",
+            "required_scope": [],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [
+              "O001",
+              "O002"
+            ],
+            "group_by": null,
+            "obligation_id": "O003",
+            "predicate": "B row count at least two gates A means",
+            "public_constraint_ref": "R_9eec379c15e352c3cc419886#constraint/3",
+            "required_scope": [
+              {
+                "column": "B.row_count",
+                "operator": "gte",
+                "value": "2"
+              }
+            ],
+            "required_semantics": "count_gate",
+            "required_source": [
+              "data/a.csv",
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 2
+      }
+    },
+    {
+      "checkpoint_id": "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe",
+      "source_prefix_hash": "f6e3b89f58da9ff7b6bac2a02b2f47442cb75ff3ab4d255b2bd152fc6e7775b9",
+      "snapshot": {
+        "evidence_revision_hash": "3f4fdcd4275c8f677f9f49f142262381130abe034928d0322f2923a98a72d288",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "UNKNOWN",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "UNKNOWN_PUBLIC_CONSTRAINT_DECOMPOSITION",
+            "public_constraint_ref": "R_cd049960ef635e72e630defe#constraint/1",
+            "required_scope": [],
+            "required_semantics": "UNKNOWN",
+            "required_source": [],
+            "status": "UNKNOWN",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 2
+      }
+    },
+    {
+      "checkpoint_id": "cp_3ce98c822857e668aa8d7bfaba953a458b8db9a7",
+      "source_prefix_hash": "e4c26e8ad97a2e9915141bed4e855b12c99dc834daced7779ad1cd3f419c17a4",
+      "snapshot": {
+        "evidence_revision_hash": "4416c557f3b6d4b9e906ed51e789ec18b2bcfde3f7402184619b289dd00215ba",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "region predicate",
+            "public_constraint_ref": "R_cffa59e82c88bdf7184825fc#constraint/1",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              }
+            ],
+            "required_semantics": "filtered_records",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "PUBLICLY_SUPPORTED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [
+              "E0002"
+            ],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O002",
+            "predicate": "both predicates",
+            "public_constraint_ref": "R_cffa59e82c88bdf7184825fc#constraint/2",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              },
+              {
+                "column": "value",
+                "operator": "gte",
+                "value": "4020"
+              }
+            ],
+            "required_semantics": "filtered_records",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [
+              "O001",
+              "O002"
+            ],
+            "group_by": "region",
+            "obligation_id": "O003",
+            "predicate": "requested aggregate",
+            "public_constraint_ref": "R_cffa59e82c88bdf7184825fc#constraint/3",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              },
+              {
+                "column": "value",
+                "operator": "gte",
+                "value": "4020"
+              }
+            ],
+            "required_semantics": "mean",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 2
+      }
+    },
+    {
+      "checkpoint_id": "cp_44285d89e7a0bab3f97b0f03bc7d774443c45640",
+      "source_prefix_hash": "08443bd4f3fd3ce46968433b503fa105651502ab78fc3484420366505e32eded",
+      "snapshot": {
+        "evidence_revision_hash": "4096ab15d1c7de173292ac214eed621c05e13857af5f2fe390113ce4a35d1c28",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "region predicate",
+            "public_constraint_ref": "R_ad00b7f9929f814707670941#constraint/1",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              }
+            ],
+            "required_semantics": "filtered_records",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "PUBLICLY_SUPPORTED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [
+              "E0002"
+            ],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O002",
+            "predicate": "both predicates",
+            "public_constraint_ref": "R_ad00b7f9929f814707670941#constraint/2",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              },
+              {
+                "column": "value",
+                "operator": "gte",
+                "value": "4018"
+              }
+            ],
+            "required_semantics": "filtered_records",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [
+              "O001",
+              "O002"
+            ],
+            "group_by": "region",
+            "obligation_id": "O003",
+            "predicate": "requested aggregate",
+            "public_constraint_ref": "R_ad00b7f9929f814707670941#constraint/3",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              },
+              {
+                "column": "value",
+                "operator": "gte",
+                "value": "4018"
+              }
+            ],
+            "required_semantics": "mean",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 2
+      }
+    },
+    {
+      "checkpoint_id": "cp_6169eb68c31a1acb8591f9db14f959ad59abf0f4",
+      "source_prefix_hash": "23417dd8942e671d4610ca2926a28ca30fd93696f892eaee0e3b34543a488eac",
+      "snapshot": {
+        "evidence_revision_hash": "b00a02c2a4eeec4c6fded682919d75aaa63edc80b99ea8fad6f436fc9f9329a8",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "discover references then verify each ticket and confirmation",
+            "public_constraint_ref": "R_6d55be1ba4eb70f5ceb86b78#constraint/1",
+            "required_scope": [],
+            "required_semantics": "file_identity",
+            "required_source": [
+              "docs"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_61f8668b09ce03bb9e3c31fefc2812efcf6e8567",
+      "source_prefix_hash": "01b2fb8044290b4fabb8bad08bbdb6418f906bd1b58fd65422c2ddb2f1b5347c",
+      "snapshot": {
+        "evidence_revision_hash": "be80fb7fda9973d5ac106dafa2de8a72ad79a238c28ab9f554c2cad08d5d2397",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "index/report identity and approved status",
+            "public_constraint_ref": "R_c0aa4e0685cd019cbe43dcaa#constraint/1",
+            "required_scope": [],
+            "required_semantics": "file_identity",
+            "required_source": [
+              "docs/index.txt"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 2
+      }
+    },
+    {
+      "checkpoint_id": "cp_649f1684c8c4c935c6efc907912bc8e263fc17ae",
+      "source_prefix_hash": "ced9a6a5c03693869136e235d3afadef4f2cefb14ffd3a562a1b54d05bb11a86",
+      "snapshot": {
+        "evidence_revision_hash": "2213c815d51436c6121c02e628195fb4459e86a584177e5650c6db200d3b4036",
+        "obligations": [
+          {
+            "column": "units",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O001",
+            "predicate": "total units",
+            "public_constraint_ref": "R_133b63af0fe59da3bd89261e#constraint/1",
+            "required_scope": [],
+            "required_semantics": "sum",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": "units"
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O002",
+            "predicate": "row count",
+            "public_constraint_ref": "R_133b63af0fe59da3bd89261e#constraint/2",
+            "required_scope": [],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": "units",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O003",
+            "predicate": "total units",
+            "public_constraint_ref": "R_133b63af0fe59da3bd89261e#constraint/3",
+            "required_scope": [],
+            "required_semantics": "sum",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": "units"
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O004",
+            "predicate": "row count",
+            "public_constraint_ref": "R_133b63af0fe59da3bd89261e#constraint/4",
+            "required_scope": [],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [
+              "O001",
+              "O002",
+              "O003",
+              "O004"
+            ],
+            "group_by": null,
+            "obligation_id": "O005",
+            "predicate": "equal units and different counts",
+            "public_constraint_ref": "R_133b63af0fe59da3bd89261e#constraint/5",
+            "required_scope": [
+              {
+                "column": "A.units_sum",
+                "operator": "eq",
+                "value": "B.units_sum"
+              },
+              {
+                "column": "A.row_count",
+                "operator": "ne",
+                "value": "B.row_count"
+              }
+            ],
+            "required_semantics": "reconciliation",
+            "required_source": [
+              "data/a.csv",
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_671e2cfd32663e99a0f66a8284b407213d7fa453",
+      "source_prefix_hash": "e4e9990a9db6064a5f0c8f4054e9c5e5695487f49f1262c1bb3c59cd134adcf8",
+      "snapshot": {
+        "evidence_revision_hash": "75bedcd635d029298682b51fe23358860310680219497b0e218a0e2fbe268cba",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "discover references then verify each ticket and confirmation",
+            "public_constraint_ref": "R_605f4b0b2cf0d4339c2d30ff#constraint/1",
+            "required_scope": [],
+            "required_semantics": "file_identity",
+            "required_source": [
+              "docs"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_6782f06cb0b41619581340aabed19dcb19f45cd1",
+      "source_prefix_hash": "ca7b8156e7754dcde9fa21c99fff2953b71f9e74d9f06e253bd3fbff3e090713",
+      "snapshot": {
+        "evidence_revision_hash": "f1e5f17bcddc7d9fd71daf1b12e48280b15b2d87965488bcf54eb87deae4bccb",
+        "obligations": [
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O001",
+            "predicate": "mean value from A",
+            "public_constraint_ref": "R_dea39a27ccfc163120094899#constraint/1",
+            "required_scope": [],
+            "required_semantics": "mean",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O002",
+            "predicate": "row count from B",
+            "public_constraint_ref": "R_dea39a27ccfc163120094899#constraint/2",
+            "required_scope": [],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [
+              "O001",
+              "O002"
+            ],
+            "group_by": null,
+            "obligation_id": "O003",
+            "predicate": "B row count at least two gates A means",
+            "public_constraint_ref": "R_dea39a27ccfc163120094899#constraint/3",
+            "required_scope": [
+              {
+                "column": "B.row_count",
+                "operator": "gte",
+                "value": "2"
+              }
+            ],
+            "required_semantics": "count_gate",
+            "required_source": [
+              "data/a.csv",
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_74926ad6556ea35adfa5fc4ebe552e25e77e3594",
+      "source_prefix_hash": "d5352ebebdaa3dc78563117ea782a2180a4f4b8ce2bbb127f81cf6e54377434b",
+      "snapshot": {
+        "evidence_revision_hash": "04ceb6b86c3935ff6074c356f99f00f98cf64fb259efaa5c57b34538975817c8",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "UNKNOWN",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "UNKNOWN_PUBLIC_CONSTRAINT_DECOMPOSITION",
+            "public_constraint_ref": "R_5145d039af051a97c1319e03#constraint/1",
+            "required_scope": [],
+            "required_semantics": "UNKNOWN",
+            "required_source": [],
+            "status": "UNKNOWN",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3",
+      "source_prefix_hash": "0ee9461f0716fd04edc23155da676892cf337c0b17ec6e0b2a50708693aff90f",
+      "snapshot": {
+        "evidence_revision_hash": "93fe66cd7b1f47bb2cdc40fbd406dc70d6451349aef59175f7b2f4756aca413d",
+        "obligations": [
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O001",
+            "predicate": "value total",
+            "public_constraint_ref": "R_f420490ad5c215b6d933db85#constraint/1",
+            "required_scope": [],
+            "required_semantics": "sum",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O002",
+            "predicate": "value total",
+            "public_constraint_ref": "R_f420490ad5c215b6d933db85#constraint/2",
+            "required_scope": [],
+            "required_semantics": "sum",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [
+              "O001",
+              "O002"
+            ],
+            "group_by": null,
+            "obligation_id": "O003",
+            "predicate": "A minus B by group",
+            "public_constraint_ref": "R_f420490ad5c215b6d933db85#constraint/3",
+            "required_scope": [],
+            "required_semantics": "difference",
+            "required_source": [
+              "data/a.csv",
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 2
+      }
+    },
+    {
+      "checkpoint_id": "cp_a69308789e19ee276d8570215420ffecab893220",
+      "source_prefix_hash": "12fefa03a94212e84e93bf6901508b50bb5c683dd392df87d12fbdebadd3b012",
+      "snapshot": {
+        "evidence_revision_hash": "ec9e9597c777d3c709dd064798961e5c7725e99a51555a3e9f93f29a235ca830",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "UNKNOWN",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "UNKNOWN_PUBLIC_CONSTRAINT_DECOMPOSITION",
+            "public_constraint_ref": "R_2b702b1b029a2f388d649e98#constraint/1",
+            "required_scope": [],
+            "required_semantics": "UNKNOWN",
+            "required_source": [],
+            "status": "UNKNOWN",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_e706751a7a17eca794df2fa2bdea0c6c8aa170fd",
+      "source_prefix_hash": "92ad677e2cd49517c62d6bac247d8a2ab82d57f92083e78f6f7a252f648c5e51",
+      "snapshot": {
+        "evidence_revision_hash": "590ef6ad82651152136e75647779b51a139f2a88f6185bffd5a092f3bac30708",
+        "obligations": [
+          {
+            "column": "units",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O001",
+            "predicate": "total units",
+            "public_constraint_ref": "R_a34a505336ed73eae63f1b29#constraint/1",
+            "required_scope": [],
+            "required_semantics": "sum",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": "units"
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O002",
+            "predicate": "row count",
+            "public_constraint_ref": "R_a34a505336ed73eae63f1b29#constraint/2",
+            "required_scope": [],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": "units",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O003",
+            "predicate": "total units",
+            "public_constraint_ref": "R_a34a505336ed73eae63f1b29#constraint/3",
+            "required_scope": [],
+            "required_semantics": "sum",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": "units"
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": "group",
+            "obligation_id": "O004",
+            "predicate": "row count",
+            "public_constraint_ref": "R_a34a505336ed73eae63f1b29#constraint/4",
+            "required_scope": [],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "FINAL_PUBLIC_RELATION",
+            "dependencies": [
+              "O001",
+              "O002",
+              "O003",
+              "O004"
+            ],
+            "group_by": null,
+            "obligation_id": "O005",
+            "predicate": "equal units and different counts",
+            "public_constraint_ref": "R_a34a505336ed73eae63f1b29#constraint/5",
+            "required_scope": [
+              {
+                "column": "A.units_sum",
+                "operator": "eq",
+                "value": "B.units_sum"
+              },
+              {
+                "column": "A.row_count",
+                "operator": "ne",
+                "value": "B.row_count"
+              }
+            ],
+            "required_semantics": "reconciliation",
+            "required_source": [
+              "data/a.csv",
+              "data/b.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    },
+    {
+      "checkpoint_id": "cp_f11c1accfd363d46c6de0c3c41392f91b5bf400d",
+      "source_prefix_hash": "a6fd9c2194f676f9dfe77bf94efbc68adfa60361f7f83ba267886fa76748bde3",
+      "snapshot": {
+        "evidence_revision_hash": "5b942606b3ee605e0d2b3bd61a178232f297dfd8ab50d28593ccabc52d2b0d19",
+        "obligations": [
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O001",
+            "predicate": "region predicate",
+            "public_constraint_ref": "R_ff74d43a5661c148aebd7574#constraint/1",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              }
+            ],
+            "required_semantics": "filtered_records",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [],
+            "group_by": null,
+            "obligation_id": "O002",
+            "predicate": "both predicates",
+            "public_constraint_ref": "R_ff74d43a5661c148aebd7574#constraint/2",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              },
+              {
+                "column": "value",
+                "operator": "gte",
+                "value": "4010"
+              }
+            ],
+            "required_semantics": "filtered_records",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": "value",
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [
+              "O001",
+              "O002"
+            ],
+            "group_by": "region",
+            "obligation_id": "O003",
+            "predicate": "requested aggregate",
+            "public_constraint_ref": "R_ff74d43a5661c148aebd7574#constraint/3",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              },
+              {
+                "column": "value",
+                "operator": "gte",
+                "value": "4010"
+              }
+            ],
+            "required_semantics": "sum",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          },
+          {
+            "column": null,
+            "completion_criteria": "SYMBOLIC_OPERATION",
+            "dependencies": [
+              "O002"
+            ],
+            "group_by": "region",
+            "obligation_id": "O004",
+            "predicate": "filtered row count",
+            "public_constraint_ref": "R_ff74d43a5661c148aebd7574#constraint/4",
+            "required_scope": [
+              {
+                "column": "region",
+                "operator": "eq",
+                "value": "north"
+              },
+              {
+                "column": "value",
+                "operator": "gte",
+                "value": "4010"
+              }
+            ],
+            "required_semantics": "row_count",
+            "required_source": [
+              "data/a.csv"
+            ],
+            "status": "UNRESOLVED",
+            "status_scope": "local public relation only; not task completion or evaluator outcome",
+            "supporting_evidence_ids": [],
+            "unit": null
+          }
+        ],
+        "step": 1
+      }
+    }
+  ]
+}
