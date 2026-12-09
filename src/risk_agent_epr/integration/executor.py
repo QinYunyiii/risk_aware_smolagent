@@ -10,9 +10,11 @@ import uuid
 from smolagents.agents import ToolOutput
 from smolagents.memory import ActionStep
 from smolagents.monitoring import Timing
-from risk_agent.agent import AgentStateAdapter
+from smolagents.utils import AgentError, AgentExecutionError
+from risk_agent.agent import AgentStateAdapter, ModelRequestRejected
 from risk_agent.intervention.model_backed_safety import ActionSafetyGuard, validate_arguments
-from risk_agent.intervention.model_backed_schema import SafetyVeto
+from risk_agent.intervention.model_backed_schema import SafetyVeto, InputContractViolation
+from risk_agent.monitoring.provider_response_audit import AuditPersistenceError
 from risk_agent.intervention.offline_provider import tool_message
 from risk_agent.faults import describe_operation
 from risk_agent_epr.models import CandidatePlan, PublicEvent, canonical, digest
@@ -97,7 +99,9 @@ def dispatch(agent, model, runtime, guard, name, arguments, call_id):
             if isinstance(output, ToolOutput):
                 outputs.append(output.output)
     except Exception as exc:
-        step.error = exc
+        # ActionStep serialization requires AgentError.dict(). Keep the original
+        # exception as the raised cause; this wrapper is only its memory form.
+        step.error = memory_error(agent, exc)
         raise
     finally:
         stream.close()
@@ -105,6 +109,10 @@ def dispatch(agent, model, runtime, guard, name, arguments, call_id):
         agent.memory.steps.append(step)
         runtime.agent_memory = copy.deepcopy(AgentStateAdapter.capture(agent).payload["memory"]["steps"])
     return outputs[-1] if outputs else None
+
+
+def memory_error(agent, exc: Exception) -> AgentError:
+    return exc if isinstance(exc, AgentError) else AgentExecutionError(f"{type(exc).__name__}: {exc}", agent.logger)
 
 
 class ControlledExecutor:
@@ -122,7 +130,7 @@ class ControlledExecutor:
             validate_binding(step, set(self.agent.tools))
         for index, step in enumerate(plan.steps):
             if digest(plan.summary()) != sealed:
-                raise ValueError("accepted_candidate_changed")
+                raise InputContractViolation("accepted_candidate_changed")
             proposed, frame = residual(plan, plan.steps[index:], self.bindings, self.updater, self.budget)
             validation_start = time.perf_counter_ns()
             verdict = validate(self.updater.evidence.view, self.updater.evidence, proposed, frame,
@@ -138,7 +146,7 @@ class ControlledExecutor:
             if before_dispatch is not None:
                 before_dispatch(step, arguments)
             if canonical(arguments) != expected:
-                raise ValueError("actual_arguments_differ_from_validated_binding")
+                raise InputContractViolation("actual_arguments_differ_from_validated_binding")
             self.budget.require(tools=1, steps=1)
             call_id = "epr_"+uuid.uuid4().hex
             before = len(self.runtime.tool_history)
@@ -147,13 +155,17 @@ class ControlledExecutor:
             error = None
             try:
                 dispatch(self.agent, self.model, self.runtime, self.guard, step.operation, arguments, call_id)
+            except (ModelRequestRejected, AuditPersistenceError):
+                # A boundary refusal before dispatch legitimately has no tool
+                # receipt; do not replace it with a misleading schema error.
+                raise
             except Exception as exc:
                 error = exc
             if len(self.runtime.tool_history) != before+1:
-                raise ValueError("executed_tool_receipt_missing_or_duplicated")
+                raise InputContractViolation("executed_tool_receipt_missing_or_duplicated")
             entry = self.runtime.tool_history[-1]
             if entry.tool_name != step.operation or dict(entry.tool_arguments) != arguments:
-                raise ValueError("actual_dispatch_differs_from_candidate")
+                raise InputContractViolation("actual_dispatch_differs_from_candidate")
             event = PublicEvent.create(call_id, len(self.updater.evidence.events)+1, self.agent.step_number,
                 entry.tool_name, dict(entry.tool_arguments), entry.tool_result, error=entry.error_type is not None,
                 source_ref="epr_execution:"+step.step_id)

@@ -181,7 +181,7 @@ def test_budget_exhaustion_during_execution_does_not_retry(tmp_path, source):
 
 def test_actual_arguments_cannot_drift_from_validated_plan(tmp_path, source):
     result = run(tmp_path, source, before_dispatch=lambda step, args: args.update(column="units"))
-    assert result["status"] == "REJECT" and result["tool_attempts"] == 0
+    assert result["status"] == "INFRASTRUCTURE_CENSORING" and result["fatal_integrity"] and result["tool_attempts"] == 0
     assert result["reason"] == "actual_arguments_differ_from_validated_binding"
 
 
@@ -261,6 +261,58 @@ def test_input_or_unknown_usage_rejection_is_not_budget_exhaustion(tmp_path, sou
     result = run(tmp_path, source, client=client)
     assert result["status"] == "INFRASTRUCTURE_CENSORING" and result["y"] is None
     assert result["tool_attempts"] == 0 and result["resource_release"]["closed"]
+
+
+@pytest.mark.parametrize("failure,expected", [
+    ("unknown_usage", "INFRASTRUCTURE_CENSORING"), ("audit", "INFRASTRUCTURE_CENSORING"),
+    ("budget", "BLOCKED_BUDGET"), ("final_audit", "INFRASTRUCTURE_CENSORING")])
+def test_dispatch_boundary_failure_keeps_serializable_state_and_original_exception(tmp_path, source, failure, expected):
+    from risk_agent.agent import ModelRequestRejected
+    from risk_agent.monitoring.provider_response_audit import AuditPersistenceError
+    def inject(state):
+        original = state.agent.process_tool_calls
+        def dispatch(message, memory):
+            final = message.tool_calls[0].function.name == "final_answer"
+            if (failure == "final_audit") == final:
+                if failure in ("audit", "final_audit"):
+                    raise AuditPersistenceError("synthetic audit boundary failure")
+                raise ModelRequestRejected("terminal_token_usage_unavailable" if failure == "unknown_usage" else "tool_call_budget")
+            yield from original(message, memory)
+        state.agent.process_tool_calls = dispatch
+    result = run(tmp_path, source, runtime_hook=inject)
+    assert result["status"] == expected and result["y"] is None
+    assert result["tool_attempts"] == (3 if failure == "final_audit" else 0)
+    assert result["resource_release"]["closed"] and not result.get("persistence_errors")
+    assert (Path(result["directory"])/"final_agent_state.json").is_file()
+    saved = json.loads((Path(result["directory"])/"result.json").read_text())
+    assert saved["status"] == expected and saved["exception_chain"][0]["type"] in ("AuditPersistenceError", "ModelRequestRejected")
+
+
+def test_invalid_provider_usage_stops_before_tools_without_masking_snapshot(tmp_path, source):
+    from smolagents.monitoring import TokenUsage
+    def response(messages, **kwargs):
+        message = fake_candidate(messages)
+        message.token_usage = TokenUsage(input_tokens=-1, output_tokens=12)
+        return message
+    result = run(tmp_path, source, client=OfflineScriptedModel([response]))
+    assert result["status"] == "INFRASTRUCTURE_CENSORING" and result["y"] is None
+    assert result["tool_attempts"] == 0 and result["resource_release"]["closed"]
+    assert result["budget"]["branch_cost"]["joint_tokens"] is None
+    assert (Path(result["directory"])/"result.json").is_file()
+
+
+def test_final_snapshot_write_failure_is_censored_and_result_receipt_survives(tmp_path, source, monkeypatch):
+    from risk_agent_epr.integration import branch as branch_module
+    original = branch_module.write_json
+    def write(path, value):
+        if path.name == "final_agent_state.json":
+            raise OSError("synthetic disk write failure")
+        return original(path, value)
+    monkeypatch.setattr(branch_module, "write_json", write)
+    result = run(tmp_path, source)
+    assert result["status"] == "INFRASTRUCTURE_CENSORING" and result["fatal_integrity"] and result["y"] is None
+    assert result["persistence_errors"][0]["artifact"] == "final_agent_state.json"
+    assert result["resource_release"]["closed"] and (Path(result["directory"])/"result.json").is_file()
 
 
 def test_restore_identity_rejection_stops_pair_and_keeps_cleanup_evidence(tmp_path, source, monkeypatch):

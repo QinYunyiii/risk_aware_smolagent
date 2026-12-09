@@ -26,7 +26,7 @@ from .harness import restore_branch, admit_offline
 from .context import build_context
 from .path_evidence import PathEvidenceLedger
 from .planner import PlanGenerator, decode_tool_envelope, FINAL_PROMPT
-from .executor import ControlledExecutor, validate_binding
+from .executor import ControlledExecutor, validate_binding, memory_error
 from .recorder import ResultRecorder
 
 
@@ -55,7 +55,7 @@ def final_answer(state, tools, recorder):
                 result = event.output
         model.record_parsing_outcome(response, parsing_status="success", reason="original_final_answer_executed")
     except Exception as exc:
-        memory.error = exc
+        memory.error = memory_error(agent, exc)
         raise
     finally:
         stream.close()
@@ -185,9 +185,17 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
             result["residual_validation_latency_ns"] = sum(row["value"]["latency_ns"] for row in recorder.rows if row["kind"] == "residual_validation")
             result["candidate_parse_latency_ns"] = sum(row["value"]["parse_latency_ns"] for row in recorder.rows if row["kind"] == "candidate")
             result["costs_include_all_phases"] = True
-            write_json(directory/"final_agent_state.json", AgentStateAdapter.capture(state.agent).to_dict())
-            write_json(directory/"final_runtime.json", state.runtime.to_dict())
-            write_json(directory/"model_requests.json", [{**asdict(r), "canonical_bytes": r.canonical_bytes.decode()} for r in state.model.requests])
+            persistence_errors = []
+            for name, value in (("final_agent_state.json", lambda: AgentStateAdapter.capture(state.agent).to_dict()),
+                                ("final_runtime.json", state.runtime.to_dict),
+                                ("model_requests.json", lambda: [{**asdict(r), "canonical_bytes": r.canonical_bytes.decode()} for r in state.model.requests])):
+                try:
+                    write_json(directory/name, value())
+                except Exception as exc:
+                    persistence_errors.append(dict(artifact=name, exception_chain=exception_chain(exc)))
+            if persistence_errors:
+                result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True,
+                              persistence_errors=persistence_errors)
             # Retain identities until pairing/isolation verification has finished.
             result["_retained"] = state
         result["source_unchanged"] = checkpoint_inventory(checkpoint.checkpoint_path) == original

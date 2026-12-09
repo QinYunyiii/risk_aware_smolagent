@@ -117,6 +117,9 @@ Answer Contract、基础 Tool Schema、Generation Config 和配对预算 Hash �
 每分支独立 Agent、Model、客户端、runtime、预算对象、workspace、SQLite 和结果目录。
 强引用保留至隔离检查结束，避免 Python 对象 ID 重用造成假象。
 任何恢复前身份/完整性异常或清理失败都不进入下一分支。
+执行边界的预算/审计异常保持原异常链；ActionStep 内仅使用原生可序列化 AgentError
+表示错误，避免保存快照时掩盖根因。最终单个证据文件写入失败会降为基础设施删失，
+保留其他可写收据并停止配对，不把未执行的工具当作缺失调用或模型计划错误。
 
 CONTINUE / Original REPLAN 使用原 Runner 的公开 offline admission、ActionInputContract、
 原 Prompt、resume(stream=True)、Safety/Replay 和 Verifier；仅注入相同的原生 Answer Contract
