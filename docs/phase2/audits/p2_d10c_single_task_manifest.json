@@ -1,0 +1,192 @@
+{
+  "schema_version": "p2_d10c_single_task_manifest_v1",
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "approval_received": false,
+  "research_dataset_eligible": false,
+  "runtime_vllm_version": "UNKNOWN",
+  "code_freeze_commit": "0a40a146d6c27499e1739f38721a0325d1231c54",
+  "final_review_head_binding": "Mandatory exact final delivery HEAD supplied by the user's new approval; verify against git rev-parse HEAD before claiming a nonce",
+  "task": {
+    "task_id": "d10c_data_twostage_threshold_total_001",
+    "template_id": "iexp_data_twostage_threshold_total",
+    "domain": "data_analysis",
+    "split": "train",
+    "public_goal": "In data/a.csv keep region north AND value >= 97200. Return JSON with totals and counts, each indexed by region. Both predicates are required. Return only the requested native JSON result; preserve strings and booleans.",
+    "instance_parameter_n": 48600,
+    "task_spec_hash": "3f9c7034a1a2b6a569db16a99f79aca6632c62244d0f278a2c9e8cd0e5e877ba",
+    "fixture_hash": "64e3766c0d1d8f30b24d42eca679f74e751af9b1ddffeee1d671df5d85a410ad",
+    "answer_contract_hash": "8919b2c944915ae511cd139f350e64d511abde673c4c928ee2e7560f04cf0743",
+    "public_task_view_hash": "14bca2510a043e9798e7c01f32a26c118fcd5268872cce6eb1824598da1e9256",
+    "fault_config_hash": "2637550be4f6bd87ef055e954124894fc66872255335cd44b7ab1ca5700703c7",
+    "source_fault_public_input": false,
+    "task_selection": "Most public obligations among executable Data forms (4 vs 3); new deterministic parameter; no outcome selection",
+    "template_seen_before": true,
+    "new_instance_not_independent_template_test": true
+  },
+  "evaluator_only_fault": {
+    "configuration": {
+      "fault_id": "d10c_readonly_source_fault_v1",
+      "fault_type": "F2_API_503",
+      "fault_seed": 20261210,
+      "target_tool": "read_csv",
+      "call_indices": [
+        1
+      ],
+      "parameters": {}
+    },
+    "never_model_input": true,
+    "unchanged_injector": true,
+    "not_guaranteed_to_trigger_if_model_selects_alternative_tool": true
+  },
+  "excluded_historical_task_ids": [
+    "d9e_api_cancel_conflict_readback_004",
+    "d9e_api_cancel_conflict_readback_005",
+    "d9e_api_inventory_order_route_005",
+    "d9e_data_crossfile_unit_reconcile_004",
+    "d9e_data_crossfile_unit_reconcile_005",
+    "d9e_data_crossledger_balance_004",
+    "d9e_data_dualpredicate_groupmean_004",
+    "d9e_data_dualpredicate_groupmean_005",
+    "d9e_data_groupcount_mean_consistency_004",
+    "d9e_data_groupmean_count_gate_004",
+    "d9e_data_groupmean_count_gate_005",
+    "d9e_data_twostage_threshold_total_004",
+    "d9e_file_casefold_reference_verify_004",
+    "d9e_file_casefold_reference_verify_005",
+    "d9e_file_manifest_report_crosscheck_004",
+    "d9e_logic_piecewise_unit_budget_005"
+  ],
+  "historical_cp_count": 16,
+  "known_harm_cp_count": 7,
+  "frozen_control_cp_count": 10,
+  "checkpoint": {
+    "checkpoint_id": null,
+    "checkpoint_hash": null,
+    "source_prefix_hash": null,
+    "six_hashes": null,
+    "evidence_ledger_hash": null,
+    "obligation_ledger_hash": null,
+    "candidate_wire_schema_hash": null,
+    "sampling": {
+      "version": "d10c-first-public-unfinished-v1",
+      "public_only": true,
+      "rule": "First settled nonterminal natural decision boundary with >=1 public Observation/Error, a known unfinished hard obligation, restorable state and no infrastructure failure",
+      "error_and_partial_evidence_preference": "Report if present at that first boundary; never defer or resample to obtain it",
+      "source_attempts": 1,
+      "maximum_primary_checkpoints": 1,
+      "alternate_task": false,
+      "retry_source": false,
+      "no_checkpoint_outcome": "NO_ELIGIBLE_CHECKPOINT; no branches and no failure label"
+    }
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3-8B",
+    "model_version": "Qwen3-8B-modelscope-snapshot",
+    "worker_id": "worker-0",
+    "inference": {
+      "seed": 20261118,
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "config_sha256": "3257d2daf1da5c5622dda2ab2715a81c3f18a9689e5de0a03300ef4d8a6f634c",
+    "worker_failover": false,
+    "max_automatic_retries": 0
+  },
+  "schema_hash": "6ce41e924f207581248a9f0dd949a5f07012f0830bd5f64547774572164b1618",
+  "prompt_hash": "8b154e52e34ee637ed2e49789e39672ec0363cbbe84357a76f25291271044081",
+  "prompt_hashes": {
+    "source_goal": "90a7332c2b7eac699ae48decf5469fd40abbeaedc0ca3e45be0a52918536966f",
+    "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+    "epr_candidate": "8b154e52e34ee637ed2e49789e39672ec0363cbbe84357a76f25291271044081",
+    "epr_final_answer": "3680e86b5b8b9013a1f0b34a998485ac82cbde5456936a338a04c319427a4b34"
+  },
+  "candidate_schema_base_hash": "53f73b3335f04cfa8e7dcbfd47b5e83f4c12918a386833f489b2b47ce48a8309",
+  "tool_schema_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f",
+  "verifier": {
+    "version": "intervention-expansion-verifier-v1",
+    "sha256": "d8dea47734f0fc5bc80ce09154a47da859e3b891969022fe05e35253d2bd3cea"
+  },
+  "actions": [
+    "CONTINUE",
+    "REPLAN",
+    "EPR"
+  ],
+  "order_seed": 20261209,
+  "budget": {
+    "native_checkpoint_protocol_limits": {
+      "model_requests": 10,
+      "joint_tokens": 50000,
+      "tool_attempts": 12,
+      "agent_steps": 10,
+      "wall_seconds": 900
+    },
+    "source_subcap": {
+      "model_requests": 3,
+      "joint_tokens": 27648,
+      "tool_attempts": 3,
+      "agent_steps": 3,
+      "wall_seconds": 90
+    },
+    "source_plus_each_branch_outer_limits": {
+      "model_requests": 9,
+      "joint_tokens": 50000,
+      "tool_attempts": 8,
+      "agent_steps": 10,
+      "wall_seconds": 300
+    },
+    "reserve_per_request": 9216,
+    "epr_phase_caps": {
+      "candidate_requests": 1,
+      "correction_requests": 0,
+      "final_answer_requests": 1,
+      "maximum_controlled_tools": 5
+    },
+    "cohort_maximum": {
+      "model_requests": 19,
+      "joint_tokens": 118432,
+      "tool_attempts": 20,
+      "agent_steps": 26,
+      "wall_seconds": 900
+    },
+    "derivation": "For Source request s>=1: s+2*(9-s)+2<=19. Joint<=2*50000+2*9216-SourceTokens<=118432. Tools t>=1: t+2*(8-t)+5<=20. Steps a>=1: a+2*(10-a)+7<=26. Wall<=3*300. Source counted once.",
+    "full_pairing_guaranteed": false,
+    "original_protocol_not_changed": true
+  },
+  "preflight": {
+    "ssh_limit": 2,
+    "authenticated_GET_limit": 1,
+    "generation_requests": 0,
+    "no_tunnel_creation": true,
+    "strict_tls": true,
+    "exact_worker_binding": true,
+    "time_evidence_version": "separated_identity_time_evidence_v2",
+    "fresh_full_attestation_if_required": true,
+    "maximum_full_preparations": 1,
+    "maximum_weight_read_bytes": 16381550382,
+    "maximum_preflight_seconds": 14550,
+    "version_UNKNOWN_allowed_only_as_engineering_research_ineligible": true,
+    "actual_identity_evidence": "UNKNOWN_NOT_COLLECTED_THIS_ROUND"
+  },
+  "run_id": "p2_d10c_prospective_single_20261209_001",
+  "private_output": "runs/phase2_p2_d10c_prospective/p2_d10c_prospective_single_20261209_001/",
+  "approval_reference": null,
+  "nonce": null,
+  "run_created": false,
+  "proposed_grant_validity_seconds": 18000,
+  "adapter_entry": {
+    "context": "risk_agent_epr.integration.context.build_context",
+    "planner": "risk_agent_epr.integration.planner.PlanGenerator.generate",
+    "executor": "risk_agent_epr.integration.executor.ControlledExecutor.execute",
+    "parent_requirement": "Existing admitted Agent/RecordingModel/owned client; new single-use parent grant, fresh identity proof and same restore/hash contracts required",
+    "shipped_cli": "OFFLINE_ONLY_NO_LIVE_MODE"
+  },
+  "stop_conditions": [
+    "No eligible CP",
+    "Identity/TLS/authorization/budget reset/integrity/cleanup failure",
+    "EPR REJECT/UNKNOWN/NEEDS_REFRESH/BLOCKED_BUDGET: no tools, no second plan, no fallback"
+  ],
+  "no_recovery_effect_claim": true
+}
