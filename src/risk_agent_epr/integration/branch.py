@@ -28,6 +28,7 @@ from .path_evidence import PathEvidenceLedger
 from .planner import PlanGenerator, decode_tool_envelope, FINAL_PROMPT
 from .executor import ControlledExecutor, validate_binding, memory_error
 from .recorder import ResultRecorder
+from .budget import MAX_CONTROLLED_TOOLS
 
 
 def final_answer(state, tools, recorder):
@@ -126,6 +127,10 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                 result["status"] = verdict.decision
             else:
                 estimate = json.loads(plan.budget_estimate_json)
+                if len(plan.steps) > MAX_CONTROLLED_TOOLS:
+                    raise ModelRequestRejected("tool_call_budget:d10c_epr_phase_cap")
+                if estimate.get("agent_steps", 0) < len(plan.steps):
+                    raise ModelRequestRejected("d10c_execution_step_budget_underestimated")
                 if estimate.get("model_requests") != 0 or estimate.get("joint_tokens") != 0:
                     raise ValueError("controlled_execution_estimate_cannot_add_model_requests")
                 if any(i.violation_code == "REDUNDANT_AGGREGATE" for i in verdict.issues):
@@ -151,7 +156,8 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                         y=int(verification.passed), verifier=dict(passed=verification.passed, checks=dict(verification.checks)),
                         final_answer_hash=digest(candidate))
     except ModelRequestRejected as exc:
-        exhausted = budget_rejection(exc) is not None or str(exc) == "d10c_shared_budget_exhaustion"
+        exhausted = budget_rejection(exc) is not None or str(exc) in {
+            "d10c_shared_budget_exhaustion", "d10c_execution_step_budget_underestimated"}
         result.update(status="BLOCKED_BUDGET" if exhausted else "INFRASTRUCTURE_CENSORING", reason=str(exc),
                       fatal_integrity=not exhausted, exception_chain=exception_chain(exc))
     except SafetyVeto as exc:

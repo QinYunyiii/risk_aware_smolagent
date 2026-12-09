@@ -13,6 +13,7 @@ LIMITS = dict(model_requests=9, joint_tokens=50000, tool_attempts=8, agent_steps
 SOURCE_LIMITS = dict(model_requests=3, joint_tokens=27648, tool_attempts=3, agent_steps=3, wall_seconds=90)
 REQUEST_JOINT_CAP = 9216  # reserve public context 8192 + completion 1024
 MODEL_REQUEST_SECONDS = 30
+MAX_CONTROLLED_TOOLS = 5
 FINAL_RESERVE = dict(model_requests=1, joint_tokens=9216, tool_attempts=0, agent_steps=1, wall_seconds=30)
 PLANNING_RESERVE = dict(FINAL_RESERVE)
 

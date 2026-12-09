@@ -14,6 +14,7 @@ from risk_agent.agent.agent_state_adapter import canonical_hash, serialize_chat_
 from risk_agent.agent.recording_model import _public_tool_schema
 from risk_agent_epr.candidate import parse_candidate
 from risk_agent_epr.models import canonical, digest
+from .budget import MAX_CONTROLLED_TOOLS
 
 PLAN_PROMPT = """EPR candidate generation v1. Keep the complete original task and public history.
 Produce exactly one epr_candidate_plan call containing a native candidate object.
@@ -106,6 +107,7 @@ class PlanGenerator:
             bound_schema["properties"][key] = {**bound_schema["properties"][key], "const": value}
         executable = {"read_csv", "read_file", "list_files", "filter_data", "filter_records", "aggregate_data", "aggregate_records"}
         item = bound_schema["properties"]["steps"]["items"]["properties"]
+        bound_schema["properties"]["steps"]["maxItems"] = MAX_CONTROLLED_TOOLS
         item["operation"]["enum"] = sorted(executable.intersection(context.view.allowed_operations))
         item["predicates"]["maxItems"] = 1
         for key in ("model_requests", "joint_tokens"):

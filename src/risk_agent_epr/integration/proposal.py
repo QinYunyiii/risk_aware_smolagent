@@ -15,7 +15,7 @@ from risk_agent.collection.final_answer_contract import ContractFinalAnswerTool,
 from .fixtures import fixture_task
 from .context import public_view
 from .planner import PLAN_PROMPT, FINAL_PROMPT, candidate_schema
-from .budget import LIMITS, SOURCE_LIMITS, PROTOCOL_LIMITS, REQUEST_JOINT_CAP
+from .budget import LIMITS, SOURCE_LIMITS, PROTOCOL_LIMITS, REQUEST_JOINT_CAP, MAX_CONTROLLED_TOOLS
 
 TASK_ID = "d10c_data_twostage_threshold_total_001"
 SAMPLING = dict(version="d10c-first-public-unfinished-v1", public_only=True,
@@ -85,7 +85,7 @@ def proposed_manifest(root, *, frozen_code_commit):
         actions=["CONTINUE", "REPLAN", "EPR"], order_seed=20261209,
         budget=dict(native_checkpoint_protocol_limits=PROTOCOL_LIMITS, source_subcap=SOURCE_LIMITS,
             source_plus_each_branch_outer_limits=LIMITS, reserve_per_request=REQUEST_JOINT_CAP,
-            epr_phase_caps=dict(candidate_requests=1, correction_requests=0, final_answer_requests=1, maximum_controlled_tools=5),
+            epr_phase_caps=dict(candidate_requests=1, correction_requests=0, final_answer_requests=1, maximum_controlled_tools=MAX_CONTROLLED_TOOLS),
             cohort_maximum=dict(model_requests=19, joint_tokens=118432, tool_attempts=20, agent_steps=26, wall_seconds=900),
             derivation="For Source request s>=1: s+2*(9-s)+2<=19. Joint<=2*50000+2*9216-SourceTokens<=118432. Tools t>=1: t+2*(8-t)+5<=20. Steps a>=1: a+2*(10-a)+7<=26. Wall<=3*300. Source counted once.",
             full_pairing_guaranteed=False, original_protocol_not_changed=True),

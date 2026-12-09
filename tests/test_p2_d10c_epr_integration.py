@@ -185,6 +185,26 @@ def test_actual_arguments_cannot_drift_from_validated_plan(tmp_path, source):
     assert result["reason"] == "actual_arguments_differ_from_validated_binding"
 
 
+@pytest.mark.parametrize("failure", ["phase_cap", "steps_underestimated"])
+def test_epr_subbudget_cannot_exceed_prospective_parent_envelope(tmp_path, source, failure):
+    def candidate(messages, **kwargs):
+        message = fake_candidate(messages)
+        value = message.tool_calls[0].function.arguments["candidate"]
+        if failure == "phase_cap":
+            for index in range(3):
+                extra = copy.deepcopy(value["steps"][-1])
+                extra.update(step_id="VERIFY"+str(index), reason="independent_verification", reason_evidence_ids=["E0001"])
+                value["steps"].append(extra)
+            value["budget_estimate"].update(tool_attempts=len(value["steps"]), agent_steps=len(value["steps"]))
+        else:
+            value["budget_estimate"]["agent_steps"] = 0
+        return message
+    result = run(tmp_path, source, client=OfflineScriptedModel([candidate]))
+    assert result["status"] == "BLOCKED_BUDGET" and result["tool_attempts"] == 0
+    assert result["model_requests"] == 1 and result["final_answer_requests"] == 0
+    assert result["resource_release"]["closed"]
+
+
 def test_stale_evidence_real_mock_checkpoint_returns_needs_refresh(tmp_path):
     task, contract = fixture_task(ROOT)
     def change(name, args, result, count):
