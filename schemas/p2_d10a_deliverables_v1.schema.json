@@ -1,0 +1,654 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:risk-agent:p2-d10a:deliverable:v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "document_type",
+    "analysis",
+    "base_commit",
+    "status",
+    "research_dataset_eligible",
+    "experiment_operations",
+    "raw_evidence_uploaded"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "analysis": {
+      "const": "P2-D10-A"
+    },
+    "base_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "status": {
+      "enum": [
+        "D10A_COMPLETE_MECHANISM_IDENTIFIED",
+        "D10A_COMPLETE_PARTIAL_EVIDENCE",
+        "D10A_BLOCKED_RAW_EVIDENCE_MISSING"
+      ]
+    },
+    "research_dataset_eligible": {
+      "const": false
+    },
+    "raw_evidence_uploaded": {
+      "const": false
+    },
+    "experiment_operations": {
+      "type": "object",
+      "required": [
+        "SSH",
+        "authenticated_GET",
+        "Qwen",
+        "Source",
+        "Checkpoint",
+        "Restore",
+        "RETRY",
+        "REPLAN",
+        "training"
+      ],
+      "properties": {
+        "SSH": {
+          "const": 0
+        },
+        "authenticated_GET": {
+          "const": 0
+        },
+        "Qwen": {
+          "const": 0
+        },
+        "Source": {
+          "const": 0
+        },
+        "Checkpoint": {
+          "const": 0
+        },
+        "Restore": {
+          "const": 0
+        },
+        "RETRY": {
+          "const": 0
+        },
+        "REPLAN": {
+          "const": 0
+        },
+        "training": {
+          "const": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": [
+        "ref_id",
+        "path",
+        "sha256",
+        "selector",
+        "fragment_sha256",
+        "event_id",
+        "step",
+        "phase"
+      ],
+      "properties": {
+        "ref_id": {
+          "type": "string",
+          "pattern": "^R_[0-9a-f]{24}$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^runs/"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "selector": {
+          "type": "string"
+        },
+        "fragment_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "step": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "phase": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "checkpoint_id",
+        "run_id",
+        "task_id",
+        "template_id",
+        "domain",
+        "action",
+        "baseline_outcome",
+        "intervention_outcome",
+        "harm_type",
+        "root_cause",
+        "root_cause_confidence",
+        "evidence_ids",
+        "source_event_refs",
+        "evidence_dropped",
+        "evidence_ignored",
+        "plan_drift",
+        "tool_path_drift",
+        "argument_drift",
+        "token_delta",
+        "latency_delta",
+        "uncertainty"
+      ],
+      "properties": {
+        "checkpoint_id": {
+          "type": "string",
+          "pattern": "^cp_"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "domain": {
+          "enum": [
+            "data_analysis",
+            "file_retrieval",
+            "calculation_logic",
+            "api_workflow"
+          ]
+        },
+        "action": {
+          "enum": [
+            "REPLAN",
+            "RETRY"
+          ]
+        },
+        "baseline_outcome": {
+          "const": 1
+        },
+        "intervention_outcome": {
+          "const": 0
+        },
+        "harm_type": {
+          "type": "string"
+        },
+        "root_cause": {
+          "enum": [
+            "EVIDENCE_DROPPED",
+            "EVIDENCE_IGNORED",
+            "EVIDENCE_MISINTERPRETED",
+            "PLAN_RESET",
+            "PLAN_DRIFT",
+            "TOOL_PATH_DRIFT",
+            "ARGUMENT_DRIFT",
+            "DUPLICATE_ACTION",
+            "REASONING_ERROR",
+            "OUTPUT_ERROR",
+            "RETRY_INTERPRETATION_ERROR",
+            "RETRY_STATE_EFFECT",
+            "BUDGET_DEGRADATION",
+            "ENVIRONMENT_VARIANCE",
+            "UNKNOWN"
+          ]
+        },
+        "root_cause_confidence": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "UNKNOWN"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_event_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "evidence_dropped": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_ignored": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "plan_drift": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tool_path_drift": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "argument_drift": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "token_delta": {
+          "type": "integer"
+        },
+        "latency_delta": {
+          "type": "number"
+        },
+        "uncertainty": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "prefix_feature": {
+      "type": "object",
+      "properties": {
+        "checkpoint_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "business_tool_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successful_observation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remaining_model_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remaining_joint_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remaining_tool_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remaining_agent_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_repeat_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "last_tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_public_error": {
+          "enum": [
+            "HTTP_503",
+            "TIMEOUT",
+            "NO_PROGRESS",
+            "INVALID_ARGUMENT",
+            "TOOL_ERROR",
+            null
+          ]
+        },
+        "last_result_status": {
+          "enum": [
+            "ERROR",
+            "TOOL_REPORTED_NOT_TRUTH_VERIFIED",
+            "UNKNOWN"
+          ]
+        },
+        "public_goal_mentions_two_files": {
+          "type": "boolean"
+        },
+        "public_goal_requires_count_and_units": {
+          "type": "boolean"
+        },
+        "unknown_reason": {
+          "type": "string"
+        },
+        "plan_change_count": {
+          "type": "null"
+        },
+        "completed_subgoal_fraction": {
+          "type": "null"
+        },
+        "verified_evidence_count": {
+          "type": "null"
+        },
+        "unresolved_subgoal_count": {
+          "type": "null"
+        },
+        "argument_correction_count": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "checkpoint_step",
+        "business_tool_attempts",
+        "successful_observation_count",
+        "observation_chars",
+        "remaining_model_requests",
+        "remaining_joint_tokens",
+        "remaining_tool_attempts",
+        "remaining_agent_steps",
+        "tool_repeat_rate",
+        "last_tool",
+        "last_public_error",
+        "last_result_status",
+        "public_goal_mentions_two_files",
+        "public_goal_requires_count_and_units",
+        "unknown_reason",
+        "plan_change_count",
+        "completed_subgoal_fraction",
+        "verified_evidence_count",
+        "unresolved_subgoal_count",
+        "argument_correction_count"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_ledger": {
+      "type": "object",
+      "required": [
+        "checkpoint_id",
+        "public_evidence",
+        "action_usage",
+        "stage_definitions"
+      ],
+      "properties": {
+        "public_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "evidence_id",
+              "source_event_id",
+              "type",
+              "content_summary",
+              "available_at_checkpoint",
+              "source_hash",
+              "source_ref",
+              "status",
+              "verification_status"
+            ],
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "source_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "available_at_checkpoint": {
+                "const": true
+              },
+              "source_ref": {
+                "type": "string",
+                "pattern": "^R_"
+              },
+              "status": {
+                "enum": [
+                  "PUBLIC_CONSTRAINT_NOT_EVALUATOR_REFERENCE",
+                  "ERROR_ONLY",
+                  "PUBLIC_PREDICATE_SELF_CHECKED",
+                  "TOOL_REPORTED"
+                ]
+              },
+              "verification_status": {
+                "enum": [
+                  "PUBLIC_TEXT_ONLY",
+                  "PUBLIC_LOCAL_RELATION_ONLY",
+                  "NOT_TRUTH_VERIFIED"
+                ]
+              }
+            }
+          }
+        },
+        "action_usage": {
+          "type": "object",
+          "required": [
+            "CONTINUE",
+            "REPLAN",
+            "RETRY"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "evidence_usage",
+              "original_prefix_unchanged",
+              "all_original_messages_preserved"
+            ],
+            "properties": {
+              "evidence_usage": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "available",
+                    "visible",
+                    "used",
+                    "consistent",
+                    "mental_attention"
+                  ],
+                  "properties": {
+                    "available": {
+                      "type": "boolean"
+                    },
+                    "visible": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "used": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "consistent": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "mental_attention": {
+                      "const": "UNKNOWN"
+                    }
+                  }
+                }
+              },
+              "original_prefix_unchanged": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "all_original_messages_preserved": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "cases",
+        "case_count",
+        "unique_checkpoint_count"
+      ],
+      "properties": {
+        "document_type": {
+          "const": "harm_case_matrix"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        },
+        "case_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_checkpoint_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "required": [
+        "checkpoints",
+        "reference_catalog",
+        "preaction_features"
+      ],
+      "properties": {
+        "document_type": {
+          "const": "evidence_preservation"
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_ledger"
+          }
+        },
+        "reference_catalog": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "preaction_features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "X_t",
+              "source_ref",
+              "exploratory_targets",
+              "hidden_or_future_used"
+            ],
+            "properties": {
+              "X_t": {
+                "$ref": "#/$defs/prefix_feature"
+              },
+              "hidden_or_future_used": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "required": [
+        "matching_plan",
+        "selections",
+        "selection_count",
+        "unique_control_checkpoints"
+      ],
+      "properties": {
+        "document_type": {
+          "const": "control_comparison"
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "harm_checkpoint_id",
+              "action",
+              "stratum",
+              "control_checkpoint_id",
+              "candidate_count"
+            ],
+            "properties": {
+              "stratum": {
+                "enum": [
+                  "BOTH_SUCCESS",
+                  "BOTH_FAILURE"
+                ]
+              },
+              "action": {
+                "enum": [
+                  "RETRY",
+                  "REPLAN"
+                ]
+              },
+              "control_checkpoint_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "required": [
+        "case_count",
+        "action_counts",
+        "primary_counts",
+        "integrity_before",
+        "integrity_after"
+      ],
+      "properties": {
+        "document_type": {
+          "const": "failure_mechanism_summary"
+        }
+      }
+    }
+  ]
+}

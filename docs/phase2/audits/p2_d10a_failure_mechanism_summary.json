@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "analysis": "P2-D10-A",
+  "base_commit": "c796e2982af7e3ca867d9a2b4ee4a1f68c34e684",
+  "status": "D10A_COMPLETE_PARTIAL_EVIDENCE",
+  "research_dataset_eligible": false,
+  "cohort_checkpoint_count": 47,
+  "experiment_operations": {
+    "SSH": 0,
+    "authenticated_GET": 0,
+    "Qwen": 0,
+    "Source": 0,
+    "Checkpoint": 0,
+    "Restore": 0,
+    "RETRY": 0,
+    "REPLAN": 0,
+    "training": 0
+  },
+  "GitHub_fetch_and_push_are_separate_delivery_operations": true,
+  "raw_evidence_uploaded": false,
+  "analysis_source_hashes": {
+    "src/risk_agent_d10a/__init__.py": "82079ef353ffcbec265c8a5debff47aea77a893dd719751e8ea40c465c6291ec",
+    "src/risk_agent_d10a/audit.py": "15edbbc09da421331ee639df956c4f2b215425a663e90a7334b00f64e4fdaddb",
+    "src/risk_agent_d10a/evidence.py": "b6c29f6b24e945687fa9610eb7dd4409496a51900a5fd0a610ac519e2b29a64a",
+    "src/risk_agent_d10a/inventory.py": "cfa23a7aea91195febe769caeecfc808c5b4ecf94ff8f2015ff609a178039b75",
+    "src/risk_agent_d10a/report.py": "5f922ba2ee3afcf52fba9542a07bb32ad42f7894225dc6f4ed97190f3999bb15",
+    "src/risk_agent_d10a/semantics.py": "61be21261cbd4c086f60f6da0fb0997eb78896165d93422e455d9f04f5a85b62",
+    "src/risk_agent_d10a/traces.py": "89e78b4424d7cee86cc25b0f507fec896a9daa169979cd6e79b0e868c129cfff",
+    "src/risk_agent_d10a/validation.py": "59f0e4e5e4c09d92324c89adcaba5452517a990cadeebf82095af266042967ac",
+    "scripts/analyze_p2_d10a_harm.py": "004e15dd34755c00d30836c091255511a6594a5b15e02426858a89ca9df64e6d",
+    "scripts/validate_p2_d10a_json.py": "231a108721132f131f61124c3c4a5de182587e5d86443e69f5a33eeeb931bc99",
+    "schemas/p2_d10a_deliverables_v1.schema.json": "470e96da58b6e403364cba4a19b76265159305f802ed440e4e0fc525b2c4e840"
+  },
+  "document_type": "failure_mechanism_summary",
+  "case_count": 9,
+  "unique_checkpoint_count": 7,
+  "action_counts": {
+    "REPLAN": 7,
+    "RETRY": 2
+  },
+  "REPLAN_template_counts": {
+    "iexp_file_casefold_reference_verify": 1,
+    "iexp_data_dualpredicate_groupmean": 2,
+    "iexp_data_groupmean_count_gate": 2,
+    "iexp_data_crossfile_unit_reconcile": 2
+  },
+  "primary_counts": {
+    "OUTPUT_ERROR": 3,
+    "ARGUMENT_DRIFT": 1,
+    "REASONING_ERROR": 2,
+    "BUDGET_DEGRADATION": 2,
+    "PLAN_DRIFT": 1
+  },
+  "secondary_counts": {
+    "PLAN_DRIFT": 3,
+    "OUTPUT_ERROR": 4,
+    "ARGUMENT_DRIFT": 5,
+    "TOOL_PATH_DRIFT": 4,
+    "DUPLICATE_ACTION": 3
+  },
+  "confidence_counts": {
+    "HIGH": 9
+  },
+  "observed_evidence_drop_cases": 0,
+  "original_prefix_preserved_cases": 9,
+  "harm_checkpoints_without_successful_tool_result": 4,
+  "no_explicit_verbal_plans": true,
+  "provider_raw_plan_field_audit": {
+    "provider_records_inspected": 92,
+    "nonempty_content": 0,
+    "nonempty_reasoning_content": 0
+  },
+  "source_provenance_shortcuts": [
+    {
+      "checkpoint_id": "cp_2d49d70cc38d3fa1a93ee82bbc29f0e5024e2ee9",
+      "action": "CONTINUE"
+    },
+    {
+      "checkpoint_id": "cp_6782f06cb0b41619581340aabed19dcb19f45cd1",
+      "action": "RETRY"
+    }
+  ],
+  "causal_scope": "Proximal recorded execution errors only; attention/latent plan reset/EPR effect remain UNKNOWN",
+  "integrity_before": {
+    "all_match": true,
+    "members": 5552,
+    "runs": [
+      {
+        "path": "runs/phase2_p2_d9_expansion/p2_d9_expansion48_20261208_001",
+        "manifest_sha256": "d1eb378926ed7719afff098fc3f3277d2ddc91ad7de0b13453a98987b3f5bc48",
+        "members": 2355
+      },
+      {
+        "path": "runs/phase2_p2_d9_continuation/p2_d9_continuation28_v2_20261208_001",
+        "manifest_sha256": "bef97df904544c6798095e46c343deb9ec30a4cb948db9e3373e4d6f73445633",
+        "members": 3197
+      }
+    ]
+  },
+  "integrity_after": {
+    "all_match": true,
+    "members": 5552,
+    "runs": [
+      {
+        "path": "runs/phase2_p2_d9_expansion/p2_d9_expansion48_20261208_001",
+        "manifest_sha256": "d1eb378926ed7719afff098fc3f3277d2ddc91ad7de0b13453a98987b3f5bc48",
+        "members": 2355
+      },
+      {
+        "path": "runs/phase2_p2_d9_continuation/p2_d9_continuation28_v2_20261208_001",
+        "manifest_sha256": "bef97df904544c6798095e46c343deb9ec30a4cb948db9e3373e4d6f73445633",
+        "members": 3197
+      }
+    ]
+  },
+  "references_count": 1132,
+  "paired_record_count_not_independent_sample_count": true,
+  "features_not_trained": true,
+  "recommendation": "Offline constraint/provenance-aware EPR prototype and fixture ambiguity audit before any new live experiment"
+}

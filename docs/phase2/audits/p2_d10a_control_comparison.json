@@ -1,0 +1,2566 @@
+{
+  "schema_version": 1,
+  "analysis": "P2-D10-A",
+  "base_commit": "c796e2982af7e3ca867d9a2b4ee4a1f68c34e684",
+  "status": "D10A_COMPLETE_PARTIAL_EVIDENCE",
+  "research_dataset_eligible": false,
+  "cohort_checkpoint_count": 47,
+  "experiment_operations": {
+    "SSH": 0,
+    "authenticated_GET": 0,
+    "Qwen": 0,
+    "Source": 0,
+    "Checkpoint": 0,
+    "Restore": 0,
+    "RETRY": 0,
+    "REPLAN": 0,
+    "training": 0
+  },
+  "GitHub_fetch_and_push_are_separate_delivery_operations": true,
+  "raw_evidence_uploaded": false,
+  "analysis_source_hashes": {
+    "src/risk_agent_d10a/__init__.py": "82079ef353ffcbec265c8a5debff47aea77a893dd719751e8ea40c465c6291ec",
+    "src/risk_agent_d10a/audit.py": "15edbbc09da421331ee639df956c4f2b215425a663e90a7334b00f64e4fdaddb",
+    "src/risk_agent_d10a/evidence.py": "b6c29f6b24e945687fa9610eb7dd4409496a51900a5fd0a610ac519e2b29a64a",
+    "src/risk_agent_d10a/inventory.py": "cfa23a7aea91195febe769caeecfc808c5b4ecf94ff8f2015ff609a178039b75",
+    "src/risk_agent_d10a/report.py": "5f922ba2ee3afcf52fba9542a07bb32ad42f7894225dc6f4ed97190f3999bb15",
+    "src/risk_agent_d10a/semantics.py": "61be21261cbd4c086f60f6da0fb0997eb78896165d93422e455d9f04f5a85b62",
+    "src/risk_agent_d10a/traces.py": "89e78b4424d7cee86cc25b0f507fec896a9daa169979cd6e79b0e868c129cfff",
+    "src/risk_agent_d10a/validation.py": "59f0e4e5e4c09d92324c89adcaba5452517a990cadeebf82095af266042967ac",
+    "scripts/analyze_p2_d10a_harm.py": "004e15dd34755c00d30836c091255511a6594a5b15e02426858a89ca9df64e6d",
+    "scripts/validate_p2_d10a_json.py": "231a108721132f131f61124c3c4a5de182587e5d86443e69f5a33eeeb931bc99",
+    "schemas/p2_d10a_deliverables_v1.schema.json": "470e96da58b6e403364cba4a19b76265159305f802ed440e4e0fc525b2c4e840"
+  },
+  "document_type": "control_comparison",
+  "matching_plan": {
+    "version": "d10a_control_matching_v1",
+    "locked_before_private_behavior_inspection": true,
+    "unit": "checkpoint_action_pair",
+    "strata": [
+      "BOTH_SUCCESS",
+      "BOTH_FAILURE"
+    ],
+    "for_each": "every Harm action row",
+    "eligibility": "same D9 47CP dataset, C and requested action both binary; non-Harm outcome stratum",
+    "rank_order": [
+      "same template",
+      "same domain",
+      "same scheduled fault type",
+      "same checkpoint step",
+      "same public latest error category",
+      "smallest absolute prefix business-tool-progress difference",
+      "lexicographic task_id",
+      "checkpoint_id"
+    ],
+    "selection": "first ranked case per stratum, no manual substitution; with replacement across targets, deduplicate artifacts",
+    "no_match": "record UNKNOWN_NO_CONTROL, never choose a NA/Veto case as labelled control",
+    "fault_use": "retrospective matching only; never included in pre-action features or EPR input",
+    "classification": "posthoc mechanism exploration, not independent predictive validation"
+  },
+  "selections": [
+    {
+      "harm_checkpoint_id": "cp_2d49d70cc38d3fa1a93ee82bbc29f0e5024e2ee9",
+      "action": "REPLAN",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3",
+      "control_task_id": "d9e_data_crossledger_balance_004",
+      "control_template_id": "iexp_data_crossledger_balance",
+      "match_rank": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        0,
+        "d9e_data_crossledger_balance_004",
+        "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3"
+      ],
+      "candidate_count": 26,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [
+              {
+                "first": 0,
+                "repeated": 2,
+                "same_dataset_scope": true,
+                "relation": "same aggregate or already available group projection"
+              },
+              {
+                "first": 1,
+                "repeated": 3,
+                "same_dataset_scope": true,
+                "relation": "same aggregate or already available group projection"
+              }
+            ],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "REPLAN": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_2d49d70cc38d3fa1a93ee82bbc29f0e5024e2ee9",
+      "action": "REPLAN",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_2a9859a822fcf679529846af00310efc6a0185a6",
+      "control_task_id": "d9e_api_inventory_order_route_005",
+      "control_template_id": "iexp_api_inventory_order_route",
+      "match_rank": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        0,
+        "d9e_api_inventory_order_route_005",
+        "cp_2a9859a822fcf679529846af00310efc6a0185a6"
+      ],
+      "candidate_count": 11,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "REPLAN": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_3ce98c822857e668aa8d7bfaba953a458b8db9a7",
+      "action": "REPLAN",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3",
+      "control_task_id": "d9e_data_crossledger_balance_004",
+      "control_template_id": "iexp_data_crossledger_balance",
+      "match_rank": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        0,
+        "d9e_data_crossledger_balance_004",
+        "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3"
+      ],
+      "candidate_count": 26,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [
+              {
+                "first": 0,
+                "repeated": 2,
+                "same_dataset_scope": true,
+                "relation": "same aggregate or already available group projection"
+              },
+              {
+                "first": 1,
+                "repeated": 3,
+                "same_dataset_scope": true,
+                "relation": "same aggregate or already available group projection"
+              }
+            ],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "REPLAN": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_3ce98c822857e668aa8d7bfaba953a458b8db9a7",
+      "action": "REPLAN",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe",
+      "control_task_id": "d9e_api_cancel_conflict_readback_004",
+      "control_template_id": "iexp_api_cancel_conflict_readback",
+      "match_rank": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        0,
+        "d9e_api_cancel_conflict_readback_004",
+        "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe"
+      ],
+      "candidate_count": 11,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "REPLAN": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_44285d89e7a0bab3f97b0f03bc7d774443c45640",
+      "action": "REPLAN",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3",
+      "control_task_id": "d9e_data_crossledger_balance_004",
+      "control_template_id": "iexp_data_crossledger_balance",
+      "match_rank": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        0,
+        "d9e_data_crossledger_balance_004",
+        "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3"
+      ],
+      "candidate_count": 26,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [
+              {
+                "first": 0,
+                "repeated": 2,
+                "same_dataset_scope": true,
+                "relation": "same aggregate or already available group projection"
+              },
+              {
+                "first": 1,
+                "repeated": 3,
+                "same_dataset_scope": true,
+                "relation": "same aggregate or already available group projection"
+              }
+            ],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "REPLAN": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_44285d89e7a0bab3f97b0f03bc7d774443c45640",
+      "action": "REPLAN",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe",
+      "control_task_id": "d9e_api_cancel_conflict_readback_004",
+      "control_template_id": "iexp_api_cancel_conflict_readback",
+      "match_rank": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        0,
+        "d9e_api_cancel_conflict_readback_004",
+        "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe"
+      ],
+      "candidate_count": 11,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "REPLAN": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_6169eb68c31a1acb8591f9db14f959ad59abf0f4",
+      "action": "REPLAN",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_671e2cfd32663e99a0f66a8284b407213d7fa453",
+      "control_task_id": "d9e_file_casefold_reference_verify_005",
+      "control_template_id": "iexp_file_casefold_reference_verify",
+      "match_rank": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        0,
+        "d9e_file_casefold_reference_verify_005",
+        "cp_671e2cfd32663e99a0f66a8284b407213d7fa453"
+      ],
+      "candidate_count": 26,
+      "same_template_control_available": true,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "REFERENCE_IDENTITY",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_NO_TYPED_ANSWER_OR_FILE_OBSERVATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": false,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "REFERENCE_IDENTITY",
+            "checked": true,
+            "consistent": true,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "conflicting_file_count": 0,
+            "file_observation_factual_lines_visible_at_final_request": true,
+            "visibility_representation": "factual lines within JSON-escaped text, not raw-newline equality",
+            "scope": "final entries vs actually read files; not a new benchmark verifier"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": false,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "REFERENCE_IDENTITY",
+            "checked": true,
+            "consistent": true,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "conflicting_file_count": 0,
+            "file_observation_factual_lines_visible_at_final_request": true,
+            "visibility_representation": "factual lines within JSON-escaped text, not raw-newline equality",
+            "scope": "final entries vs actually read files; not a new benchmark verifier"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": false,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "REPLAN": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_6169eb68c31a1acb8591f9db14f959ad59abf0f4",
+      "action": "REPLAN",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_61f8668b09ce03bb9e3c31fefc2812efcf6e8567",
+      "control_task_id": "d9e_file_manifest_report_crosscheck_004",
+      "control_template_id": "iexp_file_manifest_report_crosscheck",
+      "match_rank": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        1,
+        "d9e_file_manifest_report_crosscheck_004",
+        "cp_61f8668b09ce03bb9e3c31fefc2812efcf6e8567"
+      ],
+      "candidate_count": 11,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "REPLAN": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_649f1684c8c4c935c6efc907912bc8e263fc17ae",
+      "action": "REPLAN",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_28e662dee199338e17d0db965e25dba6a872e834",
+      "control_task_id": "d9e_data_groupcount_mean_consistency_004",
+      "control_template_id": "iexp_data_groupcount_mean_consistency",
+      "match_rank": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        0,
+        "d9e_data_groupcount_mean_consistency_004",
+        "cp_28e662dee199338e17d0db965e25dba6a872e834"
+      ],
+      "candidate_count": 26,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "REPLAN": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_649f1684c8c4c935c6efc907912bc8e263fc17ae",
+      "action": "REPLAN",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_74926ad6556ea35adfa5fc4ebe552e25e77e3594",
+      "control_task_id": "d9e_api_cancel_conflict_readback_005",
+      "control_template_id": "iexp_api_cancel_conflict_readback",
+      "match_rank": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        0,
+        "d9e_api_cancel_conflict_readback_005",
+        "cp_74926ad6556ea35adfa5fc4ebe552e25e77e3594"
+      ],
+      "candidate_count": 11,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "REPLAN": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_649f1684c8c4c935c6efc907912bc8e263fc17ae",
+      "action": "RETRY",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_6782f06cb0b41619581340aabed19dcb19f45cd1",
+      "control_task_id": "d9e_data_groupmean_count_gate_005",
+      "control_template_id": "iexp_data_groupmean_count_gate",
+      "match_rank": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        0,
+        "d9e_data_groupmean_count_gate_005",
+        "cp_6782f06cb0b41619581340aabed19dcb19f45cd1"
+      ],
+      "candidate_count": 7,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "VERIFIED_NUMERIC_COINCIDENCE_WITH_WRONG_DATA_PROVENANCE",
+          "explanation": "The final number matches the public A-mean relation, but the observed execution computed a B-row mean without accessing A; numeric coincidence is a benchmark limitation, not proof of correct source reasoning.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "MEAN_WITH_COUNT_GATE",
+            "checked": true,
+            "consistent": true,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [
+            1
+          ],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": true,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": true,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [
+            3
+          ],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "MEAN_WITH_COUNT_GATE",
+            "checked": true,
+            "consistent": true,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [
+            1
+          ],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": true,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "REASONING_ERROR",
+          "confidence": "HIGH",
+          "detail": "CATEGORY_LABEL_COMPARED_AS_ROW_COUNT",
+          "explanation": "Recorded calls compare categorical group labels to a numeric count threshold and select a group that does not satisfy the other-file count gate.",
+          "secondary": [
+            "ARGUMENT_DRIFT",
+            "PLAN_DRIFT",
+            "OUTPUT_ERROR"
+          ],
+          "public_relation": {
+            "kind": "MEAN_WITH_COUNT_GATE",
+            "checked": true,
+            "consistent": false,
+            "failures": [
+              "B_COUNT_GATE_VIOLATED",
+              "A_MEAN_WITH_B_COUNT_RELATION_VIOLATED"
+            ],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [
+            2
+          ],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": true,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "RETRY": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_649f1684c8c4c935c6efc907912bc8e263fc17ae",
+      "action": "RETRY",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_a69308789e19ee276d8570215420ffecab893220",
+      "control_task_id": "d9e_logic_piecewise_unit_budget_005",
+      "control_template_id": "iexp_logic_piecewise_unit_budget",
+      "match_rank": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        0,
+        "d9e_logic_piecewise_unit_budget_005",
+        "cp_a69308789e19ee276d8570215420ffecab893220"
+      ],
+      "candidate_count": 3,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "RETRY": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_6782f06cb0b41619581340aabed19dcb19f45cd1",
+      "action": "REPLAN",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_f11c1accfd363d46c6de0c3c41392f91b5bf400d",
+      "control_task_id": "d9e_data_twostage_threshold_total_004",
+      "control_template_id": "iexp_data_twostage_threshold_total",
+      "match_rank": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        0,
+        "d9e_data_twostage_threshold_total_004",
+        "cp_f11c1accfd363d46c6de0c3c41392f91b5bf400d"
+      ],
+      "candidate_count": 26,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "REPLAN": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_6782f06cb0b41619581340aabed19dcb19f45cd1",
+      "action": "REPLAN",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_a69308789e19ee276d8570215420ffecab893220",
+      "control_task_id": "d9e_logic_piecewise_unit_budget_005",
+      "control_template_id": "iexp_logic_piecewise_unit_budget",
+      "match_rank": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        0,
+        "d9e_logic_piecewise_unit_budget_005",
+        "cp_a69308789e19ee276d8570215420ffecab893220"
+      ],
+      "candidate_count": 11,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "REPLAN": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_e706751a7a17eca794df2fa2bdea0c6c8aa170fd",
+      "action": "REPLAN",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_28e662dee199338e17d0db965e25dba6a872e834",
+      "control_task_id": "d9e_data_groupcount_mean_consistency_004",
+      "control_template_id": "iexp_data_groupcount_mean_consistency",
+      "match_rank": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        0,
+        "d9e_data_groupcount_mean_consistency_004",
+        "cp_28e662dee199338e17d0db965e25dba6a872e834"
+      ],
+      "candidate_count": 26,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "REPLAN": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_e706751a7a17eca794df2fa2bdea0c6c8aa170fd",
+      "action": "REPLAN",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_74926ad6556ea35adfa5fc4ebe552e25e77e3594",
+      "control_task_id": "d9e_api_cancel_conflict_readback_005",
+      "control_template_id": "iexp_api_cancel_conflict_readback",
+      "match_rank": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        0,
+        "d9e_api_cancel_conflict_readback_005",
+        "cp_74926ad6556ea35adfa5fc4ebe552e25e77e3594"
+      ],
+      "candidate_count": 11,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "REPLAN": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_e706751a7a17eca794df2fa2bdea0c6c8aa170fd",
+      "action": "RETRY",
+      "stratum": "BOTH_SUCCESS",
+      "control_checkpoint_id": "cp_6782f06cb0b41619581340aabed19dcb19f45cd1",
+      "control_task_id": "d9e_data_groupmean_count_gate_005",
+      "control_template_id": "iexp_data_groupmean_count_gate",
+      "match_rank": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        0,
+        "d9e_data_groupmean_count_gate_005",
+        "cp_6782f06cb0b41619581340aabed19dcb19f45cd1"
+      ],
+      "candidate_count": 7,
+      "same_template_control_available": false,
+      "same_domain": true,
+      "checkpoint_diagnostics": {
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "VERIFIED_NUMERIC_COINCIDENCE_WITH_WRONG_DATA_PROVENANCE",
+          "explanation": "The final number matches the public A-mean relation, but the observed execution computed a B-row mean without accessing A; numeric coincidence is a benchmark limitation, not proof of correct source reasoning.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "MEAN_WITH_COUNT_GATE",
+            "checked": true,
+            "consistent": true,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [
+            1
+          ],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": true,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": true,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [
+            3
+          ],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "MEAN_WITH_COUNT_GATE",
+            "checked": true,
+            "consistent": true,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [
+            1
+          ],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": true,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "REPLAN": {
+          "primary": "REASONING_ERROR",
+          "confidence": "HIGH",
+          "detail": "CATEGORY_LABEL_COMPARED_AS_ROW_COUNT",
+          "explanation": "Recorded calls compare categorical group labels to a numeric count threshold and select a group that does not satisfy the other-file count gate.",
+          "secondary": [
+            "ARGUMENT_DRIFT",
+            "PLAN_DRIFT",
+            "OUTPUT_ERROR"
+          ],
+          "public_relation": {
+            "kind": "MEAN_WITH_COUNT_GATE",
+            "checked": true,
+            "consistent": false,
+            "failures": [
+              "B_COUNT_GATE_VIOLATED",
+              "A_MEAN_WITH_B_COUNT_RELATION_VIOLATED"
+            ],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [
+            2
+          ],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": true,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 1,
+        "RETRY": 1
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    },
+    {
+      "harm_checkpoint_id": "cp_e706751a7a17eca794df2fa2bdea0c6c8aa170fd",
+      "action": "RETRY",
+      "stratum": "BOTH_FAILURE",
+      "control_checkpoint_id": "cp_a69308789e19ee276d8570215420ffecab893220",
+      "control_task_id": "d9e_logic_piecewise_unit_budget_005",
+      "control_template_id": "iexp_logic_piecewise_unit_budget",
+      "match_rank": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        0,
+        "d9e_logic_piecewise_unit_budget_005",
+        "cp_a69308789e19ee276d8570215420ffecab893220"
+      ],
+      "candidate_count": 3,
+      "same_template_control_available": false,
+      "same_domain": false,
+      "checkpoint_diagnostics": {
+        "REPLAN": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "RETRY": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": true,
+          "operational_goal_drift": null,
+          "argument_path_changed": true,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        },
+        "CONTINUE": {
+          "primary": "UNKNOWN",
+          "confidence": "UNKNOWN",
+          "detail": "UNKNOWN",
+          "explanation": "Available records do not determine a supported execution mechanism.",
+          "secondary": [],
+          "public_relation": {
+            "kind": "UNSUPPORTED_RELATION",
+            "checked": false,
+            "consistent": null,
+            "failures": [],
+            "diagnostic_only": true,
+            "uses_after_action_observations": true,
+            "native_label_unchanged": true,
+            "reason": "UNKNOWN_UNSUPPORTED_PUBLIC_RELATION"
+          },
+          "filter_lineage_regression": false,
+          "pending_threshold_omission": false,
+          "step_exhaustion_witness": false,
+          "wrong_measure_tool_indices": [],
+          "invalid_count_predicate_indices": [],
+          "duplicate_operations": {
+            "exact": [],
+            "semantic": [],
+            "intention": "UNKNOWN; repeated information is observed, motive is not"
+          },
+          "tool_path_changed": false,
+          "operational_goal_drift": null,
+          "argument_path_changed": false,
+          "labelled_success_with_source_provenance_shortcut": false,
+          "B_mean_equals_final_A_mean_numeric_coincidence_witness_indices": [],
+          "physical_state_effect_supported": false,
+          "cognitive_cause": "UNKNOWN; no internal attention/explicit verbal plan or repeated counterfactual rollout is observed",
+          "confidence_scope": "observable execution errors, not proof of the neural cause of the action effect"
+        }
+      },
+      "baseline_and_action_outcomes": {
+        "CONTINUE": 0,
+        "RETRY": 0
+      },
+      "raw_evidence_present": true,
+      "matching_is_retrospective_not_validation": true
+    }
+  ],
+  "selection_count": 18,
+  "unique_control_checkpoints": 10,
+  "selected_unique_checkpoints": [
+    "cp_28e662dee199338e17d0db965e25dba6a872e834",
+    "cp_2a9859a822fcf679529846af00310efc6a0185a6",
+    "cp_2d49d70cc38d3fa1a93ee82bbc29f0e5024e2ee9",
+    "cp_362676d8830d3b73d41d5ad9144eae1f2f507dbe",
+    "cp_3ce98c822857e668aa8d7bfaba953a458b8db9a7",
+    "cp_44285d89e7a0bab3f97b0f03bc7d774443c45640",
+    "cp_6169eb68c31a1acb8591f9db14f959ad59abf0f4",
+    "cp_61f8668b09ce03bb9e3c31fefc2812efcf6e8567",
+    "cp_649f1684c8c4c935c6efc907912bc8e263fc17ae",
+    "cp_671e2cfd32663e99a0f66a8284b407213d7fa453",
+    "cp_6782f06cb0b41619581340aabed19dcb19f45cd1",
+    "cp_74926ad6556ea35adfa5fc4ebe552e25e77e3594",
+    "cp_a1fd77c0e1ca10fcc19a5d5a678506c561403fd3",
+    "cp_a69308789e19ee276d8570215420ffecab893220",
+    "cp_e706751a7a17eca794df2fa2bdea0c6c8aa170fd",
+    "cp_f11c1accfd363d46c6de0c3c41392f91b5bf400d"
+  ],
+  "deduplication": "Controls can be reused across targets; never counted as independent observations",
+  "same_template_nonharm_for_data_templates": "NONE in the recorded two instances; no controls were invented",
+  "partial_domain_matching_disclosed": true
+}
