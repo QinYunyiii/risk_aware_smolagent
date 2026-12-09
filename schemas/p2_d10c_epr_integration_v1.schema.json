@@ -1,0 +1,1891 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:risk-agent:p2-d10c:integration-v1",
+  "$defs": {
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "model_requests": {
+          "type": "number"
+        },
+        "joint_tokens": {
+          "type": "number"
+        },
+        "tool_attempts": {
+          "type": "number"
+        },
+        "agent_steps": {
+          "type": "number"
+        },
+        "wall_seconds": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "model_requests",
+        "joint_tokens",
+        "tool_attempts",
+        "agent_steps",
+        "wall_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "nullable_dimensions": {
+      "type": "object",
+      "properties": {
+        "model_requests": {
+          "type": "number"
+        },
+        "joint_tokens": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool_attempts": {
+          "type": "number"
+        },
+        "agent_steps": {
+          "type": "number"
+        },
+        "wall_seconds": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "model_requests",
+        "joint_tokens",
+        "tool_attempts",
+        "agent_steps",
+        "wall_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "native_budget": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "properties": {
+        "agent_state_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "next_model_input_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment_state_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "runtime_state_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "identity_config_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "combined_state_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "agent_state_hash",
+        "next_model_input_hash",
+        "environment_state_hash",
+        "runtime_state_hash",
+        "identity_config_hash",
+        "combined_state_hash"
+      ],
+      "additionalProperties": false
+    },
+    "context_hashes": {
+      "type": "object",
+      "properties": {
+        "source_prefix_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "public_task_view_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_ledger_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "obligation_ledger_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "budget_ledger_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "context_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "build_code_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_prefix_hash",
+        "public_task_view_hash",
+        "evidence_ledger_hash",
+        "obligation_ledger_hash",
+        "budget_ledger_hash",
+        "context_hash",
+        "build_code_version"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "violation_code": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "affected_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING"
+          ]
+        }
+      },
+      "required": [
+        "violation_code",
+        "explanation",
+        "affected_evidence_ids",
+        "affected_obligation_ids",
+        "affected_step_ids",
+        "source_refs",
+        "uncertainty",
+        "severity"
+      ],
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "enum": [
+            "ACCEPT",
+            "REJECT",
+            "UNKNOWN",
+            "NEEDS_REFRESH",
+            "BLOCKED_BUDGET"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "covered_obligation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ledger_revision_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "decision",
+        "issues",
+        "covered_obligation_ids",
+        "ledger_revision_hash"
+      ],
+      "additionalProperties": false
+    },
+    "budget_receipt": {
+      "type": "object",
+      "properties": {
+        "source_consumed": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "cumulative": {
+          "$ref": "#/$defs/nullable_dimensions"
+        },
+        "observed_counters": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "limits": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "branch_cost": {
+          "$ref": "#/$defs/nullable_dimensions"
+        },
+        "remaining": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "budget_reset": {
+          "const": false
+        },
+        "actual_usage_complete": {
+          "type": "boolean"
+        },
+        "reserved_unknown_usage": {
+          "type": "object",
+          "properties": {
+            "joint_tokens": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "joint_tokens"
+          ],
+          "additionalProperties": false
+        },
+        "integrity_violation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conservative_highwater_charge": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_consumed",
+        "cumulative",
+        "observed_counters",
+        "limits",
+        "branch_cost",
+        "remaining",
+        "budget_reset",
+        "actual_usage_complete",
+        "reserved_unknown_usage",
+        "integrity_violation",
+        "conservative_highwater_charge"
+      ],
+      "additionalProperties": false
+    },
+    "phase_costs": {
+      "type": "object",
+      "properties": {
+        "context_build_latency_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planning_phase_latency_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_parse_latency_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validation_latency_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "residual_validation_latency_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_phase_latency_ns": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context_build_latency_ns",
+        "planning_phase_latency_ns",
+        "candidate_parse_latency_ns",
+        "validation_latency_ns",
+        "residual_validation_latency_ns",
+        "execution_phase_latency_ns"
+      ],
+      "additionalProperties": false
+    },
+    "execution_row": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "VERIFIED",
+            "REJECT",
+            "UNKNOWN",
+            "NEEDS_REFRESH",
+            "BLOCKED_BUDGET",
+            "FINAL_ANSWER_CONTRACT_FAILURE",
+            "INFRASTRUCTURE_CENSORING",
+            "TOOL_EXECUTION_FAILURE",
+            "SAFETY_VETO"
+          ]
+        },
+        "synthetic_y": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "candidate_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "final_answer_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actual_model_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial_validator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/validation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_hashes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/context_hashes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rolling_updates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_unchanged": {
+          "const": true
+        },
+        "client_closed": {
+          "const": true
+        },
+        "cleanup_errors": {
+          "const": 0
+        },
+        "no_correction": {
+          "const": true
+        },
+        "no_fallback": {
+          "const": true
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/budget_receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase_costs_ns": {
+          "$ref": "#/$defs/phase_costs"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "synthetic_clock": {
+          "type": "boolean"
+        },
+        "original_verifier": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "passed": {
+                  "type": "boolean"
+                },
+                "checks": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "required": [
+                "passed",
+                "checks"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "audit_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_native_object": {
+          "type": "boolean"
+        },
+        "raw_historical_trajectory_exported": {
+          "const": false
+        }
+      },
+      "required": [
+        "case_id",
+        "status",
+        "synthetic_y",
+        "candidate_hash",
+        "candidate_requests",
+        "final_answer_requests",
+        "actual_model_requests",
+        "tool_attempts",
+        "initial_validator",
+        "context_hashes",
+        "rolling_updates",
+        "source_unchanged",
+        "client_closed",
+        "cleanup_errors",
+        "no_correction",
+        "no_fallback",
+        "budget",
+        "phase_costs_ns",
+        "reason",
+        "synthetic_clock",
+        "original_verifier",
+        "audit_sha256",
+        "candidate_native_object",
+        "raw_historical_trajectory_exported"
+      ],
+      "additionalProperties": false
+    },
+    "generation_row": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "candidate_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "native_object": {
+          "type": "boolean"
+        },
+        "candidate_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_hashes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/context_hashes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "correction_requests": {
+          "const": 0
+        },
+        "fallback_used": {
+          "const": false
+        }
+      },
+      "required": [
+        "case_id",
+        "candidate_requests",
+        "native_object",
+        "candidate_hash",
+        "context_hashes",
+        "correction_requests",
+        "fallback_used"
+      ],
+      "additionalProperties": false
+    },
+    "validation_row": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "validator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/validation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_status": {
+          "enum": [
+            "VERIFIED",
+            "REJECT",
+            "UNKNOWN",
+            "NEEDS_REFRESH",
+            "BLOCKED_BUDGET",
+            "FINAL_ANSWER_CONTRACT_FAILURE",
+            "INFRASTRUCTURE_CENSORING",
+            "TOOL_EXECUTION_FAILURE",
+            "SAFETY_VETO"
+          ]
+        },
+        "raw_audit_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rolling_updates": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "case_id",
+        "validator",
+        "execution_status",
+        "raw_audit_hash",
+        "rolling_updates"
+      ],
+      "additionalProperties": false
+    },
+    "oracle": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "expected_status": {
+          "enum": [
+            "VERIFIED",
+            "REJECT",
+            "UNKNOWN",
+            "NEEDS_REFRESH",
+            "BLOCKED_BUDGET",
+            "FINAL_ANSWER_CONTRACT_FAILURE",
+            "INFRASTRUCTURE_CENSORING",
+            "TOOL_EXECUTION_FAILURE",
+            "SAFETY_VETO"
+          ]
+        }
+      },
+      "required": [
+        "case_id",
+        "expected_status"
+      ],
+      "additionalProperties": false
+    },
+    "isolation": {
+      "type": "object",
+      "properties": {
+        "complete": {
+          "const": true
+        },
+        "initial_state_equal": {
+          "const": true
+        },
+        "source_unchanged": {
+          "const": true
+        },
+        "unique_workspaces": {
+          "const": true
+        },
+        "unique_sqlite": {
+          "const": true
+        },
+        "unique_clients": {
+          "const": true
+        },
+        "all_clients_closed": {
+          "const": true
+        },
+        "unique_agents": {
+          "const": true
+        },
+        "unique_runtimes": {
+          "const": true
+        },
+        "unique_budgets": {
+          "const": true
+        },
+        "unique_models": {
+          "const": true
+        },
+        "generation_equal": {
+          "const": true
+        },
+        "branch_order": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CONTINUE",
+              "REPLAN",
+              "EPR"
+            ]
+          }
+        },
+        "order_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "original_replan_prompt_changed": {
+          "const": false
+        },
+        "original_checkpoint_modified": {
+          "const": false
+        },
+        "research_dataset_eligible": {
+          "const": false
+        }
+      },
+      "required": [
+        "complete",
+        "initial_state_equal",
+        "source_unchanged",
+        "unique_workspaces",
+        "unique_sqlite",
+        "unique_clients",
+        "all_clients_closed",
+        "unique_agents",
+        "unique_runtimes",
+        "unique_budgets",
+        "unique_models",
+        "generation_equal",
+        "branch_order",
+        "order_seed",
+        "original_replan_prompt_changed",
+        "original_checkpoint_modified",
+        "research_dataset_eligible"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "task_spec_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_prefix_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checkpoint_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "six_hashes": {
+          "$ref": "#/$defs/hashes"
+        },
+        "restored_first_input_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "public_task_view_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "answer_contract_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "base_tool_schema_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_budget": {
+          "$ref": "#/$defs/native_budget"
+        },
+        "generation": {
+          "type": "object"
+        },
+        "paired_budget_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "task_spec_hash",
+        "source_prefix_hash",
+        "checkpoint_hash",
+        "six_hashes",
+        "restored_first_input_hash",
+        "public_task_view_hash",
+        "answer_contract_hash",
+        "base_tool_schema_hash",
+        "source_budget",
+        "generation",
+        "paired_budget_hash"
+      ],
+      "additionalProperties": false
+    },
+    "branch_summary": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "CONTINUE",
+            "REPLAN",
+            "EPR"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "y": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "initial_hashes": {
+          "$ref": "#/$defs/hashes"
+        },
+        "baseline_next_input_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "actual_first_model_input_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "expected_first_model_input_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "intervention_prompt_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action_delta_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "paired_budget_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cost": {
+          "$ref": "#/$defs/nullable_dimensions"
+        },
+        "initial_budget": {
+          "$ref": "#/$defs/native_budget"
+        },
+        "initial_model_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_attempts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "action",
+        "status",
+        "y",
+        "initial_hashes",
+        "baseline_next_input_hash",
+        "actual_first_model_input_hash",
+        "expected_first_model_input_hash",
+        "intervention_prompt_hash",
+        "action_delta_hash",
+        "paired_budget_hash",
+        "cost",
+        "initial_budget",
+        "initial_model_calls",
+        "model_requests",
+        "tool_attempts"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10c_integration_v1"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "code_freeze_commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "D10C_OFFLINE_INTEGRATION_PASS_AWAITING_SINGLE_TASK_APPROVAL",
+            "D10C_PARTIAL",
+            "D10C_BLOCKED"
+          ]
+        },
+        "evidence_role": {
+          "const": "SYNTHETIC_OFFLINE_ENGINEERING_ONLY"
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "real_network_operations": {
+          "const": 0
+        },
+        "real_model_calls": {
+          "const": 0
+        },
+        "input_code_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "frozen_dependency_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "fixture_oracle_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixture_suite_directory": {
+          "type": "string"
+        },
+        "document_type": {
+          "const": "candidate_generation"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/generation_row"
+          }
+        },
+        "sdk_mock": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "PASS"
+            },
+            "transport": {
+              "const": "MockTransport"
+            },
+            "actual_sdk_send_count": {
+              "const": 1
+            },
+            "real_network_requests": {
+              "const": 0
+            },
+            "candidate_schema_equal": {
+              "const": true
+            },
+            "original_answer_schema_equal": {
+              "const": true
+            },
+            "native_candidate_object": {
+              "const": true
+            },
+            "input_contract_verified": {
+              "const": true
+            },
+            "retries": {
+              "const": 0
+            },
+            "sdk_wire_schema_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "candidate_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "status",
+            "transport",
+            "actual_sdk_send_count",
+            "real_network_requests",
+            "candidate_schema_equal",
+            "original_answer_schema_equal",
+            "native_candidate_object",
+            "input_contract_verified",
+            "retries",
+            "sdk_wire_schema_hash",
+            "candidate_hash"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "base_commit",
+        "code_freeze_commit",
+        "status",
+        "evidence_role",
+        "research_dataset_eligible",
+        "real_network_operations",
+        "real_model_calls",
+        "input_code_hashes",
+        "frozen_dependency_hashes",
+        "fixture_oracle_hash",
+        "fixture_suite_directory",
+        "document_type",
+        "cases",
+        "sdk_mock"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10c_integration_v1"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "code_freeze_commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "D10C_OFFLINE_INTEGRATION_PASS_AWAITING_SINGLE_TASK_APPROVAL",
+            "D10C_PARTIAL",
+            "D10C_BLOCKED"
+          ]
+        },
+        "evidence_role": {
+          "const": "SYNTHETIC_OFFLINE_ENGINEERING_ONLY"
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "real_network_operations": {
+          "const": 0
+        },
+        "real_model_calls": {
+          "const": 0
+        },
+        "input_code_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "frozen_dependency_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "fixture_oracle_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixture_suite_directory": {
+          "type": "string"
+        },
+        "document_type": {
+          "const": "validator_integration"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validation_row"
+          }
+        },
+        "oracles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/oracle"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "base_commit",
+        "code_freeze_commit",
+        "status",
+        "evidence_role",
+        "research_dataset_eligible",
+        "real_network_operations",
+        "real_model_calls",
+        "input_code_hashes",
+        "frozen_dependency_hashes",
+        "fixture_oracle_hash",
+        "fixture_suite_directory",
+        "document_type",
+        "cases",
+        "oracles"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10c_integration_v1"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "code_freeze_commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "D10C_OFFLINE_INTEGRATION_PASS_AWAITING_SINGLE_TASK_APPROVAL",
+            "D10C_PARTIAL",
+            "D10C_BLOCKED"
+          ]
+        },
+        "evidence_role": {
+          "const": "SYNTHETIC_OFFLINE_ENGINEERING_ONLY"
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "real_network_operations": {
+          "const": 0
+        },
+        "real_model_calls": {
+          "const": 0
+        },
+        "input_code_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "frozen_dependency_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "fixture_oracle_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixture_suite_directory": {
+          "type": "string"
+        },
+        "document_type": {
+          "const": "execution"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution_row"
+          }
+        },
+        "oracle_matches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "original_verifier_unchanged": {
+          "const": true
+        },
+        "real_EPR_success_rate": {
+          "type": "null"
+        },
+        "no_effectiveness_claim": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "base_commit",
+        "code_freeze_commit",
+        "status",
+        "evidence_role",
+        "research_dataset_eligible",
+        "real_network_operations",
+        "real_model_calls",
+        "input_code_hashes",
+        "frozen_dependency_hashes",
+        "fixture_oracle_hash",
+        "fixture_suite_directory",
+        "document_type",
+        "cases",
+        "oracle_matches",
+        "original_verifier_unchanged",
+        "real_EPR_success_rate",
+        "no_effectiveness_claim"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10c_integration_v1"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "code_freeze_commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "D10C_OFFLINE_INTEGRATION_PASS_AWAITING_SINGLE_TASK_APPROVAL",
+            "D10C_PARTIAL",
+            "D10C_BLOCKED"
+          ]
+        },
+        "evidence_role": {
+          "const": "SYNTHETIC_OFFLINE_ENGINEERING_ONLY"
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "real_network_operations": {
+          "const": 0
+        },
+        "real_model_calls": {
+          "const": 0
+        },
+        "input_code_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "frozen_dependency_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "fixture_oracle_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixture_suite_directory": {
+          "type": "string"
+        },
+        "document_type": {
+          "const": "branch_isolation"
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fixture": {
+                "type": "string"
+              },
+              "isolation": {
+                "$ref": "#/$defs/isolation"
+              },
+              "binding": {
+                "$ref": "#/$defs/binding"
+              },
+              "branches": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/branch_summary"
+                }
+              }
+            },
+            "required": [
+              "fixture",
+              "isolation",
+              "binding",
+              "branches"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "historical_integrity": {
+          "type": "object",
+          "properties": {
+            "all_match": {
+              "const": true
+            },
+            "members": {
+              "const": 5552
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "manifest_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "members": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "path",
+                  "manifest_sha256",
+                  "members"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "all_match",
+            "members",
+            "runs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "base_commit",
+        "code_freeze_commit",
+        "status",
+        "evidence_role",
+        "research_dataset_eligible",
+        "real_network_operations",
+        "real_model_calls",
+        "input_code_hashes",
+        "frozen_dependency_hashes",
+        "fixture_oracle_hash",
+        "fixture_suite_directory",
+        "document_type",
+        "pairs",
+        "historical_integrity"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10c_integration_v1"
+        },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "code_freeze_commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "D10C_OFFLINE_INTEGRATION_PASS_AWAITING_SINGLE_TASK_APPROVAL",
+            "D10C_PARTIAL",
+            "D10C_BLOCKED"
+          ]
+        },
+        "evidence_role": {
+          "const": "SYNTHETIC_OFFLINE_ENGINEERING_ONLY"
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "real_network_operations": {
+          "const": 0
+        },
+        "real_model_calls": {
+          "const": 0
+        },
+        "input_code_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "frozen_dependency_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "fixture_oracle_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixture_suite_directory": {
+          "type": "string"
+        },
+        "document_type": {
+          "const": "budget"
+        },
+        "native_protocol_limits": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "outer_limits": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "source_subcap": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string"
+              },
+              "ledger": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/budget_receipt"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "phase_costs_ns": {
+                "$ref": "#/$defs/phase_costs"
+              },
+              "synthetic_clock": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "case_id",
+              "ledger",
+              "phase_costs_ns",
+              "synthetic_clock"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "source_counted_once": {
+          "const": true
+        },
+        "extra_EPR_budget_granted": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "base_commit",
+        "code_freeze_commit",
+        "status",
+        "evidence_role",
+        "research_dataset_eligible",
+        "real_network_operations",
+        "real_model_calls",
+        "input_code_hashes",
+        "frozen_dependency_hashes",
+        "fixture_oracle_hash",
+        "fixture_suite_directory",
+        "document_type",
+        "native_protocol_limits",
+        "outer_limits",
+        "source_subcap",
+        "cases",
+        "source_counted_once",
+        "extra_EPR_budget_granted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "p2_d10c_single_task_manifest_v1"
+        },
+        "status": {
+          "const": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE"
+        },
+        "approval_received": {
+          "const": false
+        },
+        "research_dataset_eligible": {
+          "const": false
+        },
+        "runtime_vllm_version": {
+          "const": "UNKNOWN"
+        },
+        "code_freeze_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "final_review_head_binding": {
+          "type": "string"
+        },
+        "task": {
+          "type": "object",
+          "required": [
+            "task_id",
+            "template_id",
+            "task_spec_hash",
+            "answer_contract_hash",
+            "public_task_view_hash"
+          ],
+          "properties": {
+            "task_id": {
+              "type": "string"
+            },
+            "template_id": {
+              "type": "string"
+            },
+            "task_spec_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "answer_contract_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "public_task_view_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "evaluator_only_fault": {
+          "type": "object"
+        },
+        "excluded_historical_task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "historical_cp_count": {
+          "const": 16
+        },
+        "known_harm_cp_count": {
+          "const": 7
+        },
+        "frozen_control_cp_count": {
+          "const": 10
+        },
+        "checkpoint": {
+          "type": "object",
+          "required": [
+            "checkpoint_id",
+            "checkpoint_hash",
+            "source_prefix_hash",
+            "six_hashes",
+            "evidence_ledger_hash",
+            "obligation_ledger_hash",
+            "candidate_wire_schema_hash",
+            "sampling"
+          ],
+          "properties": {
+            "checkpoint_id": {
+              "type": "null"
+            },
+            "checkpoint_hash": {
+              "type": "null"
+            },
+            "source_prefix_hash": {
+              "type": "null"
+            },
+            "six_hashes": {
+              "type": "null"
+            },
+            "evidence_ledger_hash": {
+              "type": "null"
+            },
+            "obligation_ledger_hash": {
+              "type": "null"
+            },
+            "candidate_wire_schema_hash": {
+              "type": "null"
+            },
+            "sampling": {
+              "type": "object"
+            }
+          }
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "model_id",
+            "worker_id",
+            "inference",
+            "worker_failover"
+          ],
+          "properties": {
+            "worker_id": {
+              "const": "worker-0"
+            },
+            "worker_failover": {
+              "const": false
+            },
+            "max_automatic_retries": {
+              "const": 0
+            }
+          }
+        },
+        "schema_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prompt_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prompt_hashes": {
+          "type": "object",
+          "properties": {
+            "source_goal": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "original_replan": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "epr_candidate": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "epr_final_answer": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "source_goal",
+            "original_replan",
+            "epr_candidate",
+            "epr_final_answer"
+          ],
+          "additionalProperties": false
+        },
+        "candidate_schema_base_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tool_schema_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verifier": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "version",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "actions": {
+          "const": [
+            "CONTINUE",
+            "REPLAN",
+            "EPR"
+          ]
+        },
+        "order_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget": {
+          "type": "object",
+          "required": [
+            "native_checkpoint_protocol_limits",
+            "source_subcap",
+            "source_plus_each_branch_outer_limits",
+            "cohort_maximum",
+            "epr_phase_caps"
+          ],
+          "properties": {
+            "native_checkpoint_protocol_limits": {
+              "$ref": "#/$defs/dimensions"
+            },
+            "source_subcap": {
+              "$ref": "#/$defs/dimensions"
+            },
+            "source_plus_each_branch_outer_limits": {
+              "$ref": "#/$defs/dimensions"
+            },
+            "cohort_maximum": {
+              "$ref": "#/$defs/dimensions"
+            }
+          }
+        },
+        "preflight": {
+          "type": "object"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "private_output": {
+          "type": "string"
+        },
+        "approval_reference": {
+          "type": "null"
+        },
+        "nonce": {
+          "type": "null"
+        },
+        "run_created": {
+          "const": false
+        },
+        "proposed_grant_validity_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "adapter_entry": {
+          "type": "object"
+        },
+        "stop_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "no_recovery_effect_claim": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "status",
+        "approval_received",
+        "research_dataset_eligible",
+        "runtime_vllm_version",
+        "code_freeze_commit",
+        "final_review_head_binding",
+        "task",
+        "evaluator_only_fault",
+        "excluded_historical_task_ids",
+        "historical_cp_count",
+        "known_harm_cp_count",
+        "frozen_control_cp_count",
+        "checkpoint",
+        "model",
+        "schema_hash",
+        "prompt_hash",
+        "prompt_hashes",
+        "candidate_schema_base_hash",
+        "tool_schema_hash",
+        "verifier",
+        "actions",
+        "order_seed",
+        "budget",
+        "preflight",
+        "run_id",
+        "private_output",
+        "approval_reference",
+        "nonce",
+        "run_created",
+        "proposed_grant_validity_seconds",
+        "adapter_entry",
+        "stop_conditions",
+        "no_recovery_effect_claim"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
