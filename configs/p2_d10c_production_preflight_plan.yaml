@@ -1,0 +1,30 @@
+schema: p2_d10c_production_preflight_plan_v1
+status: PROPOSED_NOT_APPROVED_NOT_EXECUTABLE
+worker_id: worker-0
+limits:
+  ssh: 2
+  get: 1
+  full_preparations: 1
+  weight_bytes: 16381550382
+maximum_wall_seconds: 14550
+phases:
+- prepare
+- refresh
+- GET /v1/models
+time_evidence: separated_identity_time_evidence_v2
+TLS_verification: true
+strict_known_hosts: true
+automatic_retries: 0
+failover: false
+tunnels_created: 0
+remote_writes: false
+vllm_operations: false
+GPU_operations: false
+owned_windows_proxy_cleanup: only this SSH-created PID AND exact UTC process-start
+  identity
+required_software_metadata:
+- service PID and Python environment
+- vLLM package/version or UNKNOWN
+- model/weight/tokenizer identity
+- CUDA/driver/launch metadata or UNKNOWN
+research_dataset_eligible: false

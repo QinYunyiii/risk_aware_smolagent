@@ -1,0 +1,83 @@
+{
+  "schema_version": "p2_d10c_live_admission_acceptance_v1",
+  "status": "D10C4_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL",
+  "base_commit": "967cf161610ec33211e4369c73d9f4c6a2129771",
+  "code_freeze_commit": "c7a8672aa5e8b3514ede3aed9fc5acd5922ed156",
+  "manifest_sha256": "d7ab3bbd9b01cd79d5faf949067e003adbe486dd597a2319fcd9a98c2e9137f0",
+  "dependency_hash": "1dfbdac2eeea82fa2ac86bae49fe4717867c472e88eb8d79c67dd7e9c2dcb53a",
+  "private_evidence_hashes": {
+    "runs/phase2_live_launch/engineering_pilot_attempt2_20261204_201432_222740d2/live_ssh_audit.json": "58e9f4be1112920b58e184b4437c1f45a19cd55837c268aab5ddda1198ee6e9b"
+  },
+  "evidence_role": "SYNTHETIC_AUTH_FIXTURE_NOT_LIVE_AUTHORIZATION",
+  "real_operations": {
+    "SSH": 0,
+    "GET": 0,
+    "TLS": 0,
+    "Qwen": 0,
+    "Source": 0,
+    "Checkpoint": 0,
+    "Restore": 0,
+    "GPU": 0,
+    "training": 0
+  },
+  "real_nonce_claimed": false,
+  "real_parent_created": false,
+  "real_run_created": false,
+  "tests": {
+    "total": 453,
+    "new": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "4321f190a986c8decc8fa88bbf4bfe5fbaeace81774c34e8a65456071a7ed44a"
+  },
+  "mock_pipeline": {
+    "status": "PAIRED_SINGLE_TASK_COMPLETE",
+    "phases": [
+      "source",
+      "CONTINUE",
+      "EPR",
+      "REPLAN"
+    ],
+    "model_sends": 15,
+    "source_counted_once": true,
+    "total_joint_tokens": 540,
+    "tool_attempts": 16,
+    "all_clients_closed": true,
+    "source_immutable": true,
+    "dynamic_registered_before_send": true,
+    "fixture_dynamic_hash_is_not_prospective_hash": true,
+    "independent_real_trials": 0
+  },
+  "historical_integrity": {
+    "all_match": true,
+    "members": 5552,
+    "runs": [
+      {
+        "path": "runs/phase2_p2_d9_expansion/p2_d9_expansion48_20261208_001",
+        "manifest_sha256": "d1eb378926ed7719afff098fc3f3277d2ddc91ad7de0b13453a98987b3f5bc48",
+        "members": 2355
+      },
+      {
+        "path": "runs/phase2_p2_d9_continuation/p2_d9_continuation28_v2_20261208_001",
+        "manifest_sha256": "bef97df904544c6798095e46c343deb9ec30a4cb948db9e3373e4d6f73445633",
+        "members": 3197
+      }
+    ]
+  },
+  "budget_hash": "8a7ed2186a1a7ea4e5449f718dd0ab4ed80868e391c1195391fc65054ee67d4a",
+  "prompt_hashes": {
+    "source_goal": "90a7332c2b7eac699ae48decf5469fd40abbeaedc0ca3e45be0a52918536966f",
+    "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+    "epr_candidate": "8b154e52e34ee637ed2e49789e39672ec0363cbbe84357a76f25291271044081",
+    "epr_final_answer": "3680e86b5b8b9013a1f0b34a998485ac82cbde5456936a338a04c319427a4b34"
+  },
+  "tool_schema_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f",
+  "candidate_schema_base_hash": "53f73b3335f04cfa8e7dcbfd47b5e83f4c12918a386833f489b2b47ce48a8309",
+  "research_dataset_eligible": false,
+  "known_trust_limitations": [
+    "Existing trusted local-account mode; not independent signing and not an OS/Python sandbox",
+    "Trusted host must supply the actual new scoped user event; JSON/CLI flags alone cannot grant execution",
+    "No real identity/preflight or live model capability has been validated this stage"
+  ]
+}
