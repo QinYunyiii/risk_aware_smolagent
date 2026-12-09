@@ -99,8 +99,10 @@ class LiveGateAuthorization:
                 type(self.checkpoint_ids) is not tuple or len(self.checkpoint_ids) != (4 if expansion else 1)
                 or len(set(self.checkpoint_ids)) != len(self.checkpoint_ids)):
             raise LiveAdmissionDenied("only_one_explicit_checkpoint_per_approval")
+        d10c = self.approval_scope in {'GATE_D10C_SINGLE_TASK', 'GATE_D10C_PHASE'}
+        actions = {"CONTINUE", "REPLAN", "EPR"} if d10c else {"CONTINUE", "REPLAN", "RETRY"}
         if (type(self.permitted_actions) is not tuple or len(set(self.permitted_actions)) != len(self.permitted_actions)
-                or not set(self.permitted_actions) <= {"CONTINUE", "REPLAN", "RETRY"}):
+                or not set(self.permitted_actions) <= actions):
             raise LiveAdmissionDenied("invalid_action_scope")
         if self.allowed_network_destinations != (origin(self.endpoint),):
             raise LiveAdmissionDenied("network_destination_scope_mismatch")
@@ -117,7 +119,10 @@ class LiveGateAuthorization:
             raise LiveAdmissionDenied("unsupported_compute_budget_unit")
         if _date(self.expires_at) <= _date(self.issued_at):
             raise LiveAdmissionDenied("invalid_approval_validity")
-        if self.approval_scope == "GATE_B0_MODELS_PREFLIGHT":
+        if d10c:
+            from risk_agent_epr.live.contracts import validate_native_scope
+            validate_native_scope(self)
+        elif self.approval_scope == "GATE_B0_MODELS_PREFLIGHT":
             if self.permitted_actions or self.maximum_branch_count or self.maximum_model_requests or self.maximum_completion_tokens or self.maximum_prompt_tokens or self.maximum_network_requests != 1:
                 raise LiveAdmissionDenied("B0_must_be_one_GET_and_no_generation")
         elif self.approval_scope in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT", "GATE_EXPANSION_TASK_SOURCE_CONTINUE"}:
@@ -334,6 +339,12 @@ class AuthorizationSession:
         self.maximum_total_tokens = maximum_total_tokens
         self._parent_check = None
         self._parent_abort = None
+        if self.authorization.approval_scope in {'GATE_D10C_SINGLE_TASK', 'GATE_D10C_PHASE'}:
+            from risk_agent_epr.live.admission import D10CSessionVerifier
+            if type(verifier) is not D10CSessionVerifier:
+                raise LiveAdmissionDenied('D10C_consumed_parent_verifier_required')
+            self._parent_check = verifier.assert_current
+            self._parent_abort = verifier.parent.abort
         if self.authorization.approval_scope == 'GATE_B2_FROZEN_CHECKPOINT':
             from .frozen_batch_admission import BatchCheckpointVerifier
             if type(verifier) is not BatchCheckpointVerifier:
@@ -388,7 +399,7 @@ class AuthorizationSession:
         with self.lock:
             self.check()
             a = self.authorization
-            if (a.approval_scope not in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT", "GATE_EXPANSION_TASK_SOURCE_CONTINUE"} or candidate_id not in a.candidate_ids
+            if (a.approval_scope not in {"GATE_B1_SINGLE_CHECKPOINT", "GATE_B2_FROZEN_CHECKPOINT", "GATE_EXPANSION_TASK_SOURCE_CONTINUE", "GATE_D10C_PHASE"} or candidate_id not in a.candidate_ids
                     or checkpoint_id not in a.checkpoint_ids or action not in a.permitted_actions):
                 if self._parent_abort is not None:self.abort()
                 raise LiveAdmissionDenied("branch_outside_authorization_scope")

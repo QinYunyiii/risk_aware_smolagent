@@ -1,0 +1,93 @@
+"""Exact one-task scope on the existing AuthorizationSession DTO."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+from risk_agent.agent.agent_state_adapter import canonical_hash
+from risk_agent.intervention.live_gate_authorization import LiveAdmissionDenied, _date
+from risk_agent.intervention.live_preflight import configuration_identity
+from risk_agent_epr.integration.budget import LIMITS, SOURCE_LIMITS
+
+BASE = '967cf161610ec33211e4369c73d9f4c6a2129771'
+MANIFEST = 'docs/phase2/audits/p2_d10c_single_task_manifest_v2.json'
+ACCEPTANCE = 'docs/phase2/audits/p2_d10c_live_admission_acceptance.json'
+ROLE = 'SYNTHETIC_AUTH_FIXTURE_NOT_LIVE_AUTHORIZATION'
+ACTIONS = ('CONTINUE', 'REPLAN', 'EPR')
+ORDER = ('CONTINUE', 'EPR', 'REPLAN')
+PARENT_LIMITS = dict(model_requests=19, joint_tokens=118432, tool_attempts=20, agent_steps=26, wall_seconds=900)
+PREFLIGHT_LIMITS = dict(ssh=2, get=1, full_preparations=1, weight_bytes=16381550382)
+
+
+def require(ok: bool, reason: str) -> None:
+    if not ok:
+        raise LiveAdmissionDenied('D10C4_'+reason)
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_native_scope(a) -> None:
+    """EPR is legal only in the new exact scope, never in old B1/B2 grants."""
+    require(a.worker_id == 'worker-0' and a.model_id == 'Qwen/Qwen3-8B', 'native_worker_model')
+    if a.approval_scope == 'GATE_D10C_SINGLE_TASK':
+        require(a.permitted_actions == ACTIONS and a.maximum_branch_count == 3
+            and a.maximum_model_requests == 19 and a.maximum_network_requests == 20
+            and a.maximum_prompt_tokens == 118432 and a.maximum_completion_tokens == 19456
+            and a.maximum_wall_time == 15450 and a.maximum_compute_or_cost_budget == 15450,
+            'native_parent_caps')
+    else:
+        require(len(a.permitted_actions) == 1 and a.permitted_actions[0] in ACTIONS
+            and a.maximum_branch_count == 1 and 1 <= a.maximum_model_requests <= 9
+            and a.maximum_network_requests == a.maximum_model_requests
+            and 0 < a.maximum_prompt_tokens <= 50000
+            and 0 < a.maximum_completion_tokens <= a.maximum_model_requests*1024
+            and 0 < a.maximum_wall_time <= 300 and 0 < a.maximum_compute_or_cost_budget <= 300,
+            'native_phase_caps')
+    require(0 < (_date(a.expires_at)-_date(a.issued_at)).total_seconds() <= 18000, 'native_expiry')
+
+
+def bindings(manifest: dict, manifest_sha: str, head: str, settings) -> dict:
+    t = manifest['task']; ident = configuration_identity(settings, 'worker-0')
+    require(manifest['status'] == 'PROPOSED_NOT_APPROVED_NOT_EXECUTABLE'
+        and manifest['approval_received'] is False and manifest['research_dataset_eligible'] is False,
+        'proposal_not_permission')
+    require(tuple(manifest['actions']) == ACTIONS and manifest['budget']['cohort_maximum'] == PARENT_LIMITS
+        and manifest['budget']['source_subcap'] == SOURCE_LIMITS
+        and manifest['budget']['source_plus_each_branch_outer_limits'] == LIMITS, 'budget_or_actions')
+    return dict(schema='p2_d10c_single_task_grant_v1', final_head=head,
+        code_freeze_commit=manifest['code_freeze_commit'], manifest_sha256=manifest_sha,
+        task_id=t['task_id'], task_spec_hash=t['task_spec_hash'], fixture_hash=t['fixture_hash'],
+        answer_contract_hash=t['answer_contract_hash'], public_task_view_hash=t['public_task_view_hash'],
+        epr_schema_hash=manifest['schema_hash'], candidate_schema_hash=manifest['candidate_schema_base_hash'],
+        tool_schema_hash=manifest['tool_schema_hash'], prompt_hashes=manifest['prompt_hashes'],
+        verifier_hash=manifest['verifier']['sha256'], model_id=ident['model_id'], worker_id='worker-0',
+        generation_config_hash=ident['generation_config_hash'], run_id=manifest['run_id'],
+        actions=list(ACTIONS), sampling=manifest['checkpoint']['sampling'],
+        budget_hash=canonical_hash(manifest['budget']),
+        identity_requirements=manifest['identity_requirements'],
+        nonce_scope='p2_d10c4:'+manifest['run_id'], research_dataset_eligible=False)
+
+
+def validate_grant(grant: dict, expected: dict, *, now, fixture: bool) -> dict:
+    extra = {'reference', 'nonce', 'issued_at', 'expires_at', 'evidence_role'}
+    require(set(grant) == set(expected) | extra, 'grant_fields')
+    require(all(grant[k] == v for k, v in expected.items()), 'grant_scope_mismatch')
+    require(type(grant['reference']) is str and grant['reference'].startswith(
+        'fixture:' if fixture else 'USER_CONFIRMED_P2_D10C4_'), 'new_reference')
+    require(type(grant['nonce']) is str and len(grant['nonce']) >= 24, 'nonce_required')
+    require(grant['evidence_role'] == (ROLE if fixture else 'USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED'), 'grant_role')
+    require(_date(grant['issued_at']) <= now < _date(grant['expires_at'])
+        and 0 < (_date(grant['expires_at'])-_date(grant['issued_at'])).total_seconds() <= 18000, 'grant_expired')
+    return dict(grant)
+
+
+def receipt_scope(grant: dict) -> str:
+    return canonical_hash(grant)
+
+
+def checkpoint_slot(manifest: dict) -> str:
+    """Reserved name only, not a claim about a future CP's contents or hashes."""
+    return 'cp_'+hashlib.sha256((manifest['run_id']+':'+manifest['task']['task_id']+':d10c4').encode()).hexdigest()[:40]

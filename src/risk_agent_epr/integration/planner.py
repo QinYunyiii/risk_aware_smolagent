@@ -95,10 +95,8 @@ class PlanGenerator:
         self.tool = None
         self.used = False
 
-    def generate(self, *, agent, model, baseline, context, budget, recorder):
-        if self.used:
-            raise PermissionError("second_candidate_request_forbidden")
-        self.used = True
+    def bound_schema(self, context):
+        """Authoritative context binding, also used by the production wire gate."""
         bound_schema = copy.deepcopy(self.schema)
         fixed = dict(checkpoint_id=context.body["evidence"]["checkpoint_id"],
             public_view_hash=context.view.view_hash, budget_ledger_id=context.body["budget"]["ledger_id"],
@@ -112,6 +110,13 @@ class PlanGenerator:
         item["predicates"]["maxItems"] = 1
         for key in ("model_requests", "joint_tokens"):
             bound_schema["properties"]["budget_estimate"]["properties"][key]["const"] = 0
+        return bound_schema
+
+    def generate(self, *, agent, model, baseline, context, budget, recorder):
+        if self.used:
+            raise PermissionError("second_candidate_request_forbidden")
+        self.used = True
+        bound_schema = self.bound_schema(context)
         self.tool = CandidateTool(bound_schema)
         frame = budget.frame(final=False, sync=False)
         if frame.remaining["model_requests"] < 1 or frame.remaining["joint_tokens"] < 9216 or frame.remaining["agent_steps"] < 1:

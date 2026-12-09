@@ -1,0 +1,395 @@
+"""One C4 parent using the existing nonce, quota, clock and Session machinery."""
+from __future__ import annotations
+
+from dataclasses import asdict
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import time
+
+from risk_agent.agent.agent_state_adapter import canonical_hash
+from risk_agent.agent.worker_router import RemoteModelSettings
+from risk_agent.benchmark.task_generator import task_to_dict
+from risk_agent.collection.day5_gate import checkpoint_inventory
+from risk_agent.intervention.live_gate_authorization import (
+    AuthorizationSession, LiveGateAuthorization, ApprovalEnvelope, NonceLedger, origin, _date)
+from risk_agent.intervention.live_preflight import git_head, require_clean_worktree, configuration_identity
+from risk_agent.intervention.model_backed_runner import write_json
+from risk_agent.intervention.operator_trust_store import strict_json
+from risk_agent.intervention.standing_authorization import DurableQuota
+from risk_agent.intervention.user_confirmed_admission import require_user_confirmation_witness, _open_local_ledger
+from risk_agent_d91.time_evidence import TimeEvidenceSession
+from risk_agent_d93.admission import ClockBridge
+from risk_agent_epr.integration.proposal import prospective_task
+from risk_agent_epr.integration.controller import frozen_binding
+from risk_agent_epr.integration.budget import LIMITS, SOURCE_LIMITS
+from .contracts import (BASE, MANIFEST, ACCEPTANCE, ROLE, ACTIONS, ORDER, PARENT_LIMITS,
+    PREFLIGHT_LIMITS, require, sha, bindings, validate_grant, receipt_scope, checkpoint_slot)
+
+_FACTORY = object()
+
+
+class D10CSessionVerifier:
+    """Required by native AuthorizationSession; a JSON cannot supply this parent."""
+    def __init__(self, parent, digest, phase, *, token=None):
+        require(token is _FACTORY and type(parent) is SingleTaskParent, 'verifier_requires_trusted_parent_factory')
+        self.parent, self.digest, self.phase = parent, digest, phase
+
+    def assert_current(self):
+        self.parent.check()
+        if self.phase != 'parent':
+            require(self.parent.active is not None and self.parent.active['name'] == self.phase,
+                    'child_outside_active_parent_phase')
+
+    def verify(self, envelope):
+        self.assert_current()
+        return envelope.authorization.digest == self.digest and envelope.proof == self.parent.digest.encode()
+
+
+class SingleTaskParent:
+    def __init__(self, token, *, root, directory, manifest, raw_manifest, grant,
+                 witness, ledger, offline, clock=time.monotonic, sample=None):
+        require(token is _FACTORY, 'trusted_factory_required')
+        self.root, self.output = root.resolve(), directory.resolve()
+        self.manifest, self.manifest_sha = json.loads(json.dumps(manifest)), hashlib.sha256(raw_manifest).hexdigest()
+        self.grant, self.offline, self.witness = dict(grant), offline, witness
+        self.ledger, self.clock, self.commit = ledger, clock, git_head(root)
+        self.settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
+        self.reference, self.run_id = grant['reference'], manifest['run_id']
+        self.digest = receipt_scope(grant)
+        self.started = clock(); self.task_started = None
+        self.failed = self.closed = False; self.active = None; self.source = None
+        self.receipts = []; self._phase_names = []; self.checkpoint = None; self.pair = None
+        self.preflight = None; self.proof = None; self.session = None
+        self._settlement = None
+        self.slot = checkpoint_slot(manifest)
+        task, self.contract, fault, _ = prospective_task(root)
+        self.task, self.fault = task, fault
+        self._manifest_seal = canonical_hash(self.manifest)
+        self._grant_seal = canonical_hash(self.grant)
+        self._task_seal = canonical_hash(task_to_dict(task))
+        self._scope = (self.root, self.output, self.offline, self.clock, self.ledger, self.witness, self.commit)
+        self._dependencies = dict(manifest['dependencies'])
+        self._private_dependencies = dict(manifest['private_evidence_dependencies'])
+        # Every scope check precedes nonce claims and output creation.
+        self.check(initial=True)
+        ledger.claim_record('d10c4:approval:'+self.reference, self.digest)
+        ledger.claim_record('d10c4:nonce:'+grant['nonce'], self.digest)
+        ledger.claim_record('d10c4:run:'+self.run_id, self.digest)
+        self.output.mkdir(parents=True, exist_ok=False, mode=0o700)
+        self.quota = DurableQuota(self.output/'task_quota.json', limits=PARENT_LIMITS, scope=self.digest)
+        self.preflight_quota = DurableQuota(self.output/'preflight_quota.json', limits=PREFLIGHT_LIMITS, scope=self.digest)
+        self.time_context = TimeEvidenceSession(ledger=ledger, directory=self.output/'clock_domain', sample=sample)
+        self.utc = ClockBridge(self.time_context, self.output/'shared_clock.jsonl', self.abort)
+        self._clock_seal = (self.time_context, self.utc)
+        self.session = self._session('parent', dict(model_requests=19, joint_tokens=118432,
+            wall_seconds=15450), 'GATE_D10C_SINGLE_TASK', ACTIONS)
+        self._root_snapshot = self._snapshot(self.session)
+        self._root_identity = self.session
+        write_json(self.output/'parent_receipt.json', dict(schema='p2_d10c_single_task_grant_v1',
+            grant=grant, grant_digest=self.digest, confirmation_sha256=None if offline else
+            witness.record['source_message_sha256'], evidence_role=ROLE if offline else grant['evidence_role'],
+            research_dataset_eligible=False))
+
+    @staticmethod
+    def _snapshot(session):
+        return (session.requests, session.model_requests, session.prompt_tokens, session.completion_tokens,
+                session.compute_seconds, session.started, session.maximum_total_tokens)
+
+    def check(self, initial=False):
+        try:
+            return self._check(initial=initial)
+        except BaseException:
+            self.abort()
+            raise
+
+    def _check(self, initial=False):
+        require(not self.failed and not self.closed, 'parent_stopped')
+        require(self._scope == (self.root, self.output, self.offline, self.clock, self.ledger, self.witness, self.commit)
+            and canonical_hash(self.manifest) == self._manifest_seal
+            and canonical_hash(self.grant) == self._grant_seal
+            and canonical_hash(task_to_dict(self.task)) == self._task_seal, 'parent_scope_changed')
+        require(git_head(self.root) == self.commit, 'HEAD_changed')
+        require(self.slot == checkpoint_slot(self.manifest)
+            and self.contract.digest == self.manifest['task']['answer_contract_hash']
+            and canonical_hash(self.fault) == self.manifest['task']['fault_config_hash'], 'task_contract_or_fault_changed')
+        if hasattr(self, 'bindings'):
+            b = self.binding
+            require(len(self.bindings) == 1 and b.case.task is self.task
+                and b.case.fault_case is self.fault and b.case.worker_id == 'worker-0'
+                and b.checkpoint_ids == (self.slot,) and b.cohort_manifest_sha256 == self.manifest_sha
+                and b.case.slot['branch_order'] == list(ORDER), 'binding_scope_changed')
+        require(self._dependencies == self.manifest['dependencies']
+            and self._private_dependencies == self.manifest['private_evidence_dependencies'], 'dependency_allowlist_changed')
+        for path, expected in {**self._dependencies, **self._private_dependencies}.items():
+            require(sha(self.root/path) == expected, 'dependency_changed:'+path)
+        now = self.utc() if hasattr(self, 'utc') else datetime.now(timezone.utc)
+        validate_grant(self.grant, bindings(self.manifest, self.manifest_sha, self.commit, self.settings), now=now, fixture=self.offline)
+        if not self.offline:
+            require_clean_worktree(self.root)
+            require(sha(self.root/MANIFEST) == self.manifest_sha, 'manifest_changed')
+            record = require_user_confirmation_witness(self.witness, scope_hash=self.digest, now=now)
+            require(record['reference'] == self.reference and record['final_head'] == self.commit
+                and record['manifest_sha256'] == self.manifest_sha
+                and record['issued_at'] == self.grant['issued_at']
+                and record['expires_at'] == self.grant['expires_at'], 'witness_binding')
+        if hasattr(self, '_clock_seal'):
+            require(self._clock_seal == (self.time_context, self.utc), 'time_domain_changed')
+        if self.session is not None:
+            if hasattr(self, '_root_identity'):
+                require(self.session is self._root_identity, 'parent_session_replaced')
+            require(self._counter_ok(self.session, self._root_snapshot) and not self.session.failed,
+                    'parent_counters_changed')
+        if self.task_started is not None:
+            require(0 <= self.clock()-self.task_started < 900, 'parent_task_wall_exhausted')
+        if self.active and 'snapshot' in self.active:
+            require(self.active['session'] is self.active['session_identity']
+                and self.active['session'].authorization.digest == self.active['authorization_digest']
+                and canonical_hash(self.active['caps']) == self.active['caps_hash'], 'child_scope_changed')
+            require(self._counter_ok(self.active['session'], self.active['snapshot']), 'child_counter_reset')
+        if self.source is not None:
+            require(canonical_hash(self.source) == self._source_seal, 'source_floor_changed')
+        if self.checkpoint is not None:
+            require(canonical_hash(self.pair) == self._pair_seal
+                and canonical_hash(checkpoint_inventory(self.checkpoint.checkpoint_path)) == self._checkpoint_seal,
+                'sealed_checkpoint_changed')
+        if hasattr(self, '_preflight_identity'):
+            require(self.preflight is self._preflight_identity, 'preflight_producer_replaced')
+        if self.proof is not None and hasattr(self, '_proof_seal'):
+            require(self._seal_proof(self.proof) == self._proof_seal, 'identity_or_TLS_receipt_changed')
+        if not initial:
+            self.ledger.validate_storage()
+        return True
+
+    def _counter_ok(self, session, snapshot):
+        if self._snapshot(session) == snapshot:
+            return True
+        return (self._settlement is not None and self._settlement[0] is session
+                and self._snapshot(session) == self._settlement[1])
+
+    def _settle(self, session, function, ticket, usage):
+        before = self._snapshot(session)
+        after = (*before[:2], before[2]-(ticket['prompt']-usage['prompt']),
+            before[3]-(ticket['completion']-usage['completion']),
+            before[4]-(ticket['timeout']-usage['elapsed']), *before[5:])
+        require(self._settlement is None, 'nested_settlement')
+        self._settlement = (session, after)
+        try:
+            function(ticket, **usage)
+        finally:
+            self._settlement = None
+
+    def _session(self, name, caps, scope, actions):
+        ident = configuration_identity(self.settings, 'worker-0')
+        expected = dict(repository_commit=self.commit, pilot_manifest_sha256=self.manifest_sha,
+            candidate_ids=(self.task.task_id,), checkpoint_ids=(self.slot,), binding_hash=self.digest,
+            **{k: ident[k] for k in ('model_id','model_version','endpoint','endpoint_id','worker_id',
+                'prompt_version','generation_config_hash','sdk_version','smolagents_version')})
+        nonce = canonical_hash(dict(parent=self.digest, phase=name))
+        auth = LiveGateAuthorization(**expected, approval_id=nonce, approval_scope=scope,
+            approved_by=ROLE if self.offline else self.reference, issued_at=self.grant['issued_at'],
+            expires_at=self.grant['expires_at'], permitted_actions=tuple(actions),
+            maximum_branch_count=3 if name == 'parent' else 1,
+            maximum_model_requests=caps['model_requests'],
+            maximum_network_requests=caps['model_requests']+int(name == 'parent'),
+            maximum_prompt_tokens=caps['joint_tokens'], maximum_completion_tokens=caps['model_requests']*1024,
+            maximum_wall_time=caps['wall_seconds'], maximum_compute_or_cost_budget=caps['wall_seconds'],
+            compute_budget_unit='provider_wall_seconds', allowed_network_destinations=(origin(ident['endpoint']),),
+            authorization_nonce=nonce)
+        return AuthorizationSession(ApprovalEnvelope(auth, self.digest.encode()),
+            verifier=D10CSessionVerifier(self, auth.digest, name, token=_FACTORY), ledger=self.ledger,
+            expected=expected, maximum_total_tokens=caps['joint_tokens'], utc_clock=self.utc, clock=self.clock)
+
+    def accept_preflight(self, producer, proof):
+        from .preflight import SinglePreflight
+        self.check(); require(self.proof is None and producer is self.preflight, 'preflight_replay_or_owner')
+        require(type(producer) is SinglePreflight, 'trusted_V2_preflight_producer_required')
+        producer.verify(self.binding, proof)
+        self.proof = proof
+        self._proof_seal = self._seal_proof(proof)
+
+    @staticmethod
+    def _seal_proof(proof):
+        return (id(proof), id(proof['verifier']), canonical_hash(proof['b0']),
+                hashlib.sha256(proof['evidence'].proof).hexdigest())
+
+    @property
+    def binding(self):
+        return self.bindings[0]
+
+    def begin_phase(self, name):
+        self.check(); require(self.active is None and self.proof is not None, 'preflight_and_single_phase_required')
+        self.preflight.verify(self.binding, self.proof)
+        expected = ('source', *ORDER)
+        require(len(self._phase_names) < len(expected) and expected[len(self._phase_names)] == name, 'phase_order_or_replay')
+        if name == 'source':
+            require(self.source is None, 'source_replay'); caps = dict(SOURCE_LIMITS)
+            self.task_started = self.clock()
+        else:
+            require(self.source is not None and self.checkpoint is not None, 'verified_checkpoint_required')
+            require(checkpoint_inventory(self.checkpoint.checkpoint_path) == self.cp_inventory, 'checkpoint_changed')
+            caps = {k: LIMITS[k]-self.source[k] for k in LIMITS}
+            if name == 'EPR':
+                for k, v in dict(model_requests=2, joint_tokens=18432, tool_attempts=5, agent_steps=7).items():
+                    caps[k] = min(caps[k], v)
+        require(all(v > 0 for v in caps.values()), 'no_phase_budget')
+        self.quota.reserve(name, caps)
+        self.active = dict(name=name, caps=caps, session=None, adapter=None, pending={}, source_floor=self.source,
+                           runtime=None, agent=None, context=None, dynamic_schema=None)
+        session = self._session(name, caps, 'GATE_D10C_PHASE', ('CONTINUE' if name == 'source' else name,))
+        self.active['session'] = session; self.active['snapshot'] = self._snapshot(session)
+        self.active.update(session_identity=session, authorization_digest=session.authorization.digest,
+                           caps_hash=canonical_hash(caps))
+        reserve, settle = session.reserve_request, session.settle
+        def reserved(**kwargs):
+            self.check()
+            parent_ticket = self.session.reserve_request(**kwargs)
+            self._root_snapshot = self._snapshot(self.session)
+            ticket = reserve(**kwargs)
+            self.active['snapshot'] = self._snapshot(session)
+            self.active['pending'][id(ticket)] = (ticket, parent_ticket)
+            return ticket
+        def settled(ticket, **kwargs):
+            self.check(); pair = self.active['pending'].get(id(ticket))
+            require(pair and pair[0] is ticket, 'request_ticket_replay')
+            try:
+                self._settle(session, settle, ticket, kwargs); self.active['snapshot'] = self._snapshot(session)
+                self._settle(self.session, self.session.settle, pair[1], kwargs); self._root_snapshot = self._snapshot(self.session)
+                del self.active['pending'][id(ticket)]
+            except BaseException:
+                self.abort(); raise
+        session.reserve_request, session.settle = reserved, settled
+        if name != 'source':
+            session.begin_branch(self.task.task_id, self.slot, name)
+        self._phase_names.append(name)
+        return session
+
+    def phase(self, name, checkpoint_path=None):
+        if checkpoint_path is not None:
+            require(self.checkpoint is not None and checkpoint_path == self.checkpoint.checkpoint_path, 'wrong_checkpoint')
+        return self.begin_phase(name)
+
+    def finish_phase(self, runtime=None, agent=None, *, source_floor=None, cleanup=None, tool_delta=None, wall=None):
+        self.check(); p = self.active; s = p['session']
+        runtime = runtime or p['runtime']; agent = agent or p['agent']
+        cleanup = cleanup or p['adapter'].lease.receipt()
+        require(cleanup and cleanup['closed'] and not cleanup['cleanup_errors'], 'resource_release_failed')
+        require(not p['pending'] and not s.failed, 'usage_unknown_reservation_retained')
+        floor = source_floor or dict(model_requests=0, joint_tokens=0, tool_attempts=0, agent_steps=0, wall_seconds=0)
+        steps = max((getattr(x, 'step_number', 0) or 0 for x in agent.memory.steps), default=0)-floor['agent_steps']
+        cost = dict(model_requests=s.model_requests, joint_tokens=s.prompt_tokens+s.completion_tokens,
+            tool_attempts=runtime.budget.tool_calls_used-floor['tool_attempts'], agent_steps=steps,
+            wall_seconds=self.clock()-s.started)
+        require(runtime.budget.tokens_used-floor['joint_tokens'] == cost['joint_tokens'], 'runtime_session_token_mismatch')
+        self.quota.settle(p['name'], cost)
+        s.close()
+        self.receipts.append(dict(phase=p['name'], cost=cost, session=s.receipt(),
+            dynamic_schema_hash=p['dynamic_schema'], evidence_role=ROLE if self.offline else 'live_engineering_not_formal'))
+        if p['name'] == 'source':
+            self.source = dict(cost)
+            self._source_seal = canonical_hash(self.source)
+        self.active = None
+        write_json(self.output/(p['name']+'_receipt.json'), self.receipts[-1])
+        return self.receipts[-1]
+
+    def bind_checkpoint(self, checkpoint):
+        if isinstance(checkpoint, Path):
+            from risk_agent.intervention.model_backed_schema import CheckpointInput
+            checkpoint = CheckpointInput(self.slot, checkpoint, self.task)
+        self.check(); require(self.active is None and self.source is not None and self.checkpoint is None, 'source_not_settled')
+        require(checkpoint.task.task_id == self.task.task_id and checkpoint.checkpoint_id == self.slot
+            and canonical_hash(task_to_dict(checkpoint.task)) == self._task_seal, 'checkpoint_task_or_slot')
+        self.checkpoint = checkpoint; self.cp_inventory = checkpoint_inventory(checkpoint.checkpoint_path)
+        self.pair = frozen_binding(checkpoint, self.contract)
+        require(self.pair['task_spec_hash'] == self.manifest['task']['task_spec_hash']
+            and self.pair['answer_contract_hash'] == self.manifest['task']['answer_contract_hash']
+            and self.pair['public_task_view_hash'] == self.manifest['task']['public_task_view_hash'], 'checkpoint_contract')
+        b = self.pair['source_budget']
+        tokens = b['prompt_tokens_used']+b['completion_tokens_used']
+        require(b['model_calls_used'] == self.source['model_requests']
+            and tokens == self.source['joint_tokens']
+            and b['tool_calls_used'] == self.source['tool_attempts'], 'checkpoint_source_accounting')
+        self.source_runtime = {**b, 'tokens_used':tokens}
+        self._pair_seal = canonical_hash(self.pair)
+        self._checkpoint_seal = canonical_hash(self.cp_inventory)
+        write_json(self.output/'checkpoint_binding.json', self.pair)
+
+    def abort(self):
+        self.failed = True
+        if hasattr(self, 'quota'): self.quota.stop()
+        if self.session is not None: self.session.failed = True
+
+    def close(self, no_checkpoint=False):
+        self.check(); require(self.active is None and self._phase_names == (['source'] if no_checkpoint else ['source', *ORDER]), 'incomplete_pair')
+        self.session.close(); self.closed = True
+
+
+def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, ledger=None, clock=time.monotonic, sample=None):
+    from .proposal import manifest_v2
+    require(manifest == manifest_v2(root, code_freeze_commit=manifest['code_freeze_commit']), 'all_frozen_contracts_required')
+    settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
+    expected = bindings(manifest, hashlib.sha256(raw_manifest).hexdigest(), git_head(root), settings)
+    validate_grant(grant, expected, now=datetime.now(timezone.utc), fixture=offline)
+    if not offline:
+        require_clean_worktree(root)
+        require(directory == root.resolve()/manifest['private_output'] and not directory.exists(), 'new_exact_run')
+        require_user_confirmation_witness(witness, scope_hash=receipt_scope(grant), now=datetime.now(timezone.utc))
+        import subprocess
+        subprocess.run(['git','merge-base','--is-ancestor',manifest['code_freeze_commit'],git_head(root)],
+                       cwd=root, check=True, capture_output=True)
+        for path, expected_sha in manifest['dependencies'].items():
+            blob = subprocess.check_output(['git','show',manifest['code_freeze_commit']+':'+path],cwd=root)
+            require(hashlib.sha256(blob).hexdigest() == expected_sha, 'code_freeze_blob_mismatch')
+        acceptance = strict_json((root/ACCEPTANCE).read_bytes())
+        require(acceptance['status'] == 'D10C4_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL'
+            and acceptance['manifest_sha256'] == hashlib.sha256(raw_manifest).hexdigest(), 'offline_acceptance_required')
+        require(ledger is None, 'no_configurable_production_ledger')
+        ledger = _open_local_ledger()
+    else:
+        require(grant['evidence_role'] == ROLE and witness is None and type(ledger) is NonceLedger
+            and ledger.path.name.startswith('fixture_'), 'fixture_ledger_only')
+    parent = SingleTaskParent(_FACTORY, root=root, directory=directory, manifest=manifest,
+        raw_manifest=raw_manifest, grant=grant, witness=witness, ledger=ledger, offline=offline, clock=clock, sample=sample)
+    from types import SimpleNamespace
+    case = SimpleNamespace(task=parent.task, fault_case=parent.fault, worker_id='worker-0',
+        hashes={'task_spec_hash':manifest['task']['task_spec_hash']}, slot={'branch_order':list(ORDER)})
+    parent.cases = [case]
+    parent.bindings = [SimpleNamespace(case=case, checkpoint_ids=(parent.slot,), cohort_manifest_sha256=parent.manifest_sha,
+                                     commitment=parent.digest, checkpoint=None)]
+    parent.index=0; parent.prepared=parent.binding
+    return parent
+
+
+def open_live_parent(*, root: Path, grant_bytes: bytes, confirmation_witness):
+    require(confirmation_witness is not None, 'trusted_confirmation_before_ledger_or_network')
+    require_user_confirmation_witness(confirmation_witness, scope_hash=receipt_scope(strict_json(grant_bytes)),
+                                      now=datetime.now(timezone.utc))
+    manifest_bytes=(root/MANIFEST).read_bytes(); manifest=strict_json(manifest_bytes)
+    return _open(root=root, directory=root.resolve()/manifest['private_output'], manifest=manifest,
+        raw_manifest=manifest_bytes, grant=strict_json(grant_bytes), witness=confirmation_witness, offline=False)
+
+
+def grant_from_trusted_user_event(*, root: Path, user_message: str, user_event_id: str,
+                                  approval_reference: str):
+    """Host-only convenience over existing user-confirmed mode; claims NOTHING.
+
+    The host supplies the actual newly received user event, not an approval file.
+    Merely importing this function, planning, or reading a proposal cannot call it.
+    Production session/nonce creation remains exclusively in open_live_parent.
+    """
+    from datetime import timedelta
+    import secrets
+    from risk_agent.intervention.user_confirmed_admission import witness_user_message, MODE
+    from risk_agent.intervention.trusted_operator_verifier import canonical_bytes
+    require_clean_worktree(root)
+    raw=(root/MANIFEST).read_bytes();m=strict_json(raw)
+    settings=RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
+    head=git_head(root);now=datetime.now(timezone.utc)
+    grant=dict(bindings(m,hashlib.sha256(raw).hexdigest(),head,settings),reference=approval_reference,
+        nonce=secrets.token_hex(32),issued_at=now.isoformat(),expires_at=(now+timedelta(seconds=18000)).isoformat(),
+        evidence_role=MODE)
+    witness=witness_user_message(user_message=user_message,user_event_id=user_event_id,final_head=head,
+        manifest_sha256=grant['manifest_sha256'],approval_reference=approval_reference,scope_hash=receipt_scope(grant),
+        issued_at=grant['issued_at'],expires_at=grant['expires_at'])
+    return canonical_bytes(grant),witness

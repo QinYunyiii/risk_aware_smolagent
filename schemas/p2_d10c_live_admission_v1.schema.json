@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:risk-agent:p2-d10c4:admission-v1",
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "hashes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/sha"}},
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model_requests", "joint_tokens", "tool_attempts", "agent_steps", "wall_seconds"],
+      "properties": {
+        "model_requests": {"const": 19}, "joint_tokens": {"const": 118432},
+        "tool_attempts": {"const": 20}, "agent_steps": {"const": 26}, "wall_seconds": {"const": 900}
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["schema_version", "status", "code_freeze_commit", "dependencies", "private_evidence_dependencies",
+        "task", "checkpoint", "prompt_hashes", "tool_schema_hash", "candidate_schema_base_hash", "budget", "identity_requirements", "entry"],
+      "properties": {
+        "schema_version": {"const": "p2_d10c_single_task_manifest_v2"},
+        "status": {"const": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE"},
+        "code_freeze_commit": {"$ref": "#/$defs/commit"},
+        "dependencies": {"$ref": "#/$defs/hashes"}, "private_evidence_dependencies": {"$ref": "#/$defs/hashes"},
+        "approval_received": {"const": false}, "research_dataset_eligible": {"const": false},
+        "run_created": {"const": false}, "nonce": {"type": "null"}, "approval_reference": {"type": "null"},
+        "actions": {"const": ["CONTINUE", "REPLAN", "EPR"]},
+        "task": {"type": "object", "required": ["task_id", "task_spec_hash", "fixture_hash", "answer_contract_hash", "public_task_view_hash"],
+          "properties": {"task_id": {"const": "d10c_data_twostage_threshold_total_001"},
+            "task_spec_hash": {"$ref": "#/$defs/sha"}, "fixture_hash": {"$ref": "#/$defs/sha"},
+            "answer_contract_hash": {"$ref": "#/$defs/sha"}, "public_task_view_hash": {"$ref": "#/$defs/sha"}}},
+        "checkpoint": {"type": "object", "required": ["checkpoint_id", "checkpoint_hash", "six_hashes", "candidate_wire_schema_hash"],
+          "properties": {"checkpoint_id": {"type": "null"}, "checkpoint_hash": {"type": "null"},
+            "six_hashes": {"type": "null"}, "candidate_wire_schema_hash": {"type": "null"}}},
+        "prompt_hashes": {"$ref": "#/$defs/hashes"}, "tool_schema_hash": {"$ref": "#/$defs/sha"},
+        "candidate_schema_base_hash": {"$ref": "#/$defs/sha"},
+        "budget": {"type": "object", "required": ["cohort_maximum"], "properties": {"cohort_maximum": {"$ref": "#/$defs/limits"}}},
+        "model": {"type": "object", "properties": {"worker_id": {"const": "worker-0"}, "model_id": {"const": "Qwen/Qwen3-8B"}}}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "status", "base_commit", "code_freeze_commit", "manifest_sha256", "dependency_hash",
+        "private_evidence_hashes", "evidence_role", "real_operations", "real_nonce_claimed", "real_parent_created", "real_run_created",
+        "tests", "mock_pipeline", "historical_integrity", "budget_hash", "prompt_hashes", "tool_schema_hash", "candidate_schema_base_hash",
+        "research_dataset_eligible", "known_trust_limitations"],
+      "properties": {
+        "schema_version": {"const": "p2_d10c_live_admission_acceptance_v1"},
+        "status": {"enum": ["D10C4_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL", "D10C4_PARTIAL", "D10C4_BLOCKED"]},
+        "base_commit": {"$ref": "#/$defs/commit"}, "code_freeze_commit": {"$ref": "#/$defs/commit"},
+        "manifest_sha256": {"$ref": "#/$defs/sha"}, "dependency_hash": {"$ref": "#/$defs/sha"},
+        "private_evidence_hashes": {"$ref": "#/$defs/hashes"},
+        "evidence_role": {"const": "SYNTHETIC_AUTH_FIXTURE_NOT_LIVE_AUTHORIZATION"},
+        "real_operations": {"type": "object", "additionalProperties": {"const": 0}},
+        "real_nonce_claimed": {"const": false}, "real_parent_created": {"const": false}, "real_run_created": {"const": false},
+        "tests": {"type": "object", "required": ["total", "new", "failures", "errors", "skipped", "junit_sha256"],
+          "properties": {"total": {"type": "integer", "minimum": 1}, "new": {"type": "integer", "minimum": 1},
+            "failures": {"const": 0}, "errors": {"const": 0}, "skipped": {"const": 0}, "junit_sha256": {"$ref": "#/$defs/sha"}}},
+        "mock_pipeline": {"type": "object", "required": ["status", "phases", "model_sends", "all_clients_closed", "source_immutable", "dynamic_registered_before_send"],
+          "properties": {"status": {"const": "PAIRED_SINGLE_TASK_COMPLETE"}, "phases": {"const": ["source", "CONTINUE", "EPR", "REPLAN"]},
+            "model_sends": {"type": "integer", "minimum": 1, "maximum": 19}, "all_clients_closed": {"const": true},
+            "source_immutable": {"const": true}, "dynamic_registered_before_send": {"const": true}}},
+        "historical_integrity": {"type": "object", "required": ["all_match", "members"], "properties": {"all_match": {"const": true}, "members": {"const": 5552}}},
+        "budget_hash": {"$ref": "#/$defs/sha"}, "prompt_hashes": {"$ref": "#/$defs/hashes"},
+        "tool_schema_hash": {"$ref": "#/$defs/sha"}, "candidate_schema_base_hash": {"$ref": "#/$defs/sha"},
+        "research_dataset_eligible": {"const": false}, "known_trust_limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  ]
+}

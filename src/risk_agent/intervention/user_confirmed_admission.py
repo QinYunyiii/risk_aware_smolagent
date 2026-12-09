@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import sqlite3
 import stat
+from weakref import WeakKeyDictionary
 
 from .live_gate_authorization import ApprovalEnvelope, AuthorizationSession, LiveAdmissionDenied, LiveGateAuthorization, NonceLedger, _date, origin
 from .live_preflight import ServerIdentityEvidence, admission_expectations, configuration_identity, require_clean_worktree, tls_metadata, verify_server_identity
@@ -243,3 +244,51 @@ def validate_user_b1_prerequisites(*, root: Path, binding, settings, envelope: A
             or p['server_attestation_sha256'] != hashlib.sha256(server_evidence).hexdigest()):
         raise LiveAdmissionDenied('B1_user_reviewed_evidence_digest_mismatch')
     return evidence, verifier
+
+
+# Application trust input for new finite scopes. This is the same trusted-local-
+# account mode, not an independent signature or an OS/Python sandbox. A trusted
+# interactive host calls witness_user_message with its ACTUAL user event. No CLI
+# or approval-file decoder in this project calls that function.
+_USER_WITNESSES = WeakKeyDictionary()
+
+
+class UserConfirmationWitness:
+    def __init__(self):
+        raise LiveAdmissionDenied('trusted_interactive_user_event_required')
+
+
+def witness_user_message(*, user_message: str, user_event_id: str, final_head: str,
+                         manifest_sha256: str, approval_reference: str, scope_hash: str,
+                         issued_at: str, expires_at: str) -> UserConfirmationWitness:
+    """Trusted host boundary, never a file/CLI consent flag or an approval issuer.
+
+    Like the existing user-confirmed mode this cannot resist deliberate Python
+    execution by the same local account. It does reject a static JSON pretending
+    to be a witnessed user message. Do not call before a NEW scoped user event.
+    """
+    if (type(user_message) is not str or not (user_message.strip().startswith('批准执行 P2-D10-C4')
+            or user_message.strip().lower().startswith('approve p2-d10-c4'))
+            or not user_event_id.startswith('user:')
+            or not approval_reference.startswith('USER_CONFIRMED_P2_D10C4_')
+            or any(v not in user_message for v in (final_head, manifest_sha256, approval_reference))
+            or len(final_head) != 40 or any(c not in '0123456789abcdef' for c in final_head)
+            or any(len(v) != 64 or any(c not in '0123456789abcdef' for c in v) for v in (manifest_sha256, scope_hash))
+            or not 0 < (_date(expires_at)-_date(issued_at)).total_seconds() <= 18000):
+        raise LiveAdmissionDenied('scoped_actual_user_confirmation_required')
+    witness = UserConfirmationWitness.__new__(UserConfirmationWitness)
+    witness.record = dict(approval_mode=MODE, user_event_id=user_event_id,
+        source_message_sha256=hashlib.sha256(user_message.encode()).hexdigest(),
+        final_head=final_head, manifest_sha256=manifest_sha256, reference=approval_reference,
+        scope_hash=scope_hash, issued_at=issued_at, expires_at=expires_at)
+    _USER_WITNESSES[witness] = canonical_bytes(witness.record)
+    return witness
+
+
+def require_user_confirmation_witness(witness, *, scope_hash: str, now: datetime) -> dict:
+    if (type(witness) is not UserConfirmationWitness or witness not in _USER_WITNESSES
+            or canonical_bytes(witness.record) != _USER_WITNESSES[witness]
+            or witness.record['scope_hash'] != scope_hash
+            or not _date(witness.record['issued_at']) <= now < _date(witness.record['expires_at'])):
+        raise LiveAdmissionDenied('trusted_user_confirmation_witness_missing_or_changed')
+    return dict(witness.record)
