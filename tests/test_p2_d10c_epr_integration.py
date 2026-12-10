@@ -239,7 +239,9 @@ def test_no_second_candidate_for_malformed_model_response(tmp_path, source, malf
         return message
     client = OfflineScriptedModel([response, RuntimeError("must never request a correction")])
     result = run(tmp_path, source, client=client)
-    assert result["status"] == "REJECT" and result["tool_attempts"] == 0
+    expected = {"code": "REJECT", "hidden_field": "CANDIDATE_PARSE_FAILURE"}.get(
+        malformation, "INVALID_CANDIDATE_RESPONSE")
+    assert result["status"] == expected and result["tool_attempts"] == 0
     assert len(client.received) == 1 and result["correction_requests"] == 0
 
 

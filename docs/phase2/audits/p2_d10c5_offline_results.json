@@ -1,0 +1,241 @@
+{
+  "stage": "P2-D10-C5",
+  "evidence_role": "OFFLINE_ENGINEERING_ONLY",
+  "status": "BLOCKED",
+  "reason": "tokenizer_identity_unavailable",
+  "research_dataset_eligible": false,
+  "c4_inventory_before": {
+    "manifests": 7,
+    "files": 125,
+    "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+  },
+  "c4_inventory_after": {
+    "manifests": 7,
+    "files": 125,
+    "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+  },
+  "historical_prompt_tokens": {
+    "source": 2581,
+    "epr": 7232
+  },
+  "reconstructed_requests": 12,
+  "context_options": {
+    "status": "BLOCKED_TOKENIZER_IDENTITY",
+    "legacy_provider_tokens": 7232,
+    "component_tokens": null,
+    "option_a": null,
+    "option_b": null
+  },
+  "option_b_window": {
+    "identity": "UNBOUND_TOKENIZER",
+    "wire_hash": "579c22d9ca0692de7249c53f085a6029948e4901a58140e2d39ab99b6e39eb8e",
+    "context_window": 8192,
+    "prompt_limit": 6656,
+    "output_reserve": 1024,
+    "safety_margin": 512,
+    "prompt_tokens": null,
+    "reason": "tokenizer_identity_unavailable"
+  },
+  "source_prefix_hash": "b0c76b3a13b2200bc2b9853fe865afe885d1e2679ed248cbf41af69f0fcb78cb",
+  "planning_projection_hash": "c05a930242f7a0371ec1b5e6880cb4b8ae21e3c036e7e9b106c7b750e0094f7b",
+  "historical_wire_schema_hash": "c3e59749c059e893d41808b767cdbd88bf49efaf8a24340e3da5e89ff6c0201d",
+  "obligations": [
+    "O001",
+    "O002",
+    "O003",
+    "O004"
+  ],
+  "evidence_ids": [
+    "E0001"
+  ],
+  "original_sdk_snapshot_sha256": "4dcc7b243395c3c7d5810bff13d677bf3b51af39fa0b50568e020d51cbeda888",
+  "derived_response_sha256": "d291a2764d3abb13afe8c3d1d5d33c29c54850a80f3a538e363825649ca30397",
+  "tests": {
+    "historical": 453,
+    "new": 28,
+    "unsuccessful": [],
+    "junit_sha256": "5d8e78f441f467c085e077093e97e68f026cfcaf01c57222c97f47b30f72dedb",
+    "scenarios": [
+      {
+        "branch_status": "VERIFIED",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 1,
+        "gate": "PAIRED_SINGLE_TASK_COMPLETE",
+        "generation_failure": null,
+        "label": 1,
+        "native_steps": 7,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": true,
+        "parent_steps": 7,
+        "replan_executed": true,
+        "scenario": "valid",
+        "sdk_fixture_sends": 2,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 5
+      },
+      {
+        "branch_status": "REJECT",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": null,
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 0,
+            "harm": null,
+            "rescue": null
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": false,
+        "parent_steps": 1,
+        "replan_executed": true,
+        "scenario": "reject",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      {
+        "branch_status": "TRUNCATED_OUTPUT",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": "TRUNCATED_OUTPUT",
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 0,
+            "harm": null,
+            "rescue": null
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": false,
+        "parent_steps": 1,
+        "replan_executed": true,
+        "scenario": "truncated",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      {
+        "branch_status": "BLOCKED_CONTEXT_BUDGET",
+        "candidate_requests": 0,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": null,
+        "label": null,
+        "native_steps": 0,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 0,
+            "harm": null,
+            "rescue": null
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": false,
+        "parent_steps": 0,
+        "replan_executed": true,
+        "scenario": "over_budget",
+        "sdk_fixture_sends": 0,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "failure_category": "AUDIT_PERSISTENCE_FAILURE",
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": null,
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": null,
+        "pairing_valid": false,
+        "parent_steps": null,
+        "replan_executed": false,
+        "scenario": "audit_failure",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": "TRUNCATED_OUTPUT",
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": null,
+        "pairing_valid": false,
+        "parent_steps": null,
+        "replan_executed": false,
+        "scenario": "cleanup_failure",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": "TRUNCATED_OUTPUT",
+        "label": null,
+        "native_steps": 0,
+        "paired_analysis": null,
+        "pairing_valid": false,
+        "parent_steps": null,
+        "replan_executed": false,
+        "scenario": "count_failure",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": false,
+        "tool_attempts": 0
+      }
+    ]
+  },
+  "real_model_calls": 0,
+  "real_network_requests": 0,
+  "production_nonce_claims": 0
+}

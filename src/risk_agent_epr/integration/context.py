@@ -48,6 +48,7 @@ class PublicContext:
     source_messages_json: str
     body_json: str
     hashes_json: str
+    planning_json: str
 
     @property
     def hashes(self) -> dict:
@@ -83,4 +84,38 @@ def build_context(*, public_task, agent, runtime, tools, checkpoint_id, budget,
     hashes = dict(source_prefix_hash=source_hash, public_task_view_hash=view.view_hash,
         evidence_ledger_hash=ledger.revision_hash, obligation_ledger_hash=digest(obligation_snapshot),
         budget_ledger_hash=digest(body["budget"]), context_hash=digest(body), build_code_version=code_version)
-    return PublicContext(view, canonical(messages), canonical(body), canonical(hashes)), ledger, obligations
+    planning = compact_projection(body, ledger, messages)
+    hashes["planning_projection_hash"] = digest(planning)
+    return PublicContext(view, canonical(messages), canonical(body), canonical(hashes), canonical(planning)), ledger, obligations
+
+
+def compact_projection(body: dict, ledger: EvidenceLedger, source_messages: list) -> dict:
+    """Project the public frame once. Original observations remain recoverable by ID."""
+    view = body["public_view"]
+    operations = []
+    payloads = {}
+    for event in ledger.events:
+        arguments = dict(event.arguments)
+        # Reference identical prior public rows; keep the first occurrence inline.
+        records = arguments.get("records")
+        if isinstance(records, list) and digest(records) in payloads:
+            arguments["records"] = {"from_event": payloads[digest(records)]}
+        operations.append(dict(call_id=event.event_id, source_ref=event.source_ref, source_hash=event.source_hash,
+            step=event.step, sequence=event.sequence, tool=event.tool, arguments=arguments,
+            error=event.error, result=event.result))
+        payloads[digest(event.result)] = event.event_id
+    # Prior model text can contain partial work. Keep its attribution distinct from tool evidence.
+    notes = []
+    for i, message in enumerate(source_messages):
+        content = message["content"]
+        if message["role"] == "assistant" and content:
+            if isinstance(content, list) and all(part == {"type":"text", "text":""} for part in content):
+                continue
+            notes.append(dict(source_message=i, content=content))
+    return dict(prior_assistant_notes=notes, version="epr-planning-v2", public_task=body["public_task"],
+        public_view={k: view[k] for k in ("view_hash", "allowed_operations", "answer_contract_ref",
+                                         "public_definition_ref", "goal_kind", "extraction_status")},
+        evidence=dict(checkpoint_id=ledger.checkpoint_id, current=body["evidence"]["current"],
+                      revision_hash=ledger.revision_hash),
+        operations=operations, obligations=body["obligations"], budget=body["budget"],
+        visible_errors=body["visible_errors"], source_prefix_hash=body["source_prefix_hash"])

@@ -85,13 +85,14 @@ def residual(plan, remaining, bindings, updater, budget):
         consumed_budget_json=frame.consumed_json, budget_estimate_json=canonical(estimate)), frame
 
 
-def dispatch(agent, model, runtime, guard, name, arguments, call_id):
+def dispatch(agent, model, runtime, guard, name, arguments, call_id, budget):
     message = tool_message(name, arguments, call_id)
     message.token_usage = None
     guard.preflight_batch(message.tool_calls, agent._protected_tool_call_ids or set())
     step = ActionStep(step_number=agent.step_number+1, timing=Timing(start_time=time.time()),
         model_input_messages=agent.write_memory_to_messages(), model_output_message=message, model_output=None)
     agent.step_number += 1
+    budget.record_step("controlled", call_id)
     stream = agent.process_tool_calls(message, step)
     outputs = []
     try:
@@ -154,7 +155,7 @@ class ControlledExecutor:
                 binding_hash=digest([asdict(step), arguments]), arguments_hash=digest(arguments), call_id=call_id))
             error = None
             try:
-                dispatch(self.agent, self.model, self.runtime, self.guard, step.operation, arguments, call_id)
+                dispatch(self.agent, self.model, self.runtime, self.guard, step.operation, arguments, call_id, self.budget)
             except (ModelRequestRejected, AuditPersistenceError):
                 # A boundary refusal before dispatch legitimately has no tool
                 # receipt; do not replace it with a misleading schema error.

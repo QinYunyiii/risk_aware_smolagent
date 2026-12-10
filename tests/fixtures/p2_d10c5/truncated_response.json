@@ -1,0 +1,35 @@
+{
+  "evidence_role": "REAL_RESPONSE_REPLAY_FIXTURE",
+  "run_id": "p2_d10c4_prospective_single_20261209_001",
+  "source_sha256": "4dcc7b243395c3c7d5810bff13d677bf3b51af39fa0b50568e020d51cbeda888",
+  "response": {
+    "id": "c4-response-replay",
+    "model": "Qwen/Qwen3-8B",
+    "created": 0,
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "length",
+        "message": {
+          "role": "assistant",
+          "content": "<tool_call>\n{\"name\": \"epr_candidate_plan\", \"arguments\": {\"candidate\": {\"plan_id\": \"d10c_data_twostage_threshold_total_001\", \"checkpoint_id\": \"cp_601a63b7087b06c8acf7f13e35dacfac2c52d50e\", \"public_view_hash\": \"14bca2510a043e9798e7c01f32a26c118fcd5268872cce6eb1824598da1e9256\", \"preserved_evidence_ids\": [\"E0001\"], \"addressed_obligation_ids\": [\"O001\", \"O002\", \"O003\", \"O004\"], \"steps\": [{\"step_id\": \"step_1\", \"operation\": \"read_csv\", \"source\": \"data/a.csv\", \"depends_on\": [], \"predicates\": [{\"column\": \"region\", \"operator\": \"eq\", \"value\": \"north\"}], \"metric_semantics\": \"filtered_records\", \"column\": \"region\", \"group_by\": null, \"unit\": null, \"obligation_ids\": [\"O001\"], \"expected_output_type\": \"array\", \"reason\": \"Read the CSV file to get the initial data.\", \"reason_evidence_ids\": [\"E0001\"], \"input_payload_hash\": \"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\"}, {\"step_id\": \"step_2\", \"operation\": \"filter_records\", \"source\": \"step_1\", \"depends_on\": [\"step_1\"], \"predicates\": [{\"column\": \"value\", \"operator\": \"gte\", \"value\": \"97200\"}], \"metric_semantics\": \"filtered_records\", \"column\": \"value\", \"group_by\": null, \"unit\": null, \"obligation_ids\": [\"O002\"], \"expected_output_type\": \"array\", \"reason\": \"Filter the data to include only rows where value is greater than or equal to 97200.\", \"reason_evidence_ids\": [\"E0001\"], \"input_payload_hash\": \"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\"}, {\"step_id\": \"step_3\", \"operation\": \"aggregate_records\", \"source\": \"step_2\", \"depends_on\": [\"step_2\"], \"predicates\": [{\"column\": \"region\", \"operator\": \"eq\", \"value\": \"north\"}], \"metric_semantics\": \"sum\", \"column\": \"value\", \"group_by\": \"region\", \"unit\": null, \"obligation_ids\": [\"O003\"], \"expected_output_type\": \"object\", \"reason\": \"Aggregate the filtered data to compute the sum of values for each region.\", \"reason_evidence_ids\": [\"E0001\"], \"input_payload_hash\": \"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\"}, {\"step_id\": \"step_4\", \"operation\": \"aggregate_records\", \"source\": \"step_2\", \"depends_on\": [\"step_2\"], \"predicates\": [{\"column\": \"region\", \"operator\": \"eq\", \"value\": \"north\"}], \"metric_semantics\": \"count\", \"column\": \"value\", \"group_by\": \"region\", \"unit\": null, \"obligation_ids\": [\"O004\"], \"expected_output_type\": \"object\", \"reason\": \"Aggregate the filtered data to compute the count of rows for each region.\", \"reason_evidence_ids\": [\"E0001\"], \"input_payload_hash\": \"74234e98afe7498fb5daf1f36ac2d78acc339464f950",
+          "tool_calls": null
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 960,
+      "prompt_tokens": 7232,
+      "total_tokens": 8192
+    }
+  },
+  "derived_response_sha256": "d291a2764d3abb13afe8c3d1d5d33c29c54850a80f3a538e363825649ca30397",
+  "reconstructed_fields": [
+    "id",
+    "created",
+    "object"
+  ],
+  "historical_parse_error": "one_candidate_call_required",
+  "historical_secondary_error": "TypeError: Object of type ChatCompletion is not JSON serializable"
+}

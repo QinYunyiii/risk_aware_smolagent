@@ -178,9 +178,12 @@ def test_self_filled_file_or_missing_user_confirmation_cannot_open_live(tmp_path
     def denied():raise AssertionError('must not open production ledger')
     monkeypatch.setattr(admission,'_open_local_ledger',denied)
     m=proposal();raw=json.dumps(m).encode();g=fixture_grant(m,raw)
+    from risk_agent.collection.day5_gate import checkpoint_inventory
+    target = ROOT/m['private_output']
+    before = checkpoint_inventory(target) if target.exists() else None
     with pytest.raises(LiveAdmissionDenied):
         open_live_parent(root=ROOT,grant_bytes=json.dumps(g).encode(),confirmation_witness=witness)
-    assert not (ROOT/m['private_output']).exists()
+    assert (checkpoint_inventory(target) if target.exists() else None) == before
 
 
 def test_native_old_scope_cannot_register_EPR(tmp_path):

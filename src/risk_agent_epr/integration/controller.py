@@ -13,6 +13,7 @@ from risk_agent.intervention.model_backed_runner import write_json
 from .context import public_view
 from .harness import run_original, admit_offline
 from .branch import run_epr
+from .outcomes import summarize
 from .budget import LIMITS
 
 ORDER_SEED = 20261209
@@ -82,5 +83,10 @@ def run_fake_pair(*, root, directory, checkpoint, contract, client_factory, seed
         generation_equal=all(r.get("initial_generation") == binding["generation"] for r in results),
         branch_order=order, order_seed=seed, original_replan_prompt_changed=False,
         original_checkpoint_modified=False, research_dataset_eligible=False)
-    write_json(directory/"pair_result.json", dict(binding=binding, isolation=isolation, branches=results))
-    return dict(binding=binding, isolation=isolation, branches=results, _retained=retained, _clients=clients)
+    integrity = all(isolation[k] for k in ("initial_state_equal", "source_unchanged", "unique_workspaces",
+        "unique_sqlite", "unique_clients", "all_clients_closed", "unique_agents", "unique_runtimes",
+        "unique_budgets", "unique_models", "generation_equal")) and all(
+            r["status"] != "INFRASTRUCTURE_CENSORING" for r in results)
+    result = dict(summarize(results, integrity=integrity), binding=binding, isolation=isolation, branches=results)
+    write_json(directory/"pair_result.json", result)
+    return dict(result, _retained=retained, _clients=clients)

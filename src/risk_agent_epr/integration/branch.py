@@ -27,7 +27,9 @@ from .context import build_context
 from .path_evidence import PathEvidenceLedger
 from .planner import PlanGenerator, decode_tool_envelope, FINAL_PROMPT
 from .executor import ControlledExecutor, validate_binding, memory_error
-from .recorder import ResultRecorder
+from risk_agent.monitoring.provider_response_audit import AuditPersistenceError, ProviderResponseAudit, sanitize_audit_value
+from .context_budget import ContextBlocked, fixture_meter
+from .recorder import ResultRecorder, CandidateFailure, CandidateAuditFailure, error_detail
 from .budget import MAX_CONTROLLED_TOOLS
 
 
@@ -35,10 +37,13 @@ def final_answer(state, tools, recorder):
     agent, model = state.agent, state.model
     state.budget.require(models=1, tokens=9216, steps=1)
     agent.memory.steps.append(TaskStep(task=FINAL_PROMPT))
-    agent.step_number += 1
     messages = agent.write_memory_to_messages()
-    response = model.generate(messages, tools_to_call_from=tools,
-        tool_choice={"type": "function", "function": {"name": "final_answer"}})
+    choice = {"type": "function", "function": {"name": "final_answer"}}
+    state.budget.check_input(messages, tools, choice, "final", recorder)
+    response = state.budget.generate("final", messages, tools, choice)
+    if ProviderResponseAudit.response_summary(response)["finish_reason"] == "length":
+        model.record_parsing_outcome(response, parsing_status="failed", reason="truncated_final_answer")
+        raise CandidateFailure("TRUNCATED_OUTPUT", "final_answer_finish_reason_length")
     response = decode_tool_envelope(response)
     calls = response.tool_calls or []
     if len(calls) != 1 or calls[0].function.name != "final_answer":
@@ -67,13 +72,15 @@ def final_answer(state, tools, recorder):
     return result
 
 
-def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None, before_dispatch=None, clock=None):
+def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None, before_dispatch=None, clock=None,
+            context_meter=None, owned_lease=None):
     admit_offline(client, checkpoint.task)
     directory.mkdir(parents=True, exist_ok=False, mode=0o700)
     original = checkpoint_inventory(checkpoint.checkpoint_path)
-    lease = ResourceLease(client, owned=True)
+    lease = owned_lease if owned_lease is not None else ResourceLease(client, owned=True)
     recorder = ResultRecorder(directory)
     state = None
+    primary_error = None
     result = dict(action="EPR", status="INFRASTRUCTURE_CENSORING", y=None,
         checkpoint_id=checkpoint.checkpoint_id, directory=str(directory), real_qwen_calls=0,
         research_dataset_eligible=False, evidence_role="offline_fixture_not_formal",
@@ -82,6 +89,8 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
         state = restore_branch(checkpoint, contract, client, directory, root)
         # The outer lease owns the provider even when restore construction fails.
         state.lease = lease
+        state.budget.meter = context_meter if context_meter is not None else fixture_meter()
+        state.budget.contract = contract
         if clock is not None:
             state.budget.clock = clock
             state.budget.branch_started = clock()
@@ -98,14 +107,13 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
         frame = state.budget.frame(planning=True)
         context, ledger, obligations = build_context(public_task=contract.public_task, agent=state.agent,
             runtime=state.runtime, tools=list(state.agent.tools.values()), checkpoint_id=checkpoint.checkpoint_id, budget=frame)
-        recorder.append("context", dict(public=context.body, hashes=context.hashes))
+        recorder.append("context", dict(public=context.body, hashes=context.hashes, planning=json.loads(context.planning_json)))
         result["context_hashes"] = context.hashes
         result["context_build_latency_ns"] = time.perf_counter_ns()-context_started
         if context.view.extraction_status == "UNKNOWN":
             result["status"] = "UNKNOWN"
         else:
             generator = PlanGenerator(root)
-            result["candidate_requests"] = 1
             plan_started = time.perf_counter_ns()
             raw, plan, tools = generator.generate(agent=state.agent, model=state.model, baseline=state.baseline,
                 context=context, budget=state.budget, recorder=recorder)
@@ -149,23 +157,40 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                 result["execution_evidence_hash"] = updater.evidence.revision_hash
                 result["rolling_update_count"] = len(updater.evidence.events)-len(ledger.events)
                 if executed == "EXECUTED":
-                    result["final_answer_requests"] = 1
                     candidate = final_answer(state, tools, recorder)
                     verification = ExpansionVerifier().verify(checkpoint.task, state.environment, candidate)
                     result.update(status="VERIFIED" if verification.passed else "VERIFICATION_FAILURE",
                         y=int(verification.passed), verifier=dict(passed=verification.passed, checks=dict(verification.checks)),
                         final_answer_hash=digest(candidate))
+    except CandidateFailure as exc:
+        primary_error = exc
+        result.update(status=exc.status, generation_failure=exc.status, primary_exception=error_detail(exc.__cause__ or exc), reason=sanitize_audit_value(str(exc)),
+                      exception_chain=sanitize_audit_value(exception_chain(exc)))
+    except ContextBlocked as exc:
+        primary_error = exc
+        result.update(status="BLOCKED_CONTEXT_BUDGET", reason=str(exc), context_budget=exc.receipt)
+    except (EvidenceWriteFailure, AuditPersistenceError) as exc:
+        primary_error = exc
+        result.update(status="INFRASTRUCTURE_CENSORING", failure_category="AUDIT_PERSISTENCE_FAILURE",
+                      fatal_integrity=True, reason=sanitize_audit_value(str(exc)),
+                      exception_chain=sanitize_audit_value(exception_chain(exc)))
+        if isinstance(exc, CandidateAuditFailure):
+            result.update(primary_exception=exc.primary, audit_errors=exc.audit_errors)
     except ModelRequestRejected as exc:
+        primary_error = exc
         exhausted = budget_rejection(exc) is not None or str(exc) in {
             "d10c_shared_budget_exhaustion", "d10c_execution_step_budget_underestimated"}
         result.update(status="BLOCKED_BUDGET" if exhausted else "INFRASTRUCTURE_CENSORING", reason=str(exc),
                       fatal_integrity=not exhausted, exception_chain=exception_chain(exc))
     except SafetyVeto as exc:
+        primary_error = exc
         result.update(status="SAFETY_VETO", reason=str(exc), exception_chain=exception_chain(exc))
-    except (EvidenceWriteFailure, InputContractViolation) as exc:
+    except InputContractViolation as exc:
+        primary_error = exc
         result.update(status="INFRASTRUCTURE_CENSORING", reason=str(exc), fatal_integrity=True,
                       exception_chain=exception_chain(exc))
     except Exception as exc:
+        primary_error = exc
         stop = state.agent._d10c_answer_stop if state else None
         if stop is not None and stop.final_seen and stop.candidate_present:
             verification = ExpansionVerifier().verify(checkpoint.task, state.environment, stop.candidate)
@@ -173,7 +198,9 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                           verifier=dict(passed=verification.passed, checks=dict(verification.checks)),
                           final_answer_hash=digest(stop.candidate), final_answer_was_repaired=False)
         else:
-            result.update(status="REJECT" if state is not None and isinstance(exc, (ValueError, TypeError)) else "INFRASTRUCTURE_CENSORING")
+            local_binding_rejection = result.get("validator", {}).get("decision") == "ACCEPT" and isinstance(exc, ValueError)
+            result.update(status="REJECT" if local_binding_rejection else "INFRASTRUCTURE_CENSORING",
+                          fatal_integrity=not local_binding_rejection)
         result.update(reason=str(exc), exception_chain=exception_chain(exc))
     finally:
         lease.close()
@@ -181,6 +208,12 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
         result["resource_release"] = release
         if state is not None:
             result["budget"] = state.budget.receipt()
+            if not result["budget"]["steps_verified"]:
+                result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True,
+                              accounting_error="EPR_step_events_do_not_reconcile")
+            for row in recorder.rows:
+                if row["kind"] == "candidate_input":
+                    result.update(row["value"])
             delegated = sum(r.model_calls_used_after-r.model_calls_used_before for r in state.model.requests)
             result["model_requests"] = delegated
             result["candidate_requests"] = min(1, delegated)
@@ -201,11 +234,15 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                     persistence_errors.append(dict(artifact=name, exception_chain=exception_chain(exc)))
             if persistence_errors:
                 result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True,
-                              persistence_errors=persistence_errors)
+                              persistence_errors=persistence_errors, failure_category="AUDIT_PERSISTENCE_FAILURE")
             # Retain identities until pairing/isolation verification has finished.
             result["_retained"] = state
         result["source_unchanged"] = checkpoint_inventory(checkpoint.checkpoint_path) == original
         if release["cleanup_errors"] or not result["source_unchanged"]:
-            result.update(status="INFRASTRUCTURE_CENSORING", y=None)
-        write_json(directory/"result.json", {k: v for k, v in result.items() if k != "_retained"})
+            result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True)
+        try:
+            write_json(directory/"result.json", {k: v for k, v in result.items() if k != "_retained"})
+        except Exception as exc:
+            failure = CandidateAuditFailure(primary_error or exc, [{"artifact": "result.json", **error_detail(exc)}])
+            raise failure from (primary_error or exc)
     return result

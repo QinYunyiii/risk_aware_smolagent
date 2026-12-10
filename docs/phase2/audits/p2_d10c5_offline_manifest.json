@@ -1,0 +1,172 @@
+{
+  "schema": "p2_d10c5_offline_repair_manifest_v1",
+  "code_baseline": "4c482d28ffdf087c4eb83e57855393083208ed6d",
+  "stage": "P2-D10-C5",
+  "status": "BLOCKED",
+  "research_dataset_eligible": false,
+  "acceptance_directory": "runs/phase2_p2_d10c5_offline/c5_acceptance_g9fc8jrd",
+  "junit_sha256": "5d8e78f441f467c085e077093e97e68f026cfcaf01c57222c97f47b30f72dedb",
+  "c4_root_inventory": {
+    "manifests": 7,
+    "files": 125,
+    "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+  },
+  "c4_source_prefix_hash": "b0c76b3a13b2200bc2b9853fe865afe885d1e2679ed248cbf41af69f0fcb78cb",
+  "historical_files_verified_against_baseline": {
+    "docs/phase2/audits/p2_d10c4_single_task_20261210_01_results.json": "de35912e00fc905b0c3447e390dbdb75104e1d4747017cbbe8d1aa92aa57611e",
+    "docs/phase2/daily_reports/p2_d10c4_single_task_20261210_01_report.md": "2626c1c0b7a50cb9e29128a5d6c7ae63dda574f65e13c3a11b2ba0e96bc1a1d6",
+    "docs/phase2/audits/p2_d10c_single_task_manifest_v2.json": "d7ab3bbd9b01cd79d5faf949067e003adbe486dd597a2319fcd9a98c2e9137f0",
+    "docs/phase2/audits/p2_d10c_live_admission_acceptance.json": "8ac35c2130174d73404ba805de71cbb32b025acf3070909a5bcde5301db5600d",
+    "schemas/p2_d10b_epr_schema_v1.json": "6ce41e924f207581248a9f0dd949a5f07012f0830bd5f64547774572164b1618",
+    "src/risk_agent_epr/validator.py": "8ddd3eff2fe23ba16b2b3298371ac56e6f70b08ea61edca93fa5e7a58fbb4d21",
+    "src/risk_agent_epr/updater.py": "63efd40b97f97fbd4162dfe72adadb71026632183d1bb580b87ce906e59a5704",
+    "src/risk_agent/benchmark/intervention_expansion_verifier.py": "d8dea47734f0fc5bc80ce09154a47da859e3b891969022fe05e35253d2bd3cea",
+    "src/risk_agent/intervention/model_backed_safety.py": "4d3c47b2d23fb9c9058beef313bf472e336f2c0997eec7f2996ade2a1fa49d1d",
+    "src/risk_agent/intervention/model_backed_actions.py": "85d98cfc7c4adf16cdafaa8a86ff48951f7eca48fc5726833eb1a238ce3d6e9c",
+    "src/risk_agent/agent/agent_state_adapter.py": "502a265255d426cbd7714230bb9c5ed640f6e57db3790e0d57944cbfbda15d11",
+    "src/risk_agent/checkpoint/v2_manager.py": "3cd25d70df2295d05d767eacb33c13f7ac21235a4b5b0747c2c0ff0a1e1810ff",
+    "configs/remote_model_continue_v2_2.yaml": "3257d2daf1da5c5622dda2ab2715a81c3f18a9689e5de0a03300ef4d8a6f634c"
+  },
+  "verified_within_scope": {
+    "c4_regressions_passed": 453,
+    "new_c5_tests_passed": 28,
+    "provider_audit_regressions_passed": 16,
+    "compileall": true,
+    "diff_check": true,
+    "extra_files_whitespace_check": true
+  },
+  "tokenizer_identity": null,
+  "measured_compact_prompt_tokens": null,
+  "members_excluding_this_manifest": {
+    "docs/phase2/audits/p2_d10c5_offline_results.json": {
+      "role": "offline_audit_results",
+      "sha256": "4d81b0e67f4fc0b20bd696079af2d70095ca2cd55a5b7d8e3bc1000ec0ab40fc",
+      "size_bytes": 6905
+    },
+    "docs/phase2/daily_reports/p2_d10c5_offline_repair_report.md": {
+      "role": "daily_report",
+      "sha256": "42e07738412ee6c7fb6e8cc27c571abdee0c85068cb0c2f86e2d375c49313bf0",
+      "size_bytes": 8304
+    },
+    "docs/phase2/p2_d10c5_epr_context_budget_design.md": {
+      "role": "design",
+      "sha256": "870109cbde677a80432b9bc9334699ea34b57a56202a6565606796f3a8500274",
+      "size_bytes": 6369
+    },
+    "schemas/p2_d10c_epr_integration_v1.schema.json": {
+      "role": "backward_compatible_report_schema",
+      "sha256": "ea0b603ea1bfef14b653ca508872e65bf4a8b5888320c8a9bdf104959418ddca",
+      "size_bytes": 46591
+    },
+    "scripts/audit_p2_d10c5_offline.py": {
+      "role": "read_only_calibration_audit",
+      "sha256": "d456082b90434e2d15b131f270d2f13688859ddf96a6fce021136375ce6b586b",
+      "size_bytes": 4240
+    },
+    "src/risk_agent/monitoring/provider_response_audit.py": {
+      "role": "implementation",
+      "sha256": "e350f3b63d9bf11e60c46dfa6dbffe9bc2e4763c6537b9ec7d86c48e6037879c",
+      "size_bytes": 18650
+    },
+    "src/risk_agent_epr/integration/branch.py": {
+      "role": "implementation",
+      "sha256": "e8d4b28f5660f7df4ebb32423ea8bd4a7ed3be40e513681d24f5dd8a7650a67e",
+      "size_bytes": 16473
+    },
+    "src/risk_agent_epr/integration/budget.py": {
+      "role": "implementation",
+      "sha256": "f8e1a1b84a1af574718c10b4feeca4ca7da590486f662b3651e89cf8c28edc66",
+      "size_bytes": 7616
+    },
+    "src/risk_agent_epr/integration/c4_replay.py": {
+      "role": "implementation",
+      "sha256": "3ac42d5341591e0ddb5a7edd46c0c79b88b4b9c9f1047633a35d7b589f6e9b04",
+      "size_bytes": 8319
+    },
+    "src/risk_agent_epr/integration/context.py": {
+      "role": "implementation",
+      "sha256": "a8e03a6aa1f5c86e3daebe730689eeec71eb3883b8ced6df5497bdebcdf9d8d0",
+      "size_bytes": 6979
+    },
+    "src/risk_agent_epr/integration/context_budget.py": {
+      "role": "implementation",
+      "sha256": "651e82e75b77f35da8a19960e6ec620fa8a72a16aa206c99c8f710b202193b31",
+      "size_bytes": 5365
+    },
+    "src/risk_agent_epr/integration/controller.py": {
+      "role": "implementation",
+      "sha256": "646818effa261207a0e7ca7e72d6061c9e2ff52b78c35db7d26e6d1b4a1a2f7d",
+      "size_bytes": 5779
+    },
+    "src/risk_agent_epr/integration/executor.py": {
+      "role": "implementation",
+      "sha256": "181c3d462a99bc73ce825f391796f495fc4bb261823be9e42c5b0737f22631d1",
+      "size_bytes": 10189
+    },
+    "src/risk_agent_epr/integration/fixtures.py": {
+      "role": "implementation",
+      "sha256": "5dd5b130dacaba39eca84709d9fec05fa5942b9d3001efca89f8eeb6714f0400",
+      "size_bytes": 10655
+    },
+    "src/risk_agent_epr/integration/outcomes.py": {
+      "role": "implementation",
+      "sha256": "8a5988ed040385fd7e6dd981202bcb0e3f90028ea194cef74fed3cd57ea8cb7a",
+      "size_bytes": 2254
+    },
+    "src/risk_agent_epr/integration/planner.py": {
+      "role": "implementation",
+      "sha256": "06761c020876cbf8462ae975b2f92ea210c419921cff2fe512f4fcf441c65df9",
+      "size_bytes": 10053
+    },
+    "src/risk_agent_epr/integration/recorder.py": {
+      "role": "implementation",
+      "sha256": "30672fd7c7f363f1cf9bb1b63408066dc6e06e2d85814ff9ca62b1ac1dfb7088",
+      "size_bytes": 1717
+    },
+    "src/risk_agent_epr/live/admission.py": {
+      "role": "implementation",
+      "sha256": "b374989d726ae28d047e93326556949758e779fbf78863204b9265089520f7ea",
+      "size_bytes": 26870
+    },
+    "src/risk_agent_epr/live/provider.py": {
+      "role": "implementation",
+      "sha256": "779649a2c8a3f7bae81b293d8c0cafce1dace2774c288d7b9e5425790077be78",
+      "size_bytes": 9745
+    },
+    "src/risk_agent_epr/live/runner.py": {
+      "role": "implementation",
+      "sha256": "5dc0aa86d11ad203435b684e5c036cb7eb6abb390c25efa53a0ab6f53270a9f2",
+      "size_bytes": 12278
+    },
+    "tests/fixtures/p2_d10c5/truncated_response.json": {
+      "role": "redacted_real_response_fixture",
+      "sha256": "42f32c9693e01acc2c63940caf9ca4ef05cabb53d983622e86faa0819c63125a",
+      "size_bytes": 3736
+    },
+    "tests/test_p2_d10c4_admission.py": {
+      "role": "offline_regression",
+      "sha256": "11f310054ce788dad8e9264d9a195412d946d08263291f339e55653099b5a4f2",
+      "size_bytes": 20921
+    },
+    "tests/test_p2_d10c5_context_budget.py": {
+      "role": "offline_regression",
+      "sha256": "d8063187be42bd75121f9cf37ac3f805a6191594f6e7d5812c217ebc1f7ee289",
+      "size_bytes": 5803
+    },
+    "tests/test_p2_d10c5_response_replay.py": {
+      "role": "offline_regression",
+      "sha256": "46a4486755480e89ecb041330be3ab7665c5ab70c3684c655cb481b7de273684",
+      "size_bytes": 6496
+    },
+    "tests/test_p2_d10c5_runner.py": {
+      "role": "offline_regression",
+      "sha256": "1fbbb642e20b935b2663fd985b9a8cb33ff80738fb88dd9dff9c2ba224eb8549",
+      "size_bytes": 8858
+    },
+    "tests/test_p2_d10c_epr_integration.py": {
+      "role": "offline_regression",
+      "sha256": "3eeb2e9acc35a5305d05712119f62ffb70cc590d18a3a4516bb3a6d7ecaa692a",
+      "size_bytes": 32607
+    }
+  }
+}

@@ -12,8 +12,9 @@ from risk_agent.intervention.live_preflight import configuration_identity
 from risk_agent.intervention.model_backed_runner import write_json
 from risk_agent_d9.d9_provider import D9Provider
 from risk_agent_epr.integration.harness import scoped
-from risk_agent_epr.integration.planner import PlanGenerator, CandidateTool, PLAN_PROMPT, FINAL_PROMPT
+from risk_agent_epr.integration.planner import PlanGenerator, CandidateTool, planning_messages
 from risk_agent_epr.integration.context import build_context
+from risk_agent_epr.integration.context_budget import render_hash
 from .admission import SingleTaskParent
 from .contracts import require
 
@@ -95,7 +96,12 @@ class SingleTaskProvider(D9Provider):
         require(self.phase == 'EPR' and self._dynamic_context is None
             and state.agent is self._agent and context.hashes['source_prefix_hash'] == self.batch.pair['source_prefix_hash']
             and context.view.view_hash == self.batch.manifest['task']['public_task_view_hash'], 'EPR_context_owner')
-        schema = PlanGenerator(self.root).bound_schema(context)
+        authoritative, _, _ = build_context(public_task=self.contract.public_task, agent=state.agent,
+            runtime=state.runtime, tools=list(state.agent.tools.values()), checkpoint_id=self.batch.checkpoint.checkpoint_id,
+            budget=state.budget.frame(planning=True, sync=False))
+        require(authoritative == context, "planning_projection_not_bound_to_restore")
+        self._epr_budget = state.budget
+        schema = PlanGenerator(self.root).bound_schema(authoritative)
         tools = [*state.agent.tools.values(), CandidateTool(schema)]
         self._expected_wire = typed_wire_tools(tools, self.contract)
         schema_hash = canonical_hash(schema)
@@ -116,7 +122,13 @@ class SingleTaskProvider(D9Provider):
             self._validate()
             require(self._agent is not None and self._agent.model is recorder, 'agent_not_bound')
             actual = [serialize_chat_message(m) for m in messages]
-            require(actual == [serialize_chat_message(m) for m in self._agent.write_memory_to_messages()], 'request_not_live_agent_memory')
+            current = self._agent.write_memory_to_messages()
+            if self.phase == "EPR" and not self.wire_records:
+                require(self._dynamic_context is not None, "dynamic_schema_not_registered")
+                require(canonical_hash([serialize_chat_message(m) for m in current]) ==
+                        self.batch.pair["source_prefix_hash"], "source_prefix_changed")
+                current = planning_messages(self._dynamic_context)
+            require(actual == [serialize_chat_message(m) for m in current], 'request_not_live_agent_memory')
             wire = typed_wire_tools(kwargs.get('tools_to_call_from') or [], self.contract)
             require(wire == self._expected_wire, 'dynamic_or_base_schema_mismatch')
             if self.phase == 'EPR':
@@ -132,7 +144,12 @@ class SingleTaskProvider(D9Provider):
 
     def _send(self, request, backend):
         require(self._recorder is not None and self._agent is not None, 'unbound_model_client')
-        require(json.loads(request.content).get('tools') == self._expected_wire, 'actual_wire_schema_mismatch')
+        body = json.loads(request.content)
+        require(body.get('tools') == self._expected_wire, 'actual_wire_schema_mismatch')
+        if self.phase == 'EPR':
+            allowed = {"model", "messages", "tools", "tool_choice", "max_tokens", "chat_template_kwargs",
+                       "temperature", "seed", "stream"}
+            require(set(body) <= allowed and render_hash(body) == self._epr_budget.wire_hash, 'unmetered_EPR_wire')
         return super()._send(request, backend)
 
     def identity(self):

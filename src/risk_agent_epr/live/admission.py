@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import time
 
+from smolagents.memory import ActionStep
+
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent.benchmark.task_generator import task_to_dict
@@ -270,21 +272,41 @@ class SingleTaskParent:
             require(self.checkpoint is not None and checkpoint_path == self.checkpoint.checkpoint_path, 'wrong_checkpoint')
         return self.begin_phase(name)
 
-    def finish_phase(self, runtime=None, agent=None, *, source_floor=None, cleanup=None, tool_delta=None, wall=None):
+    def finish_phase(self, runtime=None, agent=None, *, source_floor=None, cleanup=None, tool_delta=None, wall=None, epr_budget=None):
         self.check(); p = self.active; s = p['session']
         runtime = runtime or p['runtime']; agent = agent or p['agent']
         cleanup = cleanup or p['adapter'].lease.receipt()
         require(cleanup and cleanup['closed'] and not cleanup['cleanup_errors'], 'resource_release_failed')
         require(not p['pending'] and not s.failed, 'usage_unknown_reservation_retained')
         floor = source_floor or dict(model_requests=0, joint_tokens=0, tool_attempts=0, agent_steps=0, wall_seconds=0)
-        steps = max((getattr(x, 'step_number', 0) or 0 for x in agent.memory.steps), default=0)-floor['agent_steps']
+        numbers = [step.step_number for step in agent.memory.steps if isinstance(step, ActionStep)
+                   and step.step_number > floor['agent_steps']]
+        steps = len(numbers)
+        step_events = [dict(number=n, role="ordinary_action") for n in numbers]
+        if p['name'] == 'EPR':
+            require(epr_budget is not None and epr_budget['steps_verified'], 'EPR_native_step_integrity')
+            step_events = epr_budget['step_events']
+            turns = [r for r in step_events if r['role'] in ('planning', 'final')]
+            dispatched = [r for r in step_events if r['role'] == 'controlled']
+            steps = len(step_events)
+            require(len(turns) == s.model_requests and len(dispatched) == runtime.budget.tool_calls_used-floor['tool_attempts']
+                and epr_budget['branch_cost']['agent_steps'] == steps, 'EPR_phase_step_mismatch')
+            expected_roles = ["planning", "final"][:s.model_requests]
+            require([r["role"] for r in turns] == expected_roles and
+                    [r["reference"] for r in turns] == [str(floor["model_requests"]+i+1) for i in range(len(turns))],
+                    "EPR_request_step_identity")
+            allowed_memory = {r["number"] for r in step_events if r["role"] in ("controlled", "final")}
+            require(len(set(numbers)) == len(numbers) and set(numbers) <= allowed_memory
+                    and {r["number"] for r in dispatched} <= set(numbers), "EPR_memory_step_identity")
+            numbers = [r['number'] for r in step_events]
+        require(numbers == list(range(floor['agent_steps']+1, floor['agent_steps']+steps+1)), 'phase_step_sequence')
         cost = dict(model_requests=s.model_requests, joint_tokens=s.prompt_tokens+s.completion_tokens,
             tool_attempts=runtime.budget.tool_calls_used-floor['tool_attempts'], agent_steps=steps,
             wall_seconds=self.clock()-s.started)
         require(runtime.budget.tokens_used-floor['joint_tokens'] == cost['joint_tokens'], 'runtime_session_token_mismatch')
         self.quota.settle(p['name'], cost)
         s.close()
-        self.receipts.append(dict(phase=p['name'], cost=cost, session=s.receipt(),
+        self.receipts.append(dict(phase=p['name'], cost=cost, step_events=step_events, session=s.receipt(),
             dynamic_schema_hash=p['dynamic_schema'], evidence_role=ROLE if self.offline else 'live_engineering_not_formal'))
         if p['name'] == 'source':
             self.source = dict(cost)

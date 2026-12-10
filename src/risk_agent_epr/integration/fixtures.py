@@ -134,9 +134,9 @@ def final_from_observations(messages, bad=False):
                                 values.append(value)
     if not values:
         raise ValueError("fake_final_has_no_public_aggregate_observation")
-    ctx = public_context(messages)
-    kind = ctx["public_view"]["goal_kind"]
-    answer = {"totals": values[-2], "counts": values[-1]} if kind == "FILTERED_TOTAL_COUNT" else values[-1]
+    # The original task remains visible after independent candidate planning.
+    goal = next(t for t in texts(messages) if t.startswith("New task:"))
+    answer = {"totals": values[-2], "counts": values[-1]} if "totals and counts" in goal else values[-1]
     return tool_message("final_answer", {"answer": answer}, "fake-final")
 
 

@@ -9,14 +9,17 @@ import time
 
 from smolagents import Tool
 from smolagents.models import parse_json_if_needed
-from smolagents.memory import TaskStep
+from smolagents.models import ChatMessage, MessageRole
+from risk_agent.monitoring.provider_response_audit import ProviderResponseAudit
+from .recorder import CandidateAuditFailure, CandidateFailure, error_detail
 from risk_agent.agent.agent_state_adapter import canonical_hash, serialize_chat_message
+from risk_agent.intervention.model_backed_schema import EvidenceWriteFailure
 from risk_agent.agent.recording_model import _public_tool_schema
 from risk_agent_epr.candidate import parse_candidate
 from risk_agent_epr.models import canonical, digest
 from .budget import MAX_CONTROLLED_TOOLS
 
-PLAN_PROMPT = """EPR candidate generation v1. Keep the complete original task and public history.
+PLAN_PROMPT = """EPR candidate generation v2. Plan from the complete public goal and the observed operations below.
 Produce exactly one epr_candidate_plan call containing a native candidate object.
 Use only the public ledger, task, observations and schemas below. Do not infer hidden answers.
 Copy checkpoint_id, public_view_hash, budget_ledger_id and consumed_budget exactly from this context.
@@ -77,16 +80,49 @@ def decode_tool_envelope(message):
 
 
 def parse_response(message):
-    message = decode_tool_envelope(message)
     calls = message.tool_calls or []
     if len(calls) != 1 or calls[0].function.name != CandidateTool.name:
-        raise ValueError("one_candidate_call_required")
+        raise CandidateFailure("INVALID_CANDIDATE_RESPONSE", "one_candidate_call_required")
     args = calls[0].function.arguments
+    if isinstance(args, str):
+        args = json.loads(args)
     if not isinstance(args, dict) or set(args) != {"candidate"} or not isinstance(args["candidate"], dict):
-        raise ValueError("native_candidate_envelope_required")
+        raise CandidateFailure("INVALID_CANDIDATE_RESPONSE", "native_candidate_envelope_required")
     if "final_output" in args["candidate"]:
         raise ValueError("candidate_cannot_supply_final_answer")
     return args["candidate"], parse_candidate(args["candidate"])
+
+
+def planning_messages(context):
+    def message(role, text):
+        return ChatMessage(role=role, content=[{"type": "text", "text": text}])
+    return [message(MessageRole.SYSTEM, PLAN_PROMPT),
+            message(MessageRole.USER, "PUBLIC EPR CONTEXT\n"+context.planning_json)]
+
+
+def read_candidate(response, model, recorder):
+    summary = ProviderResponseAudit.response_summary(response)
+    try:
+        if summary["finish_reason"] == "length":
+            raise CandidateFailure("TRUNCATED_OUTPUT", "provider_finish_reason_length")
+        return parse_response(response)
+    except (ValueError, TypeError) as primary:
+        status = getattr(primary, "status", "CANDIDATE_PARSE_FAILURE")
+        errors = []
+        try:
+            model.record_parsing_outcome(response, parsing_status="failed", exception=primary)
+        except (EvidenceWriteFailure, Exception) as exc:
+            errors.append({"artifact": "parsing_outcome", **error_detail(exc)})
+        try:
+            recorder.append("candidate_parse_failed", dict(status=status, primary=error_detail(primary),
+                response=summary, audit_errors=list(errors)))
+        except (EvidenceWriteFailure, Exception) as exc:
+            errors.append({"artifact": "candidate_parse_failed", **error_detail(exc)})
+        if errors:
+            raise CandidateAuditFailure(primary, errors) from primary
+        if isinstance(primary, CandidateFailure):
+            raise
+        raise CandidateFailure(status, str(primary)) from primary
 
 
 class PlanGenerator:
@@ -123,9 +159,7 @@ class PlanGenerator:
             raise ValueError("planning_reserve_unavailable")
         if context.hashes["source_prefix_hash"] != baseline.next_model_input_hash:
             raise ValueError("original_source_prefix_changed_before_EPR")
-        text = PLAN_PROMPT+"\nPUBLIC EPR CONTEXT\n"+context.body_json
-        agent.memory.steps.append(TaskStep(task=text))
-        messages = agent.write_memory_to_messages()
+        messages = planning_messages(context)
         schemas = [*agent.tools.values(), self.tool]
         before = budget.spent()
         expected = replace(baseline, messages=[serialize_chat_message(m) for m in messages],
@@ -134,19 +168,16 @@ class PlanGenerator:
             remaining_steps=agent.max_steps-agent.step_number, model_calls_used=model.model_calls_used,
             tokens_used=before["joint_tokens"], tool_calls_used=before["tool_attempts"],
             latency_seconds_used=before["wall_seconds"])
+        choice = {"type": "function", "function": {"name": CandidateTool.name}}
+        binding = dict(instruction_hash=hashlib.sha256(PLAN_PROMPT.encode()).hexdigest(),
+            action_delta_hash=digest(expected.messages), expected_first_model_input_hash=expected.next_model_input_hash)
+        recorder.append("candidate_input", binding)
+        budget.check_input(messages, schemas, choice, "planning", recorder)
         model.expect(expected)
-        agent.step_number += 1
-        response = model.generate(messages, tools_to_call_from=schemas,
-            tool_choice={"type": "function", "function": {"name": CandidateTool.name}})
+        response = budget.generate("planning", messages, schemas, choice)
         parse_started = time.perf_counter_ns()
-        try:
-            raw, plan = parse_response(response)
-        except (ValueError, TypeError) as exc:
-            model.record_parsing_outcome(response, parsing_status="failed", exception=exc)
-            recorder.append("candidate_parse_failed", dict(response=response.dict(), response_hash=digest(response.dict()), reason=str(exc)))
-            raise
+        raw, plan = read_candidate(response, model, recorder)
         model.record_parsing_outcome(response, parsing_status="success", reason="candidate_parsed_not_executed")
         recorder.append("candidate", dict(raw=raw, candidate_hash=digest(raw), context_hash=context.hashes["context_hash"],
-            instruction_hash=hashlib.sha256(PLAN_PROMPT.encode()).hexdigest(), action_delta_hash=digest(text),
-            parse_latency_ns=time.perf_counter_ns()-parse_started, expected_first_model_input_hash=expected.next_model_input_hash))
+            parse_latency_ns=time.perf_counter_ns()-parse_started, **binding))
         return raw, plan, schemas

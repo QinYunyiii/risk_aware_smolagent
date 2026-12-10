@@ -325,7 +325,11 @@ class ProviderResponseAudit:
         delegated_completion_token_limit: int | None = None,
     ) -> None:
         raw = getattr(message, "raw", None)
-        snapshot = _raw_mapping(raw)
+        try:
+            snapshot = _raw_mapping(raw)
+        except Exception as exc:
+            self.request_finished(context, audit_request_id, exc)
+            raise AuditPersistenceError("sdk_visible_snapshot_normalization_failed") from exc
         provider_usage = _usage(snapshot)
         normalized_usage = _message_usage(message)
         selected_usage = {
@@ -378,6 +382,20 @@ class ProviderResponseAudit:
         finally:
             self.request_finished(context, audit_request_id)
         self.bind_message(message, audit_request_id)
+        native = choice.get("message") or {}
+        calls = native.get("tool_calls") if isinstance(native, Mapping) else None
+        summary = {k: record[k] for k in ("audit_request_id", "provider_response_id", "served_model_id",
+            "finish_reason", "prompt_tokens", "completion_tokens", "total_tokens", "raw_response_sha256")}
+        summary["native_tool_calls"] = "null" if calls is None else ("empty" if calls == [] else "present")
+        setattr(message, "_provider_response_summary_json", json.dumps(summary, allow_nan=False))
+
+    @staticmethod
+    def response_summary(message: Any) -> dict:
+        value = getattr(message, "_provider_response_summary_json", None)
+        if value is None:
+            raise AuditPersistenceError("persisted_provider_response_summary_missing")
+        return json.loads(value)
+
 
     def record_provider_failure(
         self,

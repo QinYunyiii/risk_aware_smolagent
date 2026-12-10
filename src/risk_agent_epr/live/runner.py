@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from pathlib import Path
 import copy
 import json
 import time
 
+from risk_agent.monitoring.provider_response_audit import sanitize_audit_value
 from risk_agent.agent import AgentStateAdapter
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.benchmark.task_generator import task_to_dict
@@ -16,6 +18,8 @@ from risk_agent_d9.d9_runner import D9Runner
 from risk_agent_epr.integration import branch as epr_engine, harness
 from risk_agent_epr.integration.context import public_view, prefix_ledger
 from risk_agent_epr.ledger import ObligationLedger
+from risk_agent_epr.integration.context_budget import ContextMeter, fixture_meter
+from risk_agent_epr.integration.outcomes import summarize
 from .admission import SingleTaskParent, open_live_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
@@ -46,10 +50,22 @@ class SingleTaskRunner:
         self.directory = parent.output/'collection'
         self.directory.mkdir(mode=0o700, exist_ok=False)
         self.results, self.sources, self.retained, self.clients = [], [], [], []
+        self.failed_branch = None
         self.fixture_provider = fixture_provider
         self.branch_engine = engine.ModelBackedInterventionRunner(root=self.root, output_directory=self.directory/'branches')
         engine.write_json(self.directory/'task_private.json', task_to_dict(parent.task))
         engine.write_json(self.directory/'fault_private.json', parent.fault)
+
+    def context_meter(self):
+        if self.parent.offline:
+            return fixture_meter()
+        # The consumed C4 manifest has no approved local tokenizer profile.
+        binding = self.parent.manifest.get("epr_context_identity")
+        if binding is None:
+            return ContextMeter("UNBOUND_TOKENIZER", None)
+        from risk_agent_epr.integration.c4_replay import meter_from_profile
+        return meter_from_profile(self.root, Path(binding["bundle"]), Path(binding["profile"]),
+                                  binding["profile_sha256"])
 
     def adapter(self, binding, phase):
         transport = self.fixture_provider(phase) if self.fixture_provider else None
@@ -95,6 +111,7 @@ class SingleTaskRunner:
         parent = self.parent; parent.begin_phase(action)
         adapter = self.adapter(parent.binding, action)
         lease = adapter.acquire(); state_box = {}
+        result = None
         before = parent.cp_inventory
         try:
             if action == 'EPR':
@@ -111,9 +128,11 @@ class SingleTaskRunner:
                 method = harness.scoped(epr_engine.run_epr, admit_offline=adapter.require_owned_client,
                     restore_branch=restore, PlanGenerator=RegisteredGenerator)
                 result = method(root=self.root, directory=self.directory/'EPR', checkpoint=parent.checkpoint,
-                    contract=parent.contract, client=lease.model)
+                    contract=parent.contract, client=lease.model, owned_lease=lease,
+                    context_meter=self.context_meter())
                 state = result.pop('_retained', state_box.get('state'))
                 self.retained.append(state)
+                require(state is not None, 'EPR_restore_failed')
                 agent, runtime = state.agent, state.runtime
                 result['evidence_role'] = ROLE if parent.offline else 'live_d10c_single_task_engineering'
                 result['real_qwen_calls'] = 0 if parent.offline else len(adapter.wire_records)
@@ -134,14 +153,20 @@ class SingleTaskRunner:
             floor = dict(parent.source)
             # Wall has separate physical and native-runtime clocks; token/tool/
             # request/step floors are exact. Do not rewrite the snapshot clock.
-            cost = parent.finish_phase(runtime, agent, source_floor=floor, cleanup=lease.receipt())['cost']
+            cost = parent.finish_phase(runtime, agent, source_floor=floor, cleanup=lease.receipt(),
+                    epr_budget=result.get('budget') if action == 'EPR' else None)['cost']
             result.update(cost=cost, source_counted_again=False, research_dataset_eligible=False,
                           paired_budget_hash=parent.pair['paired_budget_hash'])
             self.results.append(result)
             engine.write_json(self.directory/(action+'_result.json'), result)
             return result
-        except BaseException:
-            parent.abort(); raise
+        except BaseException as exc:
+            self.failed_branch = dict(action=action, status="INFRASTRUCTURE_CENSORING", y=None,
+                reason=sanitize_audit_value(str(exc)), branch_result={k:v for k,v in (result or {}).items() if k != "_retained"})
+            if hasattr(exc, "audit_errors"):
+                self.failed_branch.update(primary_exception=exc.primary, audit_errors=exc.audit_errors)
+            parent.abort()
+            raise
         finally:
             lease.close()
             if lease.receipt()['cleanup_errors']: parent.abort()
@@ -150,7 +175,7 @@ class SingleTaskRunner:
         checkpoint = self.source()
         if checkpoint is None:
             self.parent.close(no_checkpoint=True)
-            return dict(status='NO_ELIGIBLE_CHECKPOINT', sources=self.sources, branches=[], research_dataset_eligible=False)
+            return dict(summarize([], integrity=True), status="NO_ELIGIBLE_CHECKPOINT", sources=self.sources, branches=[])
         for action in ORDER: self.branch(action)
         require(len({r['workspace'] for r in self.results}) == 3
             and len({r['sqlite_inode'] for r in self.results}) == 3, 'branch_workspace_or_SQLite_shared')
@@ -160,8 +185,7 @@ class SingleTaskRunner:
             lambda a:a._recorder.live_runtime.budget, lambda a:a.models[0], lambda a:a.models[0].client,
             lambda a:a.session)), 'branch_mutable_object_or_session_shared')
         self.parent.close()
-        return dict(status='PAIRED_SINGLE_TASK_COMPLETE', sources=self.sources, branches=self.results,
-                    research_dataset_eligible=False)
+        return dict(summarize(self.results, integrity=True), sources=self.sources, branches=self.results)
 
 
 def execute_live(*, root, grant_bytes, confirmation_witness):
@@ -171,14 +195,28 @@ def execute_live(*, root, grant_bytes, confirmation_witness):
     """
     parent = open_live_parent(root=root, grant_bytes=grant_bytes, confirmation_witness=confirmation_witness)
     result = dict(status='BLOCKED', research_dataset_eligible=False)
+    runner = None
+    primary = None
     try:
         preflight = SinglePreflight(parent, parent.output/'preflight')
         proof = preflight(parent.binding); parent.accept_preflight(preflight, proof)
-        result = SingleTaskRunner(parent).run()
+        runner = SingleTaskRunner(parent)
+        result = runner.run()
         return result
     except BaseException as exc:
-        parent.abort(); result['exception_chain'] = engine.exception_chain(exc)
+        primary = exc
+        parent.abort()
+        if runner is not None:
+            result.update(summarize(runner.results, integrity=False), sources=runner.sources,
+                          branches=runner.results, failed_branch=runner.failed_branch,
+                          failed_phase=parent.active['name'] if parent.active else None)
+        result['exception_chain'] = sanitize_audit_value(engine.exception_chain(exc))
         raise
     finally:
-        engine.write_json(parent.output/'final_result.json', result)
-        engine.publish_manifest(parent.output)
+        try:
+            engine.write_json(parent.output/'final_result.json', result)
+            engine.publish_manifest(parent.output)
+        except Exception as persistence:
+            if primary is None:
+                raise
+            primary.add_note("Parent audit persistence failed: "+type(persistence).__name__)

@@ -4,6 +4,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import time
 
+from smolagents.memory import ActionStep
+from .context_budget import ContextMeter, ContextBlocked, wire_input
+
 from risk_agent.agent import ModelRequestRejected
 from risk_agent_epr.models import Budget
 
@@ -30,6 +33,60 @@ class BranchBudget:
     highwater: dict = field(default_factory=dict)
     integrity_violation: str | None = None
 
+    steps: list[dict] = field(default_factory=list)
+    meter: ContextMeter = field(default_factory=lambda: ContextMeter("UNBOUND_TOKENIZER", None))
+    contract: object = None
+    wire_hash: str | None = None
+
+    def check_input(self, messages, tools, choice, role, recorder) -> None:
+        wire = wire_input(messages, tools, self.contract, self.model.underlying, choice)
+        try:
+            receipt = self.meter.inspect(wire)
+        except ContextBlocked as exc:
+            recorder.append("context_budget_blocked", {"role": role, **exc.receipt})
+            raise
+        recorder.append("context_budget", {"role": role, **receipt})
+        self.wire_hash = receipt["wire_hash"]
+
+    def record_step(self, role: str, reference: str) -> None:
+        self.steps.append(dict(number=self.agent.step_number, role=role, reference=reference))
+
+    def generate(self, role: str, messages, tools, choice):
+        before = self.model.model_calls_used
+        previous = self.agent.step_number
+        self.agent.step_number += 1
+        try:
+            return self.model.generate(messages, tools_to_call_from=tools, tool_choice=choice)
+        finally:
+            if self.model.model_calls_used == before:
+                self.agent.step_number = previous
+            else:
+                self.record_step(role, str(before + 1))
+
+    def steps_verified(self) -> bool:
+        floor = self.source_consumed["agent_steps"]
+        numbers = [r["number"] for r in self.steps]
+        if numbers != list(range(floor+1, self.agent.step_number+1)):
+            return False
+        requests = [r for r in self.model.requests if r.model_calls_used_after > r.model_calls_used_before]
+        turns = [r for r in self.steps if r["role"] in ("planning", "final")]
+        if [r["reference"] for r in turns] != [str(r.model_calls_used_after) for r in requests]:
+            return False
+        if [r["role"] for r in turns] != ["planning", "final"][:len(turns)]:
+            return False
+        events = {r["number"]: r for r in self.steps}
+        actions = [s for s in self.agent.memory.steps if isinstance(s, ActionStep) and s.step_number > floor]
+        seen = set()
+        for step in actions:
+            row = events.get(step.step_number)
+            if not row or row["role"] not in ("controlled", "final") or step.step_number in seen:
+                return False
+            if row["role"] == "controlled" and step.tool_calls:
+                if [c.id for c in step.tool_calls] != [row["reference"]]:
+                    return False
+            seen.add(step.step_number)
+        return all(r["number"] in seen for r in self.steps if r["role"] == "controlled")
+
     def sync(self) -> None:
         floor = max(self.source_consumed["wall_seconds"], self.highwater.get("wall_seconds", 0))
         if self.runtime.budget.latency_seconds_used < floor:
@@ -39,8 +96,11 @@ class BranchBudget:
 
     def spent(self, *, check=True) -> dict:
         b = self.runtime.budget
+        accounted_steps = self.source_consumed["agent_steps"] + len(self.steps)
+        if self.agent.step_number != accounted_steps:
+            self.integrity_violation = "d10c_step_counter_mismatch"
         value = dict(model_requests=self.model.model_calls_used, joint_tokens=b.tokens_used,
-                    tool_attempts=b.tool_calls_used, agent_steps=self.agent.step_number, wall_seconds=b.latency_seconds_used)
+                    tool_attempts=b.tool_calls_used, agent_steps=accounted_steps, wall_seconds=b.latency_seconds_used)
         floors = {k: max(v, self.highwater.get(k, v)) for k, v in self.source_consumed.items()}
         regressed = [k for k, v in floors.items() if value[k] < v]
         if regressed:
@@ -78,7 +138,8 @@ class BranchBudget:
             charged["joint_tokens"] = None
             branch["joint_tokens"] = None
             remaining["joint_tokens"] -= unknown*REQUEST_JOINT_CAP
-        return dict(source_consumed=self.source_consumed, cumulative=charged, observed_counters=raw, limits=LIMITS,
+        return dict(step_events=list(self.steps), steps_verified=self.steps_verified(),
+                    source_consumed=self.source_consumed, cumulative=charged, observed_counters=raw, limits=LIMITS,
                     branch_cost=branch, remaining=remaining, budget_reset=False,
                     actual_usage_complete=not unknown, reserved_unknown_usage={"joint_tokens": unknown*REQUEST_JOINT_CAP},
                     integrity_violation=self.integrity_violation, conservative_highwater_charge=bool(self.integrity_violation))

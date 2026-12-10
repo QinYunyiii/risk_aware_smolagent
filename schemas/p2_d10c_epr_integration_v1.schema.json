@@ -138,6 +138,10 @@
         },
         "build_code_version": {
           "type": "string"
+        },
+        "planning_projection_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "required": [
@@ -294,6 +298,38 @@
         },
         "conservative_highwater_charge": {
           "type": "boolean"
+        },
+        "steps_verified": {
+          "type": "boolean"
+        },
+        "step_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "enum": [
+                  "planning",
+                  "controlled",
+                  "final"
+                ]
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "number",
+              "role",
+              "reference"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
