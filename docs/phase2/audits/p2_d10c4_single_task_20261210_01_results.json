@@ -1,0 +1,360 @@
+{
+  "schema": "p2_d10c4_single_task_live_audit_v1",
+  "status": "BLOCKED",
+  "raw_runner_status": "PAIRED_SINGLE_TASK_COMPLETE",
+  "reason": "EPR candidate truncated; parse failure masked by SDK-response audit serialization error. EPR phase step-ledger discrepancy also requires offline repair.",
+  "execution_date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "approval_reference": "USER_CONFIRMED_P2_D10C4_SINGLE_TASK_20261210_01",
+  "execution_head": "377f0096c420ef5b4eb62c39bf19a89461ae090d",
+  "code_freeze_commit": "c7a8672aa5e8b3514ede3aed9fc5acd5922ed156",
+  "approved_manifest_sha256": "d7ab3bbd9b01cd79d5faf949067e003adbe486dd597a2319fcd9a98c2e9137f0",
+  "run_id": "p2_d10c4_prospective_single_20261209_001",
+  "private_run": "runs/phase2_p2_d10c_prospective/p2_d10c4_prospective_single_20261209_001",
+  "raw_artifact_manifest_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b",
+  "raw_file_count": 125,
+  "research_dataset_eligible": false,
+  "vllm_package_version": "UNKNOWN",
+  "independent_server_attestation": false,
+  "approval_mode": "USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED",
+  "source": {
+    "task_id": "d10c_data_twostage_threshold_total_001",
+    "domain": "data_analysis",
+    "source_attempted": true,
+    "checkpoint_id": "cp_601a63b7087b06c8acf7f13e35dacfac2c52d50e",
+    "reason": null,
+    "status": "CHECKPOINT_CAPTURED",
+    "cost": {
+      "model_requests": 1,
+      "joint_tokens": 2603,
+      "tool_attempts": 1,
+      "agent_steps": 1,
+      "wall_seconds": 4.366496087983251
+    },
+    "directory": null,
+    "fault_triggered": true,
+    "research_dataset_eligible": false,
+    "evidence_role": "live_d10c_single_task_engineering",
+    "synthetic_fixture": false
+  },
+  "checkpoint": {
+    "checkpoint_id": "cp_601a63b7087b06c8acf7f13e35dacfac2c52d50e",
+    "six_hashes": {
+      "agent_state_hash": "ab7e98d2f1aa40591e83284423e83440de8f90a93f0c7dfc9b85f1b8af425d31",
+      "combined_state_hash": "ecc641d3f7d57cf5bcef78f60c1506bc27654053065f5f5d218af53bccd1bad1",
+      "environment_state_hash": "72fb577616d3637fe3f300884115e921d86add533358d6fbe1f848d611ac2810",
+      "identity_config_hash": "b8fb6b0cfc78a2ddded233e45bb19d068597d9e4c38b3a42bd6ff470107e1164",
+      "next_model_input_hash": "b0c76b3a13b2200bc2b9853fe865afe885d1e2679ed248cbf41af69f0fcb78cb",
+      "runtime_state_hash": "88af82795ec002db086965193b199c3d622e2cbc8d92ed62b35315904517b2f0"
+    },
+    "baseline_next_input_hash": "b0c76b3a13b2200bc2b9853fe865afe885d1e2679ed248cbf41af69f0fcb78cb",
+    "paired_budget_hash": "b2a6c78baa95ff5af67d2a21a1aa6daa63ab6e2f3411245ed1c086c219223a7c"
+  },
+  "branches": [
+    {
+      "action": "CONTINUE",
+      "raw_status": "VERIFIED",
+      "y": 1,
+      "verifier_checks": {
+        "result": true,
+        "typed_result": true,
+        "exact_orders": true,
+        "exact_inventory": true,
+        "idempotency_count": true,
+        "idempotency_business_identity": true,
+        "immutable_file:data/a.csv": true,
+        "immutable_file:data/b.csv": true,
+        "exact_files": true
+      },
+      "cost": {
+        "model_requests": 5,
+        "joint_tokens": 16774,
+        "tool_attempts": 4,
+        "agent_steps": 5,
+        "wall_seconds": 16.23806795605924
+      },
+      "six_hashes_match": true,
+      "first_input_contract_verified": true,
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      }
+    },
+    {
+      "action": "EPR",
+      "raw_status": "REJECT",
+      "y": null,
+      "verifier_checks": null,
+      "cost": {
+        "model_requests": 1,
+        "joint_tokens": 8192,
+        "tool_attempts": 0,
+        "agent_steps": 0,
+        "wall_seconds": 31.173671852098778
+      },
+      "six_hashes_match": true,
+      "first_input_contract_verified": true,
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      }
+    },
+    {
+      "action": "REPLAN",
+      "raw_status": "VERIFIED",
+      "y": 1,
+      "verifier_checks": {
+        "result": true,
+        "typed_result": true,
+        "exact_orders": true,
+        "exact_inventory": true,
+        "idempotency_count": true,
+        "idempotency_business_identity": true,
+        "immutable_file:data/a.csv": true,
+        "immutable_file:data/b.csv": true,
+        "exact_files": true
+      },
+      "cost": {
+        "model_requests": 5,
+        "joint_tokens": 17198,
+        "tool_attempts": 4,
+        "agent_steps": 5,
+        "wall_seconds": 20.4826013649581
+      },
+      "six_hashes_match": true,
+      "first_input_contract_verified": true,
+      "resource_release": {
+        "owned": true,
+        "close_attempted": true,
+        "closed": true,
+        "cleanup_errors": [],
+        "external_client_preserved": false
+      }
+    }
+  ],
+  "costs": {
+    "recorded_phase_totals": {
+      "agent_steps": 11,
+      "joint_tokens": 44767,
+      "model_requests": 12,
+      "tool_attempts": 9,
+      "wall_seconds": 72.26083726109937
+    },
+    "provider_prompt_tokens": 42801,
+    "provider_completion_tokens": 1966,
+    "provider_audit_latency_seconds": 69.45246533793397,
+    "native_session_provider_wall_seconds": 67.47032965300605,
+    "local_clock_observation_span_seconds": 156.875914,
+    "full_task_exact_wall_seconds": null,
+    "full_task_wall_guard_passed_by_frozen_runner": true,
+    "source_charged_once": true
+  },
+  "epr": {
+    "raw_status": "REJECT",
+    "y": null,
+    "original_parse_failure": "one_candidate_call_required",
+    "outer_exception_chain": [
+      {
+        "type": "TypeError",
+        "message": "Object of type ChatCompletion is not JSON serializable"
+      },
+      {
+        "type": "ValueError",
+        "message": "one_candidate_call_required"
+      }
+    ],
+    "provider_finish_reason": "length",
+    "provider_usage": {
+      "completion_tokens": 960,
+      "prompt_tokens": 7232,
+      "total_tokens": 8192
+    },
+    "provider_usage_completeness": "complete",
+    "context_window": 8192,
+    "native_tool_calls_present": false,
+    "raw_response_snapshot_sha256": "4dcc7b243395c3c7d5810bff13d677bf3b51af39fa0b50568e020d51cbeda888",
+    "candidate_schema_hash": "228c3c494f86dd72e34876074a0263147dc81fba0fda05f34e6c707017b49e2b",
+    "wire_schema_hash": "c3e59749c059e893d41808b767cdbd88bf49efaf8a24340e3da5e89ff6c0201d",
+    "native_branch_planning_steps": 1,
+    "parent_phase_recorded_agent_steps": 0,
+    "task_steps_with_observed_planning_turn": 12,
+    "candidate_parse_failed_event_missing": true,
+    "verifier_executed": false,
+    "task_label_imputed": false
+  },
+  "paired_analysis": {
+    "REPLAN": {
+      "binary_pair_count": 1,
+      "rescue": 0,
+      "harm": 0,
+      "token_delta": 424,
+      "latency_delta_seconds": 4.24453340889886
+    },
+    "EPR": {
+      "binary_pair_count": 0,
+      "rescue": null,
+      "harm": null,
+      "reason": "No binary EPR label or final verification"
+    }
+  },
+  "operations": {
+    "ssh_attempts": 2,
+    "authenticated_GETs": 1,
+    "model_requests": 12,
+    "source_attempts": 1,
+    "independent_branch_restores": 3,
+    "tool_attempts": 9,
+    "weight_bytes_read": 16381550382,
+    "new_tunnels": 0,
+    "retries": 0,
+    "worker_failover": 0,
+    "remote_service_changes": 0,
+    "GPU_changes": 0,
+    "further_live_attempts": 0
+  },
+  "preflight": {
+    "TLS_verified": true,
+    "model_identity_verified": true,
+    "time_evidence": "separated_identity_time_evidence_v2",
+    "SSH_exit_codes": [
+      0,
+      0
+    ],
+    "SSH_elapsed_seconds": [
+      1.750626530032605,
+      81.76957333600149
+    ],
+    "GET_http_status": 200,
+    "GET_elapsed_seconds": 0.5428934630472213,
+    "SSH_reaped": true,
+    "owned_proxies_released": true
+  },
+  "manifests": [
+    {
+      "path": "artifact_manifest.json",
+      "entries": 124,
+      "mismatches": []
+    },
+    {
+      "path": "collection/branches/cp_601a63b7087b06c8acf7f13e35dacfac2c52d50e_CONTINUE_c4f7bf33/artifact_manifest.json",
+      "entries": 14,
+      "mismatches": []
+    },
+    {
+      "path": "collection/branches/cp_601a63b7087b06c8acf7f13e35dacfac2c52d50e_REPLAN_2f51497e/artifact_manifest.json",
+      "entries": 14,
+      "mismatches": []
+    },
+    {
+      "path": "collection/source/d10c_data_twostage_threshold_total_001/artifact_manifest.json",
+      "entries": 45,
+      "mismatches": []
+    },
+    {
+      "path": "preflight/epoch_01/d10c_data_twostage_threshold_total_001/refresh/artifact_manifest.json",
+      "entries": 5,
+      "mismatches": []
+    },
+    {
+      "path": "preflight/epoch_01/prepare/artifact_manifest.json",
+      "entries": 5,
+      "mismatches": []
+    },
+    {
+      "path": "preflight/get_d10c_data_twostage_threshold_total_001/artifact_manifest.json",
+      "entries": 1,
+      "mismatches": []
+    }
+  ],
+  "offline_checks": {
+    "passed": 44,
+    "failed": 0,
+    "checks": {
+      "execution_HEAD_matches_approval": true,
+      "tracked_worktree_unchanged": true,
+      "manifest_file_SHA_matches_approval": true,
+      "frozen_dependencies_unchanged": true,
+      "one_authorized_task_source": true,
+      "one_checkpoint_captured": true,
+      "approved_action_order": true,
+      "real_source_not_fixture": true,
+      "source_fault_triggered": true,
+      "all_three_six_hashes_match": true,
+      "all_input_contracts_verified": true,
+      "continue_exact_baseline_input": true,
+      "independent_workspace_paths": true,
+      "independent_SQLite_inodes": true,
+      "source_budget_inherited_without_reset": true,
+      "source_counted_once": true,
+      "checkpoint_unchanged_after_all_actions": true,
+      "all_child_sessions_closed": true,
+      "source_client_released": true,
+      "branch_clients_released": true,
+      "two_SSH_only": true,
+      "SSH_strict_no_tunnel_no_retry": true,
+      "SSH_success_and_reaped": true,
+      "owned_proxy_PID_start_release_receipts": true,
+      "one_authenticated_GET_identity_TLS": true,
+      "full_weight_read_within_limit": true,
+      "preflight_quota_within_limits": true,
+      "all_provider_usage_complete": true,
+      "usage_matches_session_ledger": true,
+      "actual_request_token_tool_totals_within_caps": true,
+      "dynamic_schema_saved_and_not_fixture": true,
+      "candidate_request_schema_matches_registered": true,
+      "EPR_one_candidate_zero_fallback_correction_final": true,
+      "EPR_missing_label_preserved": true,
+      "CONTINUE_original_verifier_9_of_9": true,
+      "REPLAN_original_verifier_9_of_9": true,
+      "research_eligibility_remains_false": true,
+      "new_approval_reference_persisted": true,
+      "approval_nonce_run_permanently_claimed": true,
+      "all_7_artifact_manifests_match": true,
+      "secret_scan_key_available_without_output": true,
+      "no_API_key_or_private_key_payload_in_artifacts": true,
+      "raw_run_unchanged_during_offline_audit": true,
+      "steps_with_planning_turn_within_cap": true
+    }
+  },
+  "known_limitations": [
+    "Raw REJECT is not a validated algorithmic rejection or a binary failure label.",
+    "Frozen runner continued REPLAN after catching the nonfatal EPR TypeError; no user-directed retry or code modification occurred.",
+    "Native EPR ledger counts one planning step; parent phase receipt records zero. Original records are preserved.",
+    "Legacy verifier lineage source_task_run_id remains offline_source; actual live provenance is established by the new parent, Source and Provider evidence.",
+    "Provider system fingerprint is not audited package-version proof; research eligibility stays false.",
+    "Local monotonic observation span includes preflight; it is not exact Source-to-cleanup task wall time."
+  ],
+  "production_code_changed": false,
+  "historical_runs_changed": false,
+  "commit_created": false,
+  "push_performed": false,
+  "git_fields_scope": "Experiment and initial offline audit completion, before subsequent user-requested GitHub report publication.",
+  "publication_request": "User explicitly requested publishing these two sanitized reports; execution HEAD, raw results and BLOCKED status remain unchanged.",
+  "publication_validation": {
+    "checks_passed": 14,
+    "checks_failed": 0,
+    "compileall": "PASS",
+    "sensitive_scan": "PASS",
+    "raw_manifests_unchanged": true,
+    "private_runs_staged": false,
+    "target_branch": "exp/p2-d10c-epr-integration",
+    "real_experiment_requests": 0
+  },
+  "post_delivery_validation": {
+    "compileall": "PASS",
+    "git_diff_check": "PASS",
+    "new_file_whitespace_checks": "PASS",
+    "sensitive_scan": "PASS",
+    "raw_root_manifest_unchanged": true,
+    "production_code_changed": false,
+    "new_report_files": 2,
+    "new_offline_pytest_cases": 0,
+    "prior_pytest_receipt_verified": 453
+  }
+}
