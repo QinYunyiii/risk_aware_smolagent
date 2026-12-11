@@ -33,14 +33,66 @@ class CandidateFailure(ValueError):
 
 
 class CandidateAuditFailure(EvidenceWriteFailure):
-    def __init__(self, primary: BaseException, errors: list[dict]):
-        self.primary = error_detail(primary)
-        self.audit_errors = errors
+    def __init__(self, primary: BaseException | None = None, errors: list[dict] | None = None):
+        self.original = None
+        self.primary = None
+        self.audit_errors = list(errors or [])
+        self.operations = {}
+        if primary is not None:
+            self.set_primary(primary)
         super().__init__("candidate_audit_persistence_failure")
+
+    def set_primary(self, exc: BaseException, phase: str | None = None) -> None:
+        if self.original is not None:
+            return
+        if isinstance(exc, CandidateAuditFailure):
+            self.original = exc.original
+            self.primary = exc.primary
+            self.audit_errors.extend(exc.audit_errors)
+            self.operations.update(exc.operations)
+        else:
+            self.original = exc
+            self.primary = error_detail(exc)
+            if phase is not None:
+                self.primary["phase"] = phase
+
+    def attempt(self, phase: str, operation):
+        """Attempt one independent finalizer without replacing the execution error."""
+        try:
+            value = operation()
+        except BaseException as exc:
+            if isinstance(exc, CandidateAuditFailure):
+                previous = self.original
+                self.set_primary(exc)
+                if previous is not None:
+                    self.audit_errors.append(dict(phase=phase, **exc.primary))
+                    self.audit_errors.extend(exc.audit_errors)
+            else:
+                self.set_primary(exc, phase)
+                detail = dict(phase=phase, **error_detail(exc))
+                if phase.startswith("persist:"):
+                    detail["artifact"] = phase.split(":", 1)[1]
+                self.audit_errors.append(detail)
+            self.operations[phase] = "failed"
+            return None
+        self.operations[phase] = "succeeded"
+        return value
+
+    def raise_if_failed(self) -> None:
+        if self.audit_errors:
+            raise self from self.original
 
 
 def error_detail(exc: BaseException) -> dict:
     detail = {"type": type(exc).__name__, "message": sanitize_audit_value(str(exc))}
+    chain, seen = [], {id(exc)}
+    cause = exc.__cause__ or (None if exc.__suppress_context__ else exc.__context__)
+    while cause is not None and id(cause) not in seen:
+        seen.add(id(cause))
+        chain.append({"type": type(cause).__name__, "message": sanitize_audit_value(str(cause))})
+        cause = cause.__cause__ or (None if cause.__suppress_context__ else cause.__context__)
+    if chain:
+        detail["exception_chain"] = chain
     if exc.__cause__ is not None:
         detail["cause_type"] = type(exc.__cause__).__name__
     return detail

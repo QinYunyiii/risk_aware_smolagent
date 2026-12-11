@@ -20,6 +20,7 @@ from risk_agent_epr.integration.context import public_view, prefix_ledger
 from risk_agent_epr.ledger import ObligationLedger
 from risk_agent_epr.integration.context_budget import ContextMeter, fixture_meter
 from risk_agent_epr.integration.outcomes import summarize
+from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .admission import SingleTaskParent, open_live_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
@@ -111,6 +112,7 @@ class SingleTaskRunner:
         parent = self.parent; parent.begin_phase(action)
         adapter = self.adapter(parent.binding, action)
         lease = adapter.acquire(); state_box = {}
+        finalization = CandidateAuditFailure()
         result = None
         before = parent.cp_inventory
         try:
@@ -161,6 +163,7 @@ class SingleTaskRunner:
             engine.write_json(self.directory/(action+'_result.json'), result)
             return result
         except BaseException as exc:
+            finalization.set_primary(exc)
             self.failed_branch = dict(action=action, status="INFRASTRUCTURE_CENSORING", y=None,
                 reason=sanitize_audit_value(str(exc)), branch_result={k:v for k,v in (result or {}).items() if k != "_retained"})
             if hasattr(exc, "audit_errors"):
@@ -168,8 +171,15 @@ class SingleTaskRunner:
             parent.abort()
             raise
         finally:
-            lease.close()
-            if lease.receipt()['cleanup_errors']: parent.abort()
+            finalization.attempt('runner.lease.close', lease.close)
+            release = finalization.attempt('runner.lease.receipt', lease.receipt)
+            if release is None or release['cleanup_errors'] or finalization.audit_errors:
+                parent.abort()
+            if finalization.audit_errors:
+                self.failed_branch = dict(action=action, status='INFRASTRUCTURE_CENSORING', y=None,
+                    primary_exception=finalization.primary, secondary_errors=finalization.audit_errors,
+                    branch_result={k:v for k,v in (result or {}).items() if k != '_retained'})
+                finalization.raise_if_failed()
 
     def run(self):
         checkpoint = self.source()

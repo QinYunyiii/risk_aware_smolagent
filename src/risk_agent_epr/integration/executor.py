@@ -19,6 +19,7 @@ from risk_agent.intervention.offline_provider import tool_message
 from risk_agent.faults import describe_operation
 from risk_agent_epr.models import CandidatePlan, PublicEvent, canonical, digest
 from risk_agent_epr.validator import validate
+from .recorder import CandidateAuditFailure
 
 EXECUTABLE = frozenset({"read_csv", "filter_data", "filter_records", "aggregate_data", "aggregate_records", "read_file", "list_files"})
 
@@ -95,21 +96,34 @@ def dispatch(agent, model, runtime, guard, name, arguments, call_id, budget):
     budget.record_step("controlled", call_id)
     stream = agent.process_tool_calls(message, step)
     outputs = []
+    failure = CandidateAuditFailure()
     try:
         for output in stream:
             if isinstance(output, ToolOutput):
                 outputs.append(output.output)
-    except Exception as exc:
+    except BaseException as exc:
         # ActionStep serialization requires AgentError.dict(). Keep the original
         # exception as the raised cause; this wrapper is only its memory form.
-        step.error = memory_error(agent, exc)
+        failure.set_primary(exc, "dispatch.execution")
+        failure.attempt("dispatch.memory_error", lambda: setattr(step, "error", memory_error(agent, exc)))
         raise
     finally:
-        stream.close()
-        agent._finalize_step(step)
-        agent.memory.steps.append(step)
-        runtime.agent_memory = copy.deepcopy(AgentStateAdapter.capture(agent).payload["memory"]["steps"])
+        finalize_action(agent, runtime, step, stream, failure, "dispatch")
     return outputs[-1] if outputs else None
+
+
+def finalize_action(agent, runtime, step, stream, failure: CandidateAuditFailure, phase: str) -> None:
+    failure.attempt(phase+".stream.close", stream.close)
+    failure.attempt(phase+"._finalize_step", lambda: agent._finalize_step(step))
+    failure.attempt(phase+".memory.append", lambda: agent.memory.steps.append(step))
+    if all(failure.operations[phase+suffix] == "succeeded" for suffix in ("._finalize_step", ".memory.append")):
+        snapshot = failure.attempt(phase+".snapshot", lambda: AgentStateAdapter.capture(agent))
+        if snapshot is not None:
+            failure.attempt(phase+".runtime_snapshot", lambda: setattr(runtime, "agent_memory",
+                copy.deepcopy(snapshot.payload["memory"]["steps"])))
+    else:
+        failure.operations[phase+".snapshot"] = "unavailable"
+    failure.raise_if_failed()
 
 
 def memory_error(agent, exc: Exception) -> AgentError:

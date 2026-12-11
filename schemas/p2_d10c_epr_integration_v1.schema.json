@@ -330,6 +330,9 @@
             ],
             "additionalProperties": false
           }
+        },
+        "final_dispatch_completed": {
+          "type": "boolean"
         }
       },
       "required": [

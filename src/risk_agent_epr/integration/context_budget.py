@@ -41,12 +41,21 @@ def render_hash(wire: dict) -> str:
 class ContextMeter:
     identity: str
     count: Callable[[dict], int] | None
+    historical_identity_verified: bool = False
+    calibration_verified: bool = False
+    calibration_records: tuple[tuple[str, int, int], ...] = ()
+    measurement_evidence: dict | None = None
 
     def inspect(self, wire: dict) -> dict:
         limit = CONTEXT_WINDOW - OUTPUT_RESERVE - SAFETY_MARGIN
         receipt = dict(identity=self.identity, wire_hash=render_hash(wire), context_window=CONTEXT_WINDOW,
                        prompt_limit=limit, output_reserve=OUTPUT_RESERVE, safety_margin=SAFETY_MARGIN,
+                       historical_identity_verified=self.historical_identity_verified,
+                       calibration_verified=self.calibration_verified,
+                       independent_server_attestation=False, future_live_preflight_required=True,
                        prompt_tokens=None, reason="tokenizer_identity_unavailable")
+        if self.measurement_evidence is not None:
+            receipt["measurement_scope"] = self.measurement_evidence["scope"]
         if self.count is None:
             raise ContextBlocked(receipt)
         try:
@@ -71,11 +80,13 @@ def fixture_meter() -> ContextMeter:
     return ContextMeter("SYNTHETIC_FIXTURE_TOKENIZER", count)
 
 
-def load_pinned_meter(directory: Path, profile: dict, calibration: list[tuple[dict, int]]) -> ContextMeter:
+def load_pinned_meter(directory: Path, profile: dict, calibration: list[tuple[dict, int]], *,
+                      historical_evidence_root: Path | None = None,
+                      identity_observation: Path | None = None) -> ContextMeter:
     """Load only a locally pinned tokenizer bundle. The caller owns the trusted profile."""
     from importlib.metadata import version
     files = profile["files"]
-    required = {"tokenizer.json", "tokenizer_config.json", "chat_template.jinja"}
+    required = {"tokenizer.json", "tokenizer_config.json"}
     if not required.issubset(files) or any(Path(name).name != name for name in files):
         raise ValueError("incomplete_tokenizer_identity")
     actual = {p.name for p in directory.iterdir()}
@@ -85,12 +96,27 @@ def load_pinned_meter(directory: Path, profile: dict, calibration: list[tuple[di
         path = directory / name
         if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError("tokenizer_hash_mismatch")
+    if historical_evidence_root is None:
+        raise ValueError("historical_worker_identity_required")
+    from .c4_replay import historical_tokenizer_identity
+    expected = (historical_tokenizer_identity(historical_evidence_root) if identity_observation is None else
+                historical_tokenizer_identity(historical_evidence_root, identity_observation=identity_observation))
+    if profile != expected:
+        raise ValueError("profile_not_bound_to_historical_worker_identity")
     for package in ("transformers", "tokenizers", "jinja2"):
         if version(package) != profile["versions"][package]:
             raise ValueError("tokenizer_renderer_version_mismatch")
     from transformers import AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True, trust_remote_code=False)
-    template = (directory / "chat_template.jinja").read_text()
+    source = profile["chat_template_source"]
+    if source == "tokenizer_config.json#chat_template":
+        template = json.loads((directory / "tokenizer_config.json").read_text())["chat_template"]
+    elif source in files and Path(source).name == source:
+        template = (directory / source).read_text()
+    else:
+        raise ValueError("effective_chat_template_source_unverified")
+    if not isinstance(template, str) or hashlib.sha256(template.encode()).hexdigest() != profile["chat_template_sha256"]:
+        raise ValueError("effective_chat_template_hash_mismatch")
     content_format = profile["content_format"]
     if content_format not in ("string", "openai"):
         raise ValueError("unverified_chat_content_format")
@@ -99,9 +125,22 @@ def load_pinned_meter(directory: Path, profile: dict, calibration: list[tuple[di
         if content_format == "string":
             messages = [{**m, "content": "\n".join(block["text"] for block in m["content"])}
                         if isinstance(m["content"], list) else m for m in messages]
-        return len(tokenizer.apply_chat_template(messages, tools=wire["tools"],
-            chat_template=template, tokenize=True, add_generation_prompt=True, **wire["chat_template_kwargs"]))
-    if not {7232, 2581}.issubset(n for _, n in calibration) or any(count(w) != n for w, n in calibration):
+        ids = tokenizer.apply_chat_template(messages, tools=wire["tools"], chat_template=template,
+            tokenize=True, add_generation_prompt=True, return_dict=False, **wire["chat_template_kwargs"])
+        if not isinstance(ids, list) or any(type(token) is not int for token in ids):
+            raise ValueError("flat_token_ids_required")
+        return len(ids)
+    if len(calibration) != 12 or not {7232, 2581}.issubset(n for _, n in calibration):
         raise ValueError("C4_prompt_calibration_mismatch")
+    records = tuple((render_hash(wire), expected_count, count(wire)) for wire, expected_count in calibration)
+    if any(expected_count != actual for _, expected_count, actual in records):
+        raise ValueError("C4_prompt_calibration_mismatch:"+json.dumps(records))
+    for name, expected_sha in files.items():
+        if hashlib.sha256((directory / name).read_bytes()).hexdigest() != expected_sha:
+            raise ValueError("tokenizer_bundle_changed_during_calibration")
     identity = hashlib.sha256(json.dumps(profile, sort_keys=True).encode()).hexdigest()
-    return ContextMeter(identity, count)
+    if identity_observation is not None:
+        if historical_tokenizer_identity(historical_evidence_root, identity_observation=identity_observation) != expected:
+            raise ValueError("historical_identity_changed_during_calibration")
+    return ContextMeter(identity, count, historical_identity_verified=True, calibration_verified=True,
+                        calibration_records=records)

@@ -1,0 +1,106 @@
+{
+  "schema": "p2_d10c5_calibration_manifest_v1",
+  "status": "BLOCKED",
+  "engineering_checks": "PASS",
+  "c4_inventory": {
+    "manifests": 7,
+    "files": 125,
+    "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+  },
+  "identity_observation_sha256": "edf920435d8f40b8401e40a8e221cf02601398fd2c575555932ae65b67a2a3f1",
+  "freeze_sha256": "5e7327bdf02dabcb8682594f9f45935849623ec89a986eaea0368c3c720418b0",
+  "protected_baseline_files_verified": 16,
+  "previous_followup_code_members_updated": [
+    "scripts/audit_p2_d10c5_offline.py",
+    "src/risk_agent_epr/integration/c4_replay.py",
+    "src/risk_agent_epr/integration/context_budget.py",
+    "tests/test_p2_d10c5_followup.py"
+  ],
+  "real_calibration_performed": false,
+  "real_network_operations_this_round": 0,
+  "authorization_pending": "existing_asset_export_or_CPU_only_recount",
+  "prepared_export_executed": false,
+  "compileall": "PASS",
+  "diff_check": "PASS",
+  "sensitive_scan": "PASS",
+  "members": {
+    "docs/phase2/audits/p2_d10c5_calibration_main_receipt.json": {
+      "sha256": "5b3eec73ad9ca1f5173bfccde6d139fd1c0d801ae3ab690f2a591d64e8102692",
+      "size_bytes": 1403
+    },
+    "docs/phase2/audits/p2_d10c5_calibration_new_receipt.json": {
+      "sha256": "c2cecfeb9e2895ed9d5e39e996f96c3a54623e4a1ecc2f26fa0aa1ecfd2aa6be",
+      "size_bytes": 576
+    },
+    "docs/phase2/audits/p2_d10c5_calibration_provider_receipt.json": {
+      "sha256": "06cfa3f9cd92b89ad51bdb3f5e7d6d36a3d5474d00f2b7fcd31969651dd09ba3",
+      "size_bytes": 488
+    },
+    "docs/phase2/audits/p2_d10c5_calibration_results.json": {
+      "sha256": "cd75544d4d92316d68326075ce7339d75e44d01954f258de9c1d9cf68be91edb",
+      "size_bytes": 28797
+    },
+    "docs/phase2/audits/p2_d10c5_calibration_test_freeze.json": {
+      "sha256": "5e7327bdf02dabcb8682594f9f45935849623ec89a986eaea0368c3c720418b0",
+      "size_bytes": 128466
+    },
+    "docs/phase2/daily_reports/p2_d10c5_calibration_20261211_report.md": {
+      "sha256": "afc80549a47b4a92ec350d188b58b10324d5a789cf4cc62b40324aa38b0d7bf4",
+      "size_bytes": 9051
+    },
+    "scripts/audit_p2_d10c5_offline.py": {
+      "sha256": "7eb7dd9d3a18adf433330beb872016526545b9d520185d5ecf2ffe5959b2dae9",
+      "size_bytes": 21194
+    },
+    "src/risk_agent_epr/integration/c4_replay.py": {
+      "sha256": "4acb1ebda4edf491e95d27cf93b91f6ff7ee47163699a5ba81b10a2207e1a83f",
+      "size_bytes": 10557
+    },
+    "src/risk_agent_epr/integration/context_budget.py": {
+      "sha256": "a413c90ab88c89352d353ae6eaaf8b58a09b6d871e2422d27fc45f54275a7bc6",
+      "size_bytes": 7703
+    },
+    "src/risk_agent_epr/integration/identity_observation.py": {
+      "sha256": "9e6ccf1c3429056f9844906f0b9822b3a830bb579a4926b46f21ddbdf6ed61b8",
+      "size_bytes": 8222
+    },
+    "tests/test_p2_d10c5_followup.py": {
+      "sha256": "96b0286cfe9a0037fca7bed6f2b462f9e0dbba16863dd1a23a76e8c1374c6fd7",
+      "size_bytes": 15406
+    },
+    "tests/test_p2_d10c5_identity_observation.py": {
+      "sha256": "9d4dcd81a6316ee0ec3d53e8c7886de9719466a2c9a46e6cfb6d2c584d708bd7",
+      "size_bytes": 7489
+    }
+  },
+  "private_inputs": {
+    "runs/phase2_p2_d10c5_offline/calibration_20261211_d055ec65/inputs/profile.json": {
+      "sha256": "2e9e761c7fc98f7e334eed7d0d956219724c3d4b2e844a4bf5025312e04c5005",
+      "size_bytes": 831
+    },
+    "runs/phase2_p2_d10c5_offline/calibration_20261211_d055ec65/inputs/historical_packets.json": {
+      "sha256": "e685300bb5753f8aa8f07116937673ff0d9c31b0eca4b076627591b6a10c296a",
+      "size_bytes": 608062
+    },
+    "runs/phase2_p2_d10c5_offline/calibration_20261211_d055ec65/cached_renderer_manifest.json": {
+      "sha256": "6cbeca8beabfd5ade5c1d0b80d13f79d816515c6c7d92257cc3d57e45ee3571b",
+      "size_bytes": 5167
+    },
+    "runs/phase2_p2_d10c5_offline/calibration_20261211_d055ec65/prepared_export.py": {
+      "sha256": "da144b31af28b3415b88d1ff450f6635bce55674fcd382482df6af0602cc4049",
+      "size_bytes": 4750
+    },
+    "runs/phase2_p2_d10c5_offline/calibration_20261211_d055ec65/prepared_export_scope.json": {
+      "sha256": "5ba8cb25c5e51cd4a4d3b2be85f75e47b53150b27f487b6c4ba3fee135498bc0",
+      "size_bytes": 1595
+    },
+    "runs/phase2_p2_d10c5_offline/calibration_20261211_d055ec65/offline_audit.json": {
+      "sha256": "eec50a09fdd11bf01fd8342d21f17b35344ad3dd751ee7b473bae5e05461f2df",
+      "size_bytes": 27461
+    },
+    "runs/phase2_p2_d10c5_offline/calibration_20261211_d055ec65/offline_audit.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  }
+}

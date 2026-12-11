@@ -1,0 +1,341 @@
+{
+  "c5_engineering_baseline_status": "PASS",
+  "c5_historical_12_request_recalibration": "NOT_RUN",
+  "c5_status": "BLOCKED",
+  "c5_window_measurement": "NOT_RUN",
+  "client_date": "2026-12-11",
+  "corrected_boolean_cli_flags": {
+    "--chat-template": false,
+    "--chat-template-content-format": false,
+    "--enable-auto-tool-choice": true,
+    "--skip-tokenizer-init": false,
+    "--tokenizer": false,
+    "--trust-remote-code": false
+  },
+  "current_worker_identity_observed": true,
+  "future_live_gate_current_worker_preflight_required": true,
+  "historical_link": {
+    "original_c4_archive_contains_tokenizer_identity": false,
+    "qualification": "Current read-only observation supports continuity with the C4 worker. Filesystem timestamps and process continuity are not independent signed historical attestation. Original historical records remain unchanged.",
+    "same_process_identity_as_c4_prepare_and_refresh": true,
+    "tokenizer_assets_filesystem_mtime_and_ctime_predate_process_start": true,
+    "tokenizer_config_sha256_matches_d9_history": true
+  },
+  "independent_signed_server_attestation": false,
+  "legacy_unknown_reason": "METADATA_MATCH_COUNT_NOT_ONE",
+  "legacy_unknown_root_cause": {
+    "active_interpreter_python": "3.12",
+    "matched_paths": 2,
+    "metadata_version_matches_source_and_startup_log": true,
+    "same_device_inode_hash": true,
+    "symlink": "lib/python3.1 -> python3.12",
+    "unique_resolved_files": 1
+  },
+  "local_renderer_versions": {
+    "jinja2": "3.1.6",
+    "tokenizers": null,
+    "transformers": null
+  },
+  "measured_option_a_tokens": null,
+  "measured_option_b_tokens": null,
+  "observation_type": "AUDITED_READ_ONLY_SSH_OBSERVATION",
+  "operations": {
+    "automatic_retries": 0,
+    "dependency_installs": 0,
+    "gpu_commands": 0,
+    "http_requests": 0,
+    "model_generation_requests": 0,
+    "production_nonce_claims": 0,
+    "real_agent_runs": 0,
+    "remote_files_written_by_collectors": 0,
+    "service_mutations": 0,
+    "ssh_connections": 2,
+    "tensor_weight_files_read": 0
+  },
+  "original_c4_inventory": {
+    "files": 125,
+    "manifests": 7,
+    "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+  },
+  "original_followup_manifest_members_verified": 24,
+  "original_followup_manifest_sha256": "e35ff459080a393dd98a549c50c0b437ea18fc6f4b2bb273cc816745b595d40d",
+  "package_metadata_and_source_files": {
+    "jinja2": {
+      "distributions": [
+        {
+          "metadata": {
+            "ctime_ns": 1794915888254567505,
+            "device": 1048668,
+            "inode": 216176232,
+            "mtime_ns": 1794912145757671523,
+            "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA",
+            "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA",
+            "sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+            "size_bytes": 2871
+          },
+          "name": "Jinja2",
+          "version": "3.1.6"
+        }
+      ],
+      "module_init": {
+        "ctime_ns": 1794915888240567236,
+        "device": 1048668,
+        "inode": 216176189,
+        "mtime_ns": 1794912145750671442,
+        "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/jinja2/__init__.py",
+        "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/jinja2/__init__.py",
+        "sha256": "c717a93bd8bb0c7b2a910ae004476e2ed7e8cf6402b93ebf81b2f85d237585b5",
+        "size_bytes": 1928
+      },
+      "spec_locations": [
+        "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/jinja2"
+      ],
+      "spec_origin": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/jinja2/__init__.py"
+    },
+    "tokenizers": {
+      "distributions": [
+        {
+          "metadata": {
+            "ctime_ns": 1794915888217566794,
+            "device": 1048668,
+            "inode": 216177468,
+            "mtime_ns": 1794912169873948841,
+            "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/tokenizers-0.23.3.dist-info/METADATA",
+            "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/tokenizers-0.23.3.dist-info/METADATA",
+            "sha256": "87032ea29ec14be956ce0f15d164a8f436d6f1adbe19b261d6c179d9184f5cba",
+            "size_bytes": 9830
+          },
+          "name": "tokenizers",
+          "version": "0.23.3"
+        }
+      ],
+      "module_init": {
+        "ctime_ns": 1794915888233567102,
+        "device": 1048668,
+        "inode": 215156044,
+        "mtime_ns": 1794911941575046657,
+        "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/tokenizers/__init__.py",
+        "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/tokenizers/__init__.py",
+        "sha256": "b1cee924695651af5c3dab98e8c34406ab355a2cc1d633228646c470210e649e",
+        "size_bytes": 3152
+      },
+      "spec_locations": [
+        "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/tokenizers"
+      ],
+      "spec_origin": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/tokenizers/__init__.py"
+    },
+    "transformers": {
+      "distributions": [
+        {
+          "metadata": {
+            "ctime_ns": 1794915888467571593,
+            "device": 1048668,
+            "inode": 223347885,
+            "mtime_ns": 1794912460104898014,
+            "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/transformers-5.22.2.dist-info/METADATA",
+            "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/transformers-5.22.2.dist-info/METADATA",
+            "sha256": "6adeb6ebffd05a916183bfb054630b9e435b1e4c582ec4dcf17df3aaf236eead",
+            "size_bytes": 31228
+          },
+          "name": "transformers",
+          "version": "5.22.2"
+        }
+      ],
+      "module_init": {
+        "ctime_ns": 1794915888466571575,
+        "device": 1048668,
+        "inode": 215156385,
+        "mtime_ns": 1794911941989052562,
+        "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/transformers/__init__.py",
+        "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/transformers/__init__.py",
+        "sha256": "6b40e19de6b0cee8187d4d4f4f20cc4c1dd87e1ad0bc15ce9637f6c2e9134d22",
+        "size_bytes": 38847
+      },
+      "spec_locations": [
+        "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/transformers"
+      ],
+      "spec_origin": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/transformers/__init__.py"
+    },
+    "vllm": {
+      "distributions": [
+        {
+          "metadata": {
+            "ctime_ns": 1794915888219566833,
+            "device": 1048668,
+            "inode": 239740922,
+            "mtime_ns": 1794915247305911453,
+            "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/vllm-0.34.0.dist-info/METADATA",
+            "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/vllm-0.34.0.dist-info/METADATA",
+            "sha256": "e49898cce18b89b041bb28b90154c9737d9ae0856a0edca8ef96c27c2963d581",
+            "size_bytes": 11705
+          },
+          "name": "vllm",
+          "version": "0.34.0"
+        }
+      ],
+      "module_init": {
+        "ctime_ns": 1794915888527572745,
+        "device": 1048668,
+        "inode": 215172116,
+        "mtime_ns": 1794913608266035106,
+        "path": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/vllm/__init__.py",
+        "resolved": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/vllm/__init__.py",
+        "sha256": "087e15875e49ba50f4969c2229d450bb8397302ea9344b3a3bd06ee400263ebd",
+        "size_bytes": 3662
+      },
+      "spec_locations": [
+        "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/vllm"
+      ],
+      "spec_origin": "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/vllm/__init__.py"
+    }
+  },
+  "private_evidence_manifest": {
+    "members": 13,
+    "path": "runs/phase2_identity_audit/worker0_20261211_6f89c60e/evidence_manifest.json",
+    "sha256": "acd8d48946a68184f5d8609eb562d7f7afebac33a8233c62905f65d1e40c34c6"
+  },
+  "python_version": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+  "raw_observation_note": "For valueless CLI flags, use corrected_boolean_cli_flags from the details inspection. The initial generic selected_arguments reader does not parse boolean flags.",
+  "remaining_requirements": [
+    "review_and_bind_new_identity_addendum_without_modifying_c4_archive",
+    "approved_offline_renderer_matching_worker_versions",
+    "exact_12_historical_request_token_calibration",
+    "actual_context_window_measurement_and_acceptance"
+  ],
+  "schema": "p2_d10c5_worker0_identity_addendum_v1",
+  "scope": "USER_AUTHORIZED_READ_ONLY_CURRENT_SERVER_IDENTITY_INSPECTION",
+  "ssh_receipts": [
+    {
+      "elapsed_seconds": 20.534,
+      "exit_code": 0,
+      "path": "runs/phase2_identity_audit/worker0_20261211_6f89c60e/ssh_receipt.json",
+      "sha256": "a1fd97db559cd6bbce28f493f99002f3c9a90367f6944a51085548c716acfcf0"
+    },
+    {
+      "elapsed_seconds": 3.606,
+      "exit_code": 0,
+      "path": "runs/phase2_identity_audit/worker0_20261211_6f89c60e/details/ssh_receipt.json",
+      "sha256": "6a73183a8e2cf79f94a4dc933930a924937b2ca420c0ac3610f3699d12b2bab0"
+    }
+  ],
+  "startup_log_version_observations": [
+    {
+      "line_number": 22,
+      "line_sha256": "eea35fd394a55d4f91ddb42524e16c73e3a2a381d6768fa69eea17d87863b058",
+      "path": "/mnt/risk-aware-smolagents/logs/vllm/qwen_gpu0_gpu2_20261202_371c187e/worker-0.log",
+      "version": "0.34.0"
+    }
+  ],
+  "status": "IDENTITY_OBSERVED_C5_BLOCKED",
+  "timezone": "Asia/Shanghai",
+  "tokenizer": {
+    "active_service_context_window": 8192,
+    "content_format": "string",
+    "content_format_configuration": "auto",
+    "content_format_evidence": [
+      {
+        "line": "(APIServer pid=419381) INFO 12-02 07:49:56 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.",
+        "line_number": 66,
+        "path": "/mnt/risk-aware-smolagents/logs/vllm/qwen_gpu0_gpu2_20261202_371c187e/worker-0.log"
+      }
+    ],
+    "declared_tokenizer_class": "Qwen2Tokenizer",
+    "directory": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B",
+    "effective_chat_template": {
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "source": "tokenizer_config.json#chat_template",
+      "utf8_size_bytes": 4168
+    },
+    "explicit_cli_template_override": false,
+    "explicit_cli_tokenizer_override": false,
+    "files": {
+      "merges.txt": {
+        "path": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/merges.txt",
+        "resolved": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/merges.txt",
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "stat": {
+          "st_ctime_ns": 1794918348436892584,
+          "st_dev": 1048668,
+          "st_ino": 225874129,
+          "st_mode": 33188,
+          "st_mtime_ns": 1794918348436892584,
+          "st_size": 1671853
+        }
+      },
+      "tokenizer.json": {
+        "path": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/tokenizer.json",
+        "resolved": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "stat": {
+          "st_ctime_ns": 1794920052888684275,
+          "st_dev": 1048668,
+          "st_ino": 225874139,
+          "st_mode": 33188,
+          "st_mtime_ns": 1794920052888684275,
+          "st_size": 11422654
+        }
+      },
+      "tokenizer_config.json": {
+        "path": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/tokenizer_config.json",
+        "resolved": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/tokenizer_config.json",
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "stat": {
+          "st_ctime_ns": 1794920053141687752,
+          "st_dev": 1048668,
+          "st_ino": 225874140,
+          "st_mode": 33188,
+          "st_mtime_ns": 1794920053141687752,
+          "st_size": 9732
+        }
+      },
+      "vocab.json": {
+        "path": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/vocab.json",
+        "resolved": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B/vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "stat": {
+          "st_ctime_ns": 1794920054788710398,
+          "st_dev": 1048668,
+          "st_ino": 225874141,
+          "st_mode": 33188,
+          "st_mtime_ns": 1794920054788710398,
+          "st_size": 2776833
+        }
+      }
+    },
+    "loaded_tokenizers_native_extension": [
+      "/root/miniconda3/envs/risk-agent-vllm/lib/python3.12/site-packages/tokenizers/tokenizers.abi3.so"
+    ],
+    "tokenizer_model_max_length": 131072,
+    "tool_call_parser": "hermes",
+    "trust_remote_code": false
+  },
+  "validation": {
+    "engineering_tests_rerun": false,
+    "evidence_hashes_verified": true,
+    "original_c4_hashes_unchanged": true,
+    "original_c5_followup_members_unchanged": true,
+    "reason_tests_not_rerun": "Read-only investigation with two append-only audit documents; existing source and test inputs are unchanged.",
+    "remote_collectors_ast_valid": true,
+    "ssh_host_key_match_and_public_key_authentication": true
+  },
+  "versions": {
+    "jinja2": "3.1.6",
+    "tokenizers": "0.23.3",
+    "transformers": "5.22.2",
+    "vllm": "0.34.0"
+  },
+  "worker": {
+    "argv_python": "/root/miniconda3/envs/risk-agent-vllm/bin/python",
+    "deployment_id": "qwen_gpu0_gpu2_20261202_371c187e",
+    "listener_owned": true,
+    "model_id": "Qwen/Qwen3-8B",
+    "model_path": "/mnt/risk-aware-smolagents/remote_models/Qwen3-8B",
+    "ownership_verified": true,
+    "pid": 419381,
+    "proc_exe": "/root/miniconda3/envs/risk-agent-vllm/bin/python3.12",
+    "process_identity_sha256": "a956d18d3735c4cf3b939840a0080f95297788d17e9d5647276ea318bec29b0e",
+    "process_start_ticks": "631704000",
+    "process_start_time": "2026-12-02T07:47:08+00:00",
+    "worker_id": "worker-0"
+  }
+}

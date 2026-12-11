@@ -37,6 +37,7 @@ class BranchBudget:
     meter: ContextMeter = field(default_factory=lambda: ContextMeter("UNBOUND_TOKENIZER", None))
     contract: object = None
     wire_hash: str | None = None
+    final_dispatch_completed: bool = False
 
     def check_input(self, messages, tools, choice, role, recorder) -> None:
         wire = wire_input(messages, tools, self.contract, self.model.underlying, choice)
@@ -84,8 +85,13 @@ class BranchBudget:
             if row["role"] == "controlled" and step.tool_calls:
                 if [c.id for c in step.tool_calls] != [row["reference"]]:
                     return False
+            if row["role"] == "final" and self.final_dispatch_completed:
+                if not step.is_final_answer or [c.name for c in step.tool_calls or []] != ["final_answer"]:
+                    return False
             seen.add(step.step_number)
-        return all(r["number"] in seen for r in self.steps if r["role"] == "controlled")
+        required = {r["number"] for r in self.steps if r["role"] == "controlled" or
+                    (r["role"] == "final" and self.final_dispatch_completed)}
+        return required <= seen
 
     def sync(self) -> None:
         floor = max(self.source_consumed["wall_seconds"], self.highwater.get("wall_seconds", 0))
@@ -139,6 +145,7 @@ class BranchBudget:
             branch["joint_tokens"] = None
             remaining["joint_tokens"] -= unknown*REQUEST_JOINT_CAP
         return dict(step_events=list(self.steps), steps_verified=self.steps_verified(),
+                    final_dispatch_completed=self.final_dispatch_completed,
                     source_consumed=self.source_consumed, cumulative=charged, observed_counters=raw, limits=LIMITS,
                     branch_cost=branch, remaining=remaining, budget_reset=False,
                     actual_usage_complete=not unknown, reserved_unknown_usage={"joint_tokens": unknown*REQUEST_JOINT_CAP},

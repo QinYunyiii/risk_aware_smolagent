@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 
 import httpx2
@@ -103,8 +104,24 @@ def test_source_checkpoint_three_phase_gate(tmp_path, monkeypatch, scenario):
     if scenario == "cleanup_failure":
         assert epr["resource_release"]["cleanup_errors"]
     assert all(c.is_closed for a in runner.clients for c in a.http_clients)
-    evidence = dict(scenario=scenario, branch_status=epr["status"], failure_category=epr.get("failure_category"),
-        generation_failure=epr.get("generation_failure"), label=epr["y"], source_count=1,
+    transport = {adapter.phase: adapter.wire_records for adapter in runner.clients}
+    (tmp_path / "c5_transport.json").write_text(json.dumps(transport, sort_keys=True))
+    artifacts = {"transport": tmp_path / "c5_transport.json", "epr": runner.directory / "EPR/result.json",
+        "requests": runner.directory / "EPR/model_requests.json",
+        "provider": runner.directory / "EPR/provider_audit/provider_response_audit.jsonl",
+        "parsing": runner.directory / "EPR/provider_audit/parsing_outcome_audit.jsonl",
+        "state": runner.directory / "EPR/final_agent_state.json",
+        "runtime": runner.directory / "EPR/final_runtime.json",
+        "context": runner.directory / "EPR/epr_audit.jsonl",
+        "checkpoint_binding": parent.output / "checkpoint_binding.json",
+        "quota": parent.output / "task_quota.json",
+        "CONTINUE_RESULT": runner.directory / "CONTINUE_result.json",
+        "REPLAN_RESULT": runner.directory / "REPLAN_result.json"}
+    artifacts.update({phase: parent.output / (phase+"_receipt.json") for phase in ("source", "CONTINUE", "EPR", "REPLAN")})
+    available = {name: dict(path=path.relative_to(tmp_path).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+                 for name, path in artifacts.items() if path.is_file()}
+    evidence = dict(artifacts=available, scenario=scenario, branch_status=epr["status"], failure_category=epr.get("failure_category"),
+        generation_failure=epr.get("generation_failure"), label=epr["y"], source_count=len(transport["source"]),
         candidate_requests=epr["candidate_requests"], final_requests=epr["final_answer_requests"],
         native_steps=epr["budget"]["branch_cost"]["agent_steps"],
         parent_steps=None if fatal else receipt["cost"]["agent_steps"], tool_attempts=epr["tool_attempts"],

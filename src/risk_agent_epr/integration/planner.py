@@ -22,6 +22,8 @@ from .budget import MAX_CONTROLLED_TOOLS
 PLAN_PROMPT = """EPR candidate generation v2. Plan from the complete public goal and the observed operations below.
 Produce exactly one epr_candidate_plan call containing a native candidate object.
 Use only the public ledger, task, observations and schemas below. Do not infer hidden answers.
+Operations result_ref and records_ref refer to the result of an earlier call_id.
+Evidence payload references reuse values only; retain each evidence status, source and lineage.
 Copy checkpoint_id, public_view_hash, budget_ledger_id and consumed_budget exactly from this context.
 Address every known hard obligation, including completed obligations that must be preserved or validly recomputed.
 Use existing read-only tools only. Every records operation needs exactly one evidence/earlier-step input.

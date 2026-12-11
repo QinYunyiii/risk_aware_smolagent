@@ -4,6 +4,18 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-11：P2-D10-C5 离线修复与历史窗口验收通过。**
+复用服务器既有环境，仅以 CPU 精确复现 C4 全部 12 条历史请求的输入 Token 数。
+旧输入为 7,232 Tokens，压缩方案 A 为 5,935，独立规划方案 B 为 4,199；
+B 加 1,024 输出预留和 512 安全余量共 5,735，距 8,192 窗口上限还余 2,457。
+主套件 481、独立 Provider Audit 16、新增回归 141 分别通过，独立 JUnit 的 failures/errors/skipped 均为零。
+最终状态为 `C5_OFFLINE_REPAIR_PASS_AWAITING_NEW_LIVE_AUTHORIZATION`，C4 原始 REJECT、y=null 和全部 Hash 保留。
+身份材料属于经审计的历史 SSH/连续性观测，研究资格仍为 false；
+历史计量收据仅支持封存的输入，未来真实 Gate 须重新预检当前 Worker 并计量实际新输入。
+本轮没有 HTTP 或模型生成请求，没有启动新 Gate。
+见[最终报告](docs/phase2/daily_reports/p2_d10c5_cpu_calibration_20261211_report.md)、
+[最终机器验收](docs/phase2/audits/p2_d10c5_final_20261211_results.json)。
+
 **2026-12-09：D9续批按预算安全结束，原48任务累计完成47/48。**
 新Run完成27/28 Source、27 CP、81次独立Restore/动作检查；最后一任务在启动前因完整配对Token预留不足停止，未赋失败标签。
 本次309请求、819,577 Joint Tokens、258工具；32份新版时间证据通过，身份/TLS/隔离/Hash/清理核验通过。

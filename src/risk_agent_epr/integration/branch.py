@@ -26,7 +26,7 @@ from .harness import restore_branch, admit_offline
 from .context import build_context
 from .path_evidence import PathEvidenceLedger
 from .planner import PlanGenerator, decode_tool_envelope, FINAL_PROMPT
-from .executor import ControlledExecutor, validate_binding, memory_error
+from .executor import ControlledExecutor, validate_binding, memory_error, finalize_action
 from risk_agent.monitoring.provider_response_audit import AuditPersistenceError, ProviderResponseAudit, sanitize_audit_value
 from .context_budget import ContextBlocked, fixture_meter
 from .recorder import ResultRecorder, CandidateFailure, CandidateAuditFailure, error_detail
@@ -55,19 +55,21 @@ def final_answer(state, tools, recorder):
         model_input_messages=messages, model_output_message=response, model_output=None)
     stream = agent.process_tool_calls(response, memory)
     result = None
+    failure = CandidateAuditFailure()
     try:
         for event in stream:
             if isinstance(event, ToolOutput):
                 result = event.output
+                if event.is_final_answer:
+                    memory.is_final_answer = True
+                    state.budget.final_dispatch_completed = True
         model.record_parsing_outcome(response, parsing_status="success", reason="original_final_answer_executed")
-    except Exception as exc:
-        memory.error = memory_error(agent, exc)
+    except BaseException as exc:
+        failure.set_primary(exc, "final.execution")
+        failure.attempt("final.memory_error", lambda: setattr(memory, "error", memory_error(agent, exc)))
         raise
     finally:
-        stream.close()
-        agent._finalize_step(memory)
-        agent.memory.steps.append(memory)
-        state.runtime.agent_memory = copy.deepcopy(AgentStateAdapter.capture(agent).payload["memory"]["steps"])
+        finalize_action(agent, state.runtime, memory, stream, failure, "final")
     recorder.append("final_answer", dict(value=result, candidate_hash=digest(result), value_changed_by_EPR=False))
     return result
 
@@ -75,8 +77,8 @@ def final_answer(state, tools, recorder):
 def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None, before_dispatch=None, clock=None,
             context_meter=None, owned_lease=None):
     admit_offline(client, checkpoint.task)
-    directory.mkdir(parents=True, exist_ok=False, mode=0o700)
-    original = checkpoint_inventory(checkpoint.checkpoint_path)
+    original = None
+    created = False
     lease = owned_lease if owned_lease is not None else ResourceLease(client, owned=True)
     recorder = ResultRecorder(directory)
     state = None
@@ -86,6 +88,9 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
         research_dataset_eligible=False, evidence_role="offline_fixture_not_formal",
         candidate_requests=0, final_answer_requests=0, fallback_used=False, correction_requests=0)
     try:
+        directory.mkdir(parents=True, exist_ok=False, mode=0o700)
+        created = True
+        original = checkpoint_inventory(checkpoint.checkpoint_path)
         state = restore_branch(checkpoint, contract, client, directory, root)
         # The outer lease owns the provider even when restore construction fails.
         state.lease = lease
@@ -175,7 +180,7 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                       fatal_integrity=True, reason=sanitize_audit_value(str(exc)),
                       exception_chain=sanitize_audit_value(exception_chain(exc)))
         if isinstance(exc, CandidateAuditFailure):
-            result.update(primary_exception=exc.primary, audit_errors=exc.audit_errors)
+            result.update(primary_exception=exc.primary, audit_errors=exc.audit_errors, finalization=exc.operations)
     except ModelRequestRejected as exc:
         primary_error = exc
         exhausted = budget_rejection(exc) is not None or str(exc) in {
@@ -203,46 +208,59 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                           fatal_integrity=not local_binding_rejection)
         result.update(reason=str(exc), exception_chain=exception_chain(exc))
     finally:
-        lease.close()
-        release = lease.receipt()
+        failure = CandidateAuditFailure(primary_error)
+        failure.attempt("lease.close", lease.close)
+        release = failure.attempt("lease.receipt", lease.receipt)
         result["resource_release"] = release
+        if release is not None and (release["cleanup_errors"] or release.get("closed") is not True):
+            def release_failed():
+                raise RuntimeError("owned_resource_release_incomplete")
+            failure.attempt("lease.release_verified", release_failed)
         if state is not None:
-            result["budget"] = state.budget.receipt()
-            if not result["budget"]["steps_verified"]:
+            receipt = failure.attempt("budget.receipt", state.budget.receipt)
+            result["budget"] = receipt
+            result["budget_receipt_available"] = receipt is not None
+            if receipt is not None and not receipt["steps_verified"]:
                 result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True,
                               accounting_error="EPR_step_events_do_not_reconcile")
+            def observed_costs():
+                delegated = sum(r.model_calls_used_after-r.model_calls_used_before for r in state.model.requests)
+                return dict(model_requests=delegated, candidate_requests=min(1, delegated),
+                    final_answer_requests=max(0, delegated-1),
+                    tool_attempts=len(state.runtime.tool_history)-state.budget.source_consumed["tool_attempts"],
+                    actual_first_model_input_hash=state.model.requests[0].input_hash if state.model.requests else None,
+                    first_input_contract_verified=state.model.requests[0].first_request_contract_verified if state.model.requests else False)
+            observed = failure.attempt("observed_costs", observed_costs)
+            if observed is not None:
+                result.update(observed)
             for row in recorder.rows:
                 if row["kind"] == "candidate_input":
                     result.update(row["value"])
-            delegated = sum(r.model_calls_used_after-r.model_calls_used_before for r in state.model.requests)
-            result["model_requests"] = delegated
-            result["candidate_requests"] = min(1, delegated)
-            result["final_answer_requests"] = max(0, delegated-1)
-            result["tool_attempts"] = len(state.runtime.tool_history)-state.budget.source_consumed["tool_attempts"]
-            result["actual_first_model_input_hash"] = state.model.requests[0].input_hash if state.model.requests else None
-            result["first_input_contract_verified"] = state.model.requests[0].first_request_contract_verified if state.model.requests else False
             result["residual_validation_latency_ns"] = sum(row["value"]["latency_ns"] for row in recorder.rows if row["kind"] == "residual_validation")
             result["candidate_parse_latency_ns"] = sum(row["value"]["parse_latency_ns"] for row in recorder.rows if row["kind"] == "candidate")
-            result["costs_include_all_phases"] = True
-            persistence_errors = []
+            result["costs_include_all_phases"] = receipt is not None and observed is not None
             for name, value in (("final_agent_state.json", lambda: AgentStateAdapter.capture(state.agent).to_dict()),
-                                ("final_runtime.json", state.runtime.to_dict),
+                                ("final_runtime.json", lambda: state.runtime.to_dict()),
                                 ("model_requests.json", lambda: [{**asdict(r), "canonical_bytes": r.canonical_bytes.decode()} for r in state.model.requests])):
-                try:
-                    write_json(directory/name, value())
-                except Exception as exc:
-                    persistence_errors.append(dict(artifact=name, exception_chain=exception_chain(exc)))
-            if persistence_errors:
-                result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True,
-                              persistence_errors=persistence_errors, failure_category="AUDIT_PERSISTENCE_FAILURE")
-            # Retain identities until pairing/isolation verification has finished.
+                failure.attempt("persist:"+name, lambda name=name, value=value: write_json(directory/name, value()))
             result["_retained"] = state
-        result["source_unchanged"] = checkpoint_inventory(checkpoint.checkpoint_path) == original
-        if release["cleanup_errors"] or not result["source_unchanged"]:
+        after = failure.attempt("checkpoint_inventory", lambda: checkpoint_inventory(checkpoint.checkpoint_path))
+        result["source_unchanged"] = after == original if after is not None and original is not None else None
+        if result["source_unchanged"] is not True:
             result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True)
-        try:
-            write_json(directory/"result.json", {k: v for k, v in result.items() if k != "_retained"})
-        except Exception as exc:
-            failure = CandidateAuditFailure(primary_error or exc, [{"artifact": "result.json", **error_detail(exc)}])
-            raise failure from (primary_error or exc)
+        if failure.original is not None:
+            result["primary_exception"] = failure.primary
+        if failure.audit_errors:
+            result.update(status="INFRASTRUCTURE_CENSORING", y=None, fatal_integrity=True,
+                secondary_errors=failure.audit_errors, finalization=failure.operations,
+                failure_category="AUDIT_PERSISTENCE_FAILURE")
+            result["persistence_errors"] = [dict(artifact=e["phase"].split(":",1)[1], exception_chain=[e])
+                for e in failure.audit_errors if e.get("phase", "").startswith("persist:")]
+        if created:
+            failure.attempt("persist:result.json", lambda: write_json(directory/"result.json",
+                {k:v for k,v in result.items() if k != "_retained"}))
+            if failure.operations["persist:result.json"] == "failed":
+                failure.raise_if_failed()
+        elif primary_error is not None:
+            raise primary_error
     return result

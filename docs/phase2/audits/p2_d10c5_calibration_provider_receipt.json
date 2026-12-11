@@ -1,0 +1,11 @@
+{
+  "suite": "provider",
+  "exit_code": 0,
+  "freeze_sha256": "5e7327bdf02dabcb8682594f9f45935849623ec89a986eaea0368c3c720418b0",
+  "code_hashes_sha256": "dfe4fb4c477a47e35e9387dde38210d7699304ffe0ef321d17cabd5e5a67d2f0",
+  "nodeids_sha256": "de87f2bf2a8de3c51c7289ff18e5a2a1bf77466698554325d4fcabc49200a885",
+  "junit_sha256": "f5d3daa8fef92a7c2cab8b6cda0c9b5fe4c8dc215d9e73f7a78db8c8d5aa737c",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "synthetic_fixture_only": true
+}

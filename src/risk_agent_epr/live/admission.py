@@ -298,6 +298,14 @@ class SingleTaskParent:
             allowed_memory = {r["number"] for r in step_events if r["role"] in ("controlled", "final")}
             require(len(set(numbers)) == len(numbers) and set(numbers) <= allowed_memory
                     and {r["number"] for r in dispatched} <= set(numbers), "EPR_memory_step_identity")
+            if epr_budget.get("final_dispatch_completed"):
+                final_rows = [r for r in turns if r["role"] == "final"]
+                final_memory = [step for step in agent.memory.steps if isinstance(step, ActionStep)
+                                and step.step_number > floor['agent_steps'] and step.is_final_answer]
+                require(len(final_rows) == len(final_memory) == 1 and
+                        final_rows[0]['number'] == final_memory[0].step_number and
+                        [call.name for call in final_memory[0].tool_calls or []] == ['final_answer'],
+                        'EPR_final_step_identity')
             numbers = [r['number'] for r in step_events]
         require(numbers == list(range(floor['agent_steps']+1, floor['agent_steps']+steps+1)), 'phase_step_sequence')
         cost = dict(model_requests=s.model_requests, joint_tokens=s.prompt_tokens+s.completion_tokens,
