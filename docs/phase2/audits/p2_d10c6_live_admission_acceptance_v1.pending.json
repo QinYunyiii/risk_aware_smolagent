@@ -1,0 +1,134 @@
+{
+  "schema": "p2_d10c6_live_admission_acceptance_v1",
+  "status": "C6_OFFLINE_COMPATIBILITY_PASS_RENDERER_PENDING",
+  "manifest_sha256": "d863abff5524ab439ebb6326e893748ae4b3f530d004b5e7c9b57fe3c076d185",
+  "manifest_path": "docs/phase2/audits/p2_d10c6_single_task_manifest_v1.pending.json",
+  "dependencies_hash": "180ac4f47043e05cee6c46008bbe04fd5081e92ac56f4e4bef0d81c590f41efa",
+  "code_freeze_commit": "bd7bd2b40008af7acfc280b0f082017b9aade04e",
+  "provenance": {
+    "c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+    "c5_manifest_sha256": "051c937df0e0b15ed8d3d772461c1032dea2d0c39bedb1e48f76aec771ead570",
+    "protected_files": 16,
+    "c4_inventory": {
+      "manifests": 7,
+      "files": 125,
+      "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+    }
+  },
+  "tests": {
+    "suites": {
+      "main": {
+        "tests": 481,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "fd6267a2858f0b9d1075e32f848e59eaaee347ebeb43efd2b4920dd50dbfda9f"
+      },
+      "provider": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "f7656fc7d97a911c8561b13e5dc63f5acafc3b56974afbf428264090125edc62"
+      },
+      "c5_regression": {
+        "tests": 141,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "ddca4f3449d4119e5ebc91033f409806c9f7fce7b321be56ab5e794b568796de"
+      },
+      "c6_new": {
+        "tests": 91,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "62170db62b0e08243293a490674ee74e5f835c525036fcbb555f6886fe306289"
+      }
+    },
+    "scenarios": {
+      "valid": {
+        "branch_status": "VERIFIED",
+        "candidate_requests": 1,
+        "final_requests": 1,
+        "tool_attempts": 5,
+        "native_steps": 7,
+        "parent_steps": 7,
+        "replan_executed": true
+      },
+      "reject": {
+        "branch_status": "REJECT",
+        "candidate_requests": 1,
+        "final_requests": 0,
+        "tool_attempts": 0,
+        "native_steps": 1,
+        "parent_steps": 1,
+        "replan_executed": true
+      },
+      "truncated": {
+        "branch_status": "TRUNCATED_OUTPUT",
+        "candidate_requests": 1,
+        "final_requests": 0,
+        "tool_attempts": 0,
+        "native_steps": 1,
+        "parent_steps": 1,
+        "replan_executed": true
+      },
+      "over_budget": {
+        "branch_status": "BLOCKED_CONTEXT_BUDGET",
+        "candidate_requests": 0,
+        "final_requests": 0,
+        "tool_attempts": 0,
+        "native_steps": 0,
+        "parent_steps": 0,
+        "replan_executed": true
+      },
+      "audit_failure": {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "final_requests": 0,
+        "tool_attempts": 0,
+        "native_steps": 1,
+        "parent_steps": null,
+        "replan_executed": false
+      },
+      "cleanup_failure": {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "final_requests": 0,
+        "tool_attempts": 0,
+        "native_steps": 1,
+        "parent_steps": null,
+        "replan_executed": false
+      },
+      "count_failure": {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "final_requests": 0,
+        "tool_attempts": 0,
+        "native_steps": 0,
+        "parent_steps": null,
+        "replan_executed": false
+      }
+    },
+    "freeze_sha256": "1bd5631f2a6150c45a40eeeaaf60166915b3a93b633538750b8c7e9a6c305a3f",
+    "code_hashes_sha256": "180ac4f47043e05cee6c46008bbe04fd5081e92ac56f4e4bef0d81c590f41efa",
+    "engineering_checks": "PASS",
+    "real_network_operations": 0,
+    "production_nonce_claims": 0
+  },
+  "offline_evidence": {
+    "directory": "runs/phase2_p2_d10c6_offline/final_v2_20261212",
+    "freeze": "runs/phase2_p2_d10c6_offline/final_v2_20261212/freeze/freeze.json",
+    "validation_hash": "2036f91f794624c59f700c84f5bd710c35ffa1a21564461920ddb0940439d4be"
+  },
+  "live_operations_performed": 0,
+  "production_nonce_claims": 0,
+  "real_runs_created": 0,
+  "reasons": [
+    "local_dynamic_renderer_not_prepared"
+  ],
+  "research_dataset_eligible": false,
+  "independent_server_attestation": false,
+  "separate_real_gate_review_required": true
+}

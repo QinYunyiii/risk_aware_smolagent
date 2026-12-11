@@ -1,0 +1,20 @@
+{
+  "suite": "main",
+  "exit_code": 0,
+  "freeze_sha256": "1bd5631f2a6150c45a40eeeaaf60166915b3a93b633538750b8c7e9a6c305a3f",
+  "code_hashes_sha256": "180ac4f47043e05cee6c46008bbe04fd5081e92ac56f4e4bef0d81c590f41efa",
+  "nodeids_sha256": "cfe084708f5e2eeeae2bada5105199cb817a7ff679fb3da659b7d7e8665d3f18",
+  "junit_sha256": "fd6267a2858f0b9d1075e32f848e59eaaee347ebeb43efd2b4920dd50dbfda9f",
+  "scenario_sha256": {
+    "pytest/test_source_checkpoint_three_p0/c5_scenario.json": "16326cedb5273044b224cbd83ece7e558d1df5f5c077e98bd5c3aaa83a5b32ea",
+    "pytest/test_source_checkpoint_three_p1/c5_scenario.json": "5ed3b854ab98682b0a94b43e5754f25af2c64609b83b7c6c8b5b37a75950ff65",
+    "pytest/test_source_checkpoint_three_p2/c5_scenario.json": "65985d68bd466aa7af86e78137af2a9d66409f28e073a8864ca274315dc91673",
+    "pytest/test_source_checkpoint_three_p3/c5_scenario.json": "c2f02cab19f27d73047c17846a546c70de160e36b732d2a8b05b54db9f377333",
+    "pytest/test_source_checkpoint_three_p4/c5_scenario.json": "e1c48af4d733c883b7e6b3dad7c6e6b602f31f03128e847c93467f7a769de984",
+    "pytest/test_source_checkpoint_three_p5/c5_scenario.json": "f1d59779b1a5bb5d2cd48b7ec69986237dfebac8d375489a6472e01fab60ea6d",
+    "pytest/test_source_checkpoint_three_p6/c5_scenario.json": "585f1f5b7472833357a076b5e882a526d657da8ca68392a8d51e5852f70b13be"
+  },
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true
+}

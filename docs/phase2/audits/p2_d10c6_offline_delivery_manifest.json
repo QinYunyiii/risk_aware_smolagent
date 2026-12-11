@@ -1,0 +1,153 @@
+{
+  "schema": "p2_d10c6_offline_delivery_manifest_v1",
+  "status": "C6_OFFLINE_COMPATIBILITY_PASS_RENDERER_PENDING",
+  "real_gate_status": "BLOCKED",
+  "source_freeze_commit": "bd7bd2b40008af7acfc280b0f082017b9aade04e",
+  "base_c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+  "source_changes": {
+    "schemas/p2_d10c6_live_admission_v1.schema.json": {
+      "sha256": "dedbf094d25a72435887043605552a5c797e348ef90a0b589e0ba5827182d416",
+      "size_bytes": 2735
+    },
+    "scripts/audit_p2_d10c6_run.py": {
+      "sha256": "8c4a3d86f017788347bff90aa60fa4eea6d5ca650bba1dcb327d1e30a66bd03b",
+      "size_bytes": 839
+    },
+    "scripts/prepare_p2_d10c6_admission.py": {
+      "sha256": "461124342b79af28e377f99466664e088d1f04bb6ed2ed1eeb4dfc21fb18de03",
+      "size_bytes": 7464
+    },
+    "scripts/prepare_p2_d10c6_renderer.py": {
+      "sha256": "8c447cb806e6426838a8a16566b3347d6b3bac734c1c6eeb0d7afd47cd6d71ec",
+      "size_bytes": 8787
+    },
+    "scripts/run_p2_d10c6_single_task.py": {
+      "sha256": "717fef5b7e91fd4179d1a417e1c2d82bfe282ce5bf940ff656ef5dda8e446a70",
+      "size_bytes": 786
+    },
+    "src/risk_agent/intervention/user_confirmed_admission.py": {
+      "sha256": "2c5ce97ad399e3c10b4983ef6981ab7a00f153d63386c20f2f0c1abcae9b3244",
+      "size_bytes": 19626
+    },
+    "src/risk_agent_epr/live/admission.py": {
+      "sha256": "32a6f9485c15c9188de893042cba85079859282c6d4744a83e0eef5c3a581fcd",
+      "size_bytes": 32935
+    },
+    "src/risk_agent_epr/live/c6_audit.py": {
+      "sha256": "ba177f834567d860b7109eeda8d0b19c930127532bcb6630d396909259d51cb1",
+      "size_bytes": 10691
+    },
+    "src/risk_agent_epr/live/c6_export.py": {
+      "sha256": "f8f0fc0c8bdbe8b9b9fb5ab81e69564b531d05bd3ce7f090b0116fd6c2e3ce89",
+      "size_bytes": 8127
+    },
+    "src/risk_agent_epr/live/c6_host.py": {
+      "sha256": "40f477ed8ea814b03c9ec55d24d9257bf7549cd8cdd371fabcb2abcc29186dbb",
+      "size_bytes": 2855
+    },
+    "src/risk_agent_epr/live/c6_offline.py": {
+      "sha256": "3b99cf6686f926633f209674bf93d760658729ba96eb8d9bf85f4848954f7b0a",
+      "size_bytes": 3780
+    },
+    "src/risk_agent_epr/live/c6_preflight.py": {
+      "sha256": "2a71b65830093f1b22ee9d4f1b6e330c04a084d37a1c503ef7a1aa4ecdb61abf",
+      "size_bytes": 4399
+    },
+    "src/risk_agent_epr/live/c6_prepare.py": {
+      "sha256": "7f6b41f3e1db38991109a7bda25ba0cc56e7c5eecd441f7770f07bcf782fef22",
+      "size_bytes": 8312
+    },
+    "src/risk_agent_epr/live/c6_proposal.py": {
+      "sha256": "5b812aaccc2a3dca6baf2e3129b00930593e96256e1148363c6ac56e8ba33bfb",
+      "size_bytes": 5954
+    },
+    "src/risk_agent_epr/live/c6_remote_identity.py": {
+      "sha256": "f6ea4f54a969d35ed7d3096f7861e805122e8f8151904bf2fa08cebcfaec395c",
+      "size_bytes": 6052
+    },
+    "src/risk_agent_epr/live/c6_renderer.py": {
+      "sha256": "e611d1df1e3c575e0b7a57d75e1a981042a7c3bc15b510fb1b33ef7659c522b5",
+      "size_bytes": 7053
+    },
+    "src/risk_agent_epr/live/c6_results.py": {
+      "sha256": "3acb2e2a539f9247ba9e8cc0f5788e36d992a73bcd1a379c3c20045eecbd89b0",
+      "size_bytes": 3174
+    },
+    "src/risk_agent_epr/live/c6_validation.py": {
+      "sha256": "f06b2bf168ff2c3ebcb3c910fcb5f2e1863d1b99d323bf0d778bb1572f83ce2a",
+      "size_bytes": 2866
+    },
+    "src/risk_agent_epr/live/contracts.py": {
+      "sha256": "5b47186d805ff3e78ba609bc32ae79a2c4c344c7734ca045e96e6683b60afd2e",
+      "size_bytes": 6817
+    },
+    "src/risk_agent_epr/live/preflight.py": {
+      "sha256": "801dfe314c21877e520626e83af0223d0e3f65d6517b85fd0b75908466f55703",
+      "size_bytes": 3509
+    },
+    "src/risk_agent_epr/live/provider.py": {
+      "sha256": "e54308588cf67f3c454d978723b57174bbe50167bdf9275cf4a78cd9a69d2c8d",
+      "size_bytes": 13587
+    },
+    "src/risk_agent_epr/live/runner.py": {
+      "sha256": "328bf27b9775187f79b8ec9151f891342211a44315708eb7461a2b15fd233c7a",
+      "size_bytes": 15889
+    },
+    "tests/test_p2_d10c6.py": {
+      "sha256": "bb62faf5e2ee9776488920fd6f80e338bc3e43dbc5cfbd123d62acffac7d5685",
+      "size_bytes": 32841
+    }
+  },
+  "members_excluding_this_manifest": {
+    "docs/phase2/audits/p2_d10c6_live_admission_acceptance_v1.pending.json": {
+      "sha256": "806929bfb03be94d758d97a9a4b68fe32f2fb894b933550b1749ae8671a4066a",
+      "size_bytes": 4334
+    },
+    "docs/phase2/audits/p2_d10c6_offline_c5_regression_receipt.json": {
+      "sha256": "ccc8354578f04b93d3081189c730167822db31eaed13107f53948f9ad122dea5",
+      "size_bytes": 618
+    },
+    "docs/phase2/audits/p2_d10c6_offline_c6_new_receipt.json": {
+      "sha256": "cf30411e0f2d76f06fa819cd27e542a7ad9224d24dc22a366d0613e574330af4",
+      "size_bytes": 518
+    },
+    "docs/phase2/audits/p2_d10c6_offline_main_receipt.json": {
+      "sha256": "6851464a3063294736cb2cce3968518ba8073bb09f1c12e888f41893df44e003",
+      "size_bytes": 1435
+    },
+    "docs/phase2/audits/p2_d10c6_offline_provider_receipt.json": {
+      "sha256": "2b7af83ee2f95cf5975c852648ce716f35aaa3ae1b499c8ee1d856692480e5ff",
+      "size_bytes": 520
+    },
+    "docs/phase2/audits/p2_d10c6_offline_test_freeze.json": {
+      "sha256": "1bd5631f2a6150c45a40eeeaaf60166915b3a93b633538750b8c7e9a6c305a3f",
+      "size_bytes": 142691
+    },
+    "docs/phase2/audits/p2_d10c6_offline_test_results.json": {
+      "sha256": "26197599f5e9fe6245c58a2136f466c5c6b4c2a95c1813dce86542ea0f56f00e",
+      "size_bytes": 7843
+    },
+    "docs/phase2/audits/p2_d10c6_single_task_manifest_v1.pending.json": {
+      "sha256": "d863abff5524ab439ebb6326e893748ae4b3f530d004b5e7c9b57fe3c076d185",
+      "size_bytes": 73540
+    },
+    "docs/phase2/daily_reports/p2_d10c6_implementation_20261212_report.md": {
+      "sha256": "eb694f7edd1840ff9532b08014521b4b4ed49f15afa501ed51d5befc8e562cbb",
+      "size_bytes": 18960
+    }
+  },
+  "provenance": {
+    "c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+    "c5_manifest_sha256": "051c937df0e0b15ed8d3d772461c1032dea2d0c39bedb1e48f76aec771ead570",
+    "protected_files": 16,
+    "c4_inventory": {
+      "manifests": 7,
+      "files": 125,
+      "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+    }
+  },
+  "research_dataset_eligible": false,
+  "production_nonce_claims": 0,
+  "real_network_operations": 0,
+  "real_gate_authorized": false
+}
