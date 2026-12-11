@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:risk-agent:p2-d10c6:admission-v1",
+  "$defs": {
+    "sha": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "commit": {"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "renderer": {"type":"object","additionalProperties":false,"required":["schema","scope_file","scope_sha256"],
+      "properties":{"schema":{"const":"p2_d10c6_renderer_binding_v1"},"scope_file":{"type":"string"},"scope_sha256":{"$ref":"#/$defs/sha"}}}
+  },
+  "oneOf": [
+    {"type":"object","required":["schema_version","stage","code_freeze_commit","dependencies","task","budget","context_identity","renderer_prepared","execution_order","nonce","approval_received","run_created"],
+      "properties":{
+        "schema_version":{"const":"p2_d10c6_single_task_manifest_v1"},"stage":{"const":"P2-D10-C6"},
+        "status":{"const":"PROPOSED_NOT_APPROVED_NOT_EXECUTABLE"},"code_freeze_commit":{"$ref":"#/$defs/commit"},
+        "execution_order":{"const":["CONTINUE","EPR","REPLAN"]},"research_dataset_eligible":{"const":false},
+        "approval_received":{"const":false},"run_created":{"const":false},"nonce":{"type":"null"},
+        "renderer_prepared":{"type":"boolean"},"context_identity":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/renderer"}]},
+        "budget":{"type":"object","properties":{"cohort_maximum":{"const":{"model_requests":19,"joint_tokens":118432,"tool_attempts":20,"agent_steps":26,"wall_seconds":900}}}}
+      }},
+    {"type":"object","required":["schema","status","manifest_sha256","code_freeze_commit","dependencies_hash","offline_evidence","tests"],
+      "properties":{"schema":{"const":"p2_d10c6_live_admission_acceptance_v1"},
+        "status":{"enum":["C6_OFFLINE_COMPATIBILITY_PASS_RENDERER_PENDING","C6_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL"]},
+        "manifest_sha256":{"$ref":"#/$defs/sha"},"code_freeze_commit":{"$ref":"#/$defs/commit"},
+        "dependencies_hash":{"$ref":"#/$defs/sha"},"research_dataset_eligible":{"const":false},"production_nonce_claims":{"const":0}}},
+    {"type":"object","required":["schema","final_head","manifest_sha256","code_freeze_commit","fault_config_hash","context_identity_hash","reference","nonce","issued_at","expires_at","execution_order"],
+      "properties":{"schema":{"const":"p2_d10c6_single_task_grant_v1"},"final_head":{"$ref":"#/$defs/commit"},
+        "manifest_sha256":{"$ref":"#/$defs/sha"},"code_freeze_commit":{"$ref":"#/$defs/commit"},
+        "fault_config_hash":{"$ref":"#/$defs/sha"},"context_identity_hash":{"$ref":"#/$defs/sha"},
+        "execution_order":{"const":["CONTINUE","EPR","REPLAN"]},"research_dataset_eligible":{"const":false},
+        "nonce":{"type":"string","minLength":24}}}
+  ]
+}

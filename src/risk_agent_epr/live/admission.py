@@ -27,7 +27,8 @@ from risk_agent_epr.integration.proposal import prospective_task
 from risk_agent_epr.integration.controller import frozen_binding
 from risk_agent_epr.integration.budget import LIMITS, SOURCE_LIMITS
 from .contracts import (BASE, MANIFEST, ACCEPTANCE, ROLE, ACTIONS, ORDER, PARENT_LIMITS,
-    PREFLIGHT_LIMITS, require, sha, bindings, validate_grant, receipt_scope, checkpoint_slot)
+    PREFLIGHT_LIMITS, require, sha, bindings, validate_grant, receipt_scope, checkpoint_slot,
+    C4, C6, registered_protocol)
 
 _FACTORY = object()
 
@@ -51,9 +52,10 @@ class D10CSessionVerifier:
 
 class SingleTaskParent:
     def __init__(self, token, *, root, directory, manifest, raw_manifest, grant,
-                 witness, ledger, offline, clock=time.monotonic, sample=None):
+                 witness, ledger, offline, clock=time.monotonic, sample=None, protocol=C4):
         require(token is _FACTORY, 'trusted_factory_required')
         self.root, self.output = root.resolve(), directory.resolve()
+        self.protocol = registered_protocol(protocol)
         self.manifest, self.manifest_sha = json.loads(json.dumps(manifest)), hashlib.sha256(raw_manifest).hexdigest()
         self.grant, self.offline, self.witness = dict(grant), offline, witness
         self.ledger, self.clock, self.commit = ledger, clock, git_head(root)
@@ -65,33 +67,57 @@ class SingleTaskParent:
         self.receipts = []; self._phase_names = []; self.checkpoint = None; self.pair = None
         self.preflight = None; self.proof = None; self.session = None
         self._settlement = None
-        self.slot = checkpoint_slot(manifest)
+        self.slot = checkpoint_slot(manifest,protocol=self.protocol)
+        self.context_meter = None
+        self.current_context_identity = None
+        self.claim_progress = {}
         task, self.contract, fault, _ = prospective_task(root)
         self.task, self.fault = task, fault
         self._manifest_seal = canonical_hash(self.manifest)
         self._grant_seal = canonical_hash(self.grant)
         self._task_seal = canonical_hash(task_to_dict(task))
-        self._scope = (self.root, self.output, self.offline, self.clock, self.ledger, self.witness, self.commit)
+        self._scope = (self.root, self.output, self.offline, self.clock, self.ledger, self.witness, self.commit, self.protocol)
         self._dependencies = dict(manifest['dependencies'])
         self._private_dependencies = dict(manifest['private_evidence_dependencies'])
         # Every scope check precedes nonce claims and output creation.
         self.check(initial=True)
-        ledger.claim_record('d10c4:approval:'+self.reference, self.digest)
-        ledger.claim_record('d10c4:nonce:'+grant['nonce'], self.digest)
-        ledger.claim_record('d10c4:run:'+self.run_id, self.digest)
+        try:
+            self._initialize_storage(sample)
+        except BaseException as exc:
+            if self.protocol is C4:
+                raise
+            from risk_agent_epr.integration.recorder import CandidateAuditFailure
+            failure = CandidateAuditFailure()
+            failure.set_primary(exc,'admission.initialize')
+            failure.attempt('admission.abort',self.abort)
+            def persist():
+                self.output.parent.mkdir(parents=True,exist_ok=True)
+                write_json(self.output.parent/(self.run_id+'.admission_failure.json'),dict(
+                    status='BLOCKED',run_id=self.run_id,grant_digest=self.digest,
+                    claim_progress=self.claim_progress,authorization_reusable=False,
+                    primary_exception=failure.primary,secondary_errors=failure.audit_errors))
+            failure.attempt('admission.failure_receipt',persist)
+            failure.raise_if_failed()
+            raise
+
+    def _initialize_storage(self, sample):
+        for kind,value in (('approval',self.reference),('nonce',self.grant['nonce']),('run',self.run_id)):
+            self.claim_progress[kind] = 'attempting'
+            self.ledger.claim_record(self.protocol.namespace+':'+kind+':'+value,self.digest)
+            self.claim_progress[kind] = 'claimed'
         self.output.mkdir(parents=True, exist_ok=False, mode=0o700)
         self.quota = DurableQuota(self.output/'task_quota.json', limits=PARENT_LIMITS, scope=self.digest)
         self.preflight_quota = DurableQuota(self.output/'preflight_quota.json', limits=PREFLIGHT_LIMITS, scope=self.digest)
-        self.time_context = TimeEvidenceSession(ledger=ledger, directory=self.output/'clock_domain', sample=sample)
+        self.time_context = TimeEvidenceSession(ledger=self.ledger, directory=self.output/'clock_domain', sample=sample)
         self.utc = ClockBridge(self.time_context, self.output/'shared_clock.jsonl', self.abort)
         self._clock_seal = (self.time_context, self.utc)
         self.session = self._session('parent', dict(model_requests=19, joint_tokens=118432,
             wall_seconds=15450), 'GATE_D10C_SINGLE_TASK', ACTIONS)
         self._root_snapshot = self._snapshot(self.session)
         self._root_identity = self.session
-        write_json(self.output/'parent_receipt.json', dict(schema='p2_d10c_single_task_grant_v1',
-            grant=grant, grant_digest=self.digest, confirmation_sha256=None if offline else
-            witness.record['source_message_sha256'], evidence_role=ROLE if offline else grant['evidence_role'],
+        write_json(self.output/'parent_receipt.json', dict(schema=self.protocol.grant_schema,
+            grant=self.grant, grant_digest=self.digest, confirmation_sha256=None if self.offline else
+            self.witness.record['source_message_sha256'], evidence_role=ROLE if self.offline else self.grant['evidence_role'],
             research_dataset_eligible=False))
 
     @staticmethod
@@ -108,12 +134,12 @@ class SingleTaskParent:
 
     def _check(self, initial=False):
         require(not self.failed and not self.closed, 'parent_stopped')
-        require(self._scope == (self.root, self.output, self.offline, self.clock, self.ledger, self.witness, self.commit)
+        require(self._scope == (self.root, self.output, self.offline, self.clock, self.ledger, self.witness, self.commit, self.protocol)
             and canonical_hash(self.manifest) == self._manifest_seal
             and canonical_hash(self.grant) == self._grant_seal
             and canonical_hash(task_to_dict(self.task)) == self._task_seal, 'parent_scope_changed')
         require(git_head(self.root) == self.commit, 'HEAD_changed')
-        require(self.slot == checkpoint_slot(self.manifest)
+        require(self.slot == checkpoint_slot(self.manifest,protocol=self.protocol)
             and self.contract.digest == self.manifest['task']['answer_contract_hash']
             and canonical_hash(self.fault) == self.manifest['task']['fault_config_hash'], 'task_contract_or_fault_changed')
         if hasattr(self, 'bindings'):
@@ -127,15 +153,18 @@ class SingleTaskParent:
         for path, expected in {**self._dependencies, **self._private_dependencies}.items():
             require(sha(self.root/path) == expected, 'dependency_changed:'+path)
         now = self.utc() if hasattr(self, 'utc') else datetime.now(timezone.utc)
-        validate_grant(self.grant, bindings(self.manifest, self.manifest_sha, self.commit, self.settings), now=now, fixture=self.offline)
+        validate_grant(self.grant, bindings(self.manifest, self.manifest_sha, self.commit, self.settings,protocol=self.protocol),
+                       now=now, fixture=self.offline,protocol=self.protocol)
         if not self.offline:
             require_clean_worktree(self.root)
-            require(sha(self.root/MANIFEST) == self.manifest_sha, 'manifest_changed')
+            require(sha(self.root/self.protocol.manifest) == self.manifest_sha, 'manifest_changed')
             record = require_user_confirmation_witness(self.witness, scope_hash=self.digest, now=now)
             require(record['reference'] == self.reference and record['final_head'] == self.commit
                 and record['manifest_sha256'] == self.manifest_sha
                 and record['issued_at'] == self.grant['issued_at']
                 and record['expires_at'] == self.grant['expires_at'], 'witness_binding')
+            if self.protocol is C6:
+                require(record.get('stage') == C6.stage,'C6_witness_stage')
         if hasattr(self, '_clock_seal'):
             require(self._clock_seal == (self.time_context, self.utc), 'time_domain_changed')
         if self.session is not None:
@@ -160,6 +189,10 @@ class SingleTaskParent:
             require(self.preflight is self._preflight_identity, 'preflight_producer_replaced')
         if self.proof is not None and hasattr(self, '_proof_seal'):
             require(self._seal_proof(self.proof) == self._proof_seal, 'identity_or_TLS_receipt_changed')
+        if self.protocol is C6 and hasattr(self,'_context_seal'):
+            require(self.context_meter is self._context_seal[0]
+                and canonical_hash(self.current_context_identity) == self._context_seal[1],
+                'C6_context_identity_or_meter_replaced')
         if not initial:
             self.ledger.validate_storage()
         return True
@@ -210,6 +243,16 @@ class SingleTaskParent:
         producer.verify(self.binding, proof)
         self.proof = proof
         self._proof_seal = self._seal_proof(proof)
+        if self.protocol is C6:
+            self.current_context_identity = producer.context_identity(proof)
+            if self.offline:
+                from risk_agent_epr.integration.context_budget import fixture_meter
+                self.context_meter = fixture_meter()
+            else:
+                from .c6_renderer import load_local_meter, RendererSeal
+                self.context_meter = load_local_meter(self.root,self.manifest['context_identity'])
+                self.renderer_seal = RendererSeal(self.root,self.manifest['context_identity'])
+            self._context_seal = (self.context_meter,canonical_hash(self.current_context_identity))
 
     @staticmethod
     def _seal_proof(proof):
@@ -355,12 +398,17 @@ class SingleTaskParent:
         self.session.close(); self.closed = True
 
 
-def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, ledger=None, clock=time.monotonic, sample=None):
+def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, ledger=None, clock=time.monotonic, sample=None, protocol=C4):
+    registered_protocol(protocol)
     from .proposal import manifest_v2
-    require(manifest == manifest_v2(root, code_freeze_commit=manifest['code_freeze_commit']), 'all_frozen_contracts_required')
+    if protocol is C4:
+        require(manifest == manifest_v2(root, code_freeze_commit=manifest['code_freeze_commit']), 'all_frozen_contracts_required')
+    else:
+        from .c6_proposal import validate_manifest
+        validate_manifest(root,manifest)
     settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
-    expected = bindings(manifest, hashlib.sha256(raw_manifest).hexdigest(), git_head(root), settings)
-    validate_grant(grant, expected, now=datetime.now(timezone.utc), fixture=offline)
+    expected = bindings(manifest, hashlib.sha256(raw_manifest).hexdigest(), git_head(root), settings,protocol=protocol)
+    validate_grant(grant, expected, now=datetime.now(timezone.utc), fixture=offline,protocol=protocol)
     if not offline:
         require_clean_worktree(root)
         require(directory == root.resolve()/manifest['private_output'] and not directory.exists(), 'new_exact_run')
@@ -371,16 +419,20 @@ def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, l
         for path, expected_sha in manifest['dependencies'].items():
             blob = subprocess.check_output(['git','show',manifest['code_freeze_commit']+':'+path],cwd=root)
             require(hashlib.sha256(blob).hexdigest() == expected_sha, 'code_freeze_blob_mismatch')
-        acceptance = strict_json((root/ACCEPTANCE).read_bytes())
-        require(acceptance['status'] == 'D10C4_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL'
+        acceptance = strict_json((root/protocol.acceptance).read_bytes())
+        require(acceptance['status'] == protocol.acceptance_status
             and acceptance['manifest_sha256'] == hashlib.sha256(raw_manifest).hexdigest(), 'offline_acceptance_required')
+        if protocol is C6:
+            from .c6_validation import validate_readiness
+            validate_readiness(root,manifest,acceptance)
         require(ledger is None, 'no_configurable_production_ledger')
         ledger = _open_local_ledger()
     else:
         require(grant['evidence_role'] == ROLE and witness is None and type(ledger) is NonceLedger
             and ledger.path.name.startswith('fixture_'), 'fixture_ledger_only')
     parent = SingleTaskParent(_FACTORY, root=root, directory=directory, manifest=manifest,
-        raw_manifest=raw_manifest, grant=grant, witness=witness, ledger=ledger, offline=offline, clock=clock, sample=sample)
+        raw_manifest=raw_manifest, grant=grant, witness=witness, ledger=ledger, offline=offline,
+        clock=clock, sample=sample,protocol=protocol)
     from types import SimpleNamespace
     case = SimpleNamespace(task=parent.task, fault_case=parent.fault, worker_id='worker-0',
         hashes={'task_spec_hash':manifest['task']['task_spec_hash']}, slot={'branch_order':list(ORDER)})
@@ -398,6 +450,45 @@ def open_live_parent(*, root: Path, grant_bytes: bytes, confirmation_witness):
     manifest_bytes=(root/MANIFEST).read_bytes(); manifest=strict_json(manifest_bytes)
     return _open(root=root, directory=root.resolve()/manifest['private_output'], manifest=manifest,
         raw_manifest=manifest_bytes, grant=strict_json(grant_bytes), witness=confirmation_witness, offline=False)
+
+
+def open_c6_parent(*, root: Path, grant_bytes: bytes, confirmation_witness):
+    require(confirmation_witness is not None,'C6_actual_confirmation_required')
+    grant = strict_json(grant_bytes)
+    record = require_user_confirmation_witness(confirmation_witness,scope_hash=receipt_scope(grant),
+                                              now=datetime.now(timezone.utc))
+    require(record.get('stage') == C6.stage,'C6_actual_confirmation_stage')
+    raw = (root/C6.manifest).read_bytes()
+    from .c6_offline import read
+    manifest = read(root/C6.manifest)
+    return _open(root=root,directory=root.resolve()/manifest['private_output'],manifest=manifest,
+                 raw_manifest=raw,grant=grant,witness=confirmation_witness,offline=False,protocol=C6)
+
+
+def c6_grant_from_trusted_user_event(*, root: Path, user_message: str, user_event_id: str,
+                                    approval_reference: str):
+    """Only the controlling-terminal host may pass its newly received event."""
+    from datetime import timedelta
+    import secrets
+    from risk_agent.intervention.user_confirmed_admission import witness_c6_user_message, MODE
+    from risk_agent.intervention.trusted_operator_verifier import canonical_bytes
+    from .c6_validation import validate_readiness
+    require_clean_worktree(root)
+    from .c6_offline import read
+    raw = (root/C6.manifest).read_bytes();manifest = read(root/C6.manifest)
+    validate_readiness(root,manifest,strict_json((root/C6.acceptance).read_bytes()))
+    head = git_head(root);now = datetime.now(timezone.utc)
+    settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
+    # Validate the exact event BEFORE minting the production nonce.
+    require(user_event_id.startswith('user:tty:') and user_message ==
+        f'批准执行 P2-D10-C6 {head} {sha(root/C6.manifest)} {approval_reference}', 'C6_exact_TTY_event')
+    grant = dict(bindings(manifest,hashlib.sha256(raw).hexdigest(),head,settings,protocol=C6),
+        reference=approval_reference,nonce=secrets.token_hex(32),issued_at=now.isoformat(),
+        expires_at=(now+timedelta(seconds=18000)).isoformat(),evidence_role=MODE)
+    witness = witness_c6_user_message(user_message=user_message,user_event_id=user_event_id,
+        final_head=head,manifest_sha256=grant['manifest_sha256'],approval_reference=approval_reference,
+        scope_hash=receipt_scope(grant),issued_at=grant['issued_at'],expires_at=grant['expires_at'])
+    return canonical_bytes(grant),witness
 
 
 def grant_from_trusted_user_event(*, root: Path, user_message: str, user_event_id: str,

@@ -21,10 +21,10 @@ from risk_agent_epr.ledger import ObligationLedger
 from risk_agent_epr.integration.context_budget import ContextMeter, fixture_meter
 from risk_agent_epr.integration.outcomes import summarize
 from risk_agent_epr.integration.recorder import CandidateAuditFailure
-from .admission import SingleTaskParent, open_live_parent
+from .admission import SingleTaskParent, open_live_parent, open_c6_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
-from .contracts import ROLE, ORDER, require
+from .contracts import ROLE, ORDER, require, C4, C6, registered_protocol
 
 
 class FirstPublicBoundary:
@@ -58,6 +58,9 @@ class SingleTaskRunner:
         engine.write_json(self.directory/'fault_private.json', parent.fault)
 
     def context_meter(self):
+        if self.parent.protocol is C6:
+            require(self.parent.context_meter is not None,'C6_dynamic_meter_required')
+            return self.parent.context_meter
         if self.parent.offline:
             return fixture_meter()
         # The consumed C4 manifest has no approved local tokenizer profile.
@@ -96,7 +99,7 @@ class SingleTaskRunner:
 
     def source(self):
         def identity(**kwargs):
-            kwargs['experiment_id'] = 'p2_d10c4_single_task'
+            kwargs['experiment_id'] = 'p2_d10c6_single_task' if self.parent.protocol is C6 else 'p2_d10c4_single_task'
             return CheckpointIdentityV2(**kwargs)
         method = harness.scoped(D9Runner.source,
             PublicSampler=lambda: FirstPublicBoundary(self), CheckpointIdentityV2=identity)
@@ -106,6 +109,19 @@ class SingleTaskRunner:
         if checkpoint is not None:
             # Use the exact Input object the trusted parent sealed.
             checkpoint = self.parent.checkpoint
+        if self.parent.protocol is C6:
+            from .c6_results import source_eligibility
+            prefix = []
+            if self.parent.checkpoint is not None:
+                # The exact sealed request prefix is authoritative, not the full private state.
+                from risk_agent.agent.agent_state_adapter import serialize_chat_message
+                agent = self.clients[0]._agent
+                prefix = [serialize_chat_message(m) for m in agent.write_memory_to_messages()]
+            directory = Path(self.sources[0]['directory'])
+            self.eligibility = source_eligibility(directory,prefix,self.parent.pair)
+            engine.write_json(self.parent.output/'source_eligibility.json',self.eligibility)
+            if not self.eligibility['eligible']:
+                checkpoint = None
         return checkpoint
 
     def branch(self, action):
@@ -198,24 +214,28 @@ class SingleTaskRunner:
         return dict(summarize(self.results, integrity=True), sources=self.sources, branches=self.results)
 
 
-def execute_live(*, root, grant_bytes, confirmation_witness):
+def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
     """Only a trusted interactive host can supply the independently witnessed event.
 
     No task/worker/action/budget/model/output CLI overrides, retries or defaults.
     """
-    parent = open_live_parent(root=root, grant_bytes=grant_bytes, confirmation_witness=confirmation_witness)
+    registered_protocol(protocol)
+    parent = None
     result = dict(status='BLOCKED', research_dataset_eligible=False)
     runner = None
-    primary = None
+    finalization = CandidateAuditFailure()
     try:
+        opener = open_c6_parent if protocol is C6 else open_live_parent
+        parent = opener(root=root, grant_bytes=grant_bytes, confirmation_witness=confirmation_witness)
         preflight = SinglePreflight(parent, parent.output/'preflight')
         proof = preflight(parent.binding); parent.accept_preflight(preflight, proof)
         runner = SingleTaskRunner(parent)
         result = runner.run()
         return result
     except BaseException as exc:
-        primary = exc
-        parent.abort()
+        finalization.set_primary(exc)
+        if parent is not None:
+            finalization.attempt('parent.abort',parent.abort)
         if runner is not None:
             result.update(summarize(runner.results, integrity=False), sources=runner.sources,
                           branches=runner.results, failed_branch=runner.failed_branch,
@@ -223,10 +243,27 @@ def execute_live(*, root, grant_bytes, confirmation_witness):
         result['exception_chain'] = sanitize_audit_value(engine.exception_chain(exc))
         raise
     finally:
-        try:
-            engine.write_json(parent.output/'final_result.json', result)
-            engine.publish_manifest(parent.output)
-        except Exception as persistence:
-            if primary is None:
-                raise
-            primary.add_note("Parent audit persistence failed: "+type(persistence).__name__)
+        if parent is not None:
+            finalization.attempt('persist:final_result.json',lambda:engine.write_json(parent.output/'final_result.json',result))
+            if protocol is C6:
+                def accounting():
+                    from .c6_audit import accounting_receipt
+                    return accounting_receipt(parent,runner)
+                receipt = finalization.attempt('parent.accounting',accounting)
+                if receipt is not None:
+                    finalization.attempt('persist:accounting.json',lambda:engine.write_json(parent.output/'accounting.json',receipt))
+                    if runner is not None:
+                        from .c6_results import strict_verdict
+                        verdict = strict_verdict(result,eligibility=getattr(runner,'eligibility',{}),
+                            accounting_valid=receipt['valid'],isolation_valid=receipt['isolation_valid'],
+                            cleanup_valid=receipt['cleanup_valid'])
+                        finalization.attempt('persist:gate_verdict.json',lambda:engine.write_json(parent.output/'gate_verdict.json',verdict))
+            finalization.attempt('persist:parent_manifest',lambda:engine.publish_manifest(parent.output))
+            if finalization.audit_errors:
+                finalization.attempt('parent.abort_after_audit',parent.abort)
+                finalization.attempt('persist:parent_finalization_failure',lambda:engine.write_json(
+                    parent.output.parent/(parent.run_id+'.finalization_failure.json'),dict(
+                        status='BLOCKED',run_id=parent.run_id,primary_exception=finalization.primary,
+                        secondary_errors=finalization.audit_errors,operations=finalization.operations,
+                        authorization_reusable=False,research_dataset_eligible=False)))
+            finalization.raise_if_failed()

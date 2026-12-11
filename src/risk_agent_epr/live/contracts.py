@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 from risk_agent.agent.agent_state_adapter import canonical_hash
@@ -18,6 +19,32 @@ ACTIONS = ('CONTINUE', 'REPLAN', 'EPR')
 ORDER = ('CONTINUE', 'EPR', 'REPLAN')
 PARENT_LIMITS = dict(model_requests=19, joint_tokens=118432, tool_attempts=20, agent_steps=26, wall_seconds=900)
 PREFLIGHT_LIMITS = dict(ssh=2, get=1, full_preparations=1, weight_bytes=16381550382)
+
+
+@dataclass(frozen=True)
+class GateProtocol:
+    stage: str
+    base: str
+    manifest: str
+    acceptance: str
+    grant_schema: str
+    namespace: str
+    approval_prefix: str
+    acceptance_status: str
+
+
+C4 = GateProtocol('P2-D10-C4', BASE, MANIFEST, ACCEPTANCE, 'p2_d10c_single_task_grant_v1',
+                  'd10c4', 'USER_CONFIRMED_P2_D10C4_', 'D10C4_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL')
+C6 = GateProtocol('P2-D10-C6', '14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4',
+    'docs/phase2/audits/p2_d10c6_single_task_manifest_v1.json',
+    'docs/phase2/audits/p2_d10c6_live_admission_acceptance_v1.json',
+    'p2_d10c6_single_task_grant_v1', 'd10c6', 'USER_CONFIRMED_P2_D10C6_',
+    'C6_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL')
+
+
+def registered_protocol(protocol):
+    require(protocol is C4 or protocol is C6, 'unregistered_gate_protocol')
+    return protocol
 
 
 def require(ok: bool, reason: str) -> None:
@@ -49,7 +76,8 @@ def validate_native_scope(a) -> None:
     require(0 < (_date(a.expires_at)-_date(a.issued_at)).total_seconds() <= 18000, 'native_expiry')
 
 
-def bindings(manifest: dict, manifest_sha: str, head: str, settings) -> dict:
+def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol=C4) -> dict:
+    registered_protocol(protocol)
     t = manifest['task']; ident = configuration_identity(settings, 'worker-0')
     require(manifest['status'] == 'PROPOSED_NOT_APPROVED_NOT_EXECUTABLE'
         and manifest['approval_received'] is False and manifest['research_dataset_eligible'] is False,
@@ -57,7 +85,7 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings) -> dict:
     require(tuple(manifest['actions']) == ACTIONS and manifest['budget']['cohort_maximum'] == PARENT_LIMITS
         and manifest['budget']['source_subcap'] == SOURCE_LIMITS
         and manifest['budget']['source_plus_each_branch_outer_limits'] == LIMITS, 'budget_or_actions')
-    return dict(schema='p2_d10c_single_task_grant_v1', final_head=head,
+    result = dict(schema=protocol.grant_schema, final_head=head,
         code_freeze_commit=manifest['code_freeze_commit'], manifest_sha256=manifest_sha,
         task_id=t['task_id'], task_spec_hash=t['task_spec_hash'], fixture_hash=t['fixture_hash'],
         answer_contract_hash=t['answer_contract_hash'], public_task_view_hash=t['public_task_view_hash'],
@@ -68,15 +96,22 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings) -> dict:
         actions=list(ACTIONS), sampling=manifest['checkpoint']['sampling'],
         budget_hash=canonical_hash(manifest['budget']),
         identity_requirements=manifest['identity_requirements'],
-        nonce_scope='p2_d10c4:'+manifest['run_id'], research_dataset_eligible=False)
+        nonce_scope='p2_'+protocol.namespace+':'+manifest['run_id'], research_dataset_eligible=False)
+    if protocol is C6:
+        require(manifest['schema_version'] == 'p2_d10c6_single_task_manifest_v1'
+            and manifest['execution_order'] == list(ORDER), 'C6_protocol_or_order')
+        result.update(fault_config_hash=t['fault_config_hash'], execution_order=list(ORDER),
+                      context_identity_hash=canonical_hash(manifest['context_identity']))
+    return result
 
 
-def validate_grant(grant: dict, expected: dict, *, now, fixture: bool) -> dict:
+def validate_grant(grant: dict, expected: dict, *, now, fixture: bool, protocol=C4) -> dict:
+    registered_protocol(protocol)
     extra = {'reference', 'nonce', 'issued_at', 'expires_at', 'evidence_role'}
     require(set(grant) == set(expected) | extra, 'grant_fields')
     require(all(grant[k] == v for k, v in expected.items()), 'grant_scope_mismatch')
     require(type(grant['reference']) is str and grant['reference'].startswith(
-        'fixture:' if fixture else 'USER_CONFIRMED_P2_D10C4_'), 'new_reference')
+        'fixture:' if fixture else protocol.approval_prefix), 'new_reference')
     require(type(grant['nonce']) is str and len(grant['nonce']) >= 24, 'nonce_required')
     require(grant['evidence_role'] == (ROLE if fixture else 'USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED'), 'grant_role')
     require(_date(grant['issued_at']) <= now < _date(grant['expires_at'])
@@ -88,6 +123,7 @@ def receipt_scope(grant: dict) -> str:
     return canonical_hash(grant)
 
 
-def checkpoint_slot(manifest: dict) -> str:
+def checkpoint_slot(manifest: dict, *, protocol=C4) -> str:
     """Reserved name only, not a claim about a future CP's contents or hashes."""
-    return 'cp_'+hashlib.sha256((manifest['run_id']+':'+manifest['task']['task_id']+':d10c4').encode()).hexdigest()[:40]
+    registered_protocol(protocol)
+    return 'cp_'+hashlib.sha256((manifest['run_id']+':'+manifest['task']['task_id']+':'+protocol.namespace).encode()).hexdigest()[:40]
