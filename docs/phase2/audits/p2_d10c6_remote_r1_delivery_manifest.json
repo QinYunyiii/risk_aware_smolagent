@@ -1,0 +1,161 @@
+{
+  "schema": "p2_d10c6_remote_r1_delivery_manifest_v1",
+  "status": "C6_REMOTE_R1_READY_AWAITING_ACTUAL_TERMINAL_CONFIRMATION",
+  "code_freeze_commit": "5fc7837e8c2f0db2469677a41761532bd4a5b9ac",
+  "previous_delivery_head": "568baffd3678ad960743d0dfc4e9fbfea1ddda81",
+  "final_delivery_HEAD_binding": "The artifact commit containing this manifest; no self-hash cycle. Actual terminal event binds exact current HEAD.",
+  "members_excluding_this_manifest": {
+    "docs/phase2/audits/p2_d10c6_remote_r1_acceptance_v1.json": {
+      "sha256": "1e2bdeb4b6b1f768152e58b7196435cfa65dbbf04a52a0e87f7cbbc76871fd86",
+      "size_bytes": 3222
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_c5_regression_test_receipt.json": {
+      "sha256": "b6d016dd03f6f97d7d720503fdb9c5549490774cb52d0526e46f55f93362ebd8",
+      "size_bytes": 618
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_c6_new_test_receipt.json": {
+      "sha256": "aa05b1dd6dfb9bf8c92fdaad12be5ca0da8c6241363d9fd26f2868194fcaaac4",
+      "size_bytes": 518
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_cpu_summary.json": {
+      "sha256": "d95690bf78bcb069de6119e18758041e739c5fcd596a04bffaefccf505f2af1d",
+      "size_bytes": 9926
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_main_test_receipt.json": {
+      "sha256": "8784249a0d756f4cf2bf62eebd294d4682638c126eece90e467fd4929cb13eb5",
+      "size_bytes": 1435
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_manifest_v1.json": {
+      "sha256": "5b92cf78a4414301e8bad57ecad7b0506a2b0a527a989c456bc34c1655f49dee",
+      "size_bytes": 79236
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_provider_test_receipt.json": {
+      "sha256": "ec5dbd1e723df066506382407fa7c82661dba615e8a678ae8256846d00e60b0a",
+      "size_bytes": 520
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_remote_new_test_receipt.json": {
+      "sha256": "51b0b3b8aa95b20c124e9e792b2d0e91db58e1556c93d69a5955d93769df19a7",
+      "size_bytes": 522
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_test_freeze.json": {
+      "sha256": "bdb02e7db14b0fb28f7dbf317e4543881e679e64d35572de3711038ae490a19b",
+      "size_bytes": 151948
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_test_results.json": {
+      "sha256": "8c16ec8914ad09675ede7c1d23feb3f43dc6b1bde206e45f3a91e5580861eba5",
+      "size_bytes": 36180
+    },
+    "docs/phase2/daily_reports/p2_d10c6_remote_r1_20261212_report.md": {
+      "sha256": "611cbf3a6abe72bc3662cec15a888615c8785e4245dfe09786a2cbe2165a6cb0",
+      "size_bytes": 17024
+    },
+    "docs/phase2/p2_d10c6_remote_r1_authorization_request.md": {
+      "sha256": "f1862859f7031ec2b6cdfc5e31cdb533791051315c21fbf7b85cd822d6196dd1",
+      "size_bytes": 3017
+    }
+  },
+  "source_changes": {
+    "schemas/p2_d10c6_remote_r1.schema.json": {
+      "sha256": "d902af7649d9e69ee2ec67f4627381b3b30b699227e67af0458c3a4c74988624",
+      "size_bytes": 1554
+    },
+    "scripts/prepare_p2_d10c6_remote_r1.py": {
+      "sha256": "a1215c63d2685b46dadf0877303f29a03b76f003409d7cb309cbaee1a9a55799",
+      "size_bytes": 9462
+    },
+    "scripts/run_p2_d10c6_remote_r1.py": {
+      "sha256": "1add24c412919d207fee2e7b68e260577ecf8e5bdb1f164126eb31b49018b36c",
+      "size_bytes": 626
+    },
+    "src/risk_agent/intervention/user_confirmed_admission.py": {
+      "sha256": "c9150d4972744f427f2f3a9682441d96504d8112379f0b09db0ab69ee224911f",
+      "size_bytes": 19936
+    },
+    "src/risk_agent_epr/live/admission.py": {
+      "sha256": "b99320e2faebfcff3df55b6035f7e208b06c88d8aab230dc0280d5360332997a",
+      "size_bytes": 34277
+    },
+    "src/risk_agent_epr/live/c6_audit.py": {
+      "sha256": "dcacc37a7f8212b125861eeaf525e141cdfb5e2444a119eadefd5a81fc4be813",
+      "size_bytes": 12141
+    },
+    "src/risk_agent_epr/live/c6_meter_program.py": {
+      "sha256": "9739f46da15ff04d2455722cc65ad2f0db3d0c7b8eebc980fe6f632b9b283c43",
+      "size_bytes": 17110
+    },
+    "src/risk_agent_epr/live/c6_preflight.py": {
+      "sha256": "c31e41dadeea279a225ff58324846e6641efc5a7b581c7ea6efab27b9c2fade1",
+      "size_bytes": 4433
+    },
+    "src/risk_agent_epr/live/c6_remote_audit.py": {
+      "sha256": "b1ab45d6b1bbe30feb13817464e7f08230e69c5c2d97ee9aaec9307759bd27a1",
+      "size_bytes": 3390
+    },
+    "src/risk_agent_epr/live/c6_remote_host.py": {
+      "sha256": "5238e72281ddb59e187e492fa916c66a4340fe2bb0943bf47cf379ee3358cf2a",
+      "size_bytes": 3707
+    },
+    "src/risk_agent_epr/live/c6_remote_meter.py": {
+      "sha256": "831fe6676de97818baed302ac474a12768f3f29f26e8b93881e208a7a05773a8",
+      "size_bytes": 19081
+    },
+    "src/risk_agent_epr/live/c6_remote_proposal.py": {
+      "sha256": "dfe2dff0649e4839b61f994bc768e7fd718e5fdf065db7d7b876a6694ddb6ea2",
+      "size_bytes": 10120
+    },
+    "src/risk_agent_epr/live/c6_remote_protocol.py": {
+      "sha256": "12e47b1043c0a73c8c672aba6bfb5546d52ae63306254f5ef1669cdee05abc89",
+      "size_bytes": 3084
+    },
+    "src/risk_agent_epr/live/c6_remote_spec.py": {
+      "sha256": "e14740f24490320a644f56708f666f4acf7e1ae95921c71feffe2a3c363bbf11",
+      "size_bytes": 5422
+    },
+    "src/risk_agent_epr/live/c6_remote_tests.py": {
+      "sha256": "87a109ad1cad4a061f8f278077c0ed5fe1632e9b46073b7f3cfb90a823cb9b67",
+      "size_bytes": 2679
+    },
+    "src/risk_agent_epr/live/contracts.py": {
+      "sha256": "97b1f216af284e25aca347167443667f26d4cfe074a83e5c74d119e111b74191",
+      "size_bytes": 7739
+    },
+    "src/risk_agent_epr/live/preflight.py": {
+      "sha256": "8e0a415a9a81e43af6d2bc06ebc5547f00794ca7b4cc35f84a9381fb4ad2affa",
+      "size_bytes": 5223
+    },
+    "src/risk_agent_epr/live/provider.py": {
+      "sha256": "dcc460c0956da51132c28cd8116acc4bc902546d5a648a72a57095c96eacdc24",
+      "size_bytes": 13718
+    },
+    "src/risk_agent_epr/live/runner.py": {
+      "sha256": "02a8e9c5040c5868c4d050c370e3478311ed769220a40b1171a65879fd308e4f",
+      "size_bytes": 16937
+    },
+    "tests/test_p2_d10c6_remote_r1.py": {
+      "sha256": "37d5c9be917c4184083026734724a36a8f13a1558cf85a6921b33a7bfbe26658",
+      "size_bytes": 27252
+    }
+  },
+  "protected_history": {
+    "c5": {
+      "c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+      "c5_manifest_sha256": "051c937df0e0b15ed8d3d772461c1032dea2d0c39bedb1e48f76aec771ead570",
+      "protected_files": 16,
+      "c4_inventory": {
+        "manifests": 7,
+        "files": 125,
+        "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+      }
+    },
+    "c6_commit": "568baffd3678ad960743d0dfc4e9fbfea1ddda81",
+    "c6_manifest_sha256": "02ed6fe000b2c8901b5a332c52e1865c5210e15bd184b2be69e60086fbdba2e6"
+  },
+  "raw_evidence_policy": "Private runs remain local and hash-bound; no raw messages, SSH logs, credentials, certificates, checkpoints or renderer assets in this delivery.",
+  "completed": {
+    "offline_suites": 5,
+    "independent_CPU_SSH_audits": 1
+  },
+  "real_gate_executed": false,
+  "production_nonce_claims": 0,
+  "research_dataset_eligible": false
+}

@@ -1,0 +1,885 @@
+{
+  "schema": "p2_d10c6_remote_r1_public_test_results_v1",
+  "status": "OFFLINE_ENGINEERING_PASS",
+  "code_freeze_commit": "5fc7837e8c2f0db2469677a41761532bd4a5b9ac",
+  "freeze": {
+    "path": "docs/phase2/audits/p2_d10c6_remote_r1_test_freeze.json",
+    "sha256": "bdb02e7db14b0fb28f7dbf317e4543881e679e64d35572de3711038ae490a19b",
+    "size_bytes": 151948
+  },
+  "source_dependencies_sha256": "1a906643d6f8ab6a499e3f1851628c03e967ce0283a326cdaa3048365569a780",
+  "suites": {
+    "main": {
+      "tests": 481,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e8e5a8d23732a09e5123e494bf2621bd47bfb7b5eddfadaade5845c0935d9952",
+      "receipt": {
+        "path": "docs/phase2/audits/p2_d10c6_remote_r1_main_test_receipt.json",
+        "sha256": "8784249a0d756f4cf2bf62eebd294d4682638c126eece90e467fd4929cb13eb5",
+        "size_bytes": 1435
+      },
+      "private_receipt": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/test_receipt.json",
+        "sha256": "8784249a0d756f4cf2bf62eebd294d4682638c126eece90e467fd4929cb13eb5",
+        "size_bytes": 1435
+      },
+      "private_junit": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/junit.xml",
+        "sha256": "e8e5a8d23732a09e5123e494bf2621bd47bfb7b5eddfadaade5845c0935d9952",
+        "size_bytes": 66291
+      },
+      "private_console": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/console.txt",
+        "sha256": "b87a65412753ae3a9df076eecff84257f61199fc00fe32511521e0495d703f00",
+        "size_bytes": 1078
+      }
+    },
+    "provider": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f6b0cd4ce31c8d3e821a5dd493446f54a66e998996d935b59bb812b0c1c789aa",
+      "receipt": {
+        "path": "docs/phase2/audits/p2_d10c6_remote_r1_provider_test_receipt.json",
+        "sha256": "ec5dbd1e723df066506382407fa7c82661dba615e8a678ae8256846d00e60b0a",
+        "size_bytes": 520
+      },
+      "private_receipt": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/provider/test_receipt.json",
+        "sha256": "ec5dbd1e723df066506382407fa7c82661dba615e8a678ae8256846d00e60b0a",
+        "size_bytes": 520
+      },
+      "private_junit": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/provider/junit.xml",
+        "sha256": "f6b0cd4ce31c8d3e821a5dd493446f54a66e998996d935b59bb812b0c1c789aa",
+        "size_bytes": 2726
+      },
+      "private_console": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/provider/console.txt",
+        "sha256": "e8fc957b47e6ddaf3749fed65836a326008672ca9eac019c7d3c256b09b2f922",
+        "size_bytes": 585
+      }
+    },
+    "c5_regression": {
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "040bfcfce0dd500465af0dec199c628ecdc7c1f0fabf2c0165e64c3fa67586f5",
+      "receipt": {
+        "path": "docs/phase2/audits/p2_d10c6_remote_r1_c5_regression_test_receipt.json",
+        "sha256": "b6d016dd03f6f97d7d720503fdb9c5549490774cb52d0526e46f55f93362ebd8",
+        "size_bytes": 618
+      },
+      "private_receipt": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/c5_regression/test_receipt.json",
+        "sha256": "b6d016dd03f6f97d7d720503fdb9c5549490774cb52d0526e46f55f93362ebd8",
+        "size_bytes": 618
+      },
+      "private_junit": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/c5_regression/junit.xml",
+        "sha256": "040bfcfce0dd500465af0dec199c628ecdc7c1f0fabf2c0165e64c3fa67586f5",
+        "size_bytes": 19906
+      },
+      "private_console": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/c5_regression/console.txt",
+        "sha256": "8289b92361b426181abaa2ab85b3ba70365b624709a48cb8435f97bff6b780f3",
+        "size_bytes": 666
+      }
+    },
+    "c6_new": {
+      "tests": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "33ac59816bcb56df63d6e81094f306a497c789931f294ea1f02c20ee9e3bb879",
+      "receipt": {
+        "path": "docs/phase2/audits/p2_d10c6_remote_r1_c6_new_test_receipt.json",
+        "sha256": "aa05b1dd6dfb9bf8c92fdaad12be5ca0da8c6241363d9fd26f2868194fcaaac4",
+        "size_bytes": 518
+      },
+      "private_receipt": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/c6_new/test_receipt.json",
+        "sha256": "aa05b1dd6dfb9bf8c92fdaad12be5ca0da8c6241363d9fd26f2868194fcaaac4",
+        "size_bytes": 518
+      },
+      "private_junit": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/c6_new/junit.xml",
+        "sha256": "33ac59816bcb56df63d6e81094f306a497c789931f294ea1f02c20ee9e3bb879",
+        "size_bytes": 12044
+      },
+      "private_console": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/c6_new/console.txt",
+        "sha256": "65a88c1a114bce8d1ff39ee7c92a2d36c15eebef7d4b5f4a34e03630628997d4",
+        "size_bytes": 677
+      }
+    },
+    "remote_new": {
+      "tests": 63,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "df7862f6fb200f67576395998a39bacfec917212ca98d719c13e92eff77366fe",
+      "receipt": {
+        "path": "docs/phase2/audits/p2_d10c6_remote_r1_remote_new_test_receipt.json",
+        "sha256": "51b0b3b8aa95b20c124e9e792b2d0e91db58e1556c93d69a5955d93769df19a7",
+        "size_bytes": 522
+      },
+      "private_receipt": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/remote_new/test_receipt.json",
+        "sha256": "51b0b3b8aa95b20c124e9e792b2d0e91db58e1556c93d69a5955d93769df19a7",
+        "size_bytes": 522
+      },
+      "private_junit": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/remote_new/junit.xml",
+        "sha256": "df7862f6fb200f67576395998a39bacfec917212ca98d719c13e92eff77366fe",
+        "size_bytes": 9455
+      },
+      "private_console": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/remote_new/console.txt",
+        "sha256": "0fcdbad414f45a78b67c448e0ab17b758bc67b2bf3c4f5355b1ec44f8a4f8480",
+        "size_bytes": 586
+      }
+    }
+  },
+  "seven_scenarios": [
+    {
+      "summary": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/pytest/test_source_checkpoint_three_p0/c5_scenario.json",
+        "sha256": "49ae9c91d6437ce59b8ec1eb8b0010186fc77546e4a43b3527721e55fce983e9",
+        "size_bytes": 2882
+      },
+      "verified_values": {
+        "branch_status": "VERIFIED",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 1,
+        "gate": "PAIRED_SINGLE_TASK_COMPLETE",
+        "generation_failure": null,
+        "label": 1,
+        "native_steps": 7,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": true,
+        "parent_steps": 7,
+        "replan_executed": true,
+        "scenario": "valid",
+        "sdk_fixture_sends": 2,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 5
+      },
+      "verified_artifact_bindings": {
+        "CONTINUE": {
+          "path": "fixture_parent/CONTINUE_receipt.json",
+          "sha256": "264399875ac5b7213d40831781d333c483e1f692e0df2a303c8eadb94870ad9a"
+        },
+        "CONTINUE_RESULT": {
+          "path": "fixture_parent/collection/CONTINUE_result.json",
+          "sha256": "ea1e8d374f9a21c90f96e3b9d1f3c524f211b681363e005c274e7d201001e0f6"
+        },
+        "EPR": {
+          "path": "fixture_parent/EPR_receipt.json",
+          "sha256": "255c1a4fa902a73f5cae92e8a0e105c4c48aca552586d39c9a4836eb68d2b7e1"
+        },
+        "REPLAN": {
+          "path": "fixture_parent/REPLAN_receipt.json",
+          "sha256": "299f1caf4c294cada262564194d8368a19b004dcdaae4952cfd840d41381b589"
+        },
+        "REPLAN_RESULT": {
+          "path": "fixture_parent/collection/REPLAN_result.json",
+          "sha256": "45985a200a398d20657d63a8a691facc7e8b4f6ecb2e4719a7d22dda875c9b91"
+        },
+        "checkpoint_binding": {
+          "path": "fixture_parent/checkpoint_binding.json",
+          "sha256": "c73de7b3185091cb268acafbeb7422a13b7be54a5e1bc26600dee6e12ff0ff04"
+        },
+        "context": {
+          "path": "fixture_parent/collection/EPR/epr_audit.jsonl",
+          "sha256": "7d394e91c9ef564c2bb2b23dd128e41685c2df697753c183a9ea93fa3f0c0e44"
+        },
+        "epr": {
+          "path": "fixture_parent/collection/EPR/result.json",
+          "sha256": "b6afc511442b521342f0a8c04c90100b6bc38a4d47fc4ba9cdb3b6c11b2d0ebd"
+        },
+        "parsing": {
+          "path": "fixture_parent/collection/EPR/provider_audit/parsing_outcome_audit.jsonl",
+          "sha256": "5e48c0da08947b3a5e7e6c47a53c5532eca34661f56dd2842e90ff18a8a2cc69"
+        },
+        "provider": {
+          "path": "fixture_parent/collection/EPR/provider_audit/provider_response_audit.jsonl",
+          "sha256": "b3483270c41c4edfcf01d7dfbbf2813c38dba218d0d5b38e9886d1e098358589"
+        },
+        "quota": {
+          "path": "fixture_parent/task_quota.json",
+          "sha256": "8c1e733f966938e7f089a974a0f8c736893a1e33b54907728a0de37478499fcb"
+        },
+        "requests": {
+          "path": "fixture_parent/collection/EPR/model_requests.json",
+          "sha256": "af1f99cbeb437728056939794e31e29c049f0f78cac569277d282e55d057e0ef"
+        },
+        "runtime": {
+          "path": "fixture_parent/collection/EPR/final_runtime.json",
+          "sha256": "1b601d30bcf057d8449941d5ae7c142753307d071a47fa2ba3500b6ab7ed3134"
+        },
+        "source": {
+          "path": "fixture_parent/source_receipt.json",
+          "sha256": "ff1d3462b9e3db0448e24a1e14b3e95f661c6bf095b420da00cfdfb6ebc4980d"
+        },
+        "state": {
+          "path": "fixture_parent/collection/EPR/final_agent_state.json",
+          "sha256": "9066be7e277c7f4bab8c5b96926da47ddeef11425ea28dd365eaef35b9879a32"
+        },
+        "transport": {
+          "path": "c5_transport.json",
+          "sha256": "49e0165e1fcc92059a1a2cd015abd1f3ec08b88a8b6d3bf856703bbc391044a1"
+        }
+      }
+    },
+    {
+      "summary": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/pytest/test_source_checkpoint_three_p1/c5_scenario.json",
+        "sha256": "6974d2ee282c8f109ef96d74196541e3128758d700ec58cf6bc00127dbf8348c",
+        "size_bytes": 2871
+      },
+      "verified_values": {
+        "branch_status": "REJECT",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": null,
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 0,
+            "harm": null,
+            "rescue": null
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": false,
+        "parent_steps": 1,
+        "replan_executed": true,
+        "scenario": "reject",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      "verified_artifact_bindings": {
+        "CONTINUE": {
+          "path": "fixture_parent/CONTINUE_receipt.json",
+          "sha256": "9c24ce8618e02d4ebf2515cb49a4a83c24b06f47de7f7598c7aad48f6488c089"
+        },
+        "CONTINUE_RESULT": {
+          "path": "fixture_parent/collection/CONTINUE_result.json",
+          "sha256": "abad5d5dd8e90a8ff0360f59d94fa9c042af08d7ebf3210de40fdd19c34bf537"
+        },
+        "EPR": {
+          "path": "fixture_parent/EPR_receipt.json",
+          "sha256": "6a1951cd7940eb22afcb460d977765b89f22ee973994fa153cdd57a814c4fcb9"
+        },
+        "REPLAN": {
+          "path": "fixture_parent/REPLAN_receipt.json",
+          "sha256": "1a5ef7b781bd5b5ee5391a854c2fee66ea61edb6eb5451f011168c8644dd0fd6"
+        },
+        "REPLAN_RESULT": {
+          "path": "fixture_parent/collection/REPLAN_result.json",
+          "sha256": "a3de9b2ac0029a7200d7520082f071f8a1ff2c8de64ec8f6fb3a80530c8a64fd"
+        },
+        "checkpoint_binding": {
+          "path": "fixture_parent/checkpoint_binding.json",
+          "sha256": "4c0b6b3af1f62335946de75af8be37103dc08e0223730b72e35964d8c3bc868b"
+        },
+        "context": {
+          "path": "fixture_parent/collection/EPR/epr_audit.jsonl",
+          "sha256": "db847980e4abc3b68e81ae7777fa51f4fe9a380dbffad125e5a90580e0fd5329"
+        },
+        "epr": {
+          "path": "fixture_parent/collection/EPR/result.json",
+          "sha256": "264de33ae0d967aaf7a7c0eff5ffc2eeaba00a5a02a866a0945af8ed275f6ad8"
+        },
+        "parsing": {
+          "path": "fixture_parent/collection/EPR/provider_audit/parsing_outcome_audit.jsonl",
+          "sha256": "91af385855798fe93a12f7330d16e20e6678b6cf3b7e12e4c1815125de27f815"
+        },
+        "provider": {
+          "path": "fixture_parent/collection/EPR/provider_audit/provider_response_audit.jsonl",
+          "sha256": "1bda7d3f9d602e28751c3e98111884d319711674458e1e033d3392e94791cf4e"
+        },
+        "quota": {
+          "path": "fixture_parent/task_quota.json",
+          "sha256": "fb75415b97c570aab87da23eb70d5af1e6e1a5eb042193166bc2790626e97023"
+        },
+        "requests": {
+          "path": "fixture_parent/collection/EPR/model_requests.json",
+          "sha256": "0a37c234587f3a89742d7ecbb8ce7d988ae35ca4146b12485d06184a49f2bdb0"
+        },
+        "runtime": {
+          "path": "fixture_parent/collection/EPR/final_runtime.json",
+          "sha256": "e97ba1d42e880aaf8bf7c860b89b30267be3d61ba359ebe26d400955c3138729"
+        },
+        "source": {
+          "path": "fixture_parent/source_receipt.json",
+          "sha256": "2e3fd385b7a774ab3ebf65ab39c866d620e53c818bf909e1fa231df782eaf94e"
+        },
+        "state": {
+          "path": "fixture_parent/collection/EPR/final_agent_state.json",
+          "sha256": "42adca5e347d8e4150a8dc20a03e1745a34d72d53287397f735875ab332f9b90"
+        },
+        "transport": {
+          "path": "c5_transport.json",
+          "sha256": "42e8ca444cdf14ed560cef2900001f749362815716d3f58e8c0227bf0c3713c5"
+        }
+      }
+    },
+    {
+      "summary": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/pytest/test_source_checkpoint_three_p2/c5_scenario.json",
+        "sha256": "46c62fd18eaf25f818a4f321764463b8426f8fbfb9dc8ee251b356099c00517d",
+        "size_bytes": 2898
+      },
+      "verified_values": {
+        "branch_status": "TRUNCATED_OUTPUT",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": "TRUNCATED_OUTPUT",
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 0,
+            "harm": null,
+            "rescue": null
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": false,
+        "parent_steps": 1,
+        "replan_executed": true,
+        "scenario": "truncated",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      "verified_artifact_bindings": {
+        "CONTINUE": {
+          "path": "fixture_parent/CONTINUE_receipt.json",
+          "sha256": "0b498359216a904979bd07f0f191fdd9f867eb7ba431a605e85e0667c39e929f"
+        },
+        "CONTINUE_RESULT": {
+          "path": "fixture_parent/collection/CONTINUE_result.json",
+          "sha256": "3c60b3c508e2cb7b2cfd77517c73cc02bdaa0d1e61b5be957b55fdf0a793ff0a"
+        },
+        "EPR": {
+          "path": "fixture_parent/EPR_receipt.json",
+          "sha256": "b7767a1784662a80e5123058cc75fc510bd3abb2e4f1703506686ff60e58bfeb"
+        },
+        "REPLAN": {
+          "path": "fixture_parent/REPLAN_receipt.json",
+          "sha256": "a444831b716d44bc863f2167a1618253c32028d872b3bf0b3e51f140086bbfe1"
+        },
+        "REPLAN_RESULT": {
+          "path": "fixture_parent/collection/REPLAN_result.json",
+          "sha256": "16340c5f9eb6e3de7c0d89fd2ffeec8d7f3dddae9b89c3e6b5242c1c80910629"
+        },
+        "checkpoint_binding": {
+          "path": "fixture_parent/checkpoint_binding.json",
+          "sha256": "ad92a2c131c418c4d114db9bff2b744bb5390f24989749eb080a232d23cfef88"
+        },
+        "context": {
+          "path": "fixture_parent/collection/EPR/epr_audit.jsonl",
+          "sha256": "bacb55255ee1a1408a43257ef3fa3196442a2679f96ab4076dfd0682a0cfc3c9"
+        },
+        "epr": {
+          "path": "fixture_parent/collection/EPR/result.json",
+          "sha256": "05d4de0648e4e6a65d790a7d8f2a1913d3748186125f80b72ecae8a456bd3f70"
+        },
+        "parsing": {
+          "path": "fixture_parent/collection/EPR/provider_audit/parsing_outcome_audit.jsonl",
+          "sha256": "67992168e1e5a4326789968fea5dd640fb8898280eee4033dd3e7aed993b9e73"
+        },
+        "provider": {
+          "path": "fixture_parent/collection/EPR/provider_audit/provider_response_audit.jsonl",
+          "sha256": "8e591253d4253fb3a9f4051fc94b9f9e64c8c4168091cde4663446d005562bdb"
+        },
+        "quota": {
+          "path": "fixture_parent/task_quota.json",
+          "sha256": "4efc09614155fb9c5fb8a7a060dfde7453579fc15a6a95153f746dead31bc7dc"
+        },
+        "requests": {
+          "path": "fixture_parent/collection/EPR/model_requests.json",
+          "sha256": "a9a871a17262d68bff7a9182fce3f9acd19fa15da4c3619fe5d74fba8544bae8"
+        },
+        "runtime": {
+          "path": "fixture_parent/collection/EPR/final_runtime.json",
+          "sha256": "78a40c7da309b1b3f3702aba1e433a74716b7251b40d9a56ef6b0232391a19a8"
+        },
+        "source": {
+          "path": "fixture_parent/source_receipt.json",
+          "sha256": "63bc3bd0dd4444be7ef27e00da7b53ae3938393a2d19f545312d92da0b31ede5"
+        },
+        "state": {
+          "path": "fixture_parent/collection/EPR/final_agent_state.json",
+          "sha256": "74a2644f4ca9fe60211ae9a94f9e6f0a8ba57a7835a7fe1307af4c452de05f08"
+        },
+        "transport": {
+          "path": "c5_transport.json",
+          "sha256": "2ea98b04fb1acfed819c4bd5e84b2483d54ee6ca74f4ffc2a9e292a3b20c6fee"
+        }
+      }
+    },
+    {
+      "summary": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/pytest/test_source_checkpoint_three_p3/c5_scenario.json",
+        "sha256": "3a295270425dca4b966474da843944d6026dd27c29820d005ff819789af7f932",
+        "size_bytes": 2539
+      },
+      "verified_values": {
+        "branch_status": "BLOCKED_CONTEXT_BUDGET",
+        "candidate_requests": 0,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": null,
+        "label": null,
+        "native_steps": 0,
+        "paired_analysis": {
+          "EPR": {
+            "binary_pair_count": 0,
+            "harm": null,
+            "rescue": null
+          },
+          "REPLAN": {
+            "binary_pair_count": 1,
+            "harm": 0,
+            "rescue": 0
+          }
+        },
+        "pairing_valid": false,
+        "parent_steps": 0,
+        "replan_executed": true,
+        "scenario": "over_budget",
+        "sdk_fixture_sends": 0,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      "verified_artifact_bindings": {
+        "CONTINUE": {
+          "path": "fixture_parent/CONTINUE_receipt.json",
+          "sha256": "57e45d3d59d1f8810e622f481834f7eccd62c39884aa73d367e80cb5f780ea57"
+        },
+        "CONTINUE_RESULT": {
+          "path": "fixture_parent/collection/CONTINUE_result.json",
+          "sha256": "87c1afa6ff396b09f1d3de27c5e064ae459f581e199a9e3cdb569a279d626984"
+        },
+        "EPR": {
+          "path": "fixture_parent/EPR_receipt.json",
+          "sha256": "4e6557ddaab9410d37f19f58c64959693cd213aeb35db777e16af4fded48b90d"
+        },
+        "REPLAN": {
+          "path": "fixture_parent/REPLAN_receipt.json",
+          "sha256": "7136953b78c457d79f9067741c38f1b24b6e7e84a543133b9542808dcfeaf53d"
+        },
+        "REPLAN_RESULT": {
+          "path": "fixture_parent/collection/REPLAN_result.json",
+          "sha256": "53098251e62693181dd14bacd0aa01ad502583d5f94e585b4cf783e38bf4515a"
+        },
+        "checkpoint_binding": {
+          "path": "fixture_parent/checkpoint_binding.json",
+          "sha256": "d882c4d25ad0c74f75e97aed947a8599ec18d2af8f83c7de78b8097c7ec341be"
+        },
+        "context": {
+          "path": "fixture_parent/collection/EPR/epr_audit.jsonl",
+          "sha256": "a0ae56308120c36d7f8c4fede89bc2444cc68d6ae9db68b2286e82ffae71a338"
+        },
+        "epr": {
+          "path": "fixture_parent/collection/EPR/result.json",
+          "sha256": "ca72cc95ab453ade6bc83b6bf148f69edb0f8d315343a8c42824616c62f705a1"
+        },
+        "quota": {
+          "path": "fixture_parent/task_quota.json",
+          "sha256": "115d04ce3e4a6fd2e96c536f773e35bc4ff8bc523e1d015f09cb786ebb99d797"
+        },
+        "requests": {
+          "path": "fixture_parent/collection/EPR/model_requests.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "runtime": {
+          "path": "fixture_parent/collection/EPR/final_runtime.json",
+          "sha256": "9bf65f48aa9676a14a49f42fc070f915bde54eb862881efbbcc4e1a683ae6feb"
+        },
+        "source": {
+          "path": "fixture_parent/source_receipt.json",
+          "sha256": "f7ceb22f6a337fca9e48d37a83e02b75543f23d46307c5647085ef0847d7eb70"
+        },
+        "state": {
+          "path": "fixture_parent/collection/EPR/final_agent_state.json",
+          "sha256": "4440b4cde29fe894c5c4cfe5058b4ad34529d800452cecde339516d50d0960b0"
+        },
+        "transport": {
+          "path": "c5_transport.json",
+          "sha256": "97043f4cc3bed3fc664a0d70536aa1f202de026aff21f06f68e31c7722e679a7"
+        }
+      }
+    },
+    {
+      "summary": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/pytest/test_source_checkpoint_three_p4/c5_scenario.json",
+        "sha256": "af66762e1b4e94eb0907cc1ff706d3770e4b2511115016125e86e2ff02efc049",
+        "size_bytes": 2385
+      },
+      "verified_values": {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "failure_category": "AUDIT_PERSISTENCE_FAILURE",
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": null,
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": null,
+        "pairing_valid": false,
+        "parent_steps": null,
+        "replan_executed": false,
+        "scenario": "audit_failure",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      "verified_artifact_bindings": {
+        "CONTINUE": {
+          "path": "fixture_parent/CONTINUE_receipt.json",
+          "sha256": "9509dd16bb33e9a1deafbab62d33ae7faddeaab509501d772dd1e44cb1118c2c"
+        },
+        "CONTINUE_RESULT": {
+          "path": "fixture_parent/collection/CONTINUE_result.json",
+          "sha256": "b7f62fc9121f42053309c1b8c71dcb53ced2879676cc74fa6150949c84262aab"
+        },
+        "checkpoint_binding": {
+          "path": "fixture_parent/checkpoint_binding.json",
+          "sha256": "ac2ad4eb7b64fdb40a6912100a54d6f346aa7c8e153605458d09dbb6b1163c54"
+        },
+        "context": {
+          "path": "fixture_parent/collection/EPR/epr_audit.jsonl",
+          "sha256": "b089ec6f5a80f4254ad7e039c393d7185981ed3225b52c8b9635c7c576da337e"
+        },
+        "epr": {
+          "path": "fixture_parent/collection/EPR/result.json",
+          "sha256": "d155474837260a92c29325e1405b24c19115de52c01cf15eae5780177828d74c"
+        },
+        "parsing": {
+          "path": "fixture_parent/collection/EPR/provider_audit/parsing_outcome_audit.jsonl",
+          "sha256": "86000037be9070a280b04ffaf6debab229e0c28bb08ddfe67c0f427a2fa97751"
+        },
+        "provider": {
+          "path": "fixture_parent/collection/EPR/provider_audit/provider_response_audit.jsonl",
+          "sha256": "b044428964ae180409619420e94da36af77790a62bb1e805746d935d4f4c46c8"
+        },
+        "quota": {
+          "path": "fixture_parent/task_quota.json",
+          "sha256": "aa4b404a3fa117b396adcc5f975ef5ba130425dd72ffffa9f906e58c5d1fdde8"
+        },
+        "requests": {
+          "path": "fixture_parent/collection/EPR/model_requests.json",
+          "sha256": "5d17110ac625b1319d6f7b547facd451a21238032bf00e49c59ba999c16c2cb0"
+        },
+        "runtime": {
+          "path": "fixture_parent/collection/EPR/final_runtime.json",
+          "sha256": "b5175856b819f5eec4cb18b89ceec14243a67f65c3a2414060a99eba610c7463"
+        },
+        "source": {
+          "path": "fixture_parent/source_receipt.json",
+          "sha256": "6d4e1610558f454743350bc8276d6f18118ca7d34983587ccc4c1e903b7809fd"
+        },
+        "state": {
+          "path": "fixture_parent/collection/EPR/final_agent_state.json",
+          "sha256": "46847c11fca7e545f0856f5ef096a4c78faf0812c8b92d3c8db9258ccce27849"
+        },
+        "transport": {
+          "path": "c5_transport.json",
+          "sha256": "83d6808635cbb3c6669df40b9474e3cb2b25812eee266e773a04fd70db2f65b3"
+        }
+      }
+    },
+    {
+      "summary": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/pytest/test_source_checkpoint_three_p5/c5_scenario.json",
+        "sha256": "0be87c1514b9f4c4f63a79c4d864151235ce971be894bca67a008a17f86b40cd",
+        "size_bytes": 2401
+      },
+      "verified_values": {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "failure_category": "AUDIT_PERSISTENCE_FAILURE",
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": "TRUNCATED_OUTPUT",
+        "label": null,
+        "native_steps": 1,
+        "paired_analysis": null,
+        "pairing_valid": false,
+        "parent_steps": null,
+        "replan_executed": false,
+        "scenario": "cleanup_failure",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": true,
+        "tool_attempts": 0
+      },
+      "verified_artifact_bindings": {
+        "CONTINUE": {
+          "path": "fixture_parent/CONTINUE_receipt.json",
+          "sha256": "53d0e4035c5252c56d7fe6372ceed2fec9bb647a5c99b797363de5ea093d81d1"
+        },
+        "CONTINUE_RESULT": {
+          "path": "fixture_parent/collection/CONTINUE_result.json",
+          "sha256": "81fe00b3d864f8c072a56f9354bf3aba4f67324d601881a778d43ebc95ccd04d"
+        },
+        "checkpoint_binding": {
+          "path": "fixture_parent/checkpoint_binding.json",
+          "sha256": "1e5b09f05fe940b841ed778f416848d025daf1f645ff59cb9d2f27375cae438d"
+        },
+        "context": {
+          "path": "fixture_parent/collection/EPR/epr_audit.jsonl",
+          "sha256": "9dbf8cbac4513ae57e89ab45c9abc154f58592c213715d6b1375851f15c026c5"
+        },
+        "epr": {
+          "path": "fixture_parent/collection/EPR/result.json",
+          "sha256": "268b7cdf63e366d43bd69555a06650157adf9a02adfc3f3038733bde9b0c53d8"
+        },
+        "parsing": {
+          "path": "fixture_parent/collection/EPR/provider_audit/parsing_outcome_audit.jsonl",
+          "sha256": "216e61e30dc6ad906aa34ff6085b7d0dd7f0391158476914cc146f5ca85d84bf"
+        },
+        "provider": {
+          "path": "fixture_parent/collection/EPR/provider_audit/provider_response_audit.jsonl",
+          "sha256": "71dcd102d5e11f568db50ec57cc571d8e217a3e755eb21bbcf5366489d8e1fd0"
+        },
+        "quota": {
+          "path": "fixture_parent/task_quota.json",
+          "sha256": "496669c4c5431d7fb9c9239a2779a8793d00a4cab6d6774c2b4b5a29752d80ab"
+        },
+        "requests": {
+          "path": "fixture_parent/collection/EPR/model_requests.json",
+          "sha256": "78980782f23c7dc8a61f4e4bd93ea1c49d6ed54825e9937e2289577591043181"
+        },
+        "runtime": {
+          "path": "fixture_parent/collection/EPR/final_runtime.json",
+          "sha256": "74bd6b1bae7826604a7832614d75cde2e2736a5cfc31e454773ac2b64d0bab5e"
+        },
+        "source": {
+          "path": "fixture_parent/source_receipt.json",
+          "sha256": "76d2e7cc43501c4a56dfa102269c23886a821189468a820f95464548fbc5a942"
+        },
+        "state": {
+          "path": "fixture_parent/collection/EPR/final_agent_state.json",
+          "sha256": "d779697be8ab3fb600a6184964a43c6e6f58a628286f805abef76f36eb096618"
+        },
+        "transport": {
+          "path": "c5_transport.json",
+          "sha256": "9c9ccfe4513f1702483a86e631da9ab2e7fcb806c65a222d774f18276522690e"
+        }
+      }
+    },
+    {
+      "summary": {
+        "path": "runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/main/pytest/test_source_checkpoint_three_p6/c5_scenario.json",
+        "sha256": "3f02bf440bdffda8c52bd2fc7aa66f7c8a1f404a4d7ebc5c4bdc2d48e725d48f",
+        "size_bytes": 2377
+      },
+      "verified_values": {
+        "branch_status": "INFRASTRUCTURE_CENSORING",
+        "candidate_requests": 1,
+        "failure_category": null,
+        "final_requests": 0,
+        "gate": "BLOCKED",
+        "generation_failure": "TRUNCATED_OUTPUT",
+        "label": null,
+        "native_steps": 0,
+        "paired_analysis": null,
+        "pairing_valid": false,
+        "parent_steps": null,
+        "replan_executed": false,
+        "scenario": "count_failure",
+        "sdk_fixture_sends": 1,
+        "source_count": 1,
+        "steps_verified": false,
+        "tool_attempts": 0
+      },
+      "verified_artifact_bindings": {
+        "CONTINUE": {
+          "path": "fixture_parent/CONTINUE_receipt.json",
+          "sha256": "78b21ec2a898398075c6899b635e0c34ea177cc1525574f9816b75d0c3297ccb"
+        },
+        "CONTINUE_RESULT": {
+          "path": "fixture_parent/collection/CONTINUE_result.json",
+          "sha256": "1306fcbc34bc2f99d47f2a7fb2518f1aea9acd5ea6132af45f3f3b5aba93e432"
+        },
+        "checkpoint_binding": {
+          "path": "fixture_parent/checkpoint_binding.json",
+          "sha256": "dcd7672b6cd0a9250ad1288a3feaf2a97a2ebde2c08dc08f6da3ca2f6b4a9d1d"
+        },
+        "context": {
+          "path": "fixture_parent/collection/EPR/epr_audit.jsonl",
+          "sha256": "ce684c08c08dc244dee4be1309d6ee660158f4cc1afc71ee0f9162977bcb0723"
+        },
+        "epr": {
+          "path": "fixture_parent/collection/EPR/result.json",
+          "sha256": "85fd1ec0f34c4658fba332cc56c0de8cb3cefa3aa848e00ddb5a0862c21d08ae"
+        },
+        "parsing": {
+          "path": "fixture_parent/collection/EPR/provider_audit/parsing_outcome_audit.jsonl",
+          "sha256": "b066b65efcf009318eb3ccb406bfd5d1dd6ed5f3623d97a976cd98e17cc19790"
+        },
+        "provider": {
+          "path": "fixture_parent/collection/EPR/provider_audit/provider_response_audit.jsonl",
+          "sha256": "ae8542fec40af478d5ef0a3593f3c435a8672416710b2003057c0f57977fe4fa"
+        },
+        "quota": {
+          "path": "fixture_parent/task_quota.json",
+          "sha256": "b92a710505765bfd1ac9bd77c429b39845d3e3eb095cb83ddd52e4fe256289a5"
+        },
+        "requests": {
+          "path": "fixture_parent/collection/EPR/model_requests.json",
+          "sha256": "79b0056b1fb12e2a760d9ff7aeb5b12e3eb41d5fb752b998125026fd8563eac6"
+        },
+        "runtime": {
+          "path": "fixture_parent/collection/EPR/final_runtime.json",
+          "sha256": "71e40ea3e3e557df39a7a4b9db845b7d78fac020186d9e31e3538d8d57903375"
+        },
+        "source": {
+          "path": "fixture_parent/source_receipt.json",
+          "sha256": "a0eaa44a0e9bf262884fa94ddff900ca78fcf6d424fcc4f7c777016ec17be50f"
+        },
+        "state": {
+          "path": "fixture_parent/collection/EPR/final_agent_state.json",
+          "sha256": "bf30f520743f9504c263c9ed96a5f70c13ed642e7f1d57ba0173981a0216c588"
+        },
+        "transport": {
+          "path": "c5_transport.json",
+          "sha256": "5fd1e2e5502b45ce8cc8093dfdd56dae1ee96954bbb4ff3d76b4e011ba3fb161"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "engineering_checks": "PASS",
+    "suites": {
+      "main": {
+        "tests": 481,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "e8e5a8d23732a09e5123e494bf2621bd47bfb7b5eddfadaade5845c0935d9952"
+      },
+      "provider": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "f6b0cd4ce31c8d3e821a5dd493446f54a66e998996d935b59bb812b0c1c789aa"
+      },
+      "c5_regression": {
+        "tests": 141,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "040bfcfce0dd500465af0dec199c628ecdc7c1f0fabf2c0165e64c3fa67586f5"
+      },
+      "c6_new": {
+        "tests": 91,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "33ac59816bcb56df63d6e81094f306a497c789931f294ea1f02c20ee9e3bb879"
+      },
+      "remote_new": {
+        "tests": 63,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "df7862f6fb200f67576395998a39bacfec917212ca98d719c13e92eff77366fe"
+      }
+    },
+    "scenarios": {
+      "valid": "VERIFIED",
+      "reject": "REJECT",
+      "truncated": "TRUNCATED_OUTPUT",
+      "over_budget": "BLOCKED_CONTEXT_BUDGET",
+      "audit_failure": "INFRASTRUCTURE_CENSORING",
+      "cleanup_failure": "INFRASTRUCTURE_CENSORING",
+      "count_failure": "INFRASTRUCTURE_CENSORING"
+    },
+    "freeze_sha256": "bdb02e7db14b0fb28f7dbf317e4543881e679e64d35572de3711038ae490a19b",
+    "code_hashes_sha256": "1a906643d6f8ab6a499e3f1851628c03e967ce0283a326cdaa3048365569a780",
+    "real_network_operations": 0,
+    "production_nonce_claims": 0,
+    "merged_junit": false
+  },
+  "executed_delivery_checks": [
+    {
+      "command": ".venv/bin/python -m compileall -q src tests scripts",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py validate --freeze runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212/freeze/freeze.json --tests runs/phase2_p2_d10c6_remote_r1_offline/final_v2_20261212",
+      "exit_code": 0
+    },
+    {
+      "command": "/usr/bin/python3 scripts/validate_p2_d10b_json.py < structured local schema/documents JSON",
+      "exit_code": 0,
+      "documents": 2,
+      "external_requests": 0
+    }
+  ],
+  "reproduction_commands": [
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py freeze --output <fresh-output>/freeze",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze <fresh-output>/freeze/freeze.json --output <fresh-output>/main --suite main",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze <fresh-output>/freeze/freeze.json --output <fresh-output>/provider --suite provider",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze <fresh-output>/freeze/freeze.json --output <fresh-output>/c5_regression --suite c5_regression",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze <fresh-output>/freeze/freeze.json --output <fresh-output>/c6_new --suite c6_new",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze <fresh-output>/freeze/freeze.json --output <fresh-output>/remote_new --suite remote_new"
+  ],
+  "evidence_policy": "Each suite has its own frozen node IDs, JUnit and receipt. No pooled JUnit or pooled run.",
+  "historical_attempts": "Separate development revisions remain private; final_v2 is the authoritative final execution.",
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "research_dataset_eligible": false
+}
