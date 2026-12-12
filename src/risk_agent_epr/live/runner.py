@@ -24,7 +24,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .admission import SingleTaskParent, open_live_parent, open_c6_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
-from .contracts import ROLE, ORDER, require, C4, C6, registered_protocol
+from .contracts import ROLE, ORDER, require, C4, C6, C6_REMOTE, c6_protocol, registered_protocol
 
 
 class FirstPublicBoundary:
@@ -58,7 +58,7 @@ class SingleTaskRunner:
         engine.write_json(self.directory/'fault_private.json', parent.fault)
 
     def context_meter(self):
-        if self.parent.protocol is C6:
+        if c6_protocol(self.parent.protocol):
             require(self.parent.context_meter is not None,'C6_dynamic_meter_required')
             return self.parent.context_meter
         if self.parent.offline:
@@ -99,7 +99,8 @@ class SingleTaskRunner:
 
     def source(self):
         def identity(**kwargs):
-            kwargs['experiment_id'] = 'p2_d10c6_single_task' if self.parent.protocol is C6 else 'p2_d10c4_single_task'
+            kwargs['experiment_id'] = 'p2_d10c6_single_task' if c6_protocol(self.parent.protocol) else 'p2_d10c4_single_task'
+            if self.parent.protocol is C6_REMOTE:kwargs['experiment_id'] = 'p2_d10c6_remote_r1'
             return CheckpointIdentityV2(**kwargs)
         method = harness.scoped(D9Runner.source,
             PublicSampler=lambda: FirstPublicBoundary(self), CheckpointIdentityV2=identity)
@@ -109,7 +110,7 @@ class SingleTaskRunner:
         if checkpoint is not None:
             # Use the exact Input object the trusted parent sealed.
             checkpoint = self.parent.checkpoint
-        if self.parent.protocol is C6:
+        if c6_protocol(self.parent.protocol):
             from .c6_results import source_eligibility
             prefix = []
             if self.parent.checkpoint is not None:
@@ -147,7 +148,8 @@ class SingleTaskRunner:
                     restore_branch=restore, PlanGenerator=RegisteredGenerator)
                 result = method(root=self.root, directory=self.directory/'EPR', checkpoint=parent.checkpoint,
                     contract=parent.contract, client=lease.model, owned_lease=lease,
-                    context_meter=self.context_meter())
+                    context_meter=self.context_meter(),before_dispatch=(lambda *_:parent.check())
+                    if parent.protocol is C6_REMOTE else None)
                 state = result.pop('_retained', state_box.get('state'))
                 self.retained.append(state)
                 require(state is not None, 'EPR_restore_failed')
@@ -225,7 +227,11 @@ def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
     runner = None
     finalization = CandidateAuditFailure()
     try:
-        opener = open_c6_parent if protocol is C6 else open_live_parent
+        if protocol is C6_REMOTE:
+            from .c6_remote_proposal import open_remote_parent
+            opener = open_remote_parent
+        else:
+            opener = open_c6_parent if c6_protocol(protocol) else open_live_parent
         parent = opener(root=root, grant_bytes=grant_bytes, confirmation_witness=confirmation_witness)
         preflight = SinglePreflight(parent, parent.output/'preflight')
         proof = preflight(parent.binding); parent.accept_preflight(preflight, proof)
@@ -244,8 +250,15 @@ def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
         raise
     finally:
         if parent is not None:
+            if protocol is C6_REMOTE and parent.renderer_lease is not None:
+                finalization.attempt('remote_renderer.close',parent.renderer_lease.close)
+                release = finalization.attempt('remote_renderer.receipt',parent.renderer_lease.receipt)
+                if release is None or not release['closed'] or release['cleanup_errors']:
+                    finalization.attempt('parent.abort_renderer_failure',parent.abort)
+                if release is not None:
+                    finalization.attempt('persist:renderer_release.json',lambda:engine.write_json(parent.output/'renderer_release.json',release))
             finalization.attempt('persist:final_result.json',lambda:engine.write_json(parent.output/'final_result.json',result))
-            if protocol is C6:
+            if c6_protocol(protocol):
                 def accounting():
                     from .c6_audit import accounting_receipt
                     return accounting_receipt(parent,runner)

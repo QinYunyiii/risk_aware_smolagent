@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:risk-agent:p2-d10c6-remote-r1",
+  "$defs":{"sha":{"type":"string","pattern":"^[0-9a-f]{64}$"}},
+  "oneOf":[
+    {"type":"object","required":["schema_version","renderer_spec","connection_limits","renderer_limits","context_identity","renderer_audit","run_id"],
+      "properties":{"schema_version":{"const":"p2_d10c6_remote_r1_manifest_v1"},
+        "stage":{"const":"P2-D10-C6-REMOTE-R1"},"status":{"const":"PROPOSED_NOT_APPROVED_NOT_EXECUTABLE"},
+        "connection_limits":{"const":{"identity_preflight_ssh":2,"renderer_persistent_ssh":1,"total_gate_ssh":3,"GET":1}},
+        "approval_received":{"const":false},"nonce":{"type":"null"},"run_created":{"const":false},
+        "research_dataset_eligible":{"const":false}}},
+    {"type":"object","required":["schema","status","manifest_sha256","offline_evidence","renderer_audit"],
+      "properties":{"schema":{"const":"p2_d10c6_remote_r1_acceptance_v1"},
+        "status":{"const":"C6_REMOTE_R1_READY_AWAITING_ACTUAL_TERMINAL_CONFIRMATION"},
+        "manifest_sha256":{"$ref":"#/$defs/sha"},"real_gate_authorized":{"const":false},
+        "production_nonce_claims":{"const":0},"research_dataset_eligible":{"const":false}}},
+    {"type":"object","required":["schema","final_head","manifest_sha256","connection_limits","renderer_limits","reference","nonce"],
+      "properties":{"schema":{"const":"p2_d10c6_remote_r1_grant_v1"},
+        "manifest_sha256":{"$ref":"#/$defs/sha"},"research_dataset_eligible":{"const":false}}}
+  ]
+}

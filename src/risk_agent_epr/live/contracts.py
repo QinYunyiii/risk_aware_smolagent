@@ -40,10 +40,19 @@ C6 = GateProtocol('P2-D10-C6', '14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4',
     'docs/phase2/audits/p2_d10c6_live_admission_acceptance_v1.json',
     'p2_d10c6_single_task_grant_v1', 'd10c6', 'USER_CONFIRMED_P2_D10C6_',
     'C6_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL')
+C6_REMOTE = GateProtocol('P2-D10-C6-REMOTE-R1','568baffd3678ad960743d0dfc4e9fbfea1ddda81',
+    'docs/phase2/audits/p2_d10c6_remote_r1_manifest_v1.json',
+    'docs/phase2/audits/p2_d10c6_remote_r1_acceptance_v1.json',
+    'p2_d10c6_remote_r1_grant_v1','d10c6_remote_r1','USER_CONFIRMED_P2_D10C6_REMOTE_R1_',
+    'C6_REMOTE_R1_READY_AWAITING_ACTUAL_TERMINAL_CONFIRMATION')
+
+
+def c6_protocol(protocol):
+    return protocol is C6 or protocol is C6_REMOTE
 
 
 def registered_protocol(protocol):
-    require(protocol is C4 or protocol is C6, 'unregistered_gate_protocol')
+    require(protocol is C4 or c6_protocol(protocol), 'unregistered_gate_protocol')
     return protocol
 
 
@@ -97,11 +106,16 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol
         budget_hash=canonical_hash(manifest['budget']),
         identity_requirements=manifest['identity_requirements'],
         nonce_scope='p2_'+protocol.namespace+':'+manifest['run_id'], research_dataset_eligible=False)
-    if protocol is C6:
-        require(manifest['schema_version'] == 'p2_d10c6_single_task_manifest_v1'
+    if c6_protocol(protocol):
+        require(manifest['schema_version'] == ('p2_d10c6_remote_r1_manifest_v1' if protocol is C6_REMOTE else 'p2_d10c6_single_task_manifest_v1')
             and manifest['execution_order'] == list(ORDER), 'C6_protocol_or_order')
         result.update(fault_config_hash=t['fault_config_hash'], execution_order=list(ORDER),
                       context_identity_hash=canonical_hash(manifest['context_identity']))
+        if protocol is C6_REMOTE:
+            result.update(connection_limits=manifest['connection_limits'],renderer_limits=manifest['renderer_limits'],
+                renderer_audit_hash=canonical_hash(manifest['renderer_audit']),
+                renderer_spec_sha256=manifest['context_identity']['spec_sha256'],
+                renderer_program_sha256=manifest['renderer_program_sha256'])
     return result
 
 

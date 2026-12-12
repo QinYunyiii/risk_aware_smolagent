@@ -28,7 +28,7 @@ from risk_agent_epr.integration.controller import frozen_binding
 from risk_agent_epr.integration.budget import LIMITS, SOURCE_LIMITS
 from .contracts import (BASE, MANIFEST, ACCEPTANCE, ROLE, ACTIONS, ORDER, PARENT_LIMITS,
     PREFLIGHT_LIMITS, require, sha, bindings, validate_grant, receipt_scope, checkpoint_slot,
-    C4, C6, registered_protocol)
+    C4, C6, C6_REMOTE, c6_protocol, registered_protocol)
 
 _FACTORY = object()
 
@@ -69,6 +69,7 @@ class SingleTaskParent:
         self._settlement = None
         self.slot = checkpoint_slot(manifest,protocol=self.protocol)
         self.context_meter = None
+        self.renderer_lease = None
         self.current_context_identity = None
         self.claim_progress = {}
         task, self.contract, fault, _ = prospective_task(root)
@@ -108,6 +109,8 @@ class SingleTaskParent:
         self.output.mkdir(parents=True, exist_ok=False, mode=0o700)
         self.quota = DurableQuota(self.output/'task_quota.json', limits=PARENT_LIMITS, scope=self.digest)
         self.preflight_quota = DurableQuota(self.output/'preflight_quota.json', limits=PREFLIGHT_LIMITS, scope=self.digest)
+        if self.protocol is C6_REMOTE:
+            self.renderer_quota = DurableQuota(self.output/'renderer_quota.json',limits=dict(ssh=1),scope=self.digest)
         self.time_context = TimeEvidenceSession(ledger=self.ledger, directory=self.output/'clock_domain', sample=sample)
         self.utc = ClockBridge(self.time_context, self.output/'shared_clock.jsonl', self.abort)
         self._clock_seal = (self.time_context, self.utc)
@@ -163,8 +166,8 @@ class SingleTaskParent:
                 and record['manifest_sha256'] == self.manifest_sha
                 and record['issued_at'] == self.grant['issued_at']
                 and record['expires_at'] == self.grant['expires_at'], 'witness_binding')
-            if self.protocol is C6:
-                require(record.get('stage') == C6.stage,'C6_witness_stage')
+            if c6_protocol(self.protocol):
+                require(record.get('stage') == self.protocol.stage,'C6_witness_stage')
         if hasattr(self, '_clock_seal'):
             require(self._clock_seal == (self.time_context, self.utc), 'time_domain_changed')
         if self.session is not None:
@@ -189,10 +192,14 @@ class SingleTaskParent:
             require(self.preflight is self._preflight_identity, 'preflight_producer_replaced')
         if self.proof is not None and hasattr(self, '_proof_seal'):
             require(self._seal_proof(self.proof) == self._proof_seal, 'identity_or_TLS_receipt_changed')
-        if self.protocol is C6 and hasattr(self,'_context_seal'):
+        if c6_protocol(self.protocol) and hasattr(self,'_context_seal'):
             require(self.context_meter is self._context_seal[0]
                 and canonical_hash(self.current_context_identity) == self._context_seal[1],
                 'C6_context_identity_or_meter_replaced')
+            if self.protocol is C6_REMOTE:
+                require(self.renderer_lease is self.renderer_seal and
+                    self.context_meter.lease is self.renderer_lease,'remote_meter_lease_replaced')
+                self.renderer_seal.check()
         if not initial:
             self.ledger.validate_storage()
         return True
@@ -243,9 +250,15 @@ class SingleTaskParent:
         producer.verify(self.binding, proof)
         self.proof = proof
         self._proof_seal = self._seal_proof(proof)
-        if self.protocol is C6:
+        if c6_protocol(self.protocol):
             self.current_context_identity = producer.context_identity(proof)
-            if self.offline:
+            if self.protocol is C6_REMOTE:
+                from .c6_remote_meter import RemoteContextMeter
+                lease = proof['renderer_lease']
+                require(lease is self.renderer_lease and lease.state == 'READY','remote_preflight_lease_required')
+                self.context_meter = RemoteContextMeter(lease)
+                self.renderer_seal = lease
+            elif self.offline:
                 from risk_agent_epr.integration.context_budget import fixture_meter
                 self.context_meter = fixture_meter()
             else:
@@ -256,8 +269,11 @@ class SingleTaskParent:
 
     @staticmethod
     def _seal_proof(proof):
-        return (id(proof), id(proof['verifier']), canonical_hash(proof['b0']),
+        base = (id(proof), id(proof['verifier']), canonical_hash(proof['b0']),
                 hashlib.sha256(proof['evidence'].proof).hexdigest())
+        if 'renderer_lease' in proof:
+            return (*base,id(proof['renderer_lease']),canonical_hash(proof['renderer_lease'].hello))
+        return base
 
     @property
     def binding(self):
@@ -403,9 +419,12 @@ def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, l
     from .proposal import manifest_v2
     if protocol is C4:
         require(manifest == manifest_v2(root, code_freeze_commit=manifest['code_freeze_commit']), 'all_frozen_contracts_required')
-    else:
+    elif protocol is C6:
         from .c6_proposal import validate_manifest
         validate_manifest(root,manifest)
+    else:
+        from .c6_remote_proposal import validate_remote_manifest
+        validate_remote_manifest(root,manifest)
     settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
     expected = bindings(manifest, hashlib.sha256(raw_manifest).hexdigest(), git_head(root), settings,protocol=protocol)
     validate_grant(grant, expected, now=datetime.now(timezone.utc), fixture=offline,protocol=protocol)
@@ -422,8 +441,11 @@ def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, l
         acceptance = strict_json((root/protocol.acceptance).read_bytes())
         require(acceptance['status'] == protocol.acceptance_status
             and acceptance['manifest_sha256'] == hashlib.sha256(raw_manifest).hexdigest(), 'offline_acceptance_required')
-        if protocol is C6:
-            from .c6_validation import validate_readiness
+        if c6_protocol(protocol):
+            if protocol is C6_REMOTE:
+                from .c6_remote_proposal import validate_remote_readiness as validate_readiness
+            else:
+                from .c6_validation import validate_readiness
             validate_readiness(root,manifest,acceptance)
         require(ledger is None, 'no_configurable_production_ledger')
         ledger = _open_local_ledger()

@@ -57,7 +57,7 @@ class C6IdentityEpoch(ContinuationEpoch):
     def __init__(self,*args,**kwargs):
         from .admission import SingleTaskParent
         scoped(ContinuationEpoch.__init__,ContinuationBatch=SingleTaskParent)(self,*args,**kwargs)
-        self.binding.update(approved_proposal_base=C6.base,protocol=C6.grant_schema,
+        self.binding.update(approved_proposal_base=self.batch.protocol.base,protocol=self.batch.protocol.grant_schema,
             context_profile_hash=canonical_hash(self.batch.manifest['identity_requirements']['context_profile']))
         self.seal = canonical_hash(self.binding)
 

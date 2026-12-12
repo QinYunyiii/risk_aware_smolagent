@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from risk_agent.collection.day5_gate import checkpoint_inventory
 from risk_agent.agent.agent_state_adapter import canonical_hash
-from .contracts import ORDER,require,sha
+from .contracts import ORDER,require,sha,C6_REMOTE
 from .c6_results import strict_verdict
 
 
@@ -40,6 +40,13 @@ def accounting_receipt(parent,runner):
         isolation = False
     cleanup = bool(providers) and all(p['resource_release'] and p['resource_release']['closed'] and
         not p['resource_release']['cleanup_errors'] for p in providers)
+    renderer = None
+    if parent.protocol is C6_REMOTE:
+        try:
+            from .c6_remote_audit import verify_renderer_accounting
+            renderer = verify_renderer_accounting(parent.renderer_lease.receipt(),providers,grant=parent.grant)
+        except BaseException:
+            cleanup = False
     totals = complete and all(p['totals_match'] for p in providers) and len(providers) == 4 and (
         sum(c['model_requests'] for c in costs) == parent.session.model_requests and
         sum(c['joint_tokens'] for c in costs) == parent.session.prompt_tokens+parent.session.completion_tokens)
@@ -51,7 +58,9 @@ def accounting_receipt(parent,runner):
         preflight_wall_seconds=(parent.task_started or parent.clock())-parent.started,
         actual_task_wall_seconds=parent.clock()-parent.task_started if parent.task_started else 0,
         source_counted_once=complete,real_qwen_calls=0 if parent.offline else sum(p['model_requests'] for p in providers),
-        synthetic_fixture=parent.offline,research_dataset_eligible=False)
+        synthetic_fixture=parent.offline,remote_renderer=renderer,preflight_quota=parent.preflight_quota.receipt(),
+        renderer_quota=parent.renderer_quota.receipt() if parent.protocol is C6_REMOTE else None,
+        research_dataset_eligible=False)
 
 
 def audit_run(directory: Path):
@@ -73,6 +82,18 @@ def audit_run(directory: Path):
     read = lambda name:json.loads((directory/name).read_bytes())
     result = read('final_result.json');accounting = read('accounting.json')
     phases = accounting['providers']
+    if 'renderer_spec_sha256' in read('parent_receipt.json')['grant']:
+        from .c6_remote_audit import verify_renderer_accounting
+        remote = verify_renderer_accounting(read('renderer_release.json'),phases,grant=read('parent_receipt.json')['grant'])
+        require(remote == accounting['remote_renderer'],'remote_audit_accounting_receipt_changed')
+        preflight = accounting['preflight_quota']['claims']
+        require(sum(c['reserved']['ssh'] for c in preflight.values()) == 2 and
+            sum(c['reserved']['get'] for c in preflight.values()) == 1 and
+            sum(c['reserved']['full_preparations'] for c in preflight.values()) == 1 and
+            sum(c['reserved']['weight_bytes'] for c in preflight.values()) == 16381550382,
+            'remote_audit_original_identity_quota')
+        require(accounting['renderer_quota']['claims']['persistent_cpu']['reserved'] == {'ssh':1},
+                'remote_audit_renderer_quota')
     require([p['phase'] for p in phases] == ['source',*ORDER],'C6_audit_phase_set')
     totals = dict(model_requests=0,joint_tokens=0)
     cleanup = True

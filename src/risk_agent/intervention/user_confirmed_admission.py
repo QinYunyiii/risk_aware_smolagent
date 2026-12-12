@@ -296,22 +296,28 @@ def require_user_confirmation_witness(witness, *, scope_hash: str, now: datetime
 
 def witness_c6_user_message(*, user_message: str, user_event_id: str, final_head: str,
                             manifest_sha256: str, approval_reference: str, scope_hash: str,
-                            issued_at: str, expires_at: str) -> UserConfirmationWitness:
+                            issued_at: str, expires_at: str, protocol=None) -> UserConfirmationWitness:
     """C6 terminal-event issuer, sharing the existing in-memory witness registry.
 
     This is trusted-local-account mode, not a signature or resistance to arbitrary
     Python code deliberately executed by that same account. No JSON decoder calls it.
     """
+    stage,prefix = 'P2-D10-C6','USER_CONFIRMED_P2_D10C6_'
+    if protocol is not None:
+        from risk_agent_epr.live.contracts import C6_REMOTE
+        if protocol is not C6_REMOTE:
+            raise LiveAdmissionDenied('unregistered_C6_terminal_protocol')
+        stage,prefix = protocol.stage,protocol.approval_prefix
     if (type(user_message) is not str or not user_event_id.startswith('user:tty:')
-            or not approval_reference.startswith('USER_CONFIRMED_P2_D10C6_')
-            or user_message != f'批准执行 P2-D10-C6 {final_head} {manifest_sha256} {approval_reference}'
+            or not approval_reference.startswith(prefix)
+            or user_message != f'批准执行 {stage} {final_head} {manifest_sha256} {approval_reference}'
             or len(final_head) != 40 or any(c not in '0123456789abcdef' for c in final_head)
             or any(len(v) != 64 or any(c not in '0123456789abcdef' for c in v)
                    for v in (manifest_sha256,scope_hash))
             or not 0 < (_date(expires_at)-_date(issued_at)).total_seconds() <= 18000):
         raise LiveAdmissionDenied('C6_actual_scoped_terminal_confirmation_required')
     witness = UserConfirmationWitness.__new__(UserConfirmationWitness)
-    witness.record = dict(approval_mode=MODE,stage='P2-D10-C6',user_event_id=user_event_id,
+    witness.record = dict(approval_mode=MODE,stage=stage,user_event_id=user_event_id,
         source_message_sha256=hashlib.sha256(user_message.encode()).hexdigest(),final_head=final_head,
         manifest_sha256=manifest_sha256,reference=approval_reference,scope_hash=scope_hash,
         issued_at=issued_at,expires_at=expires_at)

@@ -17,13 +17,13 @@ from risk_agent_epr.integration.context import build_context
 from risk_agent_epr.integration.context_budget import render_hash, wire_input, ContextBlocked
 from risk_agent_epr.integration.recorder import ResultRecorder, CandidateAuditFailure
 from .admission import SingleTaskParent
-from .contracts import require, C6
+from .contracts import require, C6, C6_REMOTE, c6_protocol
 
 
 class SingleTaskProvider(D9Provider):
     def _require(self,ok,reason):
         parent = getattr(self,'batch',None)
-        if not ok and parent is not None and parent.protocol is C6:
+        if not ok and parent is not None and c6_protocol(parent.protocol):
             parent.abort()
         require(ok,reason)
 
@@ -48,7 +48,7 @@ class SingleTaskProvider(D9Provider):
         self._expected_wire = self._base_wire
         self._dynamic_context = None
         self._window_admission = None
-        if parent.protocol is C6:
+        if c6_protocol(parent.protocol):
             directory = parent.output/'context_windows'
             directory.mkdir(mode=0o700,exist_ok=True)
             self._window_recorder = ResultRecorder(directory)
@@ -151,11 +151,11 @@ class SingleTaskProvider(D9Provider):
                 index = len(self.wire_records)
                 expected = 'epr_candidate_plan' if index == 0 else 'final_answer'
                 self._require(index < 2 and kwargs.get('tool_choice') == {'type':'function','function':{'name':expected}}, 'EPR_request_role_or_count')
-            if self.batch.protocol is not C6:
+            if not c6_protocol(self.batch.protocol):
                 return original(messages, *args, **kwargs)
             self._require(self._window_admission is None,'C6_nested_window_admission')
             try:
-                if not self.batch.offline:
+                if not self.batch.offline or self.batch.protocol is C6_REMOTE:
                     self.batch.renderer_seal.check()
                 requested = wire_input(messages,kwargs.get('tools_to_call_from') or [],self.contract,
                     recorder.underlying,kwargs.get('tool_choice','required'))
@@ -185,7 +185,7 @@ class SingleTaskProvider(D9Provider):
         self._require(self._recorder is not None and self._agent is not None, 'unbound_model_client')
         body = json.loads(request.content)
         self._require(body.get('tools') == self._expected_wire, 'actual_wire_schema_mismatch')
-        if self.phase == 'EPR' or self.batch.protocol is C6:
+        if self.phase == 'EPR' or c6_protocol(self.batch.protocol):
             allowed = {"model", "messages", "tools", "tool_choice", "max_tokens", "chat_template_kwargs",
                        "temperature", "seed", "stream"}
             if self.phase != 'EPR':
@@ -194,7 +194,7 @@ class SingleTaskProvider(D9Provider):
             self._require(set(body) <= allowed,'unexpected_wire_fields')
             if self.phase == 'EPR':
                 self._require(render_hash(body) == self._epr_budget.wire_hash, 'unmetered_EPR_wire')
-        if self.batch.protocol is not C6:
+        if not c6_protocol(self.batch.protocol):
             return super()._send(request,backend)
         admission = self._window_admission
         # Consume once before delegating, including when the transport raises.
@@ -202,7 +202,7 @@ class SingleTaskProvider(D9Provider):
         try:
             self._require(admission is not None and render_hash(body) == admission['wire_hash'],
                     'C6_unmetered_or_changed_wire')
-            if not self.batch.offline:
+            if not self.batch.offline or self.batch.protocol is C6_REMOTE:
                 self.batch.renderer_seal.check()
             response = super()._send(request,backend)
             self.wire_records[-1]['context_admission'] = admission
