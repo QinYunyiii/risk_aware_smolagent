@@ -41,8 +41,8 @@ C6 = GateProtocol('P2-D10-C6', '14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4',
     'p2_d10c6_single_task_grant_v1', 'd10c6', 'USER_CONFIRMED_P2_D10C6_',
     'C6_OFFLINE_ADMISSION_PASS_AWAITING_USER_APPROVAL')
 C6_REMOTE = GateProtocol('P2-D10-C6-REMOTE-R1','568baffd3678ad960743d0dfc4e9fbfea1ddda81',
-    'docs/phase2/audits/p2_d10c6_remote_r1_manifest_v1.json',
-    'docs/phase2/audits/p2_d10c6_remote_r1_acceptance_v1.json',
+    'docs/phase2/audits/p2_d10c6_remote_r1_tty_manifest_v1.json',
+    'docs/phase2/audits/p2_d10c6_remote_r1_tty_acceptance_v1.json',
     'p2_d10c6_remote_r1_grant_v1','d10c6_remote_r1','USER_CONFIRMED_P2_D10C6_REMOTE_R1_',
     'C6_REMOTE_R1_READY_AWAITING_ACTUAL_TERMINAL_CONFIRMATION')
 

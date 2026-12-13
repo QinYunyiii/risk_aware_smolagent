@@ -460,3 +460,69 @@ sys.modules['transformers']=types.SimpleNamespace(AutoTokenizer=AutoTokenizer)
             try:lease.close()
             except BaseException:pass
         if worker.poll() is None:worker.terminate();worker.wait(timeout=5)
+
+
+@pytest.mark.parametrize('reply,accepted', [
+    ('示例回执\n', True),
+    ('示例回执改动\n', False),
+    ('\x04', False),
+])
+def test_R1_controlling_terminal_interaction(reply, accepted):
+    """Exercise only the text reader with a test phrase, never a grant or host."""
+    import select
+
+    child = """
+import fcntl, os, sys, termios
+sys.path.insert(0, 'src')
+from risk_agent_epr.live.c6_host import terminal_confirmation
+from risk_agent.intervention.live_gate_authorization import LiveAdmissionDenied
+fcntl.ioctl(0, termios.TIOCSCTTY, 0)
+try:
+    result = terminal_confirmation('离线读写测试', '示例回执')
+except LiveAdmissionDenied:
+    sys.exit(42)
+sys.exit(0 if result == '示例回执' else 1)
+"""
+    master, slave = os.openpty()
+    try:
+        with subprocess.Popen([sys.executable, '-B', '-c', child], cwd=ROOT,
+                              stdin=slave, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              start_new_session=True) as process:
+            try:
+                display = bytearray()
+                while '请完整输入上面一行确认：'.encode() not in display:
+                    assert select.select([master], [], [], 10)[0], 'missing terminal prompt'
+                    display.extend(os.read(master, 4096))
+                assert '离线读写测试\n示例回执\n' in display.decode().replace('\r\n', '\n')
+                os.write(master, reply.encode())
+                out, err = process.communicate(timeout=10)
+                assert process.returncode == (0 if accepted else 42), err
+                assert not out
+            finally:
+                if process.poll() is None:
+                    process.kill()
+    finally:
+        os.close(slave)
+        os.close(master)
+
+
+@pytest.mark.parametrize('address,state,available', [
+    ('0100007F:1F40', '0A', True),
+    ('0100007F:1F41', '0A', False),
+    ('0100007F:1F40', '01', False),
+    ('00000000:1F40', '0A', False),
+    (None, None, False),
+])
+def test_R1_existing_local_worker0_listener_before_nonce(monkeypatch, address, state, available):
+    from risk_agent_epr.live.c6_remote_proposal import require_worker_listener
+
+    settings = RemoteModelSettings.from_yaml(ROOT/'configs/remote_model_continue_v2_2.yaml')
+    table = 'sl local_address rem_address st\n'
+    if address:
+        table += f'0: {address} 00000000:0000 {state}\n'
+    monkeypatch.setattr(Path, 'read_text', lambda path: table if str(path) == '/proc/net/tcp' else '')
+    if available:
+        require_worker_listener(settings)
+    else:
+        with pytest.raises(LiveAdmissionDenied, match='local_forward_missing_before_nonce'):
+            require_worker_listener(settings)

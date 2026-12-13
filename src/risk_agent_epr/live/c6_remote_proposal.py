@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from urllib.parse import urlsplit
 
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.live_preflight import require_clean_worktree,git_head,tls_metadata
@@ -118,6 +119,19 @@ def verify_remote_freeze(root,manifest):
     verify_freeze_blobs(root,manifest)
 
 
+def require_worker_listener(settings: RemoteModelSettings) -> None:
+    """Check the WSL end of the existing loopback forward without a TCP probe."""
+    worker = next(w for w in settings.workers if w.worker_id == 'worker-0')
+    url = urlsplit(worker.base_url)
+    require(url.hostname in ('localhost', '127.0.0.1') and url.port is not None,
+            'remote_worker0_loopback_required')
+    # Linux /proc/net/tcp represents 127.0.0.1 in little-endian byte order.
+    address = f'0100007F:{url.port:04X}'
+    rows = (line.split() for line in Path('/proc/net/tcp').read_text().splitlines()[1:])
+    require(any(row[1] == address and row[3] == '0A' for row in rows),
+            'remote_worker0_local_forward_missing_before_nonce')
+
+
 def validate_remote_readiness(root,manifest,acceptance):
     require_clean_worktree(root);verify_c6_history(root);validate_remote_manifest(root,manifest)
     require(acceptance['schema'] == 'p2_d10c6_remote_r1_acceptance_v1' and
@@ -134,6 +148,7 @@ def validate_remote_readiness(root,manifest,acceptance):
     settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
     require(bool(settings.resolve_api_key()),'remote_model_API_key_required');tls_metadata(settings)
     require(not (root/manifest['private_output']).exists(),'remote_new_run_required')
+    require_worker_listener(settings)
     return dict(status='READY_FOR_ACTUAL_TTY_CONFIRMATION',renderer='REMOTE_CPU',research_dataset_eligible=False)
 
 

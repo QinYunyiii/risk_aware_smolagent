@@ -13,12 +13,17 @@ from .contracts import C6,require,sha
 
 def terminal_confirmation(prompt: str, expected: str) -> str:
     # A pipe, a CLI flag or a pre-existing JSON file is not a terminal event.
-    with open('/dev/tty','r+',encoding='utf-8',buffering=1) as tty:
-        require(os.isatty(tty.fileno()),'C6_controlling_terminal_required')
-        tty.write(prompt+'\n'+expected+'\n请完整输入上面一行确认：\n')
-        typed = tty.readline()
-    require(typed.rstrip('\n') == expected,'C6_actual_terminal_confirmation_mismatch')
-    return typed.rstrip('\n')
+    # Buffered update mode (r+) requires a seekable stream. A TTY is a
+    # character device, so open each direction on the controlling TTY.
+    with open('/dev/tty', 'r', encoding='utf-8', newline='\n') as reader, \
+            open('/dev/tty', 'w', encoding='utf-8') as writer:
+        require(os.isatty(reader.fileno()) and os.isatty(writer.fileno()),
+                'C6_controlling_terminal_required')
+        writer.write(prompt + '\n' + expected + '\n请完整输入上面一行确认：\n')
+        writer.flush()
+        typed = reader.readline()
+    require(typed == expected + '\n', 'C6_actual_terminal_confirmation_mismatch')
+    return typed[:-1]
 
 
 def plan(root: Path) -> dict:
