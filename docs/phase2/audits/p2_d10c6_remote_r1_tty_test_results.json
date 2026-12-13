@@ -1,0 +1,286 @@
+{
+  "schema": "p2_d10c6_remote_r1_tty_test_results_v1",
+  "status": "OFFLINE_ENGINEERING_PASS",
+  "source_commit": "a0e4e76cc2ba7e982133ba905e2fbc4205e00a98",
+  "freeze_sha256": "5d3e909a6682316fe7d1572c15ae0213412f5ee032ef97f1a1ec81c2cb364f6d",
+  "suites": {
+    "main": {
+      "tests": 481,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "d005372924eb3a0f770918a596e177943ba7388ee17fac7289f8402d7e06acec",
+      "receipt_file": "p2_d10c6_remote_r1_tty_main_test_receipt.json",
+      "receipt_sha256": "29a45389e9fcdbbfed5ee3aad298c57dc5ae1f3b553bd41262e0ee311bd867b6",
+      "nodeids_sha256": "cfe084708f5e2eeeae2bada5105199cb817a7ff679fb3da659b7d7e8665d3f18",
+      "previous_nodeids_retained": 481
+    },
+    "provider": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "6de62a89fc3b2c125224b1a5bce5862545fce51ca179c0c9fc1ea934501c6768",
+      "receipt_file": "p2_d10c6_remote_r1_tty_provider_test_receipt.json",
+      "receipt_sha256": "453cbfa7e06874144d695e82fac39e78dac2201a01562b12f3ef3142c6129158",
+      "nodeids_sha256": "de87f2bf2a8de3c51c7289ff18e5a2a1bf77466698554325d4fcabc49200a885",
+      "previous_nodeids_retained": 16
+    },
+    "c5_regression": {
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f9b29d4cc166ccae44b97633b1ffd99dffc49362d5a30aba63ecab6fdc0f1e11",
+      "receipt_file": "p2_d10c6_remote_r1_tty_c5_regression_test_receipt.json",
+      "receipt_sha256": "6b9153a841c49bf71a93acf353dc032de0ed6620b0b582b4485ba730db0d2d75",
+      "nodeids_sha256": "841c67e3dbf0d15e89aef43e3ce873078d81c9d6b65b6ead2dd6c8460ee7d098",
+      "previous_nodeids_retained": 141
+    },
+    "c6_new": {
+      "tests": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "79fb041c67cbc7d8c3945598343278e037db63dac29bb0d29ffef433ab1cc077",
+      "receipt_file": "p2_d10c6_remote_r1_tty_c6_new_test_receipt.json",
+      "receipt_sha256": "0c08e8b52ea4c5ae261ce9b98dae0ffac3060001f998eb7d1050cce5a882252d",
+      "nodeids_sha256": "180f1aa68c942e8a2c12ee3a16fa499968ce3469207a2d5f617eeaec7a565662",
+      "previous_nodeids_retained": 91
+    },
+    "remote_new": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "77d9b2a3441bc9f20f704938af827c8d7ad6f95acfa3ad997f0658ff4b0f44a8",
+      "receipt_file": "p2_d10c6_remote_r1_tty_remote_new_test_receipt.json",
+      "receipt_sha256": "e31df214bc542b4ddf285d076f751771ca261363ef1096f46b010981f0911e04",
+      "nodeids_sha256": "fb55ed7b803f5f1b32822a31127071959e9024f58cc46edc6afbece0e55f7c9f",
+      "previous_nodeids_retained": 63
+    }
+  },
+  "verified_scenarios": [
+    {
+      "summary_sha256": "00568dfaaada940da9f75e08ba734af237b327ca7b3f6517003d3dcb9cc364ac",
+      "branch_status": "VERIFIED",
+      "candidate_requests": 1,
+      "failure_category": null,
+      "final_requests": 1,
+      "gate": "PAIRED_SINGLE_TASK_COMPLETE",
+      "generation_failure": null,
+      "label": 1,
+      "native_steps": 7,
+      "paired_analysis": {
+        "EPR": {
+          "binary_pair_count": 1,
+          "harm": 0,
+          "rescue": 0
+        },
+        "REPLAN": {
+          "binary_pair_count": 1,
+          "harm": 0,
+          "rescue": 0
+        }
+      },
+      "pairing_valid": true,
+      "parent_steps": 7,
+      "replan_executed": true,
+      "scenario": "valid",
+      "sdk_fixture_sends": 2,
+      "source_count": 1,
+      "steps_verified": true,
+      "tool_attempts": 5
+    },
+    {
+      "summary_sha256": "7ef05c8fb26f2e58f2ed1e0a02f38dafa7973d7a0c74318d5e0c91f8c8eb09ef",
+      "branch_status": "REJECT",
+      "candidate_requests": 1,
+      "failure_category": null,
+      "final_requests": 0,
+      "gate": "BLOCKED",
+      "generation_failure": null,
+      "label": null,
+      "native_steps": 1,
+      "paired_analysis": {
+        "EPR": {
+          "binary_pair_count": 0,
+          "harm": null,
+          "rescue": null
+        },
+        "REPLAN": {
+          "binary_pair_count": 1,
+          "harm": 0,
+          "rescue": 0
+        }
+      },
+      "pairing_valid": false,
+      "parent_steps": 1,
+      "replan_executed": true,
+      "scenario": "reject",
+      "sdk_fixture_sends": 1,
+      "source_count": 1,
+      "steps_verified": true,
+      "tool_attempts": 0
+    },
+    {
+      "summary_sha256": "1ac4933b3ccca3b465caf31d30f1b307fa9c1728f03b97e8ea37e02f9067631d",
+      "branch_status": "TRUNCATED_OUTPUT",
+      "candidate_requests": 1,
+      "failure_category": null,
+      "final_requests": 0,
+      "gate": "BLOCKED",
+      "generation_failure": "TRUNCATED_OUTPUT",
+      "label": null,
+      "native_steps": 1,
+      "paired_analysis": {
+        "EPR": {
+          "binary_pair_count": 0,
+          "harm": null,
+          "rescue": null
+        },
+        "REPLAN": {
+          "binary_pair_count": 1,
+          "harm": 0,
+          "rescue": 0
+        }
+      },
+      "pairing_valid": false,
+      "parent_steps": 1,
+      "replan_executed": true,
+      "scenario": "truncated",
+      "sdk_fixture_sends": 1,
+      "source_count": 1,
+      "steps_verified": true,
+      "tool_attempts": 0
+    },
+    {
+      "summary_sha256": "da682e4f2a9750048711ff68f91d60d2d98a560a0177e94908b1a0d55857af72",
+      "branch_status": "BLOCKED_CONTEXT_BUDGET",
+      "candidate_requests": 0,
+      "failure_category": null,
+      "final_requests": 0,
+      "gate": "BLOCKED",
+      "generation_failure": null,
+      "label": null,
+      "native_steps": 0,
+      "paired_analysis": {
+        "EPR": {
+          "binary_pair_count": 0,
+          "harm": null,
+          "rescue": null
+        },
+        "REPLAN": {
+          "binary_pair_count": 1,
+          "harm": 0,
+          "rescue": 0
+        }
+      },
+      "pairing_valid": false,
+      "parent_steps": 0,
+      "replan_executed": true,
+      "scenario": "over_budget",
+      "sdk_fixture_sends": 0,
+      "source_count": 1,
+      "steps_verified": true,
+      "tool_attempts": 0
+    },
+    {
+      "summary_sha256": "a790350c9e6b6346446fd43c3ab2b98ef5d9a0d0d50d45cea26164ce8dc66d87",
+      "branch_status": "INFRASTRUCTURE_CENSORING",
+      "candidate_requests": 1,
+      "failure_category": "AUDIT_PERSISTENCE_FAILURE",
+      "final_requests": 0,
+      "gate": "BLOCKED",
+      "generation_failure": null,
+      "label": null,
+      "native_steps": 1,
+      "paired_analysis": null,
+      "pairing_valid": false,
+      "parent_steps": null,
+      "replan_executed": false,
+      "scenario": "audit_failure",
+      "sdk_fixture_sends": 1,
+      "source_count": 1,
+      "steps_verified": true,
+      "tool_attempts": 0
+    },
+    {
+      "summary_sha256": "7de9ae4aa600bacb44cfc27fba269c00b1df77397d198ecaab097b854eacc903",
+      "branch_status": "INFRASTRUCTURE_CENSORING",
+      "candidate_requests": 1,
+      "failure_category": "AUDIT_PERSISTENCE_FAILURE",
+      "final_requests": 0,
+      "gate": "BLOCKED",
+      "generation_failure": "TRUNCATED_OUTPUT",
+      "label": null,
+      "native_steps": 1,
+      "paired_analysis": null,
+      "pairing_valid": false,
+      "parent_steps": null,
+      "replan_executed": false,
+      "scenario": "cleanup_failure",
+      "sdk_fixture_sends": 1,
+      "source_count": 1,
+      "steps_verified": true,
+      "tool_attempts": 0
+    },
+    {
+      "summary_sha256": "562c61ad4e4f90c47b83268bc7904a9c694f6f8ee2e270afa3a4cb20de19c2fd",
+      "branch_status": "INFRASTRUCTURE_CENSORING",
+      "candidate_requests": 1,
+      "failure_category": null,
+      "final_requests": 0,
+      "gate": "BLOCKED",
+      "generation_failure": "TRUNCATED_OUTPUT",
+      "label": null,
+      "native_steps": 0,
+      "paired_analysis": null,
+      "pairing_valid": false,
+      "parent_steps": null,
+      "replan_executed": false,
+      "scenario": "count_failure",
+      "sdk_fixture_sends": 1,
+      "source_count": 1,
+      "steps_verified": false,
+      "tool_attempts": 0
+    }
+  ],
+  "merged_junit": false,
+  "offline_evidence": {
+    "directory": "runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01",
+    "freeze": "runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json",
+    "validation_hash": "c7e487373ceddce0b01c67e3b31894d5303c88ae561657dc0bb354570d641b6a"
+  },
+  "schema_validation": {
+    "status": "PASS",
+    "documents": 2,
+    "draft": "2020-12",
+    "external_requests": 0
+  },
+  "independent_CPU_receipt": {
+    "path": "runs/phase2_p2_d10c6_remote_r1_CPU/20261212T144539Z_7abd2234/cpu_audit.json",
+    "sha256": "8bd3c5e7acd166d6d330754d16157257db338e82caa4146c878660a785fe016d"
+  },
+  "CPU_source_commit": "5fc7837e8c2f0db2469677a41761532bd4a5b9ac",
+  "CPU_program_sha256": "0d8971a5bddfee1d90757626f86a4375a0aa7b593085f25f385519aa8fe91eaf",
+  "CPU_reverified_measurements": 17,
+  "new_CPU_ssh": 0,
+  "commands": [
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py freeze --output runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json --output runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/main --suite main",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json --output runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/provider --suite provider",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json --output runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/c5_regression --suite c5_regression",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json --output runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/c6_new --suite c6_new",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py test --freeze runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json --output runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/remote_new --suite remote_new",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py validate --freeze runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json --tests runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01",
+    ".venv/bin/python scripts/prepare_p2_d10c6_remote_r1.py build --freeze runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01/freeze/freeze.json --tests runs/phase2_p2_d10c6_remote_r1_offline/tty_20261213_01 --code-freeze-commit a0e4e76cc2ba7e982133ba905e2fbc4205e00a98 --cpu-receipt runs/phase2_p2_d10c6_remote_r1_CPU/20261212T144539Z_7abd2234/cpu_audit.json",
+    ".venv/bin/python -m compileall -q src tests scripts",
+    "git diff --check",
+    "git diff --cached --check"
+  ],
+  "offline_network_operations": 0,
+  "production_nonce_claims": 0,
+  "real_runs_created": 0,
+  "research_dataset_eligible": false
+}

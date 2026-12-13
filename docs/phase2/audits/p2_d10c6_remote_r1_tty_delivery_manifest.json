@@ -1,0 +1,94 @@
+{
+  "schema": "p2_d10c6_remote_r1_tty_delivery_manifest_v1",
+  "stage": "P2-D10-C6-REMOTE-R1",
+  "status": "OFFLINE_PASS_LIVE_BLOCKED_MISSING_FORWARD_AND_TERMINAL_EVENT",
+  "previous_delivery_head": "76e14a9fff0d9538fff575499de3be78fc4a6384",
+  "previous_delivery_manifest": {
+    "path": "docs/phase2/audits/p2_d10c6_remote_r1_delivery_manifest.json",
+    "size_bytes": 6944,
+    "sha256": "305c3eee863161744203664511a7d68132883253918eb7cf0b8900d6be1398ab"
+  },
+  "code_freeze_commit": "a0e4e76cc2ba7e982133ba905e2fbc4205e00a98",
+  "members_excluding_this_manifest": {
+    "docs/phase2/daily_reports/p2_d10c6_remote_r1_tty_20261213_report.md": {
+      "size_bytes": 5101,
+      "sha256": "fbe6f566d42f7563172398acc9a1c06847df2e04b6fe7161561f7ab285d4599b"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_acceptance_v1.json": {
+      "size_bytes": 3218,
+      "sha256": "a53f19d8194cdfc0f5e19916555d48ab9494ce1d801cb16de3d487f2c71fe72c"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_c5_regression_test_receipt.json": {
+      "size_bytes": 618,
+      "sha256": "6b9153a841c49bf71a93acf353dc032de0ed6620b0b582b4485ba730db0d2d75"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_c6_new_test_receipt.json": {
+      "size_bytes": 518,
+      "sha256": "0c08e8b52ea4c5ae261ce9b98dae0ffac3060001f998eb7d1050cce5a882252d"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_main_test_receipt.json": {
+      "size_bytes": 1435,
+      "sha256": "29a45389e9fcdbbfed5ee3aad298c57dc5ae1f3b553bd41262e0ee311bd867b6"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_manifest_v1.json": {
+      "size_bytes": 79236,
+      "sha256": "a1ec3758cbb4288bce520db2bfe08950d47ea315eaf88af31c665a88bae2fd8e"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_provider_test_receipt.json": {
+      "size_bytes": 520,
+      "sha256": "453cbfa7e06874144d695e82fac39e78dac2201a01562b12f3ef3142c6129158"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_remote_new_test_receipt.json": {
+      "size_bytes": 522,
+      "sha256": "e31df214bc542b4ddf285d076f751771ca261363ef1096f46b010981f0911e04"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_test_freeze.json": {
+      "size_bytes": 152912,
+      "sha256": "5d3e909a6682316fe7d1572c15ae0213412f5ee032ef97f1a1ec81c2cb364f6d"
+    },
+    "docs/phase2/audits/p2_d10c6_remote_r1_tty_test_results.json": {
+      "size_bytes": 11036,
+      "sha256": "005c251cc345c35fa0fcf8f534d513dc1d5ef3ff6203a833d399f3a5f9e60db0"
+    }
+  },
+  "source_changes": {
+    "src/risk_agent_epr/live/c6_host.py": {
+      "size_bytes": 3141,
+      "sha256": "b4bbcfe0288ab5ded7ed081c2c8ea2fc6a5103fe24e94238d89fe3bee17e449f"
+    },
+    "src/risk_agent_epr/live/c6_remote_proposal.py": {
+      "size_bytes": 10927,
+      "sha256": "91094d2a1778f931cc869aa979c1831e0ad890a94de298df9f93e135db1e0833"
+    },
+    "src/risk_agent_epr/live/contracts.py": {
+      "size_bytes": 7747,
+      "sha256": "798486c3995de0e005d98be612482ac8deaadd4a14410e082e3d1ff723bac769"
+    },
+    "tests/test_p2_d10c6_remote_r1.py": {
+      "size_bytes": 29956,
+      "sha256": "7be603775958e527dbf569924669f730f51f5beb63b68c9cb712eab148bec2a8"
+    }
+  },
+  "protected_history": {
+    "c5": {
+      "c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+      "c5_manifest_sha256": "051c937df0e0b15ed8d3d772461c1032dea2d0c39bedb1e48f76aec771ead570",
+      "protected_files": 16,
+      "c4_inventory": {
+        "manifests": 7,
+        "files": 125,
+        "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+      }
+    },
+    "c6_commit": "568baffd3678ad960743d0dfc4e9fbfea1ddda81",
+    "c6_manifest_sha256": "02ed6fe000b2c8901b5a332c52e1865c5210e15bd184b2be69e60086fbdba2e6"
+  },
+  "cpu_audit": {
+    "path": "runs/phase2_p2_d10c6_remote_r1_CPU/20261212T144539Z_7abd2234/cpu_audit.json",
+    "sha256": "8bd3c5e7acd166d6d330754d16157257db338e82caa4146c878660a785fe016d"
+  },
+  "independent_CPU_repeated": false,
+  "production_nonce_claims": 0,
+  "real_gate_executed": false,
+  "research_dataset_eligible": false
+}
