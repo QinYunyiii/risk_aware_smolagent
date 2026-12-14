@@ -1,0 +1,499 @@
+{
+  "schema": "p2_d13_comparable_slots_v1",
+  "manifest_sha256": "aa4fe0b8a14f9d30d862ab6d40ba9a299dffc47460ef26445a5fedaeb931a642",
+  "research_dataset_eligible": false,
+  "overall": {
+    "EPR_vs_CONTINUE": {
+      "rescue": [
+        2,
+        8,
+        14
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "REPLAN_vs_CONTINUE": {
+      "rescue": [
+        2,
+        8,
+        14
+      ],
+      "harm": [
+        5
+      ],
+      "both_success": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "EPR_vs_REPLAN": {
+      "rescue": [
+        5
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    }
+  },
+  "by_block": {
+    "1": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          2,
+          8
+        ],
+        "harm": [],
+        "both_success": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          2,
+          8
+        ],
+        "harm": [
+          5
+        ],
+        "both_success": [
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [
+          5
+        ],
+        "harm": [],
+        "both_success": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    },
+    "2": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          14
+        ],
+        "harm": [],
+        "both_success": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          14
+        ],
+        "harm": [],
+        "both_success": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [],
+        "harm": [],
+        "both_success": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    }
+  },
+  "rescued_by_both": [
+    2,
+    8,
+    14
+  ],
+  "cases": [
+    {
+      "slot": 1,
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 15,
+      "max_prompt_tokens": 5914,
+      "joint_tokens": 61929,
+      "accounting_sha256": "f6dccaa18a80b81b47efa42be2236011a8ffba9c487006cf71ac929db95815f8"
+    },
+    {
+      "slot": 2,
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 6127,
+      "joint_tokens": 41557,
+      "accounting_sha256": "fb012dbbd2d50acac6bef1184f268ac5251b883c0a4c93c8ac16d39475096f4a"
+    },
+    {
+      "slot": 3,
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 6364,
+      "joint_tokens": 53806,
+      "accounting_sha256": "40a77373e34a2b111fba8db1ea3cf853f08c20a7f1e2ccdc3cca5b82b7ac6944"
+    },
+    {
+      "slot": 4,
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5618,
+      "joint_tokens": 43827,
+      "accounting_sha256": "f6bd916cf9c7d3e64d243de6cff6c075ac34175401572e74f2f2258bc282695b"
+    },
+    {
+      "slot": 5,
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 12,
+      "max_prompt_tokens": 6229,
+      "joint_tokens": 47859,
+      "accounting_sha256": "75d49af73d0b0e55b7a2cf989b3df384b96becf61faccc3eb5166e3b866c881a"
+    },
+    {
+      "slot": 6,
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5708,
+      "joint_tokens": 44309,
+      "accounting_sha256": "4bcc90f2df4a0fc08c246eccacbec901277ad5c268f037779d771196de09ed51"
+    },
+    {
+      "slot": 7,
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 5918,
+      "joint_tokens": 51096,
+      "accounting_sha256": "51da4b520d30691b207149819492480c3c0e79de6b0f9d57a69ce483988f01e3"
+    },
+    {
+      "slot": 8,
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 6133,
+      "joint_tokens": 41629,
+      "accounting_sha256": "304c593f14cfa06c9fbf9455ac624b6eb643d0c921e287feaa264f23b040048c"
+    },
+    {
+      "slot": 9,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 14,
+      "max_prompt_tokens": 5922,
+      "joint_tokens": 57057,
+      "accounting_sha256": "95c4892f3eb514722b3b55154b4554c087e71ca66a7638c35e7d61bc843a3a81"
+    },
+    {
+      "slot": 10,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6010,
+      "joint_tokens": 45931,
+      "accounting_sha256": "d537d0644ffac998ec77c572e3896e30b2ae3d0e71a6b753d64a320d8c8d1122"
+    },
+    {
+      "slot": 11,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 15,
+      "max_prompt_tokens": 6238,
+      "joint_tokens": 64852,
+      "accounting_sha256": "a9d64b346a468cf6d967392d88b5d083f36ab2a0635f5bdf8b585ca029abda6d"
+    },
+    {
+      "slot": 12,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5711,
+      "joint_tokens": 44319,
+      "accounting_sha256": "dd88b826a31abd033f54b66fc4f5cc0d5a03e02a6d9c3690f5ca614debde8ca8"
+    },
+    {
+      "slot": 13,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 6242,
+      "joint_tokens": 54503,
+      "accounting_sha256": "9658c78ecb1395556b40a30dcc4e1c4f1a1bc3cffff1bcf7a2b5c1b5a68bcb58"
+    },
+    {
+      "slot": 14,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 5722,
+      "joint_tokens": 39924,
+      "accounting_sha256": "33e5a539247df9f87ccd901da4aec4ffa86d152c082241d4f39c3a44009a79a7"
+    },
+    {
+      "slot": 15,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 14,
+      "max_prompt_tokens": 5820,
+      "joint_tokens": 56277,
+      "accounting_sha256": "b71d01ee90b3e9594b9d9f509385e09ec304353c1c490a5e0c3ccf6b861e7460"
+    },
+    {
+      "slot": 16,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6017,
+      "joint_tokens": 45982,
+      "accounting_sha256": "64eb95aab96f7e08189f7b948f2c41ba205317a274d784379b053fefa9dc8c27"
+    }
+  ]
+}

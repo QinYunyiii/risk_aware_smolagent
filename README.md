@@ -4,6 +4,15 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-14 · P2-D13 多任务故障恢复扩展实验完成。**
+16 个新 Train 实例均触发首次读取 503，获得 16 个合格检查点和 48 个有效标签。
+CONTINUE 成功 13/16，EPR 16/16，REPLAN 15/16。EPR 和 REPLAN 挽救了相同的 3 个均值任务，
+REPLAN 另有 1 项遗漏总额。EPR 的分支 Token 分别比 CONTINUE 和 REPLAN 少 43.7% 和 31.3%。
+两个已见模板、单一故障，仅限工程分析。未合并历史样本或训练。
+见[真实实验报告](docs/phase2/daily_reports/p2_d13_live_20261214_report.md)、
+[离线验收](docs/phase2/daily_reports/p2_d13_offline_20261214_report.md)和
+[配对明细](docs/phase2/audits/p2_d13_comparable_slots_20261214.json)。
+
 **2026-12-11：P2-D10-C5 离线修复与历史窗口验收通过。**
 复用服务器既有环境，仅以 CPU 精确复现 C4 全部 12 条历史请求的输入 Token 数。
 旧输入为 7,232 Tokens，压缩方案 A 为 5,935，独立规划方案 B 为 4,199；
