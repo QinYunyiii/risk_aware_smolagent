@@ -16,10 +16,10 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, D13, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .contracts import D11, D11B, D12, D12R1, D13, D13B, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
 from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
-                    D13_ROWS, SIZE, checked_size, pilot_size, select)
+                    D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
 
 COSTS = tuple(PARENT_LIMITS)
 CHECKS = {"result", "typed_result", "exact_orders", "exact_inventory", "idempotency_count",
@@ -91,17 +91,22 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
     result = dict(planned=size, audited=len(rows), pending=size-len(rows), coverage_at_least_five=overall["eligible"] >= 5,
                 totals=totals, overall=overall, by_template=strata, rows=rows, research_dataset_eligible=False)
     if recovery:
-        from .d12_tasks import ROW_COUNTS
-        counts = D13_ROWS if batch["stage"] == D13.stage else ROW_COUNTS
+        counts = input_rows(batch["stage"])
         require(batch["input_row_counts"] == list(counts), "pilot_size_strata")
         result["by_input_rows"] = {
             str(n): _group([r for r in rows if counts[r["slot"] - 1] == n], recovery=True)
             for n in sorted(set(counts))
         }
-    if batch["stage"] == D13.stage:
+    if batch["stage"] in (D13.stage, D13B.stage):
         result["by_block"] = {
             str(start // SIZE + 1): _group(rows[start:start+SIZE], recovery=True)
             for start in range(0, size, SIZE)
+        }
+    if batch["stage"] == D13B.stage:
+        split = batch["replication_size"]
+        result["by_cohort"] = {
+            "replication": _group(rows[:split], recovery=True),
+            "mean_followup": _group(rows[split:], recovery=True),
         }
     return result
 
@@ -194,11 +199,11 @@ def review(root: Path, *, protocol=D11) -> dict:
     require(pilot_protocol(protocol), "pilot_protocol")
     batch = read(root/protocol.manifest)
     size = checked_size(batch)
-    if protocol is not D13:
+    if protocol is not D13B:
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
         expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA,
-                    D12R1: D12R1_MANIFEST_SHA}[protocol]
+                    D12R1: D12R1_MANIFEST_SHA, D13: D13_MANIFEST_SHA}[protocol]
         require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
     else:
         validate_remote_manifest(root, batch, protocol=protocol)
@@ -275,6 +280,10 @@ def verify_d11b(root: Path) -> dict:
 
 def verify_d12r1(root: Path) -> dict:
     return _verify_batch(root, D12R1, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA)
+
+
+def verify_d13(root: Path) -> dict:
+    return _verify_batch(root, D13, D13_MANIFEST_SHA, D13_RESULTS_SHA)
 
 
 def _verify_batch(root: Path, protocol, manifest_sha: str, result_sha: str) -> dict:

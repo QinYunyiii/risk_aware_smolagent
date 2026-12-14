@@ -13,7 +13,7 @@ from risk_agent_epr.integration.fixtures import fixture_task
 from risk_agent_epr.integration.proposal import prospective_task, public_tools
 from .c6_offline import read
 from .d12_tasks import ROW_COUNTS, stress_instance
-from .contracts import C10, D11, D11B, D12, D12R1, D13, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
+from .contracts import C10, D11, D11B, D12, D12R1, D13, D13B, d13_protocol, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
 
 AUDITS = Path("docs/phase2/audits")
 HISTORY = Path("runs/phase2_p2_d10c10/p2_d10c10_20261214T085748Z_9867970e")
@@ -28,12 +28,25 @@ D12_MANIFEST_SHA = 'b7c5db776cb2749e018ee6a1e54bd7dcd8027d14e53b0007c135bb17d7cb
 D12_STOP_SHA = '067c5a07039ca38a5a3c01b69f5c3b1bb043b4bf77c531d708bd22ccf17b3aa3'
 D12R1_MANIFEST_SHA = "1b7b9b83d6917c0a1a747499242b64294a9546e36cd3203831bb317fb6e193ba"
 D12R1_RESULTS_SHA = "6a91c684b5af90633916b4cc83dfbf8183aadb9afb188a4b001c77b4c2388267"
+D13_MANIFEST_SHA = "aa4fe0b8a14f9d30d862ab6d40ba9a299dffc47460ef26445a5fedaeb931a642"
+D13_RESULTS_SHA = "d022be0fac86a03a7cf47eadaca8a914bff1c64ec353454d9625a934fc3f5f89"
 D13_ROWS = ROW_COUNTS * 2
+D13B_ROWS = D13_ROWS + ROW_COUNTS
+
+
+def input_rows(stage: str) -> tuple[int, ...]:
+    return {D13.stage: D13_ROWS, D13B.stage: D13B_ROWS}.get(stage, ROW_COUNTS)
+
+
+def template_at(stage: str, slot: int) -> str:
+    if stage == D13B.stage and slot > len(D13_ROWS):
+        return TEMPLATES[1]
+    return TEMPLATES[(slot - 1) % len(TEMPLATES)]
 
 
 def pilot_size(stage: str) -> int:
-    require(stage in (D11.stage, D11B.stage, D12.stage, D12R1.stage, D13.stage), "pilot_stage")
-    return len(D13_ROWS) if stage == D13.stage else SIZE
+    require(stage in (D11.stage, D11B.stage, D12.stage, D12R1.stage, D13.stage, D13B.stage), "pilot_stage")
+    return len(input_rows(stage))
 
 
 def batch_limits(size: int) -> dict:
@@ -49,11 +62,16 @@ def checked_size(batch: dict) -> int:
     require(len(batch["roster"]) == size and canonical_hash(batch["batch_limits"]) == canonical_hash(batch_limits(size))
             and all(type(row["slot"]) is int and row["slot"] == i
                     for i, row in enumerate(batch["roster"], 1)), "pilot_size")
-    if batch["stage"] == D13.stage:
-        require(batch.get("input_row_counts") == list(D13_ROWS)
+    if batch["stage"] in (D13.stage, D13B.stage):
+        require(batch.get("input_row_counts") == list(input_rows(batch["stage"]))
                 and batch.get("block_size") == SIZE
                 and len({row["run_id"] for row in batch["roster"]}) == size
                 and len({row["task"]["task_id"] for row in batch["roster"]}) == size, "pilot_d13_blocks")
+    if batch["stage"] == D13B.stage:
+        require(batch.get("replication_size") == len(D13_ROWS)
+                and batch.get("focused_template") == "iexp_" + TEMPLATES[1]
+                and all(r["task"]["template_id"] == "iexp_" + template_at(batch["stage"], r["slot"])
+                        for r in batch["roster"]), "pilot_d13b_cohorts")
     return size
 
 
@@ -77,11 +95,11 @@ def instance(root: Path, slot: int, *, protocol=D11):
     if protocol is D12R1:
         # The stopped batch had no admitted task. Preserve every frozen input.
         return instance(root, slot, protocol=D12)
-    kind = TEMPLATES[(slot - 1) % len(TEMPLATES)]
+    kind = template_at(protocol.stage, slot)
     n = 10000 + int(hashlib.sha256(f"{protocol.stage}|{SEED}|{slot}|v1".encode()).hexdigest()[:12], 16) % 90000
     task, contract = fixture_task(root, kind=kind, n=n, task_id=f"{protocol.namespace}_{kind}_{slot:02d}")
     if stress_protocol(protocol):
-        counts = D13_ROWS if protocol is D13 else ROW_COUNTS
+        counts = input_rows(protocol.stage)
         task = stress_instance(task, n, counts[slot - 1])
     # Keep the original injector, target, seed and public eligibility rule.
     _, _, fault, _ = prospective_task(root)
@@ -104,10 +122,13 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
     if stress_protocol(protocol):
         previous_batches.append((D11B, D11B_MANIFEST_SHA))
         manifest["input_row_counts"] = list(ROW_COUNTS)
-    if protocol is D13:
+    if d13_protocol(protocol):
         from .pilot_clock import clock_policy
         previous_batches.append((D12R1, D12R1_MANIFEST_SHA))
-        manifest.update(input_row_counts=list(D13_ROWS), block_size=SIZE, preconnect_clock=clock_policy())
+        manifest.update(input_row_counts=list(input_rows(protocol.stage)), block_size=SIZE, preconnect_clock=clock_policy())
+    if protocol is D13B:
+        previous_batches.append((D13, D13_MANIFEST_SHA))
+        manifest.update(replication_size=len(D13_ROWS), focused_template="iexp_" + TEMPLATES[1])
     for archived, expected in previous_batches:
         require(sha(root/archived.manifest) == expected, "pilot_prior_manifest")
         for row in read(root/archived.manifest)["roster"]:
@@ -150,8 +171,8 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
                     batch_stop="Stop on infrastructure, authorization, identity, evidence, cleanup or quota failure. "
                                "Keep audited task failure, abstention and no eligible CP without replacement.")
 
-    if protocol is D13:
-        previous = read(root/D12R1.manifest)
+    if d13_protocol(protocol):
+        previous = read(root/(D13 if protocol is D13B else D12R1).manifest)
         require(all(manifest[k] == previous[k] for k in (
             "budget", "model", "evaluator_only_fault", "source_eligibility", "prompt_hash", "verifier",
             "execution_order", "checkpoint", "proposed_grant_validity_seconds", "inference_policy",

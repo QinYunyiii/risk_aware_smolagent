@@ -108,18 +108,27 @@ D13 = GateProtocol('P2-D13','552b1c8d00506402291bd22c38728e72d4996857',
     'runs/phase2_p2_d13_offline/registration/acceptance_v1.json',
     'p2_d13_grant_v1','d13','P2_D13_SCOPED_',
     'D13_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+D13B = GateProtocol('P2-D13-B','c541d2f8397c651bacf40019d65bd06afb38e4c1',
+    'runs/phase2_p2_d13b_offline/registration/manifest_v1.json',
+    'runs/phase2_p2_d13b_offline/registration/acceptance_v1.json',
+    'p2_d13b_grant_v1','d13b','P2_D13B_SCOPED_',
+    'D13B_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
 
 
 def d12_protocol(protocol) -> bool:
     return protocol is D12 or protocol is D12R1
 
 
+def d13_protocol(protocol) -> bool:
+    return protocol is D13 or protocol is D13B
+
+
 def timed_pilot(protocol) -> bool:
-    return protocol is D12R1 or protocol is D13
+    return protocol is D12R1 or d13_protocol(protocol)
 
 
 def stress_protocol(protocol) -> bool:
-    return d12_protocol(protocol) or protocol is D13
+    return d12_protocol(protocol) or d13_protocol(protocol)
 
 
 def pilot_protocol(protocol):
