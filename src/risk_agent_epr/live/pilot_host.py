@@ -25,7 +25,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
-from .contracts import D11, bindings, receipt_scope, require, sha
+from .contracts import D11, pilot_protocol, bindings, receipt_scope, require, sha
 from .pilot import SIZE, select
 from .pilot_analysis import aggregate, audit_member
 from .runner import execute_live
@@ -34,12 +34,13 @@ from .runner import execute_live
 _ACTIVE = ContextVar("pilot_current_admission", default=None)
 
 
-def require_active_member(root, manifest, raw_manifest, grant, witness) -> None:
+def require_active_member(root, manifest, raw_manifest, grant, witness, *, protocol=D11) -> None:
     """A terminal witness alone cannot launch a member outside its batch turn."""
+    require(pilot_protocol(protocol), "pilot_protocol")
     active = _ACTIVE.get()
     require(active is not None and active[0] is witness and active[1] == receipt_scope(grant)
-            and active[2] == manifest["slot"] and raw_manifest == (root/D11.manifest).read_bytes()
-            and manifest == select(read(root/D11.manifest), grant["run_id"]), "pilot_not_current_slot")
+            and active[2] == manifest["slot"] and raw_manifest == (root/protocol.manifest).read_bytes()
+            and manifest == select(read(root/protocol.manifest), grant["run_id"]), "pilot_not_current_slot")
 
 
 def _listening() -> bool:
@@ -63,35 +64,36 @@ def _argv(root: Path, folder: Path) -> list[str]:
     return argv
 
 
-def prepare(root: Path) -> tuple:
+def prepare(root: Path, *, protocol=D11) -> tuple:
+    require(pilot_protocol(protocol), "pilot_protocol")
     require_clean_worktree(root)
-    batch = read(root/D11.manifest)
+    batch = read(root/protocol.manifest)
     require("slot" not in batch and len(batch["roster"]) == SIZE, "pilot_whole_roster")
-    validate_remote_evidence(root, batch, read(root/D11.acceptance), protocol=D11)
+    validate_remote_evidence(root, batch, read(root/protocol.acceptance), protocol=protocol)
     settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
     require(bool(settings.resolve_api_key()), "pilot_local_credentials")
     tls_metadata(settings)
     folder = root/batch["private_output"]
     require(not folder.exists() and folder.resolve() == folder and not _listening(), "pilot_output_or_port_in_use")
     require(shutil.disk_usage(root).free > 2*1024**3, "pilot_disk")
-    return batch, _argv(root, folder), git_head(root), sha(root/D11.manifest)
+    return batch, _argv(root, folder), git_head(root), sha(root/protocol.manifest)
 
 
-def _confirmed(root, batch, head, manifest_sha, event, reference):
+def _confirmed(root, batch, head, manifest_sha, event, reference, *, protocol=D11):
     settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
     start = datetime.now(timezone.utc)
     end = start + timedelta(seconds=batch["proposed_grant_validity_seconds"])
     event_id = "user:tty:" + uuid.uuid4().hex
-    require(event == f"批准执行 {D11.stage} {head} {manifest_sha} {reference}", "pilot_confirmation")
+    require(event == f"批准执行 {protocol.stage} {head} {manifest_sha} {reference}", "pilot_confirmation")
     grants = {}
     for row in batch["roster"]:
         member = select(batch, row["run_id"])
-        grant = dict(bindings(member, manifest_sha, head, settings, protocol=D11),
+        grant = dict(bindings(member, manifest_sha, head, settings, protocol=protocol),
                      reference=reference, nonce=secrets.token_hex(32), issued_at=start.isoformat(),
                      expires_at=end.isoformat(), evidence_role=MODE)
         witness = witness_c6_user_message(user_message=event, user_event_id=event_id, final_head=head,
             manifest_sha256=manifest_sha, approval_reference=reference, scope_hash=receipt_scope(grant),
-            issued_at=grant["issued_at"], expires_at=grant["expires_at"], protocol=D11)
+            issued_at=grant["issued_at"], expires_at=grant["expires_at"], protocol=protocol)
         grants[row["run_id"]] = (grant, witness)
     scope = dict(head=head, manifest_sha256=manifest_sha, issued_at=start.isoformat(), expires_at=end.isoformat(),
                  event_sha256=hashlib.sha256(event.encode()).hexdigest(), source="controlling_terminal",
@@ -144,14 +146,14 @@ def sequence(batch, folder, dispatch, verify):
     return aggregate(batch, rows)
 
 
-def run(root: Path) -> dict:
+def run(root: Path, *, protocol=D11) -> dict:
     os.umask(0o077)
-    batch, argv, head, manifest_sha = prepare(root)
+    batch, argv, head, manifest_sha = prepare(root, protocol=protocol)
     folder = root/batch["private_output"]
-    reference = D11.approval_prefix + uuid.uuid4().hex[:16]
-    expected = f"批准执行 {D11.stage} {head} {manifest_sha} {reference}"
+    reference = protocol.approval_prefix + uuid.uuid4().hex[:16]
+    expected = f"批准执行 {protocol.stage} {head} {manifest_sha} {reference}"
     prompt = (
-        "P2-D11 单次多任务工程实验。仅确认共享基础设施。\n"
+        f"{protocol.stage} 单次多任务工程实验。仅确认共享基础设施。\n"
         "8 个新实例串行，每项 1 个 Source，合格后 CONTINUE → EPR → REPLAN。\n"
         "自部署 worker-0，临时转发 1 条，身份 SSH 最多 16 次，CPU 计量 SSH 最多 8 条，GET 最多 8 次。\n"
         "校验权重合计只读最多 131.1 GB。最多 152 次生成、947456 Token、7200 秒任务时间。\n"
@@ -159,16 +161,16 @@ def run(root: Path) -> dict:
         "授权将一次性消费，预检失败也不能复用。按 Ctrl+C 取消。\n"
         f"批次 {batch['batch_id']}，请保持此窗口打开。")
     event = terminal_confirmation(prompt, expected)
-    require(prepare(root) == (batch, argv, head, manifest_sha), "pilot_delivery_changed")
-    grants, scope = _confirmed(root, batch, head, manifest_sha, event, reference)
+    require(prepare(root, protocol=protocol) == (batch, argv, head, manifest_sha), "pilot_delivery_changed")
+    grants, scope = _confirmed(root, batch, head, manifest_sha, event, reference, protocol=protocol)
     folder.mkdir(parents=True, exist_ok=False, mode=0o700)
     write_json(folder/"scope.json", scope)
     failures = CandidateAuditFailure()
     child = None
     try:
         ledger = _open_local_ledger()
-        ledger.claim_record("d11:batch:"+batch["batch_id"], canonical_hash(scope))
-        ledger.claim_record("d11:approval:"+reference, canonical_hash(scope))
+        ledger.claim_record(protocol.namespace+":batch:"+batch["batch_id"], canonical_hash(scope))
+        ledger.claim_record(protocol.namespace+":approval:"+reference, canonical_hash(scope))
         with (folder/"forward.stderr").open("xb") as err:
             child = subprocess.Popen(argv, env={k:v for k,v in os.environ.items() if k != "RISK_AGENT_API_KEY"},
                                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, start_new_session=True)
@@ -183,11 +185,11 @@ def run(root: Path) -> dict:
             token = _ACTIVE.set((witness, receipt_scope(grant), spec["slot"]))
             try:
                 with (folder/f"task_{spec['slot']:02d}.log").open("x") as out, redirect_stdout(out), redirect_stderr(out):
-                    execute_live(root=root, grant_bytes=canonical_bytes(grant), confirmation_witness=witness, protocol=D11)
+                    execute_live(root=root, grant_bytes=canonical_bytes(grant), confirmation_witness=witness, protocol=protocol)
             finally:
                 _ACTIVE.reset(token)
 
-        report = sequence(batch, folder, dispatch, lambda item: audit_member(root, batch, item, scope))
+        report = sequence(batch, folder, dispatch, lambda item: audit_member(root, batch, item, scope, protocol=protocol))
     except BaseException as exc:
         failures.set_primary(exc, "pilot")
         raise

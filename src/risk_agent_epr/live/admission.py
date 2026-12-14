@@ -28,7 +28,7 @@ from risk_agent_epr.integration.controller import frozen_binding
 from risk_agent_epr.integration.budget import LIMITS, SOURCE_LIMITS
 from .contracts import (BASE, MANIFEST, ACCEPTANCE, ROLE, ACTIONS, ORDER, PARENT_LIMITS,
     PREFLIGHT_LIMITS, require, sha, bindings, validate_grant, receipt_scope, checkpoint_slot,
-    C4, C6, D11, remote_protocol, c6_protocol, registered_protocol)
+    C4, C6, pilot_protocol, remote_protocol, c6_protocol, registered_protocol)
 
 _FACTORY = object()
 
@@ -72,9 +72,9 @@ class SingleTaskParent:
         self.renderer_lease = None
         self.current_context_identity = None
         self.claim_progress = {}
-        if protocol is D11:
+        if pilot_protocol(protocol):
             from .pilot import instance
-            task, self.contract, fault, _ = instance(root, manifest['slot'])
+            task, self.contract, fault, _ = instance(root, manifest['slot'], protocol=protocol)
             require(canonical_hash(task_to_dict(task)) == manifest['task']['task_spec_hash'], 'pilot_task_binding')
         else:
             task, self.contract, fault, _ = prospective_task(root)
@@ -107,7 +107,7 @@ class SingleTaskParent:
             raise
 
     def _initialize_storage(self, sample):
-        approval = self.reference + ':' + self.run_id if self.protocol is D11 else self.reference
+        approval = self.reference + ':' + self.run_id if pilot_protocol(self.protocol) else self.reference
         for kind,value in (('approval',approval),('nonce',self.grant['nonce']),('run',self.run_id)):
             self.claim_progress[kind] = 'attempting'
             self.ledger.claim_record(self.protocol.namespace+':'+kind+':'+value,self.digest)
@@ -436,9 +436,9 @@ def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, l
     validate_grant(grant, expected, now=datetime.now(timezone.utc), fixture=offline,protocol=protocol)
     if not offline:
         require_clean_worktree(root)
-        if protocol is D11:
+        if pilot_protocol(protocol):
             from .pilot_host import require_active_member
-            require_active_member(root, manifest, raw_manifest, grant, witness)
+            require_active_member(root, manifest, raw_manifest, grant, witness, protocol=protocol)
         require(directory == root.resolve()/manifest['private_output'] and not directory.exists(), 'new_exact_run')
         require_user_confirmation_witness(witness, scope_hash=receipt_scope(grant), now=datetime.now(timezone.utc))
         import subprocess

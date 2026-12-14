@@ -49,6 +49,10 @@ remote_models/
 
 # Experiment outputs, checkpoints, and derived data
 runs/*
+# D11-B deployment details stay on the execution host. Publish digests only.
+/docs/phase2/audits/p2_d11b_manifest_v1.json
+/docs/phase2/audits/p2_d11b_acceptance_v1.json
+/docs/phase2/audits/p2_d11b_test_freeze.json
 checkpoints/
 **/checkpoints/
 *.checkpoint

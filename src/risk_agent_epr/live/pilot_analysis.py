@@ -1,4 +1,4 @@
-"""Reconcile immutable D11 evidence, then compute descriptive paired statistics."""
+"""Reconcile immutable pilot evidence, then compute descriptive paired statistics."""
 from __future__ import annotations
 
 from collections import Counter
@@ -16,8 +16,8 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
-from .pilot import SIZE, select
+from .contracts import D11, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .pilot import AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, SIZE, select
 
 COSTS = tuple(PARENT_LIMITS)
 CHECKS = {"result", "typed_result", "exact_orders", "exact_inventory", "idempotency_count",
@@ -92,7 +92,7 @@ def _claims(items: dict[str, str]) -> None:
                     "pilot_ledger_binding")
 
 
-def extract_row(directory: Path, member: dict, audit: dict) -> dict:
+def extract_row(directory: Path, member: dict, audit: dict, *, protocol=D11) -> dict:
     """Read the original status, label and exact incremental cost of each branch."""
     result = read(directory/"final_result.json")
     account = read(directory/"accounting.json")
@@ -109,7 +109,7 @@ def extract_row(directory: Path, member: dict, audit: dict) -> dict:
     require([b["action"] for b in result["branches"]] == (list(ORDER) if eligible else []), "pilot_branch_set")
     if eligible:
         pair = read(directory/"checkpoint_binding.json")
-        require(source["checkpoint_id"] == checkpoint_slot(member, protocol=D11)
+        require(source["checkpoint_id"] == checkpoint_slot(member, protocol=protocol)
                 and all(pair[k] == member["task"][k] for k in
                         ("task_spec_hash", "answer_contract_hash", "public_task_view_hash")), "pilot_captured_task")
     statuses, labels = {}, {}
@@ -139,22 +139,22 @@ def extract_row(directory: Path, member: dict, audit: dict) -> dict:
                 original_gate=audit["verdict"]["status"])
 
 
-def audit_member(root: Path, batch: dict, item: dict, scope: dict) -> dict:
+def audit_member(root: Path, batch: dict, item: dict, scope: dict, *, protocol=D11) -> dict:
     member = select(batch, item["run_id"])
     directory = root / member["private_output"]
-    audit = audit_run(directory, expected_protocol=D11)
+    audit = audit_run(directory, expected_protocol=protocol)
     parent = read(directory/"parent_receipt.json")
     grant = parent["grant"]
     settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
-    expected = bindings(member, sha(root/D11.manifest), scope["head"], settings, protocol=D11)
-    validate_grant(grant, expected, now=datetime.fromisoformat(scope["issued_at"]), fixture=False, protocol=D11)
+    expected = bindings(member, sha(root/protocol.manifest), scope["head"], settings, protocol=protocol)
+    validate_grant(grant, expected, now=datetime.fromisoformat(scope["issued_at"]), fixture=False, protocol=protocol)
     digest = receipt_scope(grant)
     require(grant["issued_at"] == scope["issued_at"] and grant["expires_at"] == scope["expires_at"]
             and digest == parent["grant_digest"] == scope["grants"][item["run_id"]]
             and grant["reference"] == scope["reference"] and parent["confirmation_sha256"] == scope["event_sha256"]
             and audit["evidence_role"] == "LIVE_SINGLE_TASK_ENGINEERING", "pilot_live_scope")
-    _claims({"d11:approval:"+grant["reference"]+":"+item["run_id"]: digest,
-             "d11:nonce:"+grant["nonce"]: digest, "d11:run:"+item["run_id"]: digest})
+    _claims({protocol.namespace+":approval:"+grant["reference"]+":"+item["run_id"]: digest,
+             protocol.namespace+":nonce:"+grant["nonce"]: digest, protocol.namespace+":run:"+item["run_id"]: digest})
     release = read(directory/"renderer_release.json")
     frames = [decode_frame(line) for line in (directory/"renderer_channel/stdout.raw").read_bytes().splitlines(keepends=True)]
     require(frames == [release["hello"], *[r["response"] for r in release["measurement_records"]], release["closed_frame"]],
@@ -163,22 +163,28 @@ def audit_member(root: Path, batch: dict, item: dict, scope: dict) -> dict:
     require(read(get)["worker_id"] == "worker-0" and read(get)["http_status"] == 200 and
             all(w["http_status"] == 200 for p in read(directory/"accounting.json")["providers"] for w in p["wire"]),
             "pilot_http_receipts")
-    return extract_row(directory, member, audit)
+    return extract_row(directory, member, audit, protocol=protocol)
 
 
-def review(root: Path) -> dict:
+def review(root: Path, *, protocol=D11) -> dict:
     """Read back the confirmed roster. Missing suffixes can never become observations."""
     from .c6_remote_proposal import validate_remote_manifest
-    batch = read(root/D11.manifest)
-    validate_remote_manifest(root, batch, protocol=D11)
+    require(pilot_protocol(protocol), "pilot_protocol")
+    batch = read(root/protocol.manifest)
+    if protocol is D11:
+        # Read-only replay binds the archived roster, not today's dependency tree.
+        # Live admission always regenerates the entire manifest.
+        require(sha(root/protocol.manifest) == D11_MANIFEST_SHA, "pilot_archived_manifest")
+    else:
+        validate_remote_manifest(root, batch, protocol=protocol)
     folder = root/batch["private_output"]
     scope = read(folder/"scope.json")
-    event = f"批准执行 {D11.stage} {scope['head']} {sha(root/D11.manifest)} {scope['reference']}"
-    require(scope["source"] == "controlling_terminal" and scope["manifest_sha256"] == sha(root/D11.manifest)
+    event = f"批准执行 {protocol.stage} {scope['head']} {sha(root/protocol.manifest)} {scope['reference']}"
+    require(scope["source"] == "controlling_terminal" and scope["manifest_sha256"] == sha(root/protocol.manifest)
             and scope["event_sha256"] == hashlib.sha256(event.encode()).hexdigest()
             and list(scope["grants"]) == [s["run_id"] for s in batch["roster"]], "pilot_batch_confirmation")
-    _claims({"d11:batch:"+batch["batch_id"]: canonical_hash(scope),
-             "d11:approval:"+scope["reference"]: canonical_hash(scope)})
+    _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
+             protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope)})
     rows = []
     for spec in batch["roster"]:
         i = spec["slot"]
@@ -187,7 +193,7 @@ def review(root: Path) -> dict:
             continue
         require(i == len(rows)+1 and read(folder/f"start_{i:02d}.json") ==
                 dict(slot=i, run_id=spec["run_id"], attempt=1), "pilot_missing_predecessor")
-        row = audit_member(root, batch, spec, scope)
+        row = audit_member(root, batch, spec, scope, protocol=protocol)
         require(canonical_hash(row) == canonical_hash(read(checkpoint)), "pilot_replay_disagreement")
         rows.append(row)
     report = aggregate(batch, rows)
@@ -208,3 +214,18 @@ def review(root: Path) -> dict:
     return dict(report, execution_head=scope["head"], manifest_sha256=scope["manifest_sha256"],
                 status="COMPLETE" if complete else "BLOCKED_OR_IN_PROGRESS", started=len(started),
                 unstarted=SIZE-len(started), attempted_unaudited=len(started)-len(rows), automatic_retries=0)
+
+
+def verify_d11(root: Path) -> dict:
+    """Replay every sealed predecessor member, including its four null labels."""
+    path = root / AUDITS / "p2_d11_live_20261214_results.json"
+    require(sha(path) == D11_RESULTS_SHA, "pilot_prior_results")
+    previous = read(path)
+    report = review(root, protocol=D11)
+    original = root/read(root/D11.manifest)["private_output"]/"report.json"
+    require(report["status"] == "COMPLETE" and report["audited"] == SIZE
+            and sha(original) == previous["private_report_sha256"]
+            and canonical_hash(report) == canonical_hash({key: previous[key] for key in report}),
+            "pilot_prior_evidence")
+    return dict(manifest_sha256=D11_MANIFEST_SHA, results_sha256=D11_RESULTS_SHA,
+                report_sha256=sha(original), audited=report["audited"])

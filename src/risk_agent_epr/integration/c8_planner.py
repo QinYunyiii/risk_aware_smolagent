@@ -30,7 +30,7 @@ Omit inapplicable fields. Emit no null placeholders, extra text, code, writes or
 There is no correction turn. The original final_answer is separate and follows validation and execution."""
 
 
-def _bind_filtered_metrics(fields: dict, body: dict) -> None:
+def _bind_filtered_metrics(fields: dict, body: dict, *, bind_minimum: bool = False) -> None:
     """Use only flat, same-source, same-scope public metrics with a unique measure."""
     obligations = body["obligations"]
     metrics = [o for o in obligations if o["required_semantics"] in ("mean", "sum", "row_count")]
@@ -65,6 +65,8 @@ def _bind_filtered_metrics(fields: dict, body: dict) -> None:
                [scope[:i+1] for i in range(len(scope))]):
         return
     required = len(source) + len(scope) + len(metrics)
+    if bind_minimum and required < MAX_CONTROLLED_TOOLS:
+        step["minItems"] = required
     if required == MAX_CONTROLLED_TOOLS:
         step["minItems"] = required
         for name in ("tool_attempts", "agent_steps"):
@@ -73,10 +75,11 @@ def _bind_filtered_metrics(fields: dict, body: dict) -> None:
 
 class C8PlanGenerator(C7PlanGenerator):
     prompt = PROMPT
+    bind_minimum = False
 
     def bound_schema(self, context) -> dict:
         schema = super().bound_schema(context)
-        _bind_filtered_metrics(schema["properties"], context.body)
+        _bind_filtered_metrics(schema["properties"], context.body, bind_minimum=self.bind_minimum)
         return schema
 
     def check_candidate(self, raw: dict, schema: dict) -> None:
