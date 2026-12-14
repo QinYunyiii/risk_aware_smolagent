@@ -12,7 +12,7 @@ from risk_agent.intervention.live_preflight import require_clean_worktree,git_he
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent_epr.integration.identity_observation import checked_path,checked_json
 from risk_agent_epr.integration.cpu_calibration import MEASUREMENT,MEASUREMENT_SHA256
-from .contracts import (C6_REMOTE, C7, C8, C9, audited_planner_protocol, planner_for,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, audited_planner_protocol, chain_protocol, planner_for,
                         remote_protocol, require, scoped_inference_protocol, self_hosted_inference_policy, sha)
 from .c6_proposal import manifest_c6,c6_dependencies,verify_c5
 from .c6_offline import read
@@ -33,6 +33,10 @@ C7_DELIVERY_SHA = 'acda9e910391e6c922ed12d3b34b37d9f8e2e20679767299e250d909e6142
 
 C8_DELIVERY = 'docs/phase2/audits/p2_d10c8_delivery_manifest.json'
 C8_DELIVERY_SHA = '2fb65afa606de0b58ffd79b1afcb6ff92aa7bdb399e358238ccd2a1f2d127c77'
+
+
+C9_DELIVERY = 'docs/phase2/audits/p2_d10c9_delivery_manifest.json'
+C9_DELIVERY_SHA = '376dccede190ff0bcdd409640bacbe3894c3566e2f8abc8ed45c44cab7901cde'
 
 
 def _verify_delivery(root, path, expected_sha, commit):
@@ -62,9 +66,12 @@ def verify_c6_history(root, *, protocol=C6_REMOTE):
     if scoped_inference_protocol(protocol):
         _verify_delivery(root, C7_DELIVERY, C7_DELIVERY_SHA, C8.base)
         result.update(c7_commit=C8.base,c7_delivery_sha256=C7_DELIVERY_SHA)
-    if protocol is C9:
+    if chain_protocol(protocol):
         _verify_delivery(root, C8_DELIVERY, C8_DELIVERY_SHA, C9.base)
         result.update(c8_commit=C9.base,c8_delivery_sha256=C8_DELIVERY_SHA)
+    if protocol is C10:
+        _verify_delivery(root, C9_DELIVERY, C9_DELIVERY_SHA, C10.base)
+        result.update(c9_commit=C10.base,c9_delivery_sha256=C9_DELIVERY_SHA)
     return result
 
 
@@ -100,7 +107,9 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
         if scoped_inference_protocol(protocol):
             value['inference_policy'] = self_hosted_inference_policy()
             value['entry']['confirmation_scope'] = 'single_gate_shared_infrastructure'
-            value['previous_manifest_sha256'] = C8_DELIVERY_SHA if protocol is C9 else C7_DELIVERY_SHA
+            value['previous_manifest_sha256'] = {
+                C8: C7_DELIVERY_SHA, C9: C8_DELIVERY_SHA, C10: C9_DELIVERY_SHA,
+            }[protocol]
             value['task']['task_selection'] = f'Same-instance engineering check under {protocol.stage.split("-")[-1]} only'
         else:
             value['task']['task_selection'] = 'Proposed same-instance engineering check, pending separate C7 approval'

@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import MODE
 from risk_agent_epr.integration.planner import CandidateTool
-from .contracts import C7, C9, ROLE, require, receipt_scope, self_hosted_inference_policy, scoped_inference_protocol, planner_for
+from .contracts import C7, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy, scoped_inference_protocol, planner_for
 from .c6_offline import read
 
 
@@ -122,7 +122,7 @@ def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: 
                 and digest(raw) == candidate["candidate_hash"] == inner["candidate_plan_hash"]
                 and candidate["context_hash"] == registered["context_hash"], "C8_candidate_payload")
         planner.check_candidate(raw, schema)
-    if protocol is C9:
+    if chain_protocol(protocol):
         require(all(event["index"] == index and event["value_hash"] == digest(event["value"])
                     for index, event in enumerate(events, 1)), "C9_event_integrity")
         if inner["status"] == "CANDIDATE_PARSE_FAILURE":

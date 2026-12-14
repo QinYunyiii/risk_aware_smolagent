@@ -3,7 +3,8 @@ from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import C6_REMOTE,C7,C8,C9,scoped_inference_protocol,audited_planner_protocol,remote_protocol,require,sha
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, chain_protocol, scoped_inference_protocol,
+                        audited_planner_protocol, remote_protocol, require, sha)
 from .c6_remote_protocol import digest
 
 
@@ -14,13 +15,19 @@ def remote_suites(root,protocol=C6_REMOTE):
         groups['c7_new'] = ['tests/test_p2_d10c7.py']
     if scoped_inference_protocol(protocol):
         groups['c8_new'] = ['tests/test_p2_d10c8.py']
-    if protocol is C9:
+    if chain_protocol(protocol):
         groups['c9_new'] = ['tests/test_p2_d10c9.py']
+    if protocol is C10:
+        groups['c10_new'] = ['tests/test_p2_d10c10.py']
     return groups
 
 
 def previous_suites(root, protocol):
-    if protocol is C9:
+    if protocol is C10:
+        path = root/'docs/phase2/audits/p2_d10c9_test_freeze.json'
+        require(sha(path) == 'bb09b78fa9fddce8c1c7fc70998f9fde16d83a55887dc01d3c018f8182d48f78',
+                'C10_previous_freeze_changed')
+    elif protocol is C9:
         path = root/'docs/phase2/audits/p2_d10c8_test_freeze.json'
         require(sha(path) == '07e1dc3e5fce5d09ba1504749ce818c4aedf4a9be5b8467de61c38710b939e83',
                 'C9_previous_freeze_changed')

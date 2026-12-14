@@ -132,13 +132,13 @@ def _operations(variant: dict) -> list[str]:
     return op["enum"] if "enum" in op else [op["const"]]
 
 
-def _step_schema() -> dict:
+def _step_schema(adapter: TypeAdapter, variant_fields: frozenset[str]) -> dict:
     """Factor common constraints without $refs outside the nested candidate tool.
 
     The shared properties validate field values. Each closed variant separately
     allows the exact keys of that operation and binds its output type.
     """
-    document = _STEP.json_schema()
+    document = adapter.json_schema()
     variants = _inline(document, document["$defs"])["oneOf"]
     common = ["step_id", "operation", "expected_output_type"]
     fields = {}
@@ -147,7 +147,7 @@ def _step_schema() -> dict:
         variant["required"] = [k for k in variant["required"] if k not in common]
         properties = variant["properties"]
         for key, constraint in properties.items():
-            if key in ("operation", "expected_output_type"):
+            if key in variant_fields:
                 continue
             if fields.setdefault(key, constraint) != constraint:
                 raise ValueError("nonuniform_step_field:" + key)
@@ -157,11 +157,14 @@ def _step_schema() -> dict:
 
 class C7PlanGenerator(PlanGenerator):
     prompt = PROMPT
+    step_adapter = _STEP
+    variant_fields = frozenset({"operation", "expected_output_type"})
 
     def __init__(self, root):
         super().__init__(root)
         fields = self.schema["properties"]
-        fields["steps"].update(minItems=1, maxItems=MAX_CONTROLLED_TOOLS, items=_step_schema())
+        fields["steps"].update(minItems=1, maxItems=MAX_CONTROLLED_TOOLS,
+                               items=_step_schema(self.step_adapter, self.variant_fields))
         fields["budget_estimate"] = _inline(_Estimate.model_json_schema(), {})
         for key in ("joint_tokens", "model_requests"):
             fields["budget_estimate"]["properties"][key] = {"const": 0}
@@ -203,7 +206,7 @@ class C7PlanGenerator(PlanGenerator):
                 if step["operation"] not in operations:
                     raise ValueError(f"steps[{index}].operation_not_public")
                 field = f"steps[{index}]"
-                _STEP.validate_python(step, strict=True)
+                self.step_adapter.validate_python(step, strict=True)
             field = "budget_estimate"
             estimate = _Estimate.model_validate(raw["budget_estimate"], strict=True)
         except ValidationError as exc:
