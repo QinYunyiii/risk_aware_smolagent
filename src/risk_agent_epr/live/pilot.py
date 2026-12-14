@@ -13,7 +13,7 @@ from risk_agent_epr.integration.fixtures import fixture_task
 from risk_agent_epr.integration.proposal import prospective_task, public_tools
 from .c6_offline import read
 from .d12_tasks import ROW_COUNTS, stress_instance
-from .contracts import C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, d13_protocol, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
+from .contracts import C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, d13_protocol, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
 
 AUDITS = Path("docs/phase2/audits")
 HISTORY = Path("runs/phase2_p2_d10c10/p2_d10c10_20261214T085748Z_9867970e")
@@ -36,7 +36,9 @@ D13B_STARTED = 4
 D13C_ROWS = D13B_ROWS[D13B_STARTED:]
 D13C_STARTED = 1
 # Both continuations retain the original D13-B positions, including missing cells.
-SUFFIX_START = {D13C.stage: D13B_STARTED, D13CR1.stage: D13B_STARTED + D13C_STARTED}
+D13CR1_STARTED = 1
+SUFFIX_START = {D13C.stage: D13B_STARTED, D13CR1.stage: D13B_STARTED + D13C_STARTED,
+                D13CR2.stage: D13B_STARTED + D13C_STARTED + D13CR1_STARTED}
 D13C_BLOCKS = (SIZE - D13B_STARTED, SIZE, SIZE)
 
 
@@ -161,8 +163,11 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
     if protocol.stage in SUFFIX_START:
         from .pilot_analysis import D13B_MANIFEST_SHA, D13C_MANIFEST_SHA
         previous_batches.append((D13B, D13B_MANIFEST_SHA))
-        if protocol is D13CR1:
+        if protocol in (D13CR1, D13CR2):
             previous_batches.append((D13C, D13C_MANIFEST_SHA))
+        if protocol is D13CR2:
+            from .pilot_analysis import D13CR1_MANIFEST_SHA
+            previous_batches.append((D13CR1, D13CR1_MANIFEST_SHA))
         start = SUFFIX_START[protocol.stage]
         blocks = suffix_blocks(protocol.stage)
         manifest.pop("block_size")
@@ -175,6 +180,8 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
             archived_roster = archived_roster[:D13B_STARTED]
         elif archived is D13C:
             archived_roster = archived_roster[:D13C_STARTED]
+        elif archived is D13CR1:
+            archived_roster = archived_roster[:D13CR1_STARTED]
         for row in archived_roster:
             previous = row["task"]
             ids.add(previous["task_id"])
@@ -216,9 +223,9 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
                                "Keep audited task failure, abstention and no eligible CP without replacement.")
 
     if d13_protocol(protocol):
-        previous = read(root/{D13: D12R1, D13B: D13, D13C: D13B, D13CR1: D13C}[protocol].manifest)
+        previous = read(root/{D13: D12R1, D13B: D13, D13C: D13B, D13CR1: D13C, D13CR2: D13CR1}[protocol].manifest)
         if protocol.stage in SUFFIX_START:
-            skipped = D13B_STARTED if protocol is D13C else D13C_STARTED
+            skipped = {D13C: D13B_STARTED, D13CR1: D13C_STARTED, D13CR2: D13CR1_STARTED}[protocol]
             for old_item, new_item in zip(previous["roster"][skipped:], roster, strict=True):
                 require(old_item["run_id"] != new_item["run_id"]
                         and {**old_item, "run_id": new_item["run_id"], "slot": old_item["slot"] - skipped}

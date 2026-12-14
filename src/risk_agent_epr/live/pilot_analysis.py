@@ -16,11 +16,13 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
 from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
 
+D13CR1_MANIFEST_SHA = "f53712479eef4ce599a9772a2888fc016bf4c0eea89ff1c3b2613da09c0dfe09"
+D13CR1_STOP_SHA = "b99a71a63d802dd15c49ec164db26fcc0e50f8c0e6e7a0681d4f8a56dea73e68"
 D13C_MANIFEST_SHA = "b2c0393983df1204108c9dbe7f9a62ad023acc6b2eabdb6006c42688c65da496"
 D13C_STOP_SHA = "797f3de8237cf248ddfa7fb1f1e956775658685abfd281bcb7d512f12cdf5d83"
 D13B_MANIFEST_SHA = "0efe0ae81e0310442d954b5134f61850243972f346e48246e6b589db6d6cc29e"
@@ -106,13 +108,13 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
             str(start // SIZE + 1): _group(rows[start:start+SIZE], recovery=True)
             for start in range(0, size, SIZE)
         }
-    if batch["stage"] in (D13C.stage, D13CR1.stage):
+    if batch["stage"] in (D13C.stage, D13CR1.stage, D13CR2.stage):
         result["by_block"] = {}
         offset = 0
         for index, count in enumerate(batch["block_sizes"], 1):
             result["by_block"][str(index)] = _group(rows[offset:offset+count], recovery=True)
             offset += count
-    if batch["stage"] in (D13B.stage, D13C.stage, D13CR1.stage):
+    if batch["stage"] in (D13B.stage, D13C.stage, D13CR1.stage, D13CR2.stage):
         split = batch["replication_size"]
         result["by_cohort"] = {
             "replication": _group(rows[:split], recovery=True),
@@ -228,7 +230,11 @@ def review(root: Path, *, protocol=D11) -> dict:
     require(pilot_protocol(protocol), "pilot_protocol")
     batch = read(root/protocol.manifest)
     size = checked_size(batch)
-    if protocol is D13C:
+    if protocol is D13CR1:
+        require(sha(root/protocol.manifest) == D13CR1_MANIFEST_SHA, "pilot_d13cr1_archived_manifest")
+        _check_stopped_tree(root / batch["private_output"], root / AUDITS / "p2_d13cr1_stopped_20261215_results.json",
+                            D13CR1_STOP_SHA, "d13cr1")
+    elif protocol is D13C:
         require(sha(root/protocol.manifest) == D13C_MANIFEST_SHA, "pilot_d13c_archived_manifest")
         _check_stopped_tree(root / batch["private_output"], root / AUDITS / "p2_d13c_stopped_20261215_results.json",
                             D13C_STOP_SHA, "d13c")
@@ -320,6 +326,21 @@ def verify_d13b_stop(root: Path) -> dict:
             and report["status"] == previous["official_status"], "pilot_d13b_stop_evidence")
     return dict(manifest_sha256=D13B_MANIFEST_SHA, stopped_summary_sha256=D13B_STOP_SHA,
                 process_check_sha256=sha(path), started=4, audited=3, unstarted=20)
+
+
+def verify_d13cr1_stop(root: Path) -> dict:
+    """Keep the incomplete first task out of all comparisons and never allow its replay."""
+    report = review(root, protocol=D13CR1)
+    previous = read(root / AUDITS / "p2_d13cr1_stopped_20261215_results.json")
+    require(previous["status"] == "BLOCKED" and previous["retry_allowed"] is False
+            and (report["started"], report["audited"], report["unstarted"]) == (1, 0, 18)
+            and previous["incident"]["receipt_error"] == "D10C4_C7_parent_provenance"
+            and previous["incident"]["considered_in_comparisons"] is False
+            and previous["forward_released"] and previous["renderer_closed"] and previous["clients_closed"]
+            and all(report[k] == previous[k] for k in report if k != "status")
+            and report["status"] == previous["official_status"], "pilot_d13cr1_stop_evidence")
+    return dict(manifest_sha256=D13CR1_MANIFEST_SHA, stopped_summary_sha256=D13CR1_STOP_SHA,
+                started=1, audited=0, unstarted=18)
 
 
 def verify_d13c_stop(root: Path) -> dict:

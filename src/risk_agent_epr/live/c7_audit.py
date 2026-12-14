@@ -9,8 +9,46 @@ from types import SimpleNamespace
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import MODE
 from risk_agent_epr.integration.planner import CandidateTool
-from .contracts import C7, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy, scoped_inference_protocol, planner_for
+from .contracts import (C7, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy,
+                        scoped_inference_protocol, planner_for, timed_pilot, sha)
 from .c6_offline import read
+
+
+def verify_parent_provenance(directory: Path, parent: dict, synthetic: bool, protocol) -> None:
+    """Bind live pilots to the original batch and ledger, even after local delegation ends."""
+    grant = parent["grant"]
+    role = ROLE if synthetic else MODE
+    if not synthetic and timed_pilot(protocol):
+        from .pilot_analysis import verify_scope, _claims
+        from .pilot_delegation import MODE as delegated
+        folder = directory.resolve().parent.parent
+        root = folder.parents[2]
+        manifest = root / protocol.manifest
+        require(sha(manifest) == grant["manifest_sha256"], "C7_pilot_manifest")
+        batch = read(manifest)
+        require(folder == root / batch["private_output"] and directory.resolve() == folder/"tasks"/grant["run_id"],
+                "C7_pilot_directory")
+        scope = read(folder / "scope.json")
+        verify_scope(batch, protocol, scope, grant["manifest_sha256"])
+        if "delegation_sha256" in batch["entry"]:
+            role = delegated
+            require(grant.get("delegation_sha256") == batch["entry"]["delegation_sha256"], "C7_delegation_digest")
+        else:
+            require("delegation_sha256" not in grant, "C7_terminal_only")
+        digest = receipt_scope(grant)
+        require(scope["head"] == grant["final_head"] and scope["reference"] == grant["reference"]
+                and scope["event_sha256"] == parent["confirmation_sha256"]
+                and scope["issued_at"] == grant["issued_at"] and scope["expires_at"] == grant["expires_at"]
+                and scope["grants"].get(grant["run_id"]) == parent["grant_digest"] == digest, "C7_pilot_event")
+        _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
+                 protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope),
+                 protocol.namespace+":nonce:"+grant["nonce"]: digest,
+                 protocol.namespace+":run:"+grant["run_id"]: digest,
+                 protocol.namespace+":approval:"+grant["reference"]+":"+grant["run_id"]: digest})
+    elif not synthetic:
+        require("delegation_sha256" not in grant, "C7_terminal_only")
+    require(type(synthetic) is bool and parent["evidence_role"] == grant["evidence_role"] == role
+            and (parent["confirmation_sha256"] is None) == synthetic, "C7_parent_provenance")
 
 
 def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synthetic: bool, *, protocol=C7) -> None:
@@ -25,9 +63,7 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
         require(canonical_hash(grant.get("inference_policy")) == canonical_hash(self_hosted_inference_policy())
                 and grant["worker_id"] == grant["inference_policy"]["worker_id"]
                 and grant["model_id"] == grant["inference_policy"]["model_id"], "C8_inference_scope")
-    role = ROLE if synthetic else MODE
-    require(type(synthetic) is bool and parent["evidence_role"] == grant["evidence_role"] == role
-            and (parent["confirmation_sha256"] is None) == synthetic, "C7_parent_provenance")
+    verify_parent_provenance(directory, parent, synthetic, protocol)
     if not synthetic:
         require(directory.name == grant["run_id"] and grant["reference"].startswith(protocol.approval_prefix),
                 "C7_real_run_binding")

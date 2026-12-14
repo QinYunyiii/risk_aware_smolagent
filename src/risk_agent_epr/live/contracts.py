@@ -123,6 +123,11 @@ D13CR1 = GateProtocol('P2-D13-C-R1','0ca413c856a2076208de0aa5c149ee9ed6a830fd',
     'runs/phase2_p2_d13cr1_offline/registration/acceptance_v1.json',
     'p2_d13cr1_grant_v1','d13cr1','P2_D13CR1_SCOPED_',
     'D13CR1_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+D13CR2 = GateProtocol('P2-D13-C-R2','0488897b875ebb816881d93b260f33593c5bb277',
+    'runs/phase2_p2_d13cr2_offline/registration/manifest_v1.json',
+    'runs/phase2_p2_d13cr2_offline/registration/acceptance_v1.json',
+    'p2_d13cr2_grant_v1','d13cr2','P2_D13CR2_SCOPED_',
+    'D13CR2_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
 
 
 def d12_protocol(protocol) -> bool:
@@ -130,7 +135,7 @@ def d12_protocol(protocol) -> bool:
 
 
 def d13_protocol(protocol) -> bool:
-    return protocol is D13 or protocol is D13B or protocol is D13C or protocol is D13CR1
+    return protocol is D13 or protocol is D13B or protocol in (D13C, D13CR1, D13CR2)
 
 
 def timed_pilot(protocol) -> bool:

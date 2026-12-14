@@ -217,7 +217,7 @@ class SingleTaskRunner:
 
 
 def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
-    """Only a trusted interactive host can supply the independently witnessed event.
+    """The trusted host supplies a terminal or locally delegated in-process witness.
 
     No task/worker/action/budget/model/output CLI overrides, retries or defaults.
     """
