@@ -1,0 +1,156 @@
+{
+  "schema": "p2_d10c10_live_20261214_results_v1",
+  "date": "2026-12-14",
+  "status": "PASS",
+  "evidence_role": "LIVE_SINGLE_TASK_ENGINEERING",
+  "research_dataset_eligible": false,
+  "labels_rewritten": false,
+  "real_gate_pass": true,
+  "raw_status": "PAIRED_SINGLE_TASK_COMPLETE",
+  "source_commit": "96345623325e623e72ce199919ad53a9a2813406",
+  "execution_head": "02dd0adf231568f4610e69c80935bb3e9f39fbcb",
+  "manifest_sha256": "f6217d67bce6f806e2b3fc33a502b518766a32818696d16d6ceaf013dd7ea86a",
+  "acceptance_sha256": "f64d1090c4e2d7c29951a020e9ffffde5db01e7ab71e6fdd006c3463eaf43f48",
+  "delivery_manifest_sha256": "493718de8655b7cf17d1b7961a75fdeafce1207b9f1462b5809d2f071af1b516",
+  "test_results_sha256": "8cc112fb712fe5e29b9e1094d01fc1460deba7dd26f27d0d7ab79baf0c1d0016",
+  "private_run_inventory": {
+    "files": 137,
+    "manifests": 7,
+    "root_sha256": "6240dd263bc054d3bb0a89c5147e0c953df96fadb4b22c6b7a0a8863c531ee5e"
+  },
+  "offline": {
+    "suites": 9,
+    "tests": 963,
+    "merged_junit": false,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "phases": {
+    "source": {
+      "model_requests": 1,
+      "prompt_tokens": 2581,
+      "completion_tokens": 22,
+      "joint_tokens": 2603,
+      "tool_attempts": 1,
+      "agent_steps": 1,
+      "wall_seconds": 2.591
+    },
+    "CONTINUE": {
+      "model_requests": 5,
+      "prompt_tokens": 16300,
+      "completion_tokens": 492,
+      "joint_tokens": 16792,
+      "tool_attempts": 4,
+      "agent_steps": 5,
+      "wall_seconds": 25.665,
+      "y": 1,
+      "passed": 9,
+      "checks": 9,
+      "failed_checks": []
+    },
+    "EPR": {
+      "model_requests": 2,
+      "prompt_tokens": 9599,
+      "completion_tokens": 713,
+      "joint_tokens": 10312,
+      "tool_attempts": 5,
+      "agent_steps": 7,
+      "wall_seconds": 31.377,
+      "y": 1,
+      "passed": 9,
+      "checks": 9,
+      "failed_checks": []
+    },
+    "REPLAN": {
+      "model_requests": 4,
+      "prompt_tokens": 12430,
+      "completion_tokens": 296,
+      "joint_tokens": 12726,
+      "tool_attempts": 3,
+      "agent_steps": 4,
+      "wall_seconds": 17.473,
+      "y": 0,
+      "passed": 7,
+      "checks": 9,
+      "failed_checks": [
+        "result",
+        "typed_result"
+      ]
+    }
+  },
+  "accounting_totals": {
+    "joint_tokens": 42433,
+    "model_requests": 12
+  },
+  "task_wall_seconds": 78.098,
+  "preflight_wall_seconds": 49.986,
+  "infrastructure": {
+    "temporary_forward_ssh": 1,
+    "identity_ssh": 2,
+    "GET": 1,
+    "GET_status": 200,
+    "automatic_retries": 0,
+    "renderer": {
+      "HTTP_requests": 12,
+      "SSH": 1,
+      "calibration_RPC": 17,
+      "live_RPC": 14,
+      "meter_requests_billed_as_model": 0,
+      "source_cost_reset": false,
+      "total_RPC": 31,
+      "valid": true
+    },
+    "renderer_raw_frames_verified": 33,
+    "all_prompt_counts_match": true,
+    "source_counted_once": true,
+    "checkpoint_unchanged": true,
+    "isolation_valid": true,
+    "native_cleanup": true,
+    "local_forward_closed": true,
+    "renderer_closed": true,
+    "independent_server_attestation": false
+  },
+  "epr": {
+    "status": "VERIFIED",
+    "csv_depends_on": [],
+    "initial_validation": "ACCEPT",
+    "residual_decisions": [
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT"
+    ],
+    "candidate_prompt_tokens": 4444,
+    "final_prompt_tokens": 5155,
+    "prompt_limit": 6656,
+    "output_reserve": 1024,
+    "safety_margin": 512,
+    "step_numbers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "step_roles": [
+      "planning",
+      "controlled",
+      "controlled",
+      "controlled",
+      "controlled",
+      "controlled",
+      "final"
+    ],
+    "final_answer_requests": 1,
+    "correction_requests": 0,
+    "fallback": false
+  },
+  "replan": {
+    "totals_match_epr": true,
+    "empty_counts": true
+  }
+}
