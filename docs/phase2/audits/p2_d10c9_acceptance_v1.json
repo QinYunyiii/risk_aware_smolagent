@@ -1,0 +1,114 @@
+{
+  "schema": "p2_d10c9_acceptance_v1",
+  "status": "C9_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE",
+  "manifest_sha256": "3d4645272934c87ab6b17b961a1a8839ec166860ed56109b7819ab81b33ae70a",
+  "code_freeze_commit": "dda505a70ac7789f06968cbb6b44c286631236eb",
+  "dependencies_hash": "63c0bf2d1f8cadf415fe6215f890dbc51bf8659acc510d62f9a23b086a4ba9f0",
+  "renderer_audit": {
+    "path": "runs/phase2_p2_d10c6_remote_r1_CPU/20261212T144539Z_7abd2234/cpu_audit.json",
+    "sha256": "8bd3c5e7acd166d6d330754d16157257db338e82caa4146c878660a785fe016d"
+  },
+  "tests": {
+    "engineering_checks": "PASS",
+    "suites": {
+      "main": {
+        "tests": 481,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "bf37b9ed116b53c95e883472a98b99e2393b84d760fe830ab0767fdcca1e5113"
+      },
+      "provider": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "dd22aa4c7a2b9eac29e9cb68b810211e7328ee8470917e2234e3e61caa4d5465"
+      },
+      "c5_regression": {
+        "tests": 141,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "84500c4cca92df5ee7f31b0fd915dad9dd3721d3cf0bf6ffe6fec674cc09e58b"
+      },
+      "c6_new": {
+        "tests": 91,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "558a1a0c5a2bd71950059775c631ba6a0dbed14903c6addbca99b4c16302982c"
+      },
+      "remote_new": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "b3c9cb9fb340c4db74db34446e38163ab505232f344aa044ec78b764a4f32433"
+      },
+      "c7_new": {
+        "tests": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "a45e97cf2534be4483ef0a91cd7cf6a8090aedc873c0e4b068c4bd7fedff2886"
+      },
+      "c8_new": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "91ca9d3682ae4fabe7c59873482335c8833ae3bbd32d13b352790544811a4579"
+      },
+      "c9_new": {
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "c51d7d15c6509560e50482d040c22394323bc426c0ba52773c06db7f26e26876"
+      }
+    },
+    "scenarios": {
+      "valid": "VERIFIED",
+      "reject": "REJECT",
+      "truncated": "TRUNCATED_OUTPUT",
+      "over_budget": "BLOCKED_CONTEXT_BUDGET",
+      "audit_failure": "INFRASTRUCTURE_CENSORING",
+      "cleanup_failure": "INFRASTRUCTURE_CENSORING",
+      "count_failure": "INFRASTRUCTURE_CENSORING"
+    },
+    "freeze_sha256": "bb09b78fa9fddce8c1c7fc70998f9fde16d83a55887dc01d3c018f8182d48f78",
+    "code_hashes_sha256": "63c0bf2d1f8cadf415fe6215f890dbc51bf8659acc510d62f9a23b086a4ba9f0",
+    "real_network_operations": 0,
+    "production_nonce_claims": 0,
+    "merged_junit": false
+  },
+  "offline_evidence": {
+    "directory": "runs/phase2_p2_d10c9_offline/20261214_01",
+    "freeze": "runs/phase2_p2_d10c9_offline/20261214_01/freeze/freeze.json",
+    "validation_hash": "8b28eb72435f3ac16116127a276414f8737af2a0b5aef607c76e7b68612c75cf"
+  },
+  "provenance": {
+    "c5": {
+      "c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+      "c5_manifest_sha256": "051c937df0e0b15ed8d3d772461c1032dea2d0c39bedb1e48f76aec771ead570",
+      "protected_files": 16,
+      "c4_inventory": {
+        "manifests": 7,
+        "files": 125,
+        "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+      }
+    },
+    "c6_commit": "568baffd3678ad960743d0dfc4e9fbfea1ddda81",
+    "c6_manifest_sha256": "02ed6fe000b2c8901b5a332c52e1865c5210e15bd184b2be69e60086fbdba2e6",
+    "remote_r1_commit": "6f27d3492ed0c63d3e7fc4b3324f930bb1c5cd54",
+    "remote_r1_delivery_sha256": "6b3bf906debb7e767e38d39dfeff4580490475bca3c3b8a71949f7c6056767ee",
+    "c7_commit": "751bcfc758928887c6b9bf6d4d2217ea00a13d7a",
+    "c7_delivery_sha256": "acda9e910391e6c922ed12d3b34b37d9f8e2e20679767299e250d909e6142a18",
+    "c8_commit": "234dcce6d1115078096bae836da4df1818e12bed",
+    "c8_delivery_sha256": "2fb65afa606de0b58ffd79b1afcb6ff92aa7bdb399e358238ccd2a1f2d127c77"
+  },
+  "real_gate_authorized": false,
+  "production_nonce_claims": 0,
+  "research_dataset_eligible": false
+}
