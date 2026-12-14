@@ -1,0 +1,210 @@
+"""Reconcile immutable D11 evidence, then compute descriptive paired statistics."""
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime
+import hashlib
+import math
+from pathlib import Path
+import sqlite3
+from statistics import mean, stdev
+
+from risk_agent.agent.agent_state_adapter import canonical_hash
+from risk_agent.agent.worker_router import RemoteModelSettings
+from risk_agent.intervention.user_confirmed_admission import _check_store
+from risk_agent_epr.integration.outcomes import verified_label
+from .c6_audit import audit_run
+from .c6_offline import read
+from .c6_remote_protocol import decode_frame
+from .contracts import D11, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .pilot import SIZE, select
+
+COSTS = tuple(PARENT_LIMITS)
+CHECKS = {"result", "typed_result", "exact_orders", "exact_inventory", "idempotency_count",
+          "idempotency_business_identity", "immutable_file:data/a.csv", "immutable_file:data/b.csv", "exact_files"}
+
+
+def _stats(values):
+    return dict(mean=mean(values) if values else None, sample_sd=stdev(values) if len(values) > 1 else None)
+
+
+def _paired(rows: list[dict], base: str, target: str) -> dict:
+    pairs = [r for r in rows if all(r["labels"].get(a) is not None for a in (base, target))]
+    delta = [r["labels"][target] - r["labels"][base] for r in pairs]
+    return dict(n=len(pairs), rescue=delta.count(1), harm=delta.count(-1), same=delta.count(0),
+                success_rate_delta=mean(delta) if delta else None,
+                cost_delta={k: _stats([r["cost"][target][k]-r["cost"][base][k] for r in pairs]) for k in COSTS})
+
+
+def _group(rows: list[dict]) -> dict:
+    actions = {}
+    for action in ORDER:
+        observed = [r for r in rows if action in r["labels"]]
+        labels = [r["labels"][action] for r in observed if r["labels"][action] is not None]
+        actions[action] = dict(attempted=len(observed), binary=len(labels), successes=sum(labels),
+                               success_rate=mean(labels) if labels else None,
+                               states=dict(Counter(r["statuses"][action] for r in observed)),
+                               nonbinary=len(observed)-len(labels))
+    executed = [r for r in rows if r["entered_execution"]]
+    return dict(sources=len(rows), eligible=sum(r["eligible"] for r in rows),
+                complete_binary_triples=sum(all(r["labels"].get(a) is not None for a in ORDER) for r in rows),
+                actions=actions, epr_decisions=dict(Counter(r["decision"] for r in rows if r["eligible"])),
+                epr_entered=len(executed), epr_executed_successes=sum(r["labels"]["EPR"] == 1 for r in executed),
+                costs={a: {k: _stats([r["cost"][a][k] for r in rows if a in r["cost"]]) for k in COSTS}
+                       for a in ("source", *ORDER)},
+                comparisons={target+"_vs_"+base: _paired(rows, base, target)
+                             for base, target in (("CONTINUE", "EPR"), ("CONTINUE", "REPLAN"), ("REPLAN", "EPR"))})
+
+
+def aggregate(batch: dict, rows: list[dict]) -> dict:
+    """Only a contiguous pre-registered prefix may be reported."""
+    require(len(rows) <= SIZE == len(batch["roster"]), "pilot_size")
+    for spec, row in zip(batch["roster"], rows):
+        require(row["slot"] == spec["slot"] and row["template"] == spec["task"]["template_id"]
+                and row["task_id"] == spec["task"]["task_id"], "pilot_order")
+        actions = set(ORDER) if row["eligible"] else set()
+        require(set(row["labels"]) == set(row["statuses"]) == actions and set(row["cost"]) == actions | {"source"}
+                and all(y is None or (type(y) is int and y in (0, 1)) for y in row["labels"].values()),
+                "pilot_missing_branch_or_label")
+        for k in COSTS:
+            values = [v[k] for v in row["cost"].values()]
+            require(all(type(x) in ((int, float) if k == "wall_seconds" else (int,)) and
+                        math.isfinite(x) and x >= 0 for x in values) and sum(values) <= PARENT_LIMITS[k],
+                    "pilot_invalid_cost")
+    totals = {k: sum(p[k] for r in rows for p in r["cost"].values()) for k in COSTS}
+    require(all(totals[k] <= batch["batch_limits"][k] for k in COSTS), "pilot_total_budget")
+    templates = sorted({c["task"]["template_id"] for c in batch["roster"]})
+    strata = {t: _group([r for r in rows if r["template"] == t]) for t in templates}
+    overall = _group(rows)
+    # Two clusters only. Deleting either leaves the other, not an iid confidence interval.
+    for name, pair in overall["comparisons"].items():
+        effects = [s["comparisons"][name]["success_rate_delta"] for s in strata.values()]
+        pair["leave_one_template_out_range"] = None if None in effects else [min(effects), max(effects)]
+    return dict(planned=SIZE, audited=len(rows), pending=SIZE-len(rows), coverage_at_least_five=overall["eligible"] >= 5,
+                totals=totals, overall=overall, by_template=strata, rows=rows, research_dataset_eligible=False)
+
+
+def _claims(items: dict[str, str]) -> None:
+    with sqlite3.connect(_check_store().as_uri()+"?mode=ro", uri=True) as db:
+        for name, value in items.items():
+            key = hashlib.sha256(name.encode()).hexdigest()
+            require(db.execute("SELECT digest FROM claims WHERE nonce=?", (key,)).fetchall() == [(value,)],
+                    "pilot_ledger_binding")
+
+
+def extract_row(directory: Path, member: dict, audit: dict) -> dict:
+    """Read the original status, label and exact incremental cost of each branch."""
+    result = read(directory/"final_result.json")
+    account = read(directory/"accounting.json")
+    eligibility = read(directory/"source_eligibility.json")
+    source, = result["sources"]
+    require(source["task_id"] == member["task"]["task_id"] and source["source_attempted"] is True and
+            canonical_hash(read(directory/"collection/task_private.json")) == member["task"]["task_spec_hash"]
+            and canonical_hash(read(directory/"collection/fault_private.json")) == member["task"]["fault_config_hash"],
+            "pilot_task_evidence")
+    cost = {p["phase"]: p["parent_cost"] for p in account["providers"]}
+    require(cost["source"] == source["cost"] and all(sum(p[k] for p in cost.values()) == v
+            for k, v in audit["accounting_totals"].items()), "pilot_source_cost")
+    eligible = eligibility["eligible"]
+    require([b["action"] for b in result["branches"]] == (list(ORDER) if eligible else []), "pilot_branch_set")
+    if eligible:
+        pair = read(directory/"checkpoint_binding.json")
+        require(source["checkpoint_id"] == checkpoint_slot(member, protocol=D11)
+                and all(pair[k] == member["task"][k] for k in
+                        ("task_spec_hash", "answer_contract_hash", "public_task_view_hash")), "pilot_captured_task")
+    statuses, labels = {}, {}
+    decision, entered = None, False
+    for branch in result["branches"]:
+        action = branch["action"]
+        require(canonical_hash(read(directory/"collection"/(action+"_result.json"))) == canonical_hash(branch)
+                and branch["checkpoint_id"] == source["checkpoint_id"] and branch["cost"] == cost[action]
+                and branch["paired_budget_hash"] == pair["paired_budget_hash"] and not branch.get("fatal_integrity")
+                and branch["status"] != "INFRASTRUCTURE_CENSORING", "pilot_branch_evidence")
+        label = verified_label(branch)
+        require(branch["y"] is None or (label is not None and type(branch["y"]) is int and label == branch["y"]),
+                "pilot_unverified_label")
+        if label is not None:
+            checks = branch["verifier"]["checks"] if action == "EPR" else branch["outcome"]["verifier_checks"]
+            require(set(checks) == CHECKS, "pilot_nine_checks")
+        if action == "EPR":
+            decision = branch.get("validator", {}).get("decision", "NOT_REACHED")
+            entered = branch["tool_attempts"] > 0
+            require(not entered or decision == "ACCEPT", "pilot_unapproved_dispatch")
+        labels[action], statuses[action] = label, branch["status"]
+    require(labels == audit["verdict"]["raw_labels"], "pilot_labels_changed")
+    return dict(slot=member["slot"], template=member["task"]["template_id"], task_id=source["task_id"],
+                eligible=eligible, labels=labels, statuses=statuses, decision=decision, entered_execution=entered,
+                cost=cost, task_wall_seconds=account["actual_task_wall_seconds"],
+                preflight_wall_seconds=account["preflight_wall_seconds"], root_sha256=audit["inventory"]["root_sha256"],
+                original_gate=audit["verdict"]["status"])
+
+
+def audit_member(root: Path, batch: dict, item: dict, scope: dict) -> dict:
+    member = select(batch, item["run_id"])
+    directory = root / member["private_output"]
+    audit = audit_run(directory, expected_protocol=D11)
+    parent = read(directory/"parent_receipt.json")
+    grant = parent["grant"]
+    settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
+    expected = bindings(member, sha(root/D11.manifest), scope["head"], settings, protocol=D11)
+    validate_grant(grant, expected, now=datetime.fromisoformat(scope["issued_at"]), fixture=False, protocol=D11)
+    digest = receipt_scope(grant)
+    require(grant["issued_at"] == scope["issued_at"] and grant["expires_at"] == scope["expires_at"]
+            and digest == parent["grant_digest"] == scope["grants"][item["run_id"]]
+            and grant["reference"] == scope["reference"] and parent["confirmation_sha256"] == scope["event_sha256"]
+            and audit["evidence_role"] == "LIVE_SINGLE_TASK_ENGINEERING", "pilot_live_scope")
+    _claims({"d11:approval:"+grant["reference"]+":"+item["run_id"]: digest,
+             "d11:nonce:"+grant["nonce"]: digest, "d11:run:"+item["run_id"]: digest})
+    release = read(directory/"renderer_release.json")
+    frames = [decode_frame(line) for line in (directory/"renderer_channel/stdout.raw").read_bytes().splitlines(keepends=True)]
+    require(frames == [release["hello"], *[r["response"] for r in release["measurement_records"]], release["closed_frame"]],
+            "pilot_renderer_frames")
+    get, = (directory/"preflight").glob("**/b0.json")
+    require(read(get)["worker_id"] == "worker-0" and read(get)["http_status"] == 200 and
+            all(w["http_status"] == 200 for p in read(directory/"accounting.json")["providers"] for w in p["wire"]),
+            "pilot_http_receipts")
+    return extract_row(directory, member, audit)
+
+
+def review(root: Path) -> dict:
+    """Read back the confirmed roster. Missing suffixes can never become observations."""
+    from .c6_remote_proposal import validate_remote_manifest
+    batch = read(root/D11.manifest)
+    validate_remote_manifest(root, batch, protocol=D11)
+    folder = root/batch["private_output"]
+    scope = read(folder/"scope.json")
+    event = f"批准执行 {D11.stage} {scope['head']} {sha(root/D11.manifest)} {scope['reference']}"
+    require(scope["source"] == "controlling_terminal" and scope["manifest_sha256"] == sha(root/D11.manifest)
+            and scope["event_sha256"] == hashlib.sha256(event.encode()).hexdigest()
+            and list(scope["grants"]) == [s["run_id"] for s in batch["roster"]], "pilot_batch_confirmation")
+    _claims({"d11:batch:"+batch["batch_id"]: canonical_hash(scope),
+             "d11:approval:"+scope["reference"]: canonical_hash(scope)})
+    rows = []
+    for spec in batch["roster"]:
+        i = spec["slot"]
+        checkpoint = folder/f"audit_{i:02d}.json"
+        if not checkpoint.exists():
+            continue
+        require(i == len(rows)+1 and read(folder/f"start_{i:02d}.json") ==
+                dict(slot=i, run_id=spec["run_id"], attempt=1), "pilot_missing_predecessor")
+        row = audit_member(root, batch, spec, scope)
+        require(canonical_hash(row) == canonical_hash(read(checkpoint)), "pilot_replay_disagreement")
+        rows.append(row)
+    report = aggregate(batch, rows)
+    started = sorted(folder.glob("start_*.json"))
+    require(len(started) in (len(rows), len(rows)+1) and len(started) <= SIZE and
+            [read(p) for p in started] == [dict(slot=s["slot"], run_id=s["run_id"], attempt=1)
+                                           for s in batch["roster"][:len(started)]], "pilot_start_order")
+    tasks = {p.name for p in (folder/"tasks").glob("*") if p.is_dir()}
+    require(tasks <= set(list(scope["grants"])[:len(started)]) and
+            len(list(folder.glob("audit_*.json"))) == len(rows), "pilot_extra_task")
+    complete = len(rows) == SIZE and (folder/"report.json").exists() and not (folder/"stopped.json").exists()
+    if complete:
+        closed = read(folder/"closed.json")
+        require(read(folder/"owned.json")["owned"] is True and closed["released"] is True and
+                closed["proxy"]["released"] is True and closed["automatic_retries"] == 0
+                and closed["forward_ssh"] == 1 and canonical_hash(report) == canonical_hash(read(folder/"report.json")),
+                "pilot_batch_reconciliation")
+    return dict(report, execution_head=scope["head"], manifest_sha256=scope["manifest_sha256"],
+                status="COMPLETE" if complete else "BLOCKED_OR_IN_PROGRESS", started=len(started),
+                unstarted=SIZE-len(started), attempted_unaudited=len(started)-len(rows), automatic_retries=0)

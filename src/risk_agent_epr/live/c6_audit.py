@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from risk_agent.collection.day5_gate import checkpoint_inventory
 from risk_agent.agent.agent_state_adapter import canonical_hash
-from .contracts import ORDER,require,sha,C7,C8,C9,C10,audited_planner_protocol,remote_protocol
+from .contracts import ORDER,require,sha,C7,C8,C9,C10,D11,audited_planner_protocol,remote_protocol
 from .c6_results import strict_verdict
 
 
@@ -96,15 +96,17 @@ def audit_run(directory: Path, *, expected_protocol=None):
     parent = read('parent_receipt.json')
     if expected_protocol is not None:
         require(parent['schema'] == expected_protocol.grant_schema, 'audit_protocol_mismatch')
-    planner_protocol = next((proto for proto in (C10, C9, C8, C7)
+    planner_protocol = next((proto for proto in (D11, C10, C9, C8, C7)
         if proto.grant_schema in (parent['schema'],parent['grant']['schema'])
         or parent['grant']['run_id'].startswith('p2_'+proto.namespace+'_')), None)
+    source_only = planner_protocol is D11 and result.get('status') == 'NO_ELIGIBLE_CHECKPOINT'
     if planner_protocol:
         synthetic = accounting['synthetic_fixture']
         require('renderer_spec_sha256' in parent['grant'] and read('renderer_release.json')['synthetic_fixture'] is synthetic
                 and accounting['real_qwen_calls'] == (0 if synthetic else sum(len(p['wire']) for p in phases))
-                and all(accounting[key] is True for key in ('valid', 'isolation_valid', 'cleanup_valid',
-                    'checkpoint_unchanged', 'source_counted_once')), 'C7_accounting_disagreement')
+                and accounting['cleanup_valid'] is True
+                and (source_only or all(accounting[key] is True for key in ('valid', 'isolation_valid',
+                    'checkpoint_unchanged', 'source_counted_once'))), 'C7_accounting_disagreement')
     if 'renderer_spec_sha256' in parent['grant']:
         from .c6_remote_audit import verify_renderer_accounting
         remote = verify_renderer_accounting(read('renderer_release.json'),phases,grant=read('parent_receipt.json')['grant'])
@@ -117,7 +119,7 @@ def audit_run(directory: Path, *, expected_protocol=None):
             'remote_audit_original_identity_quota')
         require(accounting['renderer_quota']['claims']['persistent_cpu']['reserved'] == {'ssh':1},
                 'remote_audit_renderer_quota')
-    require([p['phase'] for p in phases] == ['source',*ORDER],'C6_audit_phase_set')
+    require([p['phase'] for p in phases] == (['source'] if source_only else ['source',*ORDER]),'C6_audit_phase_set')
     totals = dict(model_requests=0,joint_tokens=0)
     cleanup = True
     for p in phases:
@@ -149,15 +151,28 @@ def audit_run(directory: Path, *, expected_protocol=None):
     branches = result['branches']
     source = accounting['parent_phase_receipts'][0]['cost']
     require(len(result['sources']) == 1 and all(b.get('source_counted_again') is False for b in branches), 'C6_audit_source_once')
-    pair = read('checkpoint_binding.json')
+    pair = read('checkpoint_binding.json') if not source_only or (directory/'checkpoint_binding.json').exists() else None
     eligibility = read('source_eligibility.json')
     source_directory = Path(result['sources'][0]['directory'])
     require(source_directory.resolve().is_relative_to((directory/'collection/source').resolve()),
             'C6_source_evidence_outside_run')
     from risk_agent_epr.live.c6_results import source_eligibility
     source_state = json.loads((source_directory/'agent_state.json').read_bytes())
-    prefix = source_state['payload']['canonical_next_model_input']
+    prefix = source_state['payload']['canonical_next_model_input'] if pair is not None else []
     require(source_eligibility(source_directory,prefix,pair) == eligibility,'C6_audit_source_eligibility')
+    if source_only:
+        require(not branches and not eligibility['eligible'] and cleanup and
+                (pair is None or accounting['checkpoint_unchanged'] is True) and
+                session['model_requests'] > 0 and len(accounting['parent_phase_receipts']) == 1 and
+                source == phases[0]['parent_cost'] == result['sources'][0]['cost'] and
+                phases[0]['totals_match'] is True and not accounting['quota']['stopped'],
+                'pilot_ineligible_source_integrity')
+        verdict = strict_verdict(result, eligibility=eligibility, accounting_valid=accounting['valid'],
+                                 isolation_valid=accounting['isolation_valid'], cleanup_valid=cleanup)
+        require(verdict == read('gate_verdict.json'), 'pilot_no_checkpoint_verdict')
+        return dict(verdict=verdict, inventory=inventory, accounting_totals=totals,
+                    evidence_role='SYNTHETIC_AUTH_FIXTURE_NOT_LIVE_AUTHORIZATION' if synthetic else 'LIVE_SINGLE_TASK_ENGINEERING',
+                    real_gate_pass=False, labels_rewritten=False, research_dataset_eligible=False)
     require(all(b['initial_hashes'] == pair['six_hashes'] and b['baseline_next_input_hash'] == pair['source_prefix_hash']
         and b['initial_model_calls'] == source['model_requests'] and b['source_unchanged'] is True for b in branches), 'C6_audit_restore')
     isolation = len(branches) == 3 and len({b['workspace'] for b in branches}) == 3 and len({b['sqlite_inode'] for b in branches}) == 3

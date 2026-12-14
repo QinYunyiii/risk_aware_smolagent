@@ -12,7 +12,7 @@ from risk_agent.intervention.live_preflight import require_clean_worktree,git_he
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent_epr.integration.identity_observation import checked_path,checked_json
 from risk_agent_epr.integration.cpu_calibration import MEASUREMENT,MEASUREMENT_SHA256
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, audited_planner_protocol, chain_protocol, planner_for,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, audited_planner_protocol, chain_protocol, planner_for,
                         remote_protocol, require, scoped_inference_protocol, self_hosted_inference_policy, sha)
 from .c6_proposal import manifest_c6,c6_dependencies,verify_c5
 from .c6_offline import read
@@ -37,6 +37,9 @@ C8_DELIVERY_SHA = '2fb65afa606de0b58ffd79b1afcb6ff92aa7bdb399e358238ccd2a1f2d127
 
 C9_DELIVERY = 'docs/phase2/audits/p2_d10c9_delivery_manifest.json'
 C9_DELIVERY_SHA = '376dccede190ff0bcdd409640bacbe3894c3566e2f8abc8ed45c44cab7901cde'
+
+
+C10_DELIVERY_SHA = '493718de8655b7cf17d1b7961a75fdeafce1207b9f1462b5809d2f071af1b516'
 
 
 def _verify_delivery(root, path, expected_sha, commit):
@@ -69,9 +72,13 @@ def verify_c6_history(root, *, protocol=C6_REMOTE):
     if chain_protocol(protocol):
         _verify_delivery(root, C8_DELIVERY, C8_DELIVERY_SHA, C9.base)
         result.update(c8_commit=C9.base,c8_delivery_sha256=C8_DELIVERY_SHA)
-    if protocol is C10:
+    if protocol is C10 or protocol is D11:
         _verify_delivery(root, C9_DELIVERY, C9_DELIVERY_SHA, C10.base)
         result.update(c9_commit=C10.base,c9_delivery_sha256=C9_DELIVERY_SHA)
+    if protocol is D11:
+        from .pilot import verify_predecessor
+        _verify_delivery(root, 'docs/phase2/audits/p2_d10c10_delivery_manifest.json', C10_DELIVERY_SHA, D11.base)
+        result.update(c10_commit=D11.base, c10_delivery_sha256=C10_DELIVERY_SHA, c10_inventory=verify_predecessor(root))
     return result
 
 
@@ -108,7 +115,7 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
             value['inference_policy'] = self_hosted_inference_policy()
             value['entry']['confirmation_scope'] = 'single_gate_shared_infrastructure'
             value['previous_manifest_sha256'] = {
-                C8: C7_DELIVERY_SHA, C9: C8_DELIVERY_SHA, C10: C9_DELIVERY_SHA,
+                C8: C7_DELIVERY_SHA, C9: C8_DELIVERY_SHA, C10: C9_DELIVERY_SHA, D11: C10_DELIVERY_SHA,
             }[protocol]
             value['task']['task_selection'] = f'Same-instance engineering check under {protocol.stage.split("-")[-1]} only'
         else:
@@ -121,13 +128,20 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
         value['dynamic_schema_rule']['same_bound_tools_on_final'] = True
         value['adapter_entry'].update(planner=type(planner).__module__+'.'+type(planner).__name__+'.generate',
                                       shipped_cli=value['entry']['CLI'])
+    if protocol is D11:
+        from .pilot import expand
+        expand(root, value)
     return value
 
 
 def validate_remote_manifest(root,manifest,*,protocol=C6_REMOTE):
-    expected = manifest_remote(root,code_freeze_commit=manifest['code_freeze_commit'],run_id=manifest['run_id'],
+    run_id = manifest['batch_id'] if protocol is D11 else manifest['run_id']
+    expected = manifest_remote(root,code_freeze_commit=manifest['code_freeze_commit'],run_id=run_id,
                                renderer_audit=manifest['renderer_audit'],protocol=protocol)
-    require(manifest == expected,'remote_manifest_not_exact')
+    if protocol is D11 and 'slot' in manifest:
+        from .pilot import select
+        expected = select(expected, manifest['run_id'])
+    require(canonical_hash(manifest) == canonical_hash(expected),'remote_manifest_not_exact')
 
 
 def verify_cpu_audit(root,binding):
@@ -237,5 +251,8 @@ def open_remote_parent(*,root,grant_bytes,confirmation_witness,protocol=C6_REMOT
     record = require_user_confirmation_witness(confirmation_witness,scope_hash=receipt_scope(grant),now=datetime.now(timezone.utc))
     require(remote_protocol(protocol) and record.get('stage') == protocol.stage,'remote_actual_TTY_witness_stage')
     raw = (root/protocol.manifest).read_bytes();manifest = read(root/protocol.manifest)
+    if protocol is D11:
+        from .pilot import select
+        manifest = select(manifest, grant['run_id'])
     return _open(root=root,directory=root.resolve()/manifest['private_output'],manifest=manifest,raw_manifest=raw,
         grant=grant,witness=confirmation_witness,offline=False,protocol=protocol)

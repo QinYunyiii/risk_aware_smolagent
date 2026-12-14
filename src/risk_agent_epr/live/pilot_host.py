@@ -1,0 +1,203 @@
+"""One real terminal event, a fixed ordered cohort and one owned local forward."""
+from __future__ import annotations
+
+from contextlib import redirect_stderr, redirect_stdout
+from contextvars import ContextVar
+from datetime import datetime, timedelta, timezone
+import hashlib
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import time
+import uuid
+
+from risk_agent.agent.agent_state_adapter import canonical_hash
+from risk_agent.agent.worker_router import RemoteModelSettings
+from risk_agent.intervention.live_preflight import git_head, require_clean_worktree, tls_metadata
+from risk_agent.intervention.model_backed_runner import write_json
+from risk_agent.intervention.standing_preflight import StandingPreflight
+from risk_agent.intervention.trusted_operator_verifier import canonical_bytes
+from risk_agent.intervention.user_confirmed_admission import MODE, _open_local_ledger, witness_c6_user_message
+from risk_agent_d93.connection import worker0_repair_argv, validate_process
+from risk_agent_epr.integration.recorder import CandidateAuditFailure
+from .c6_host import terminal_confirmation
+from .c6_offline import read
+from .c6_remote_proposal import validate_remote_evidence
+from .contracts import D11, bindings, receipt_scope, require, sha
+from .pilot import SIZE, select
+from .pilot_analysis import aggregate, audit_member
+from .runner import execute_live
+
+
+_ACTIVE = ContextVar("pilot_current_admission", default=None)
+
+
+def require_active_member(root, manifest, raw_manifest, grant, witness) -> None:
+    """A terminal witness alone cannot launch a member outside its batch turn."""
+    active = _ACTIVE.get()
+    require(active is not None and active[0] is witness and active[1] == receipt_scope(grant)
+            and active[2] == manifest["slot"] and raw_manifest == (root/D11.manifest).read_bytes()
+            and manifest == select(read(root/D11.manifest), grant["run_id"]), "pilot_not_current_slot")
+
+
+def _listening() -> bool:
+    return any(row.split()[1] == "0100007F:1F40" and row.split()[3] == "0A"
+               for row in Path("/proc/net/tcp").read_text().splitlines()[1:])
+
+
+def _argv(root: Path, folder: Path) -> list[str]:
+    argv = worker0_repair_argv(root)
+    # Retain a foreground process handle. No multiplexing or background daemon.
+    argv.remove("-f")
+    argv.remove("-M")
+    index = argv.index("-S")
+    del argv[index:index+2]
+    argv[argv.index("-E")+1] = str(folder/"forward.log")
+    require(argv.count("-L") == 1 and argv[argv.index("-L")+1] == "127.0.0.1:8000:127.0.0.1:8000"
+            and all(opt in argv for opt in ("-N", "-T", "ConnectionAttempts=1", "BatchMode=yes",
+                    "IdentitiesOnly=yes", "StrictHostKeyChecking=yes", "ForwardAgent=no",
+                    "PasswordAuthentication=no", "KbdInteractiveAuthentication=no",
+                    "PreferredAuthentications=publickey", "ExitOnForwardFailure=yes")), "pilot_forward_scope")
+    return argv
+
+
+def prepare(root: Path) -> tuple:
+    require_clean_worktree(root)
+    batch = read(root/D11.manifest)
+    require("slot" not in batch and len(batch["roster"]) == SIZE, "pilot_whole_roster")
+    validate_remote_evidence(root, batch, read(root/D11.acceptance), protocol=D11)
+    settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
+    require(bool(settings.resolve_api_key()), "pilot_local_credentials")
+    tls_metadata(settings)
+    folder = root/batch["private_output"]
+    require(not folder.exists() and folder.resolve() == folder and not _listening(), "pilot_output_or_port_in_use")
+    require(shutil.disk_usage(root).free > 2*1024**3, "pilot_disk")
+    return batch, _argv(root, folder), git_head(root), sha(root/D11.manifest)
+
+
+def _confirmed(root, batch, head, manifest_sha, event, reference):
+    settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
+    start = datetime.now(timezone.utc)
+    end = start + timedelta(seconds=batch["proposed_grant_validity_seconds"])
+    event_id = "user:tty:" + uuid.uuid4().hex
+    require(event == f"批准执行 {D11.stage} {head} {manifest_sha} {reference}", "pilot_confirmation")
+    grants = {}
+    for row in batch["roster"]:
+        member = select(batch, row["run_id"])
+        grant = dict(bindings(member, manifest_sha, head, settings, protocol=D11),
+                     reference=reference, nonce=secrets.token_hex(32), issued_at=start.isoformat(),
+                     expires_at=end.isoformat(), evidence_role=MODE)
+        witness = witness_c6_user_message(user_message=event, user_event_id=event_id, final_head=head,
+            manifest_sha256=manifest_sha, approval_reference=reference, scope_hash=receipt_scope(grant),
+            issued_at=grant["issued_at"], expires_at=grant["expires_at"], protocol=D11)
+        grants[row["run_id"]] = (grant, witness)
+    scope = dict(head=head, manifest_sha256=manifest_sha, issued_at=start.isoformat(), expires_at=end.isoformat(),
+                 event_sha256=hashlib.sha256(event.encode()).hexdigest(), source="controlling_terminal",
+                 reference=reference, grants={name: receipt_scope(g) for name, (g, _) in grants.items()})
+    return grants, scope
+
+
+def _owned(child, argv, folder):
+    deadline = time.monotonic()+30
+    while child.poll() is None and time.monotonic() < deadline:
+        log = folder/"forward.log"
+        if log.is_file() and 'using "publickey"' in log.read_text(errors="replace") and _listening():
+            stat = Path("/proc", str(child.pid), "stat").read_text()
+            record = dict(worker_id="worker-0", command=argv, ssh_connection_attempts=1,
+                          automatic_retries=0, master_pid=child.pid,
+                          process_start_ticks=stat[stat.rindex(")")+2:].split()[19])
+            write_json(folder/"owned.json", validate_process(record, expected=argv))
+            return record
+        time.sleep(.2)
+    raise RuntimeError("pilot_forward_not_established")
+
+
+def _release(child, folder: Path, failures: CandidateAuditFailure) -> None:
+    def terminate():
+        if child.poll() is None:
+            child.terminate()
+        child.wait(timeout=15)
+
+    failures.attempt("owned_forward", terminate)
+    proxy = failures.attempt("owned_proxy", lambda: StandingPreflight._release_proxy((folder/"forward.stderr").read_bytes()))
+    released = bool(proxy and proxy["released"] and child.poll() is not None and not _listening())
+    failures.attempt("persist:closed", lambda: write_json(folder/"closed.json",
+        dict(released=released, proxy=proxy, forward_ssh=1, automatic_retries=0)))
+    failures.attempt("release_check", lambda: require(released, "pilot_release_unconfirmed"))
+
+
+def sequence(batch, folder, dispatch, verify):
+    """Admit a slot only after the preceding sealed evidence passed reconciliation."""
+    rows = []
+    for slot, spec in enumerate(batch["roster"], 1):
+        require(spec["slot"] == slot <= SIZE, "pilot_slot_order")
+        write_json(folder/f"start_{slot:02d}.json", dict(slot=slot, run_id=spec["run_id"], attempt=1))
+        dispatch(spec)
+        row = verify(spec)
+        rows.append(row)
+        aggregate(batch, rows)
+        write_json(folder/f"audit_{slot:02d}.json", row)
+        print(f"已审计 {slot}/{SIZE}，结果 {row['labels'] or 'NO_ELIGIBLE_CHECKPOINT'}", flush=True)
+    require(len(rows) == SIZE, "pilot_short_batch")
+    return aggregate(batch, rows)
+
+
+def run(root: Path) -> dict:
+    os.umask(0o077)
+    batch, argv, head, manifest_sha = prepare(root)
+    folder = root/batch["private_output"]
+    reference = D11.approval_prefix + uuid.uuid4().hex[:16]
+    expected = f"批准执行 {D11.stage} {head} {manifest_sha} {reference}"
+    prompt = (
+        "P2-D11 单次多任务工程实验。仅确认共享基础设施。\n"
+        "8 个新实例串行，每项 1 个 Source，合格后 CONTINUE → EPR → REPLAN。\n"
+        "自部署 worker-0，临时转发 1 条，身份 SSH 最多 16 次，CPU 计量 SSH 最多 8 条，GET 最多 8 次。\n"
+        "校验权重合计只读最多 131.1 GB。最多 152 次生成、947456 Token、7200 秒任务时间。\n"
+        "严格 TLS 和主机密钥检查，不改动 GPU 或 vLLM。无重试、替换、重连。\n"
+        "授权将一次性消费，预检失败也不能复用。按 Ctrl+C 取消。\n"
+        f"批次 {batch['batch_id']}，请保持此窗口打开。")
+    event = terminal_confirmation(prompt, expected)
+    require(prepare(root) == (batch, argv, head, manifest_sha), "pilot_delivery_changed")
+    grants, scope = _confirmed(root, batch, head, manifest_sha, event, reference)
+    folder.mkdir(parents=True, exist_ok=False, mode=0o700)
+    write_json(folder/"scope.json", scope)
+    failures = CandidateAuditFailure()
+    child = None
+    try:
+        ledger = _open_local_ledger()
+        ledger.claim_record("d11:batch:"+batch["batch_id"], canonical_hash(scope))
+        ledger.claim_record("d11:approval:"+reference, canonical_hash(scope))
+        with (folder/"forward.stderr").open("xb") as err:
+            child = subprocess.Popen(argv, env={k:v for k,v in os.environ.items() if k != "RISK_AGENT_API_KEY"},
+                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, start_new_session=True)
+        record = _owned(child, argv, folder)
+
+        def dispatch(spec):
+            require(child.poll() is None and validate_process(record, expected=argv)["owned"], "pilot_forward_lost")
+            require(shutil.disk_usage(root).free > 2*1024**3, "pilot_disk")
+            grant, witness = grants.pop(spec["run_id"])
+            require(scope["grants"][spec["run_id"]] == receipt_scope(grant), "pilot_grant_changed")
+            print(f"正在预检并执行 {spec['slot']}/{SIZE}。", flush=True)
+            token = _ACTIVE.set((witness, receipt_scope(grant), spec["slot"]))
+            try:
+                with (folder/f"task_{spec['slot']:02d}.log").open("x") as out, redirect_stdout(out), redirect_stderr(out):
+                    execute_live(root=root, grant_bytes=canonical_bytes(grant), confirmation_witness=witness, protocol=D11)
+            finally:
+                _ACTIVE.reset(token)
+
+        report = sequence(batch, folder, dispatch, lambda item: audit_member(root, batch, item, scope))
+    except BaseException as exc:
+        failures.set_primary(exc, "pilot")
+        raise
+    finally:
+        if child is not None:
+            _release(child, folder, failures)
+        if failures.original is not None or failures.audit_errors:
+            failures.attempt("persist:stopped", lambda: write_json(folder/"stopped.json",
+                dict(status="BLOCKED", primary=failures.primary, secondary=failures.audit_errors,
+                     retry_allowed=False, research_dataset_eligible=False)))
+        failures.raise_if_failed()
+    write_json(folder/"report.json", report)
+    return report

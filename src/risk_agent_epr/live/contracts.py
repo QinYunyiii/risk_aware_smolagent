@@ -75,8 +75,15 @@ C10 = GateProtocol('P2-D10-C10','30fc56f8fb57825ddee0b0e643aee49c3dfdfc08',
     'C10_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
 
 
+D11 = GateProtocol('P2-D11','344db3fa3141af579bc274353dbd42f6aa46d182',
+    'docs/phase2/audits/p2_d11_manifest_v1.json',
+    'docs/phase2/audits/p2_d11_acceptance_v1.json',
+    'p2_d11_grant_v1','d11','P2_D11_SCOPED_',
+    'D11_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+
+
 def chain_protocol(protocol):
-    return protocol is C9 or protocol is C10
+    return protocol is C9 or protocol is C10 or protocol is D11
 
 
 def scoped_inference_protocol(protocol):
@@ -111,7 +118,7 @@ def planner_for(protocol):
     """Select the same generator for the proposal, provider and audit."""
     from risk_agent_epr.integration.planner import PlanGenerator
     registered_protocol(protocol)
-    if protocol is C10:
+    if protocol is C10 or protocol is D11:
         from risk_agent_epr.integration.c10_planner import C10PlanGenerator
         return C10PlanGenerator
     if protocol is C9:
