@@ -1,0 +1,159 @@
+{
+  "schema": "p2_d10c10_delivery_manifest_v1",
+  "stage": "P2-D10-C10",
+  "status": "OFFLINE_PASS_LIVE_BLOCKED",
+  "previous_delivery_head": "30fc56f8fb57825ddee0b0e643aee49c3dfdfc08",
+  "previous_delivery_manifest": {
+    "path": "docs/phase2/audits/p2_d10c9_delivery_manifest.json",
+    "size_bytes": 6597,
+    "sha256": "376dccede190ff0bcdd409640bacbe3894c3566e2f8abc8ed45c44cab7901cde"
+  },
+  "code_freeze_commit": "96345623325e623e72ce199919ad53a9a2813406",
+  "members_excluding_this_manifest": {
+    "docs/phase2/daily_reports/p2_d10c10_offline_20261214_report.md": {
+      "size_bytes": 6208,
+      "sha256": "2551d1893702150c42eb1b433f3b80550f1aa06e5392948fe9ffe2a31761b8d3"
+    },
+    "docs/phase2/audits/p2_d10c10_acceptance_v1.json": {
+      "size_bytes": 4628,
+      "sha256": "f64d1090c4e2d7c29951a020e9ffffde5db01e7ab71e6fdd006c3463eaf43f48"
+    },
+    "docs/phase2/audits/p2_d10c10_c10_new_test_receipt.json": {
+      "size_bytes": 519,
+      "sha256": "4f54f06638e7e5643a7e7f67f1733ba4faf3dcfd314dfd74cc0d0235f33aa491"
+    },
+    "docs/phase2/audits/p2_d10c10_c5_regression_test_receipt.json": {
+      "size_bytes": 618,
+      "sha256": "036c052bc95285b2f4ce4807f0a3d1eb93c5181bc369555a06a7edcc459d61b4"
+    },
+    "docs/phase2/audits/p2_d10c10_c6_new_test_receipt.json": {
+      "size_bytes": 518,
+      "sha256": "8436cb7eb2be40f3180e329adbf37cd3e251a3b57b10aa937cfafe159561f1bf"
+    },
+    "docs/phase2/audits/p2_d10c10_c7_new_test_receipt.json": {
+      "size_bytes": 518,
+      "sha256": "b610d57d46ead2b2f78bfb56b36a104c1775599d3afda78f57fedb13e70bb7fb"
+    },
+    "docs/phase2/audits/p2_d10c10_c8_new_test_receipt.json": {
+      "size_bytes": 518,
+      "sha256": "e355cabd5c119ed67ee0f1f4298c13da9ae8f5960390bb4eb862844ff3a29072"
+    },
+    "docs/phase2/audits/p2_d10c10_c9_new_test_receipt.json": {
+      "size_bytes": 518,
+      "sha256": "a641a2c94f7f2b44801cef1d567a9216651ced78130e8b887ed068388b077bea"
+    },
+    "docs/phase2/audits/p2_d10c10_main_test_receipt.json": {
+      "size_bytes": 1435,
+      "sha256": "b933a04ff2c0ce668922717d4b6b9acf3f535c130a901dbfd0344d07e5f9f39b"
+    },
+    "docs/phase2/audits/p2_d10c10_manifest_v1.json": {
+      "size_bytes": 81743,
+      "sha256": "f6217d67bce6f806e2b3fc33a502b518766a32818696d16d6ceaf013dd7ea86a"
+    },
+    "docs/phase2/audits/p2_d10c10_provider_test_receipt.json": {
+      "size_bytes": 520,
+      "sha256": "f2880c435df3b36e082b2f3004e0abbb83cbdde461397ce84230286bffe0d750"
+    },
+    "docs/phase2/audits/p2_d10c10_remote_new_test_receipt.json": {
+      "size_bytes": 522,
+      "sha256": "9a3a196f7cce395d640bdd2773b12351c585ebbe0bab7f9bf73e5229cf13a8ed"
+    },
+    "docs/phase2/audits/p2_d10c10_test_freeze.json": {
+      "size_bytes": 170824,
+      "sha256": "3d73d7835ea46d18fbbfb3721f0109ec0a42e46f0f18595e599560e173563850"
+    },
+    "docs/phase2/audits/p2_d10c10_test_results.json": {
+      "size_bytes": 16633,
+      "sha256": "8cc112fb712fe5e29b9e1094d01fc1460deba7dd26f27d0d7ab79baf0c1d0016"
+    }
+  },
+  "source_changes": {
+    "docs/phase2/p2_d10c10_execution_plan.md": {
+      "size_bytes": 2203,
+      "sha256": "30b769e3b67b6a8e6f6670d5fb7f24ff36a2a1a6d63f2510eff0babe4483181a"
+    },
+    "scripts/audit_p2_d10c10_run.py": {
+      "size_bytes": 212,
+      "sha256": "ff3b7c3a818d2d804710efb51fc7f13f10e78045af789ac91508691f1089acc7"
+    },
+    "scripts/prepare_p2_d10c10.py": {
+      "size_bytes": 188,
+      "sha256": "6c02a0c1c9fba59de49097f5a24c369560d6bfa1f96167926a945eaa98379665"
+    },
+    "scripts/run_p2_d10c10.py": {
+      "size_bytes": 663,
+      "sha256": "7ba218df822d621b7271b88da7c490cfe9876c9633467520c1a1f34ac05293f7"
+    },
+    "src/risk_agent_epr/integration/c10_planner.py": {
+      "size_bytes": 1129,
+      "sha256": "6ab6bbd8f09d8c8ccb62bc566df4393429be8029b5b6b3423c8074c2878de2b6"
+    },
+    "src/risk_agent_epr/integration/c7_planner.py": {
+      "size_bytes": 9807,
+      "sha256": "6a670a91e424e8bce512a154f2191431bec35ca7ceb0a4e9f130ab415a06a30f"
+    },
+    "src/risk_agent_epr/live/c6_audit.py": {
+      "size_bytes": 14019,
+      "sha256": "21b9da4a167b2dea41417ee05a5f5c204abfc86cbe21ef323677fc2e237ba113"
+    },
+    "src/risk_agent_epr/live/c6_remote_proposal.py": {
+      "size_bytes": 15607,
+      "sha256": "3cc2cc683b12a7851840857c72cecfee5fb00c60d55eb70e099cc2ef4ff26c22"
+    },
+    "src/risk_agent_epr/live/c6_remote_tests.py": {
+      "size_bytes": 4684,
+      "sha256": "775aeaa7af1320c3a518d76bd4a320d59f5076be593900f2af09d0b40048c8a2"
+    },
+    "src/risk_agent_epr/live/c7_audit.py": {
+      "size_bytes": 9664,
+      "sha256": "1bf1387ff3939b899ed10c260984aa50972ba73fa0c0cf2a5d3b1269ab069c7d"
+    },
+    "src/risk_agent_epr/live/contracts.py": {
+      "size_bytes": 10755,
+      "sha256": "0c3b07ad0c1f45ae34723adc459d2b2a8ee8e52d94d19cc4bca8c85b3b264ade"
+    },
+    "tests/test_p2_d10c10.py": {
+      "size_bytes": 11647,
+      "sha256": "5927d4c3bba8f633490166aa5a029da7d80df75d4a26ca1df978469907966bc9"
+    }
+  },
+  "protected_history": {
+    "c5": {
+      "c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+      "c5_manifest_sha256": "051c937df0e0b15ed8d3d772461c1032dea2d0c39bedb1e48f76aec771ead570",
+      "protected_files": 16,
+      "c4_inventory": {
+        "manifests": 7,
+        "files": 125,
+        "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+      }
+    },
+    "c6_commit": "568baffd3678ad960743d0dfc4e9fbfea1ddda81",
+    "c6_manifest_sha256": "02ed6fe000b2c8901b5a332c52e1865c5210e15bd184b2be69e60086fbdba2e6",
+    "remote_r1_commit": "6f27d3492ed0c63d3e7fc4b3324f930bb1c5cd54",
+    "remote_r1_delivery_sha256": "6b3bf906debb7e767e38d39dfeff4580490475bca3c3b8a71949f7c6056767ee",
+    "c7_commit": "751bcfc758928887c6b9bf6d4d2217ea00a13d7a",
+    "c7_delivery_sha256": "acda9e910391e6c922ed12d3b34b37d9f8e2e20679767299e250d909e6142a18",
+    "c8_commit": "234dcce6d1115078096bae836da4df1818e12bed",
+    "c8_delivery_sha256": "2fb65afa606de0b58ffd79b1afcb6ff92aa7bdb399e358238ccd2a1f2d127c77",
+    "c9_commit": "30fc56f8fb57825ddee0b0e643aee49c3dfdfc08",
+    "c9_delivery_sha256": "376dccede190ff0bcdd409640bacbe3894c3566e2f8abc8ed45c44cab7901cde"
+  },
+  "cpu_audit": {
+    "path": "runs/phase2_p2_d10c6_remote_r1_CPU/20261212T144539Z_7abd2234/cpu_audit.json",
+    "sha256": "8bd3c5e7acd166d6d330754d16157257db338e82caa4146c878660a785fe016d"
+  },
+  "independent_CPU_repeated": false,
+  "inference_policy": {
+    "scope": "existing_project_self_hosted_inference_only",
+    "worker_id": "worker-0",
+    "model_id": "Qwen/Qwen3-8B",
+    "per_call_confirmation_required": false,
+    "shared_infrastructure_included": false,
+    "automatic_retries": 0
+  },
+  "production_nonce_claims": 0,
+  "real_gate_executed": false,
+  "real_gate_authorized": false,
+  "research_dataset_eligible": false
+}
