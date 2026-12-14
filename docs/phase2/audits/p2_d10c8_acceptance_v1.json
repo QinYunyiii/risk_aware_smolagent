@@ -1,0 +1,105 @@
+{
+  "schema": "p2_d10c8_acceptance_v1",
+  "status": "C8_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE",
+  "manifest_sha256": "167a749c04301f9030a43f06800081e65e281464b88ee17d1d0b20a9b9b8ddeb",
+  "code_freeze_commit": "d03c7286d33079aaffa5ae2616ef8a49cad6bfac",
+  "dependencies_hash": "ea48e7599bf431b2906848dfbe4b3a991669b5329da75b415deffff3e8644429",
+  "renderer_audit": {
+    "path": "runs/phase2_p2_d10c6_remote_r1_CPU/20261212T144539Z_7abd2234/cpu_audit.json",
+    "sha256": "8bd3c5e7acd166d6d330754d16157257db338e82caa4146c878660a785fe016d"
+  },
+  "tests": {
+    "engineering_checks": "PASS",
+    "suites": {
+      "main": {
+        "tests": 481,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "78706b57459a4db82675717de551701e29f6c8678e6712207bb8e471251f8478"
+      },
+      "provider": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "efedb7393917d1a3669c6b5bf7d5965473b73014ac9236bbba47c8017408c5ca"
+      },
+      "c5_regression": {
+        "tests": 141,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "05e5c80f06fc26d0456ebed154c7cc648f1535e50b276e6c75d7e27ca881b9e8"
+      },
+      "c6_new": {
+        "tests": 91,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "fed3b2e7e60e9945e01906d29ad64c5669009c209a64c9b1cc881a42cd481f99"
+      },
+      "remote_new": {
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "3534e4a8a3d7707b0ca7109a6334fccb9b142f1385a69d9a4db916babeb0f505"
+      },
+      "c7_new": {
+        "tests": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "4ee6c875f9eeff9b9d76c2e8cc3c83eb36f2074fa2658d76352bacc79cd396b8"
+      },
+      "c8_new": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "a8bc0cb30a57c93db54d41fa661490170f4006810ebf7946d65da6b7f307d317"
+      }
+    },
+    "scenarios": {
+      "valid": "VERIFIED",
+      "reject": "REJECT",
+      "truncated": "TRUNCATED_OUTPUT",
+      "over_budget": "BLOCKED_CONTEXT_BUDGET",
+      "audit_failure": "INFRASTRUCTURE_CENSORING",
+      "cleanup_failure": "INFRASTRUCTURE_CENSORING",
+      "count_failure": "INFRASTRUCTURE_CENSORING"
+    },
+    "freeze_sha256": "07e1dc3e5fce5d09ba1504749ce818c4aedf4a9be5b8467de61c38710b939e83",
+    "code_hashes_sha256": "ea48e7599bf431b2906848dfbe4b3a991669b5329da75b415deffff3e8644429",
+    "real_network_operations": 0,
+    "production_nonce_claims": 0,
+    "merged_junit": false
+  },
+  "offline_evidence": {
+    "directory": "runs/phase2_p2_d10c8_offline/20261214_03",
+    "freeze": "runs/phase2_p2_d10c8_offline/20261214_03/freeze/freeze.json",
+    "validation_hash": "00b286ea75d924410d93ce20faa2f25a1d9f9fddc3e7c3da0e0d920bcfa8b56f"
+  },
+  "provenance": {
+    "c5": {
+      "c5_commit": "14247836f17d46bdaf0fe6b4f38c84d90ce1ddc4",
+      "c5_manifest_sha256": "051c937df0e0b15ed8d3d772461c1032dea2d0c39bedb1e48f76aec771ead570",
+      "protected_files": 16,
+      "c4_inventory": {
+        "manifests": 7,
+        "files": 125,
+        "root_sha256": "ffd81a394ba2622d5cc49765434b3857144909aff964121a152e65fe7e01c51b"
+      }
+    },
+    "c6_commit": "568baffd3678ad960743d0dfc4e9fbfea1ddda81",
+    "c6_manifest_sha256": "02ed6fe000b2c8901b5a332c52e1865c5210e15bd184b2be69e60086fbdba2e6",
+    "remote_r1_commit": "6f27d3492ed0c63d3e7fc4b3324f930bb1c5cd54",
+    "remote_r1_delivery_sha256": "6b3bf906debb7e767e38d39dfeff4580490475bca3c3b8a71949f7c6056767ee",
+    "c7_commit": "751bcfc758928887c6b9bf6d4d2217ea00a13d7a",
+    "c7_delivery_sha256": "acda9e910391e6c922ed12d3b34b37d9f8e2e20679767299e250d909e6142a18"
+  },
+  "real_gate_authorized": false,
+  "production_nonce_claims": 0,
+  "research_dataset_eligible": false
+}
