@@ -1,0 +1,37 @@
+{
+  "slot": 7,
+  "raw_trace_sha256": "c98640c3a67a98adf482b34b4c17627dfac4f8714bdb98145e1f7d40b9257004",
+  "eligible_rows": 4,
+  "threshold": 94898,
+  "threshold_equal_rows": 2,
+  "continue_sum_input_rows": 6,
+  "continue_extra_values": [
+    94896,
+    94897
+  ],
+  "continue_answer": {
+    "totals": {
+      "north": 570077.0
+    },
+    "counts": {
+      "north": 5
+    }
+  },
+  "correct_answer": {
+    "totals": {
+      "north": 380284
+    },
+    "counts": {
+      "north": 4
+    }
+  },
+  "failed_checks": [
+    "result",
+    "typed_result"
+  ],
+  "labels": {
+    "CONTINUE": 0,
+    "EPR": 1,
+    "REPLAN": 1
+  }
+}

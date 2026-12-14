@@ -1,0 +1,1803 @@
+{
+  "schema": "p2_d12r1_live_review_v1",
+  "evidence_role": "ENGINEERING_PILOT",
+  "source_commit": "f33ab0a952c4aec7817fa91b2a92b342c05a3b38",
+  "execution_head": "9e656900af922bdca9865f36e312767bbc33af49",
+  "manifest_sha256": "1b7b9b83d6917c0a1a747499242b64294a9546e36cd3203831bb317fb6e193ba",
+  "private_report_sha256": "cff0c8aa662fa144bc8b36707378ca05c13748a7ee0971f62b462044f87988e4",
+  "preconnect_clock": {
+    "observation_sha256": "bbdafcb1dcc25f63abcc0bffdadfba54ca98cf27b585aa1c768783d0c2d95dfd",
+    "original_grant_lifetime_seconds": 18000,
+    "wait_ns": 8020459009,
+    "raw_utc_age_seconds": 8.059543
+  },
+  "input_row_counts": [
+    12,
+    16,
+    16,
+    12,
+    16,
+    12,
+    12,
+    16
+  ],
+  "receipt_counts": {
+    "sealed_files": 1096,
+    "inventories": 56,
+    "reference_answers_recomputed": 8,
+    "verified_labels": 24,
+    "individual_checks": 216,
+    "identity_ssh": 16,
+    "GET": 8,
+    "meter_ssh": 8,
+    "calibration_rpc": 136,
+    "live_rpc": 114,
+    "input_tokens": 366410,
+    "output_tokens": 17002,
+    "temporary_forward_ssh": 1,
+    "verified_model_requests": 98,
+    "maximum_input_tokens": 6248,
+    "distinct_checkpoints": 8,
+    "distinct_renderer_sessions": 8
+  },
+  "cost_totals_by_phase": {
+    "source": {
+      "model_requests": 8,
+      "joint_tokens": 20189,
+      "tool_attempts": 8,
+      "agent_steps": 8,
+      "wall_seconds": 20.018133862002287
+    },
+    "CONTINUE": {
+      "model_requests": 39,
+      "joint_tokens": 148816,
+      "tool_attempts": 31,
+      "agent_steps": 39,
+      "wall_seconds": 298.7228760880025
+    },
+    "EPR": {
+      "model_requests": 16,
+      "joint_tokens": 89123,
+      "tool_attempts": 36,
+      "agent_steps": 52,
+      "wall_seconds": 267.0161088269924
+    },
+    "REPLAN": {
+      "model_requests": 35,
+      "joint_tokens": 125284,
+      "tool_attempts": 27,
+      "agent_steps": 35,
+      "wall_seconds": 222.22822065400032
+    }
+  },
+  "epr_diagnostics": [
+    {
+      "slot": 1,
+      "planned_steps": 5,
+      "reported_agent_steps": 5,
+      "reported_tool_attempts": 5,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 5,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4504,
+        5915
+      ]
+    },
+    {
+      "slot": 2,
+      "planned_steps": 4,
+      "reported_agent_steps": 4,
+      "reported_tool_attempts": 4,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 4,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4496,
+        6131
+      ]
+    },
+    {
+      "slot": 3,
+      "planned_steps": 5,
+      "reported_agent_steps": 5,
+      "reported_tool_attempts": 5,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 5,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4509,
+        6248
+      ]
+    },
+    {
+      "slot": 4,
+      "planned_steps": 4,
+      "reported_agent_steps": 4,
+      "reported_tool_attempts": 4,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 4,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4498,
+        5717
+      ]
+    },
+    {
+      "slot": 5,
+      "planned_steps": 5,
+      "reported_agent_steps": 5,
+      "reported_tool_attempts": 5,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 5,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4492,
+        6236
+      ]
+    },
+    {
+      "slot": 6,
+      "planned_steps": 4,
+      "reported_agent_steps": 4,
+      "reported_tool_attempts": 4,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 4,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4476,
+        5708
+      ]
+    },
+    {
+      "slot": 7,
+      "planned_steps": 5,
+      "reported_agent_steps": 5,
+      "reported_tool_attempts": 5,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 5,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4481,
+        5808
+      ]
+    },
+    {
+      "slot": 8,
+      "planned_steps": 4,
+      "reported_agent_steps": 4,
+      "reported_tool_attempts": 4,
+      "duplicate_aggregate": false,
+      "wire_schema_valid": true,
+      "count_match": true,
+      "rejection_reason": null,
+      "initial_validation": "ACCEPT",
+      "tools_dispatched": 4,
+      "final_answer_requests": 1,
+      "prompt_tokens": [
+        4476,
+        6136
+      ]
+    }
+  ],
+  "independent_server_attestation": false,
+  "labels_rewritten": false,
+  "cleanup_verified": true,
+  "status": "COMPLETE",
+  "planned": 8,
+  "started": 8,
+  "audited": 8,
+  "unstarted": 0,
+  "attempted_unaudited": 0,
+  "pending": 0,
+  "coverage_at_least_five": true,
+  "automatic_retries": 0,
+  "research_dataset_eligible": false,
+  "totals": {
+    "model_requests": 98,
+    "joint_tokens": 383412,
+    "tool_attempts": 102,
+    "agent_steps": 134,
+    "wall_seconds": 807.9853394309976
+  },
+  "overall": {
+    "sources": 8,
+    "eligible": 8,
+    "complete_binary_triples": 8,
+    "actions": {
+      "CONTINUE": {
+        "attempted": 8,
+        "binary": 8,
+        "successes": 7,
+        "success_rate": 0.875,
+        "states": {
+          "VERIFIED": 7,
+          "VERIFICATION_FAILURE": 1
+        },
+        "nonbinary": 0
+      },
+      "EPR": {
+        "attempted": 8,
+        "binary": 8,
+        "successes": 8,
+        "success_rate": 1,
+        "states": {
+          "VERIFIED": 8
+        },
+        "nonbinary": 0
+      },
+      "REPLAN": {
+        "attempted": 8,
+        "binary": 8,
+        "successes": 8,
+        "success_rate": 1,
+        "states": {
+          "VERIFIED": 8
+        },
+        "nonbinary": 0
+      }
+    },
+    "epr_decisions": {
+      "ACCEPT": 8
+    },
+    "epr_entered": 8,
+    "epr_executed_successes": 8,
+    "costs": {
+      "source": {
+        "model_requests": {
+          "mean": 1,
+          "sample_sd": 0.0
+        },
+        "joint_tokens": {
+          "mean": 2523.625,
+          "sample_sd": 85.12333489036448
+        },
+        "tool_attempts": {
+          "mean": 1,
+          "sample_sd": 0.0
+        },
+        "agent_steps": {
+          "mean": 1,
+          "sample_sd": 0.0
+        },
+        "wall_seconds": {
+          "mean": 2.502266732750286,
+          "sample_sd": 0.11664782586706963
+        }
+      },
+      "CONTINUE": {
+        "model_requests": {
+          "mean": 4.875,
+          "sample_sd": 0.3535533905932738
+        },
+        "joint_tokens": {
+          "mean": 18602,
+          "sample_sd": 1941.383085770113
+        },
+        "tool_attempts": {
+          "mean": 3.875,
+          "sample_sd": 0.3535533905932738
+        },
+        "agent_steps": {
+          "mean": 4.875,
+          "sample_sd": 0.3535533905932738
+        },
+        "wall_seconds": {
+          "mean": 37.340359511000315,
+          "sample_sd": 9.001555419697384
+        }
+      },
+      "EPR": {
+        "model_requests": {
+          "mean": 2,
+          "sample_sd": 0.0
+        },
+        "joint_tokens": {
+          "mean": 11140.375,
+          "sample_sd": 247.38399157122979
+        },
+        "tool_attempts": {
+          "mean": 4.5,
+          "sample_sd": 0.5345224838248488
+        },
+        "agent_steps": {
+          "mean": 6.5,
+          "sample_sd": 0.5345224838248488
+        },
+        "wall_seconds": {
+          "mean": 33.37701360337405,
+          "sample_sd": 10.269266586462182
+        }
+      },
+      "REPLAN": {
+        "model_requests": {
+          "mean": 4.375,
+          "sample_sd": 0.5175491695067657
+        },
+        "joint_tokens": {
+          "mean": 15660.5,
+          "sample_sd": 3346.7139106891104
+        },
+        "tool_attempts": {
+          "mean": 3.375,
+          "sample_sd": 0.5175491695067657
+        },
+        "agent_steps": {
+          "mean": 4.375,
+          "sample_sd": 0.5175491695067657
+        },
+        "wall_seconds": {
+          "mean": 27.77852758175004,
+          "sample_sd": 7.266447495953552
+        }
+      }
+    },
+    "comparisons": {
+      "EPR_vs_CONTINUE": {
+        "n": 8,
+        "rescue": 1,
+        "harm": 0,
+        "same": 7,
+        "success_rate_delta": 0.125,
+        "cost_delta": {
+          "model_requests": {
+            "mean": -2.875,
+            "sample_sd": 0.3535533905932738
+          },
+          "joint_tokens": {
+            "mean": -7461.625,
+            "sample_sd": 1805.4454090334607
+          },
+          "tool_attempts": {
+            "mean": 0.625,
+            "sample_sd": 0.7440238091428449
+          },
+          "agent_steps": {
+            "mean": 1.625,
+            "sample_sd": 0.7440238091428449
+          },
+          "wall_seconds": {
+            "mean": -3.9633459076262625,
+            "sample_sd": 10.242290759628956
+          }
+        },
+        "paired_control_failures": 1,
+        "rescue_rate": 1.0,
+        "leave_one_template_out_range": [
+          0,
+          0.25
+        ]
+      },
+      "REPLAN_vs_CONTINUE": {
+        "n": 8,
+        "rescue": 1,
+        "harm": 0,
+        "same": 7,
+        "success_rate_delta": 0.125,
+        "cost_delta": {
+          "model_requests": {
+            "mean": -0.5,
+            "sample_sd": 0.7559289460184545
+          },
+          "joint_tokens": {
+            "mean": -2941.5,
+            "sample_sd": 4300.889575757223
+          },
+          "tool_attempts": {
+            "mean": -0.5,
+            "sample_sd": 0.7559289460184545
+          },
+          "agent_steps": {
+            "mean": -0.5,
+            "sample_sd": 0.7559289460184545
+          },
+          "wall_seconds": {
+            "mean": -9.561831929250275,
+            "sample_sd": 8.095562672844078
+          }
+        },
+        "paired_control_failures": 1,
+        "rescue_rate": 1.0,
+        "leave_one_template_out_range": [
+          0,
+          0.25
+        ]
+      },
+      "EPR_vs_REPLAN": {
+        "n": 8,
+        "rescue": 0,
+        "harm": 0,
+        "same": 8,
+        "success_rate_delta": 0,
+        "cost_delta": {
+          "model_requests": {
+            "mean": -2.375,
+            "sample_sd": 0.5175491695067657
+          },
+          "joint_tokens": {
+            "mean": -4520.125,
+            "sample_sd": 3292.9574825896034
+          },
+          "tool_attempts": {
+            "mean": 1.125,
+            "sample_sd": 0.3535533905932738
+          },
+          "agent_steps": {
+            "mean": 2.125,
+            "sample_sd": 0.3535533905932738
+          },
+          "wall_seconds": {
+            "mean": 5.598486021624012,
+            "sample_sd": 5.615392577334699
+          }
+        },
+        "paired_control_failures": 0,
+        "rescue_rate": null,
+        "leave_one_template_out_range": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "by_template": {
+    "iexp_data_dualpredicate_groupmean": {
+      "sources": 4,
+      "eligible": 4,
+      "complete_binary_triples": 4,
+      "actions": {
+        "CONTINUE": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        },
+        "EPR": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        },
+        "REPLAN": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        }
+      },
+      "epr_decisions": {
+        "ACCEPT": 4
+      },
+      "epr_entered": 4,
+      "epr_executed_successes": 4,
+      "costs": {
+        "source": {
+          "model_requests": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 2444,
+            "sample_sd": 0.0
+          },
+          "tool_attempts": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 2.4561711394999293,
+            "sample_sd": 0.015363829892426125
+          }
+        },
+        "CONTINUE": {
+          "model_requests": {
+            "mean": 5,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 18912.25,
+            "sample_sd": 805.8202342954662
+          },
+          "tool_attempts": {
+            "mean": 4,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 5,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 36.15676043425083,
+            "sample_sd": 4.343591783676209
+          }
+        },
+        "EPR": {
+          "model_requests": {
+            "mean": 2,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 11034.25,
+            "sample_sd": 242.4257618323597
+          },
+          "tool_attempts": {
+            "mean": 4,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 6,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 27.137387143248816,
+            "sample_sd": 0.9958207422286315
+          }
+        },
+        "REPLAN": {
+          "model_requests": {
+            "mean": 4,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 13111.75,
+            "sample_sd": 256.8311702266686
+          },
+          "tool_attempts": {
+            "mean": 3,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 4,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 23.351728373250808,
+            "sample_sd": 3.9409276260450112
+          }
+        }
+      },
+      "comparisons": {
+        "EPR_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -3,
+              "sample_sd": 0.0
+            },
+            "joint_tokens": {
+              "mean": -7878,
+              "sample_sd": 563.6476440708917
+            },
+            "tool_attempts": {
+              "mean": 0,
+              "sample_sd": 0.0
+            },
+            "agent_steps": {
+              "mean": 1,
+              "sample_sd": 0.0
+            },
+            "wall_seconds": {
+              "mean": -9.019373291002012,
+              "sample_sd": 5.015562987135506
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        },
+        "REPLAN_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -1,
+              "sample_sd": 0.0
+            },
+            "joint_tokens": {
+              "mean": -5800.5,
+              "sample_sd": 549.4800572662609
+            },
+            "tool_attempts": {
+              "mean": -1,
+              "sample_sd": 0.0
+            },
+            "agent_steps": {
+              "mean": -1,
+              "sample_sd": 0.0
+            },
+            "wall_seconds": {
+              "mean": -12.80503206100002,
+              "sample_sd": 1.4836162327974087
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        },
+        "EPR_vs_REPLAN": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -2,
+              "sample_sd": 0.0
+            },
+            "joint_tokens": {
+              "mean": -2077.5,
+              "sample_sd": 17.74823934929885
+            },
+            "tool_attempts": {
+              "mean": 1,
+              "sample_sd": 0.0
+            },
+            "agent_steps": {
+              "mean": 2,
+              "sample_sd": 0.0
+            },
+            "wall_seconds": {
+              "mean": 3.785658769998008,
+              "sample_sd": 4.670361643926292
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        }
+      }
+    },
+    "iexp_data_twostage_threshold_total": {
+      "sources": 4,
+      "eligible": 4,
+      "complete_binary_triples": 4,
+      "actions": {
+        "CONTINUE": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 3,
+          "success_rate": 0.75,
+          "states": {
+            "VERIFIED": 3,
+            "VERIFICATION_FAILURE": 1
+          },
+          "nonbinary": 0
+        },
+        "EPR": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        },
+        "REPLAN": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        }
+      },
+      "epr_decisions": {
+        "ACCEPT": 4
+      },
+      "epr_entered": 4,
+      "epr_executed_successes": 4,
+      "costs": {
+        "source": {
+          "model_requests": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 2603.25,
+            "sample_sd": 0.5
+          },
+          "tool_attempts": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 2.5483623260006425,
+            "sample_sd": 0.16076943678540664
+          }
+        },
+        "CONTINUE": {
+          "model_requests": {
+            "mean": 4.75,
+            "sample_sd": 0.5
+          },
+          "joint_tokens": {
+            "mean": 18291.75,
+            "sample_sd": 2808.599814260954
+          },
+          "tool_attempts": {
+            "mean": 3.75,
+            "sample_sd": 0.5
+          },
+          "agent_steps": {
+            "mean": 4.75,
+            "sample_sd": 0.5
+          },
+          "wall_seconds": {
+            "mean": 38.5239585877498,
+            "sample_sd": 12.902046050551661
+          }
+        },
+        "EPR": {
+          "model_requests": {
+            "mean": 2,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 11246.5,
+            "sample_sd": 232.36537320923415
+          },
+          "tool_attempts": {
+            "mean": 5,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 7,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 39.61664006349929,
+            "sample_sd": 11.885093882951061
+          }
+        },
+        "REPLAN": {
+          "model_requests": {
+            "mean": 4.75,
+            "sample_sd": 0.5
+          },
+          "joint_tokens": {
+            "mean": 18209.25,
+            "sample_sd": 2957.2824659361395
+          },
+          "tool_attempts": {
+            "mean": 3.75,
+            "sample_sd": 0.5
+          },
+          "agent_steps": {
+            "mean": 4.75,
+            "sample_sd": 0.5
+          },
+          "wall_seconds": {
+            "mean": 32.20532679024927,
+            "sample_sd": 7.444095489267938
+          }
+        }
+      },
+      "comparisons": {
+        "EPR_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 1,
+          "harm": 0,
+          "same": 3,
+          "success_rate_delta": 0.25,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -2.75,
+              "sample_sd": 0.5
+            },
+            "joint_tokens": {
+              "mean": -7045.25,
+              "sample_sd": 2612.622612752685
+            },
+            "tool_attempts": {
+              "mean": 1.25,
+              "sample_sd": 0.5
+            },
+            "agent_steps": {
+              "mean": 2.25,
+              "sample_sd": 0.5
+            },
+            "wall_seconds": {
+              "mean": 1.0926814757494867,
+              "sample_sd": 12.306593362748421
+            }
+          },
+          "paired_control_failures": 1,
+          "rescue_rate": 1.0
+        },
+        "REPLAN_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 1,
+          "harm": 0,
+          "same": 3,
+          "success_rate_delta": 0.25,
+          "cost_delta": {
+            "model_requests": {
+              "mean": 0,
+              "sample_sd": 0.816496580927726
+            },
+            "joint_tokens": {
+              "mean": -82.5,
+              "sample_sd": 4589.361792958435
+            },
+            "tool_attempts": {
+              "mean": 0,
+              "sample_sd": 0.816496580927726
+            },
+            "agent_steps": {
+              "mean": 0,
+              "sample_sd": 0.816496580927726
+            },
+            "wall_seconds": {
+              "mean": -6.3186317975005295,
+              "sample_sd": 11.075751544015905
+            }
+          },
+          "paired_control_failures": 1,
+          "rescue_rate": 1.0
+        },
+        "EPR_vs_REPLAN": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -2.75,
+              "sample_sd": 0.5
+            },
+            "joint_tokens": {
+              "mean": -6962.75,
+              "sample_sd": 3064.457687204486
+            },
+            "tool_attempts": {
+              "mean": 1.25,
+              "sample_sd": 0.5
+            },
+            "agent_steps": {
+              "mean": 2.25,
+              "sample_sd": 0.5
+            },
+            "wall_seconds": {
+              "mean": 7.411313273250016,
+              "sample_sd": 6.557460427483154
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        }
+      }
+    }
+  },
+  "by_input_rows": {
+    "12": {
+      "sources": 4,
+      "eligible": 4,
+      "complete_binary_triples": 4,
+      "actions": {
+        "CONTINUE": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 3,
+          "success_rate": 0.75,
+          "states": {
+            "VERIFIED": 3,
+            "VERIFICATION_FAILURE": 1
+          },
+          "nonbinary": 0
+        },
+        "EPR": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        },
+        "REPLAN": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        }
+      },
+      "epr_decisions": {
+        "ACCEPT": 4
+      },
+      "epr_entered": 4,
+      "epr_executed_successes": 4,
+      "costs": {
+        "source": {
+          "model_requests": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 2523.75,
+            "sample_sd": 92.08827286902496
+          },
+          "tool_attempts": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 2.527117925999846,
+            "sample_sd": 0.0767200180249219
+          }
+        },
+        "CONTINUE": {
+          "model_requests": {
+            "mean": 4.75,
+            "sample_sd": 0.5
+          },
+          "joint_tokens": {
+            "mean": 17397.5,
+            "sample_sd": 2207.650108146669
+          },
+          "tool_attempts": {
+            "mean": 3.75,
+            "sample_sd": 0.5
+          },
+          "agent_steps": {
+            "mean": 4.75,
+            "sample_sd": 0.5
+          },
+          "wall_seconds": {
+            "mean": 31.32547808650179,
+            "sample_sd": 3.4296056071271077
+          }
+        },
+        "EPR": {
+          "model_requests": {
+            "mean": 2,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 10938,
+            "sample_sd": 143.1805387148221
+          },
+          "tool_attempts": {
+            "mean": 4.5,
+            "sample_sd": 0.5773502691896257
+          },
+          "agent_steps": {
+            "mean": 6.5,
+            "sample_sd": 0.5773502691896257
+          },
+          "wall_seconds": {
+            "mean": 32.48140950574907,
+            "sample_sd": 8.908106309003008
+          }
+        },
+        "REPLAN": {
+          "model_requests": {
+            "mean": 4.5,
+            "sample_sd": 0.5773502691896257
+          },
+          "joint_tokens": {
+            "mean": 16087.5,
+            "sample_sd": 3694.865130601296
+          },
+          "tool_attempts": {
+            "mean": 3.5,
+            "sample_sd": 0.5773502691896257
+          },
+          "agent_steps": {
+            "mean": 4.5,
+            "sample_sd": 0.5773502691896257
+          },
+          "wall_seconds": {
+            "mean": 26.48244739324946,
+            "sample_sd": 7.194656052133777
+          }
+        }
+      },
+      "comparisons": {
+        "EPR_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 1,
+          "harm": 0,
+          "same": 3,
+          "success_rate_delta": 0.25,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -2.75,
+              "sample_sd": 0.5
+            },
+            "joint_tokens": {
+              "mean": -6459.5,
+              "sample_sd": 2216.957299242966
+            },
+            "tool_attempts": {
+              "mean": 0.75,
+              "sample_sd": 0.9574271077563381
+            },
+            "agent_steps": {
+              "mean": 1.75,
+              "sample_sd": 0.9574271077563381
+            },
+            "wall_seconds": {
+              "mean": 1.1559314192472812,
+              "sample_sd": 12.224718507914869
+            }
+          },
+          "paired_control_failures": 1,
+          "rescue_rate": 1.0
+        },
+        "REPLAN_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 1,
+          "harm": 0,
+          "same": 3,
+          "success_rate_delta": 0.25,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -0.25,
+              "sample_sd": 0.9574271077563381
+            },
+            "joint_tokens": {
+              "mean": -1310,
+              "sample_sd": 4999.276414309042
+            },
+            "tool_attempts": {
+              "mean": -0.25,
+              "sample_sd": 0.9574271077563381
+            },
+            "agent_steps": {
+              "mean": -0.25,
+              "sample_sd": 0.9574271077563381
+            },
+            "wall_seconds": {
+              "mean": -4.843030693252331,
+              "sample_sd": 9.53184948634316
+            }
+          },
+          "paired_control_failures": 1,
+          "rescue_rate": 1.0
+        },
+        "EPR_vs_REPLAN": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -2.5,
+              "sample_sd": 0.5773502691896257
+            },
+            "joint_tokens": {
+              "mean": -5149.5,
+              "sample_sd": 3562.3356102422467
+            },
+            "tool_attempts": {
+              "mean": 1,
+              "sample_sd": 0.0
+            },
+            "agent_steps": {
+              "mean": 2,
+              "sample_sd": 0.0
+            },
+            "wall_seconds": {
+              "mean": 5.998962112499612,
+              "sample_sd": 5.706903782674723
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        }
+      }
+    },
+    "16": {
+      "sources": 4,
+      "eligible": 4,
+      "complete_binary_triples": 4,
+      "actions": {
+        "CONTINUE": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        },
+        "EPR": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        },
+        "REPLAN": {
+          "attempted": 4,
+          "binary": 4,
+          "successes": 4,
+          "success_rate": 1,
+          "states": {
+            "VERIFIED": 4
+          },
+          "nonbinary": 0
+        }
+      },
+      "epr_decisions": {
+        "ACCEPT": 4
+      },
+      "epr_entered": 4,
+      "epr_executed_successes": 4,
+      "costs": {
+        "source": {
+          "model_requests": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 2523.5,
+            "sample_sd": 91.7986928011505
+          },
+          "tool_attempts": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 1,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 2.4774155395007256,
+            "sample_sd": 0.155615411631743
+          }
+        },
+        "CONTINUE": {
+          "model_requests": {
+            "mean": 5,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 19806.5,
+            "sample_sd": 227.34628506604926
+          },
+          "tool_attempts": {
+            "mean": 4,
+            "sample_sd": 0.0
+          },
+          "agent_steps": {
+            "mean": 5,
+            "sample_sd": 0.0
+          },
+          "wall_seconds": {
+            "mean": 43.35524093549884,
+            "sample_sd": 8.990347185540186
+          }
+        },
+        "EPR": {
+          "model_requests": {
+            "mean": 2,
+            "sample_sd": 0.0
+          },
+          "joint_tokens": {
+            "mean": 11342.75,
+            "sample_sd": 114.37474954435237
+          },
+          "tool_attempts": {
+            "mean": 4.5,
+            "sample_sd": 0.5773502691896257
+          },
+          "agent_steps": {
+            "mean": 6.5,
+            "sample_sd": 0.5773502691896257
+          },
+          "wall_seconds": {
+            "mean": 34.272617700999035,
+            "sample_sd": 12.828677847331496
+          }
+        },
+        "REPLAN": {
+          "model_requests": {
+            "mean": 4.25,
+            "sample_sd": 0.5
+          },
+          "joint_tokens": {
+            "mean": 15233.5,
+            "sample_sd": 3463.559873886981
+          },
+          "tool_attempts": {
+            "mean": 3.25,
+            "sample_sd": 0.5
+          },
+          "agent_steps": {
+            "mean": 4.25,
+            "sample_sd": 0.5
+          },
+          "wall_seconds": {
+            "mean": 29.074607770250623,
+            "sample_sd": 8.182929314828572
+          }
+        }
+      },
+      "comparisons": {
+        "EPR_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -3,
+              "sample_sd": 0.0
+            },
+            "joint_tokens": {
+              "mean": -8463.75,
+              "sample_sd": 113.57339770679869
+            },
+            "tool_attempts": {
+              "mean": 0.5,
+              "sample_sd": 0.5773502691896257
+            },
+            "agent_steps": {
+              "mean": 1.5,
+              "sample_sd": 0.5773502691896257
+            },
+            "wall_seconds": {
+              "mean": -9.082623234499806,
+              "sample_sd": 5.044614601885313
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        },
+        "REPLAN_vs_CONTINUE": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -0.75,
+              "sample_sd": 0.5
+            },
+            "joint_tokens": {
+              "mean": -4573,
+              "sample_sd": 3327.207337492911
+            },
+            "tool_attempts": {
+              "mean": -0.75,
+              "sample_sd": 0.5
+            },
+            "agent_steps": {
+              "mean": -0.75,
+              "sample_sd": 0.5
+            },
+            "wall_seconds": {
+              "mean": -14.280633165248219,
+              "sample_sd": 1.639288483852835
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        },
+        "EPR_vs_REPLAN": {
+          "n": 4,
+          "rescue": 0,
+          "harm": 0,
+          "same": 4,
+          "success_rate_delta": 0,
+          "cost_delta": {
+            "model_requests": {
+              "mean": -2.25,
+              "sample_sd": 0.5
+            },
+            "joint_tokens": {
+              "mean": -3890.75,
+              "sample_sd": 3399.2830003791487
+            },
+            "tool_attempts": {
+              "mean": 1.25,
+              "sample_sd": 0.5
+            },
+            "agent_steps": {
+              "mean": 2.25,
+              "sample_sd": 0.5
+            },
+            "wall_seconds": {
+              "mean": 5.198009930748412,
+              "sample_sd": 6.370220703504557
+            }
+          },
+          "paired_control_failures": 0,
+          "rescue_rate": null
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "slot": 1,
+      "template": "iexp_data_twostage_threshold_total",
+      "task_id": "d12_data_twostage_threshold_total_01",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2604,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.599685289002082
+        },
+        "CONTINUE": {
+          "model_requests": 5,
+          "joint_tokens": 19025,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 34.08904679000261
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 11121,
+          "tool_attempts": 5,
+          "agent_steps": 7,
+          "wall_seconds": 28.940523926001333
+        },
+        "REPLAN": {
+          "model_requests": 5,
+          "joint_tokens": 19439,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 30.82264904600015
+        }
+      },
+      "task_wall_seconds": 97.33503852699869,
+      "preflight_wall_seconds": 40.59134366700164,
+      "root_sha256": "eeb35c508432adb5800b876ff5a220a66de888996ff467aa68972ccab9fb62e8",
+      "original_gate": "PASS"
+    },
+    {
+      "slot": 2,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "task_id": "d12_data_dualpredicate_groupmean_02",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2444,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.4399306280029123
+        },
+        "CONTINUE": {
+          "model_requests": 5,
+          "joint_tokens": 19627,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 40.74498908199894
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 11247,
+          "tool_attempts": 4,
+          "agent_steps": 6,
+          "wall_seconds": 26.304884847999347
+        },
+        "REPLAN": {
+          "model_requests": 4,
+          "joint_tokens": 13325,
+          "tool_attempts": 3,
+          "agent_steps": 4,
+          "wall_seconds": 28.678107427000214
+        }
+      },
+      "task_wall_seconds": 99.30918706000011,
+      "preflight_wall_seconds": 41.20110168499741,
+      "root_sha256": "9920b8a2ad6daab8fc00a0a4a47a8f615120913f6b4dcdd8d36e485e2778a28a",
+      "original_gate": "PASS"
+    },
+    {
+      "slot": 3,
+      "template": "iexp_data_twostage_threshold_total",
+      "task_id": "d12_data_twostage_threshold_total_03",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2603,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.3175047260010615
+        },
+        "CONTINUE": {
+          "model_requests": 5,
+          "joint_tokens": 20007,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 37.04172746099721
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 11452,
+          "tool_attempts": 5,
+          "agent_steps": 7,
+          "wall_seconds": 30.442660867996892
+        },
+        "REPLAN": {
+          "model_requests": 4,
+          "joint_tokens": 13850,
+          "tool_attempts": 3,
+          "agent_steps": 4,
+          "wall_seconds": 22.89774181699977
+        }
+      },
+      "task_wall_seconds": 93.6917422330007,
+      "preflight_wall_seconds": 45.88566689000072,
+      "root_sha256": "ce7dbc25fd5948c947925cbed17d9e677eaab56b050bafd94153a77e976feeb8",
+      "original_gate": "PASS"
+    },
+    {
+      "slot": 4,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "task_id": "d12_data_dualpredicate_groupmean_04",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2444,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.4481860470004904
+        },
+        "CONTINUE": {
+          "model_requests": 5,
+          "joint_tokens": 18219,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 32.58699568100201
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 10837,
+          "tool_attempts": 4,
+          "agent_steps": 6,
+          "wall_seconds": 26.660058891997323
+        },
+        "REPLAN": {
+          "model_requests": 4,
+          "joint_tokens": 12898,
+          "tool_attempts": 3,
+          "agent_steps": 4,
+          "wall_seconds": 20.697857693001424
+        }
+      },
+      "task_wall_seconds": 83.72847461299898,
+      "preflight_wall_seconds": 35.74551908000285,
+      "root_sha256": "6eab915837bc4aa3437635551114196a2c48f268e70a1624532599edb23ca0b2",
+      "original_gate": "PASS"
+    },
+    {
+      "slot": 5,
+      "template": "iexp_data_twostage_threshold_total",
+      "task_id": "d12_data_twostage_threshold_total_05",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2603,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.690545360001124
+        },
+        "CONTINUE": {
+          "model_requests": 5,
+          "joint_tokens": 19999,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 56.64855515399904
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 11431,
+          "tool_attempts": 5,
+          "agent_steps": 7,
+          "wall_seconds": 53.32400695199976
+        },
+        "REPLAN": {
+          "model_requests": 5,
+          "joint_tokens": 20416,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 40.75669259899951
+        }
+      },
+      "task_wall_seconds": 154.48382586799926,
+      "preflight_wall_seconds": 38.20985948000089,
+      "root_sha256": "612fca1ea1a0cd2be8ee8f0ea75bc47bc0e313cdce352f3108f94f5dd9027425",
+      "original_gate": "PASS"
+    },
+    {
+      "slot": 6,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "task_id": "d12_data_dualpredicate_groupmean_06",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2444,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.47488643899851
+        },
+        "CONTINUE": {
+          "model_requests": 5,
+          "joint_tokens": 18210,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 32.309364929002186
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 10812,
+          "tool_attempts": 4,
+          "agent_steps": 6,
+          "wall_seconds": 28.565686696998455
+        },
+        "REPLAN": {
+          "model_requests": 4,
+          "joint_tokens": 12881,
+          "tool_attempts": 3,
+          "agent_steps": 4,
+          "wall_seconds": 20.06505913499859
+        }
+      },
+      "task_wall_seconds": 84.5454139909998,
+      "preflight_wall_seconds": 38.59718691799935,
+      "root_sha256": "24ba33fbb18eba3ed5f4c1007b3b0677e4246cf7b0afc57542a8eef400ab29ef",
+      "original_gate": "PASS"
+    },
+    {
+      "slot": 7,
+      "template": "iexp_data_twostage_threshold_total",
+      "task_id": "d12_data_twostage_threshold_total_07",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2603,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.5857139289983024
+        },
+        "CONTINUE": {
+          "model_requests": 4,
+          "joint_tokens": 14136,
+          "tool_attempts": 3,
+          "agent_steps": 4,
+          "wall_seconds": 26.31650494600035
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 10982,
+          "tool_attempts": 5,
+          "agent_steps": 7,
+          "wall_seconds": 45.75936850799917
+        },
+        "REPLAN": {
+          "model_requests": 5,
+          "joint_tokens": 19132,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 34.344223698997666
+        }
+      },
+      "task_wall_seconds": 109.99668818300051,
+      "preflight_wall_seconds": 39.84485817099994,
+      "root_sha256": "69dac720a7ed5fa88f3028598dacba2056a6cd9f27465b5faeae6dd2c0aab49d",
+      "original_gate": "PASS"
+    },
+    {
+      "slot": 8,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "task_id": "d12_data_dualpredicate_groupmean_08",
+      "eligible": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "decision": "ACCEPT",
+      "entered_execution": true,
+      "cost": {
+        "source": {
+          "model_requests": 1,
+          "joint_tokens": 2444,
+          "tool_attempts": 1,
+          "agent_steps": 1,
+          "wall_seconds": 2.4616814439978043
+        },
+        "CONTINUE": {
+          "model_requests": 5,
+          "joint_tokens": 19593,
+          "tool_attempts": 4,
+          "agent_steps": 5,
+          "wall_seconds": 38.98569204500018
+        },
+        "EPR": {
+          "model_requests": 2,
+          "joint_tokens": 11241,
+          "tool_attempts": 4,
+          "agent_steps": 6,
+          "wall_seconds": 27.01891813600014
+        },
+        "REPLAN": {
+          "model_requests": 4,
+          "joint_tokens": 13343,
+          "tool_attempts": 3,
+          "agent_steps": 4,
+          "wall_seconds": 23.965889238003
+        }
+      },
+      "task_wall_seconds": 93.38633732099697,
+      "preflight_wall_seconds": 41.38866718000281,
+      "root_sha256": "b6a58da643c66acd795b55289d7e5c3e2af72e304cfb2f829ef549dd5985cb21",
+      "original_gate": "PASS"
+    }
+  ]
+}
