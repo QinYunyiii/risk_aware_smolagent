@@ -25,7 +25,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
-from .contracts import D11, pilot_protocol, bindings, receipt_scope, require, sha
+from .contracts import D11, D12R1, pilot_protocol, bindings, receipt_scope, require, sha
 from .pilot import SIZE, select
 from .pilot_analysis import aggregate, audit_member
 from .runner import execute_live
@@ -81,6 +81,7 @@ def prepare(root: Path, *, protocol=D11) -> tuple:
 
 def _confirmed(root, batch, head, manifest_sha, event, reference, *, protocol=D11):
     settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
+    origin = time.monotonic_ns()
     start = datetime.now(timezone.utc)
     end = start + timedelta(seconds=batch["proposed_grant_validity_seconds"])
     event_id = "user:tty:" + uuid.uuid4().hex
@@ -98,6 +99,8 @@ def _confirmed(root, batch, head, manifest_sha, event, reference, *, protocol=D1
     scope = dict(head=head, manifest_sha256=manifest_sha, issued_at=start.isoformat(), expires_at=end.isoformat(),
                  event_sha256=hashlib.sha256(event.encode()).hexdigest(), source="controlling_terminal",
                  reference=reference, grants={name: receipt_scope(g) for name, (g, _) in grants.items()})
+    if protocol is D12R1:
+        scope["issued_monotonic_ns"] = origin
     return grants, scope
 
 
@@ -160,6 +163,9 @@ def run(root: Path, *, protocol=D11) -> dict:
         "严格 TLS 和主机密钥检查，不改动 GPU 或 vLLM。无重试、替换、重连。\n"
         "授权将一次性消费，预检失败也不能复用。按 Ctrl+C 取消。\n"
         f"批次 {batch['batch_id']}，请保持此窗口打开。")
+    if protocol is D12R1:
+        from .pilot_clock import WAIT_SECONDS
+        prompt += f"\n确认后本地等待 {WAIT_SECONDS} 秒再检查 UTC，校验通过才建立连接。"
     event = terminal_confirmation(prompt, expected)
     require(prepare(root, protocol=protocol) == (batch, argv, head, manifest_sha), "pilot_delivery_changed")
     grants, scope = _confirmed(root, batch, head, manifest_sha, event, reference, protocol=protocol)
@@ -171,6 +177,12 @@ def run(root: Path, *, protocol=D11) -> dict:
         ledger = _open_local_ledger()
         ledger.claim_record(protocol.namespace+":batch:"+batch["batch_id"], canonical_hash(scope))
         ledger.claim_record(protocol.namespace+":approval:"+reference, canonical_hash(scope))
+        if protocol is D12R1:
+            from .pilot_clock import observe_clock, check_clock
+            observation = observe_clock(scope)
+            write_json(folder/"preconnect_clock.json", observation)
+            check_clock(scope, observation)
+            ledger.claim_record(protocol.namespace+":clock:"+batch["batch_id"], canonical_hash(observation))
         with (folder/"forward.stderr").open("xb") as err:
             child = subprocess.Popen(argv, env={k:v for k,v in os.environ.items() if k != "RISK_AGENT_API_KEY"},
                                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, start_new_session=True)

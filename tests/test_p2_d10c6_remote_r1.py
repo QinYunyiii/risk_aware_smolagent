@@ -284,7 +284,9 @@ def native_parent(tmp_path,monkeypatch,jobs,*,protocol=C6_REMOTE):
     grant = dict(bindings(manifest,hashlib.sha256(raw).hexdigest(),git_head(ROOT),
         RemoteModelSettings.from_yaml(ROOT/'configs/remote_model_continue_v2_2.yaml'),protocol=protocol),
         reference='fixture:'+uuid.uuid4().hex,nonce='fixture:'+uuid.uuid4().hex,
-        issued_at=(now-timedelta(seconds=2)).isoformat(),expires_at=(now+timedelta(hours=4)).isoformat(),evidence_role=ROLE)
+        # Model an already active fixture under local UTC steps. Keep its 14,402 s lifetime.
+        issued_at=(now-timedelta(seconds=8)).isoformat(),
+        expires_at=(now+timedelta(hours=4, seconds=-6)).isoformat(),evidence_role=ROLE)
     parent = _open(root=ROOT,directory=tmp_path/'parent',manifest=manifest,raw_manifest=raw,grant=grant,
         witness=None,offline=True,ledger=NonceLedger(tmp_path/'fixture_remote.sqlite3'),protocol=protocol)
     original = identity_fixture.packet

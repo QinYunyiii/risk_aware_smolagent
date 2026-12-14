@@ -13,7 +13,7 @@ from risk_agent_epr.integration.fixtures import fixture_task
 from risk_agent_epr.integration.proposal import prospective_task, public_tools
 from .c6_offline import read
 from .d12_tasks import ROW_COUNTS, stress_instance
-from .contracts import C10, D11, D11B, D12, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
+from .contracts import C10, D11, D11B, D12, D12R1, d12_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
 
 AUDITS = Path("docs/phase2/audits")
 HISTORY = Path("runs/phase2_p2_d10c10/p2_d10c10_20261214T085748Z_9867970e")
@@ -24,6 +24,10 @@ D11_MANIFEST_SHA = "fb02ccfd12054889f6337ccafc3b5a78b332a3ad5915432e855a2ed84cb9
 D11_RESULTS_SHA = "68a79b2c954a0e8c51f2c24eba49d3138d05cd358dcb1162b7abecb3ac7d51d8"
 D11B_MANIFEST_SHA = "5dfdd681d027be2e7c8fb1dc01f842b80b753a84fd606704d2fb8fee4102a416"
 D11B_RESULTS_SHA = "9f843fb548f2ebe6f816d6bfce1636570cb509b8359e06871be2d04b4a96d352"
+
+
+D12_MANIFEST_SHA = 'b7c5db776cb2749e018ee6a1e54bd7dcd8027d14e53b0007c135bb17d7cb43cf'
+D12_STOP_SHA = '067c5a07039ca38a5a3c01b69f5c3b1bb043b4bf77c531d708bd22ccf17b3aa3'
 
 
 def verify_predecessor(root: Path) -> dict:
@@ -43,6 +47,9 @@ def verify_predecessor(root: Path) -> dict:
 def instance(root: Path, slot: int, *, protocol=D11):
     require(pilot_protocol(protocol), "pilot_protocol")
     require(type(slot) is int and 1 <= slot <= SIZE, "pilot_slot")
+    if protocol is D12R1:
+        # The stopped batch had no admitted task. Preserve every frozen input.
+        return instance(root, slot, protocol=D12)
     kind = TEMPLATES[(slot - 1) % len(TEMPLATES)]
     n = 10000 + int(hashlib.sha256(f"{protocol.stage}|{SEED}|{slot}|v1".encode()).hexdigest()[:12], 16) % 90000
     task, contract = fixture_task(root, kind=kind, n=n, task_id=f"{protocol.namespace}_{kind}_{slot:02d}")
@@ -64,9 +71,9 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
     parameters = {c["instance_parameter_n"] for c in prior} | {old["instance_parameter_n"]}
     files = {c["hashes"]["fixture_hash"] for c in prior} | {old["fixture_hash"]}
     previous_batches = []
-    if protocol is D11B or protocol is D12:
+    if protocol is D11B or d12_protocol(protocol):
         previous_batches.append((D11, D11_MANIFEST_SHA))
-    if protocol is D12:
+    if d12_protocol(protocol):
         previous_batches.append((D11B, D11B_MANIFEST_SHA))
         manifest["input_row_counts"] = list(ROW_COUNTS)
     for archived, expected in previous_batches:
@@ -112,6 +119,22 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
                     analysis_plan_sha256=sha(root / f"docs/phase2/p2_{protocol.namespace}_pilot.md"),
                     batch_stop="Stop on infrastructure, authorization, identity, evidence, cleanup or quota failure. "
                                "Keep audited task failure, abstention and no eligible CP without replacement.")
+
+    if protocol is D12R1:
+        from .pilot_clock import clock_policy
+        require(sha(root/D12.manifest) == D12_MANIFEST_SHA, "pilot_stopped_manifest")
+        old_batch = read(root/D12.manifest)
+        for old_item, new_item in zip(old_batch["roster"], roster, strict=True):
+            require(old_item["run_id"] != new_item["run_id"]
+                    and {**old_item, "run_id": new_item["run_id"]} == new_item, "pilot_r1_changed_input")
+        require(all(manifest[key] == old_batch[key] for key in (
+            "budget", "batch_limits", "input_row_counts", "model", "evaluator_only_fault", "source_eligibility",
+            "execution_order", "verifier", "checkpoint", "proposed_grant_validity_seconds", "inference_policy",
+            "renderer_limits", "connection_limits", "identity_requirements", "candidate_schema_base_hash")),
+            "pilot_r1_changed_protocol")
+        manifest.update(preconnect_clock=clock_policy(), stopped_batch_sha256=D12_STOP_SHA,
+                        original_analysis_sha256=sha(root/"docs/phase2/p2_d12_pilot.md"))
+        require(manifest["original_analysis_sha256"] == old_batch["analysis_plan_sha256"], "pilot_changed_analysis")
 
 
 def select(batch: dict, run_id: str) -> dict:

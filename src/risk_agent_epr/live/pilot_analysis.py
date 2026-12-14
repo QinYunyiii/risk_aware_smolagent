@@ -16,8 +16,8 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
-from .pilot import AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA, SIZE, select
+from .contracts import D11, D11B, D12, D12R1, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .pilot import AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA, D12_MANIFEST_SHA, D12_STOP_SHA, SIZE, select
 
 COSTS = tuple(PARENT_LIMITS)
 CHECKS = {"result", "typed_result", "exact_orders", "exact_inventory", "idempotency_count",
@@ -184,10 +184,10 @@ def review(root: Path, *, protocol=D11) -> dict:
     from .c6_remote_proposal import validate_remote_manifest
     require(pilot_protocol(protocol), "pilot_protocol")
     batch = read(root/protocol.manifest)
-    if protocol is D11 or protocol is D11B:
+    if protocol is D11 or protocol is D11B or protocol is D12:
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
-        expected = D11_MANIFEST_SHA if protocol is D11 else D11B_MANIFEST_SHA
+        expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA}[protocol]
         require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
     else:
         validate_remote_manifest(root, batch, protocol=protocol)
@@ -199,6 +199,12 @@ def review(root: Path, *, protocol=D11) -> dict:
             and list(scope["grants"]) == [s["run_id"] for s in batch["roster"]], "pilot_batch_confirmation")
     _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
              protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope)})
+    if protocol is D12R1 and ((folder/"owned.json").exists() or (folder/"start_01.json").exists()
+                               or (folder/"report.json").exists()):
+        from .pilot_clock import check_clock
+        observation = read(folder/"preconnect_clock.json")
+        check_clock(scope, observation)
+        _claims({protocol.namespace+":clock:"+batch["batch_id"]: canonical_hash(observation)})
     rows = []
     for spec in batch["roster"]:
         i = spec["slot"]
@@ -228,6 +234,23 @@ def review(root: Path, *, protocol=D11) -> dict:
     return dict(report, execution_head=scope["head"], manifest_sha256=scope["manifest_sha256"],
                 status="COMPLETE" if complete else "BLOCKED_OR_IN_PROGRESS", started=len(started),
                 unstarted=SIZE-len(started), attempted_unaudited=len(started)-len(rows), automatic_retries=0)
+
+
+def verify_d12_stop(root: Path) -> dict:
+    """Require the exact, closed zero-task predecessor before admitting R1."""
+    path = root / AUDITS / "p2_d12_stopped_20261214_results.json"
+    require(sha(path) == D12_STOP_SHA, "pilot_stopped_summary")
+    summary = read(path)
+    report = review(root, protocol=D12)
+    folder = root / read(root/D12.manifest)["private_output"]
+    files = summary["evidence_sha256"]
+    require(report["started"] == report["attempted_unaudited"] == 1 and report["audited"] == 0
+            and report["execution_head"] == summary["execution_head"] and not report["rows"]
+            and {p.name for p in folder.iterdir()} == set(files)
+            and all(not (folder/name).is_symlink() and sha(folder/name) == digest for name, digest in files.items())
+            and read(folder/"stopped.json")["retry_allowed"] is False
+            and read(folder/"closed.json")["released"] is True, "pilot_stopped_evidence")
+    return dict(manifest_sha256=D12_MANIFEST_SHA, stopped_summary_sha256=D12_STOP_SHA, audited=0)
 
 
 def verify_d11(root: Path) -> dict:
