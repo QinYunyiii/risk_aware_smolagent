@@ -3,20 +3,26 @@ from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import C6_REMOTE,C7,remote_protocol,require,sha
+from .contracts import C6_REMOTE,C7,C8,audited_planner_protocol,remote_protocol,require,sha
 from .c6_remote_protocol import digest
 
 
 def remote_suites(root,protocol=C6_REMOTE):
     require(remote_protocol(protocol), 'remote_protocol_required')
     groups = {**suites(root),'remote_new':['tests/test_p2_d10c6_remote_r1.py']}
-    if protocol is C7:
+    if audited_planner_protocol(protocol):
         groups['c7_new'] = ['tests/test_p2_d10c7.py']
+    if protocol is C8:
+        groups['c8_new'] = ['tests/test_p2_d10c8.py']
     return groups
 
 
 def previous_suites(root, protocol):
-    if protocol is C7:
+    if protocol is C8:
+        path = root/'docs/phase2/audits/p2_d10c7_test_freeze.json'
+        require(sha(path) == '8d0fcc2c20339da6dbbb7eab467eee5740d0ffd92a44792d2d80ec73de4b8034',
+                'C8_previous_freeze_changed')
+    elif protocol is C7:
         path = root/'docs/phase2/audits/p2_d10c6_remote_r1_tty_test_freeze.json'
         require(sha(path) == '5d3e909a6682316fe7d1572c15ae0213412f5ee032ef97f1a1ec81c2cb364f6d',
                 'C7_previous_freeze_changed')
@@ -39,7 +45,7 @@ def validate_remote_tests(root,directory,freeze,*,protocol=C6_REMOTE):
         require(receipt['suite'] == name and receipt['exit_code'] == 0 and receipt['freeze_sha256'] == sha(freeze)
             and receipt['nodeids_sha256'] == spec['nodeids_sha256'] and
             receipt['code_hashes_sha256'] == digest(frozen['code_hashes']),'remote_test_receipt_binding')
-        if protocol is C7:
+        if audited_planner_protocol(protocol):
             require(receipt['real_network_operations'] == receipt['production_nonce_claims'] == 0
                     and receipt['synthetic_fixture_only'] is True
                     and len(set(spec['nodeids'])) == spec['count'], 'C7_offline_receipt_scope')

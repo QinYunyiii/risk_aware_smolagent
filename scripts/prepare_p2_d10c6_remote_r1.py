@@ -12,7 +12,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'));sys.path.insert(0,str(ROOT))
-from risk_agent_epr.live.contracts import C6_REMOTE,C7,require,sha
+from risk_agent_epr.live.contracts import C6_REMOTE,audited_planner_protocol,require,sha
 from risk_agent_epr.live.c6_remote_protocol import digest
 from risk_agent_epr.live.c6_offline import read
 from risk_agent_epr.live.c6_remote_proposal import remote_dependencies,manifest_remote,verify_c6_history,verify_cpu_audit
@@ -134,7 +134,7 @@ def build(freeze,tests,commit,cpu_receipt,protocol=C6_REMOTE):
 
 
 def main(protocol=C6_REMOTE):
-    parser = argparse.ArgumentParser(description='C7 offline preparation' if protocol is C7 else __doc__)
+    parser = argparse.ArgumentParser(description=protocol.stage+' offline preparation' if audited_planner_protocol(protocol) else __doc__)
     modes = ['freeze','test','validate','build']
     if protocol is C6_REMOTE:
         modes.append('cpu-audit')

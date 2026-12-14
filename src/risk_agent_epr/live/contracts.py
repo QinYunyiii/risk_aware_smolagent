@@ -54,8 +54,26 @@ C7 = GateProtocol('P2-D10-C7','6f27d3492ed0c63d3e7fc4b3324f930bb1c5cd54',
     'C7_OFFLINE_PASS_AWAITING_ACTUAL_TERMINAL_CONFIRMATION')
 
 
+C8 = GateProtocol('P2-D10-C8','751bcfc758928887c6b9bf6d4d2217ea00a13d7a',
+    'docs/phase2/audits/p2_d10c8_manifest_v1.json',
+    'docs/phase2/audits/p2_d10c8_acceptance_v1.json',
+    'p2_d10c8_grant_v1','d10c8','P2_D10C8_SCOPED_',
+    'C8_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+
+
+def self_hosted_inference_policy() -> dict:
+    """Standing inference consent grants no infrastructure or execution capability."""
+    return dict(scope='existing_project_self_hosted_inference_only', worker_id='worker-0',
+                model_id='Qwen/Qwen3-8B', per_call_confirmation_required=False,
+                shared_infrastructure_included=False, automatic_retries=0)
+
+
+def audited_planner_protocol(protocol):
+    return protocol is C7 or protocol is C8
+
+
 def remote_protocol(protocol):
-    return protocol is C6_REMOTE or protocol is C7
+    return protocol is C6_REMOTE or audited_planner_protocol(protocol)
 
 
 def c6_protocol(protocol):
@@ -127,6 +145,11 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol
                 renderer_audit_hash=canonical_hash(manifest['renderer_audit']),
                 renderer_spec_sha256=manifest['context_identity']['spec_sha256'],
                 renderer_program_sha256=manifest['renderer_program_sha256'])
+    if protocol is C8:
+        policy = self_hosted_inference_policy()
+        require(canonical_hash(manifest.get('inference_policy')) == canonical_hash(policy)
+                and ident['model_id'] == policy['model_id'], 'C8_inference_scope')
+        result['inference_policy'] = policy
     return result
 
 

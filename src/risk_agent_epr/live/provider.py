@@ -17,7 +17,7 @@ from risk_agent_epr.integration.context import build_context
 from risk_agent_epr.integration.context_budget import render_hash, wire_input, ContextBlocked
 from risk_agent_epr.integration.recorder import ResultRecorder, CandidateAuditFailure
 from .admission import SingleTaskParent
-from .contracts import require, C7, ROLE, remote_protocol, c6_protocol
+from .contracts import require, C7, C8, ROLE, remote_protocol, c6_protocol
 
 
 class SingleTaskProvider(D9Provider):
@@ -104,6 +104,9 @@ class SingleTaskProvider(D9Provider):
 
     @property
     def planner_type(self):
+        if self.batch.protocol is C8:
+            from risk_agent_epr.integration.c8_planner import C8PlanGenerator
+            return C8PlanGenerator
         if self.batch.protocol is C7:
             from risk_agent_epr.integration.c7_planner import C7PlanGenerator
             return C7PlanGenerator

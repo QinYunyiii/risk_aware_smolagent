@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from risk_agent.collection.day5_gate import checkpoint_inventory
 from risk_agent.agent.agent_state_adapter import canonical_hash
-from .contracts import ORDER,require,sha,C7,remote_protocol
+from .contracts import ORDER,require,sha,C7,C8,audited_planner_protocol,remote_protocol
 from .c6_results import strict_verdict
 
 
@@ -51,11 +51,11 @@ def accounting_receipt(parent,runner):
         sum(c['model_requests'] for c in costs) == parent.session.model_requests and
         sum(c['joint_tokens'] for c in costs) == parent.session.prompt_tokens+parent.session.completion_tokens)
     receipt_error = None
-    if parent.protocol is C7 and complete:
+    if audited_planner_protocol(parent.protocol) and complete:
         from .c7_audit import verify_epr_receipts
         from risk_agent_epr.integration.recorder import error_detail
         try:
-            verify_epr_receipts(parent.output, branches[1], providers, parent.offline)
+            verify_epr_receipts(parent.output, branches[1], providers, parent.offline, protocol=parent.protocol)
         except Exception as exc:
             # Persist the mismatched receipts and costs for diagnosis. Never award PASS.
             receipt_error = error_detail(exc)
@@ -64,7 +64,7 @@ def accounting_receipt(parent,runner):
     return dict(schema='p2_d10c6_accounting_v1',providers=providers,parent_session=parent.session.receipt(),
         parent_phase_receipts=parent.receipts,quota=parent.quota.receipt(),
         valid=bool(totals and unchanged and parent.closed and not parent.failed),
-        **({'epr_receipt_error':receipt_error} if parent.protocol is C7 else {}),
+        **({'epr_receipt_error':receipt_error} if audited_planner_protocol(parent.protocol) else {}),
         checkpoint_unchanged=unchanged,isolation_valid=bool(isolation),cleanup_valid=cleanup,
         preflight_wall_seconds=(parent.task_started or parent.clock())-parent.started,
         actual_task_wall_seconds=parent.clock()-parent.task_started if parent.task_started else 0,
@@ -96,9 +96,10 @@ def audit_run(directory: Path, *, expected_protocol=None):
     parent = read('parent_receipt.json')
     if expected_protocol is not None:
         require(parent['schema'] == expected_protocol.grant_schema, 'audit_protocol_mismatch')
-    c7 = (parent['schema'] == C7.grant_schema or parent['grant']['schema'] == C7.grant_schema
-          or parent['grant']['run_id'].startswith('p2_d10c7_'))
-    if c7:
+    planner_protocol = next((proto for proto in (C8, C7)
+        if proto.grant_schema in (parent['schema'],parent['grant']['schema'])
+        or parent['grant']['run_id'].startswith('p2_'+proto.namespace+'_')), None)
+    if planner_protocol:
         synthetic = accounting['synthetic_fixture']
         require('renderer_spec_sha256' in parent['grant'] and read('renderer_release.json')['synthetic_fixture'] is synthetic
                 and accounting['real_qwen_calls'] == (0 if synthetic else sum(len(p['wire']) for p in phases))
@@ -162,9 +163,9 @@ def audit_run(directory: Path, *, expected_protocol=None):
     isolation = len(branches) == 3 and len({b['workspace'] for b in branches}) == 3 and len({b['sqlite_inode'] for b in branches}) == 3
     isolation = isolation and all(len({p['objects'][k] for p in phases[1:]}) == 3 for k in phases[1]['objects'])
     epr = next(b for b in branches if b['action'] == 'EPR')
-    if c7:
+    if planner_protocol:
         from .c7_audit import verify_epr_receipts
-        verify_epr_receipts(directory, epr, phases, synthetic)
+        verify_epr_receipts(directory, epr, phases, synthetic, protocol=planner_protocol)
     native = epr['budget']
     from risk_agent.agent.agent_state_adapter import deserialize_memory_step
     from risk_agent_epr.integration.budget import BranchBudget
@@ -180,7 +181,7 @@ def audit_run(directory: Path, *, expected_protocol=None):
         len(native['step_events']) == phases[2]['parent_cost']['agent_steps'],'C6_audit_native_steps')
     verdict = strict_verdict(result,eligibility=read('source_eligibility.json'),accounting_valid=True,
                              isolation_valid=isolation,cleanup_valid=bool(cleanup))
-    if c7:
+    if planner_protocol:
         require(verdict == read('gate_verdict.json'), 'C7_verdict_disagreement')
     return dict(verdict=verdict,inventory=inventory,accounting_totals=totals,
                 evidence_role='SYNTHETIC_AUTH_FIXTURE_NOT_LIVE_AUTHORIZATION' if accounting['synthetic_fixture'] else 'LIVE_SINGLE_TASK_ENGINEERING',

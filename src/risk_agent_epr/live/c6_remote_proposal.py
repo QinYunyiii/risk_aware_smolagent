@@ -12,7 +12,7 @@ from risk_agent.intervention.live_preflight import require_clean_worktree,git_he
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent_epr.integration.identity_observation import checked_path,checked_json
 from risk_agent_epr.integration.cpu_calibration import MEASUREMENT,MEASUREMENT_SHA256
-from .contracts import C6_REMOTE, C7, remote_protocol, require, sha
+from .contracts import C6_REMOTE, C7, C8, audited_planner_protocol, remote_protocol, require, sha, self_hosted_inference_policy
 from .c6_proposal import manifest_c6,c6_dependencies,verify_c5
 from .c6_offline import read
 from .c6_remote_spec import remote_spec,calibration_jobs
@@ -26,6 +26,10 @@ R1_DELIVERY = 'docs/phase2/audits/p2_d10c6_remote_r1_tty_delivery_manifest.json'
 R1_DELIVERY_SHA = '6b3bf906debb7e767e38d39dfeff4580490475bca3c3b8a71949f7c6056767ee'
 
 
+C7_DELIVERY = 'docs/phase2/audits/p2_d10c7_delivery_manifest.json'
+C7_DELIVERY_SHA = 'acda9e910391e6c922ed12d3b34b37d9f8e2e20679767299e250d909e6142a18'
+
+
 def verify_c6_history(root, *, protocol=C6_REMOTE):
     require(sha(root/C6_DELIVERY) == C6_DELIVERY_SHA,'remote_C6_delivery_history_changed')
     doc = read(root/C6_DELIVERY)
@@ -35,11 +39,20 @@ def verify_c6_history(root, *, protocol=C6_REMOTE):
         if name in doc['members_excluding_this_manifest']:
             require(sha(root/name) == spec['sha256'],'remote_C6_historical_artifact_changed:'+name)
     result = dict(c5=verify_c5(root),c6_commit=C6_REMOTE.base,c6_manifest_sha256=C6_DELIVERY_SHA)
-    if protocol is C7:
+    if audited_planner_protocol(protocol):
         require(sha(root/R1_DELIVERY) == R1_DELIVERY_SHA,'C7_R1_delivery_changed')
         for name, spec in read(root/R1_DELIVERY)['members_excluding_this_manifest'].items():
             require(sha(root/name) == spec['sha256'], 'C7_R1_artifact_changed:'+name)
         result.update(remote_r1_commit=C7.base,remote_r1_delivery_sha256=R1_DELIVERY_SHA)
+    if protocol is C8:
+        require(sha(root/C7_DELIVERY) == C7_DELIVERY_SHA,'C8_C7_delivery_changed')
+        previous = read(root/C7_DELIVERY)
+        for name, spec in previous['members_excluding_this_manifest'].items():
+            require(sha(root/name) == spec['sha256'], 'C8_C7_artifact_changed:'+name)
+        for name, spec in previous['source_changes'].items():
+            raw = subprocess.check_output(['git','show',C8.base+':'+name],cwd=root)
+            require(hashlib.sha256(raw).hexdigest() == spec['sha256'], 'C8_C7_source_changed:'+name)
+        result.update(c7_commit=C8.base,c7_delivery_sha256=C7_DELIVERY_SHA)
     return result
 
 
@@ -70,17 +83,25 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
             automatic_reconnect=0,automatic_retries=0,CPU_threads=1),
         entry=dict(module='risk_agent_epr.live.runner.execute_live',CLI='scripts/run_'+prefix+'.py',
                    CLI_default='plan',actual_TTY_confirmation_required=True,scope_overrides=False))
-    if protocol is C7:
-        from risk_agent_epr.integration.c7_planner import C7PlanGenerator
-        planner = C7PlanGenerator(root)
-        value['task']['task_selection'] = 'Proposed same-instance engineering check, pending separate C7 approval'
+    if audited_planner_protocol(protocol):
+        if protocol is C8:
+            from risk_agent_epr.integration.c8_planner import C8PlanGenerator
+            planner = C8PlanGenerator(root)
+            value['inference_policy'] = self_hosted_inference_policy()
+            value['entry']['confirmation_scope'] = 'single_gate_shared_infrastructure'
+            value['previous_manifest_sha256'] = C7_DELIVERY_SHA
+            value['task']['task_selection'] = 'Same-instance engineering check under C8 only'
+        else:
+            from risk_agent_epr.integration.c7_planner import C7PlanGenerator
+            planner = C7PlanGenerator(root)
+            value['task']['task_selection'] = 'Proposed same-instance engineering check, pending separate C7 approval'
         value['prompt_hash'] = hashlib.sha256(planner.prompt.encode()).hexdigest()
         value['prompt_hashes']['epr_candidate'] = value['prompt_hash']
         value['candidate_schema_base_hash'] = canonical_hash(planner.schema)
-        value['dynamic_schema_rule'].update(authority='C7PlanGenerator.bound_schema(actual_public_context)',
+        value['dynamic_schema_rule'].update(authority=type(planner).__name__+'.bound_schema(actual_public_context)',
                                             candidate_base_hash=value['candidate_schema_base_hash'])
         value['dynamic_schema_rule']['same_bound_tools_on_final'] = True
-        value['adapter_entry'].update(planner='risk_agent_epr.integration.c7_planner.C7PlanGenerator.generate',
+        value['adapter_entry'].update(planner=type(planner).__module__+'.'+type(planner).__name__+'.generate',
                                       shipped_cli=value['entry']['CLI'])
     return value
 
@@ -170,7 +191,7 @@ def validate_remote_evidence(root,manifest,acceptance,*,protocol=C6_REMOTE):
     proof = acceptance['offline_evidence']
     tested = validate_remote_tests(root,checked_path(root,proof['directory']),checked_path(root,proof['freeze']),protocol=protocol)
     require(digest(tested) == proof['validation_hash'],'remote_offline_tests_changed')
-    if protocol is C7:
+    if audited_planner_protocol(protocol):
         require(acceptance['tests'] == tested and acceptance['renderer_audit'] == manifest['renderer_audit']
                 and acceptance['provenance'] == provenance and acceptance['real_gate_authorized'] is False
                 and acceptance['production_nonce_claims'] == 0 and acceptance['research_dataset_eligible'] is False,

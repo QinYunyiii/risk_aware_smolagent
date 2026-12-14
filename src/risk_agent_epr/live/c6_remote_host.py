@@ -9,7 +9,7 @@ from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent.intervention.live_preflight import require_clean_worktree,git_head
 from risk_agent.intervention.trusted_operator_verifier import canonical_bytes
 from risk_agent.intervention.user_confirmed_admission import witness_c6_user_message,MODE
-from .contracts import C6_REMOTE,remote_protocol,require,sha,bindings,receipt_scope
+from .contracts import C6_REMOTE,C8,self_hosted_inference_policy,remote_protocol,require,sha,bindings,receipt_scope
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_readiness
 
@@ -36,11 +36,15 @@ def remote_grant_from_actual_event(*,root,user_message,user_event_id,approval_re
 def plan(root,*,protocol=C6_REMOTE):
     require(remote_protocol(protocol),'remote_protocol_required')
     manifest = root/protocol.manifest
-    return dict(stage=protocol.stage,status='PLAN_ONLY_NO_AUTHORIZATION',manifest=protocol.manifest,
+    result = dict(stage=protocol.stage,status='PLAN_ONLY_NO_AUTHORIZATION',manifest=protocol.manifest,
         manifest_sha256=sha(manifest) if manifest.exists() else None,
         architecture='REMOTE_CPU_PERSISTENT_SSH',formal_gate_SSH_max=3,GET_max=1,
         actual_terminal_confirmation_required=True,production_nonce_claims=0,model_calls=0,
         research_dataset_eligible=False)
+    if protocol is C8:
+        result.update(inference_policy=self_hosted_inference_policy(),
+                      confirmation_scope='single_gate_shared_infrastructure')
+    return result
 
 
 def run_from_terminal(root,*,protocol=C6_REMOTE):
@@ -52,8 +56,10 @@ def run_from_terminal(root,*,protocol=C6_REMOTE):
     manifest = read(root/protocol.manifest);validate_remote_readiness(root,manifest,read(root/protocol.acceptance),protocol=protocol)
     head = git_head(root);reference = protocol.approval_prefix+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]
     text = f'批准执行 {protocol.stage} {head} {sha(root/protocol.manifest)} {reference}'
+    scope = ('C8 仅确认本轮共享基础设施使用。现有自部署 Qwen 推理已获长期授权。'
+             if protocol is C8 else '')
     event = terminal_confirmation(json.dumps(dict(manifest=manifest,final_head=head,approval_reference=reference,
-        warning='Parent 初始化会一次性消费授权；预检或计量失败也不能复用。',
+        warning=scope+'Parent 初始化会一次性消费授权；预检或计量失败也不能复用。',
         operations='SSH≤3（身份2+CPU持久1），GET≤1；单任务 Source→CONTINUE→EPR→REPLAN；无重连、无重试。'),
         ensure_ascii=False,indent=2),text)
     grant,witness = remote_grant_from_actual_event(root=root,user_message=event,user_event_id='user:tty:'+uuid.uuid4().hex,

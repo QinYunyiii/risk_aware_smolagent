@@ -219,10 +219,10 @@ class ScriptedSDK(NativeSDK):
         return httpx2.MockTransport(response)
 
 
-def run_fixture(tmp_path, monkeypatch, jobs, variant):
+def run_fixture(tmp_path, monkeypatch, jobs, variant, *, protocol=C7, candidate_factory=scripted_candidate):
     import test_p2_d10c4_admission as original
-    monkeypatch.setattr(original, "fake_candidate", lambda messages, _: scripted_candidate(messages, variant))
-    parent, identity, cpu = native_parent(tmp_path, monkeypatch, jobs, protocol=C7)
+    monkeypatch.setattr(original, "fake_candidate", lambda messages, _: candidate_factory(messages, variant))
+    parent, identity, cpu = native_parent(tmp_path, monkeypatch, jobs, protocol=protocol)
     if variant == "window":
         count = cpu.count
         cpu.count = lambda wire: 6657 if "epr_candidate_plan" in str(wire["tool_choice"]) else count(wire)
@@ -249,7 +249,7 @@ def run_fixture(tmp_path, monkeypatch, jobs, variant):
                         ("renderer_release", parent.renderer_lease.receipt())):
         write_json(parent.output / (name + ".json"), value)
     publish_manifest(parent.output)
-    audited = audit_run(parent.output, expected_protocol=C7)
+    audited = audit_run(parent.output, expected_protocol=protocol)
     assert not audited["real_gate_pass"] and audited["verdict"] == verdict
     return parent.output, epr, verdict
 
