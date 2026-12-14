@@ -13,7 +13,7 @@ from risk_agent_epr.integration.fixtures import fixture_task
 from risk_agent_epr.integration.proposal import prospective_task, public_tools
 from .c6_offline import read
 from .d12_tasks import ROW_COUNTS, stress_instance
-from .contracts import C10, D11, D11B, D12, D12R1, D13, D13B, D13C, d13_protocol, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
+from .contracts import C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, d13_protocol, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
 
 AUDITS = Path("docs/phase2/audits")
 HISTORY = Path("runs/phase2_p2_d10c10/p2_d10c10_20261214T085748Z_9867970e")
@@ -34,23 +34,32 @@ D13_ROWS = ROW_COUNTS * 2
 D13B_ROWS = D13_ROWS + ROW_COUNTS
 D13B_STARTED = 4
 D13C_ROWS = D13B_ROWS[D13B_STARTED:]
+D13C_STARTED = 1
+# Both continuations retain the original D13-B positions, including missing cells.
+SUFFIX_START = {D13C.stage: D13B_STARTED, D13CR1.stage: D13B_STARTED + D13C_STARTED}
 D13C_BLOCKS = (SIZE - D13B_STARTED, SIZE, SIZE)
 
 
+def suffix_blocks(stage: str) -> tuple[int, ...]:
+    return SIZE - SUFFIX_START[stage], SIZE, SIZE
+
+
 def input_rows(stage: str) -> tuple[int, ...]:
-    return {D13.stage: D13_ROWS, D13B.stage: D13B_ROWS, D13C.stage: D13C_ROWS}.get(stage, ROW_COUNTS)
+    if stage in SUFFIX_START:
+        return D13B_ROWS[SUFFIX_START[stage]:]
+    return {D13.stage: D13_ROWS, D13B.stage: D13B_ROWS}.get(stage, ROW_COUNTS)
 
 
 def template_at(stage: str, slot: int) -> str:
-    if stage == D13C.stage:
-        return template_at(D13B.stage, slot + D13B_STARTED)
+    if stage in SUFFIX_START:
+        return template_at(D13B.stage, slot + SUFFIX_START[stage])
     if stage == D13B.stage and slot > len(D13_ROWS):
         return TEMPLATES[1]
     return TEMPLATES[(slot - 1) % len(TEMPLATES)]
 
 
 def pilot_size(stage: str) -> int:
-    require(stage in (D11.stage, D11B.stage, D12.stage, D12R1.stage, D13.stage, D13B.stage, D13C.stage), "pilot_stage")
+    require(stage in (D11.stage, D11B.stage, D12.stage, D12R1.stage, D13.stage, D13B.stage, *SUFFIX_START), "pilot_stage")
     return len(input_rows(stage))
 
 
@@ -77,15 +86,18 @@ def checked_size(batch: dict) -> int:
                 and batch.get("focused_template") == "iexp_" + TEMPLATES[1]
                 and all(r["task"]["template_id"] == "iexp_" + template_at(batch["stage"], r["slot"])
                         for r in batch["roster"]), "pilot_d13b_cohorts")
-    if batch["stage"] == D13C.stage:
-        require(batch.get("input_row_counts") == list(D13C_ROWS)
-                and batch.get("original_slots") == list(range(D13B_STARTED + 1, len(D13B_ROWS) + 1))
-                and batch.get("block_sizes") == list(D13C_BLOCKS)
-                and batch.get("replication_size") == sum(D13C_BLOCKS[:2])
+    stage = batch["stage"]
+    if stage in SUFFIX_START:
+        start = SUFFIX_START[stage]
+        blocks = suffix_blocks(stage)
+        require(batch.get("input_row_counts") == list(input_rows(stage))
+                and batch.get("original_slots") == list(range(start + 1, len(D13B_ROWS) + 1))
+                and batch.get("block_sizes") == list(blocks)
+                and batch.get("replication_size") == sum(blocks[:2])
                 and batch.get("focused_template") == "iexp_" + TEMPLATES[1]
                 and len({r["run_id"] for r in batch["roster"]}) == size
-                and all(r["task"]["template_id"] == "iexp_" + template_at(D13C.stage, r["slot"])
-                        and r["task"]["task_id"] == f"{D13B.namespace}_{template_at(D13C.stage, r['slot'])}_{r['slot'] + D13B_STARTED:02d}"
+                and all(r["task"]["template_id"] == "iexp_" + template_at(stage, r["slot"])
+                        and r["task"]["task_id"] == f"{D13B.namespace}_{template_at(stage, r['slot'])}_{r['slot'] + start:02d}"
                         for r in batch["roster"]), "pilot_d13c_suffix")
     return size
 
@@ -107,8 +119,8 @@ def verify_predecessor(root: Path) -> dict:
 def instance(root: Path, slot: int, *, protocol=D11):
     require(pilot_protocol(protocol), "pilot_protocol")
     require(type(slot) is int and 1 <= slot <= pilot_size(protocol.stage), "pilot_slot")
-    if protocol is D13C:
-        return instance(root, slot + D13B_STARTED, protocol=D13B)
+    if protocol.stage in SUFFIX_START:
+        return instance(root, slot + SUFFIX_START[protocol.stage], protocol=D13B)
     if protocol is D12R1:
         # The stopped batch had no admitted task. Preserve every frozen input.
         return instance(root, slot, protocol=D12)
@@ -143,20 +155,26 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
         from .pilot_clock import clock_policy
         previous_batches.append((D12R1, D12R1_MANIFEST_SHA))
         manifest.update(input_row_counts=list(input_rows(protocol.stage)), block_size=SIZE, preconnect_clock=clock_policy())
-    if protocol is D13B or protocol is D13C:
+    if protocol is D13B or protocol.stage in SUFFIX_START:
         previous_batches.append((D13, D13_MANIFEST_SHA))
         manifest.update(replication_size=len(D13_ROWS), focused_template="iexp_" + TEMPLATES[1])
-    if protocol is D13C:
-        from .pilot_analysis import D13B_MANIFEST_SHA
+    if protocol.stage in SUFFIX_START:
+        from .pilot_analysis import D13B_MANIFEST_SHA, D13C_MANIFEST_SHA
         previous_batches.append((D13B, D13B_MANIFEST_SHA))
+        if protocol is D13CR1:
+            previous_batches.append((D13C, D13C_MANIFEST_SHA))
+        start = SUFFIX_START[protocol.stage]
+        blocks = suffix_blocks(protocol.stage)
         manifest.pop("block_size")
-        manifest.update(original_slots=list(range(D13B_STARTED + 1, len(D13B_ROWS) + 1)),
-                        block_sizes=list(D13C_BLOCKS), replication_size=sum(D13C_BLOCKS[:2]))
+        manifest.update(original_slots=list(range(start + 1, len(D13B_ROWS) + 1)),
+                        block_sizes=list(blocks), replication_size=sum(blocks[:2]))
     for archived, expected in previous_batches:
         require(sha(root/archived.manifest) == expected, "pilot_prior_manifest")
         archived_roster = read(root/archived.manifest)["roster"]
         if archived is D13B:
             archived_roster = archived_roster[:D13B_STARTED]
+        elif archived is D13C:
+            archived_roster = archived_roster[:D13C_STARTED]
         for row in archived_roster:
             previous = row["task"]
             ids.add(previous["task_id"])
@@ -198,11 +216,12 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
                                "Keep audited task failure, abstention and no eligible CP without replacement.")
 
     if d13_protocol(protocol):
-        previous = read(root/{D13: D12R1, D13B: D13, D13C: D13B}[protocol].manifest)
-        if protocol is D13C:
-            for old_item, new_item in zip(previous["roster"][D13B_STARTED:], roster, strict=True):
+        previous = read(root/{D13: D12R1, D13B: D13, D13C: D13B, D13CR1: D13C}[protocol].manifest)
+        if protocol.stage in SUFFIX_START:
+            skipped = D13B_STARTED if protocol is D13C else D13C_STARTED
+            for old_item, new_item in zip(previous["roster"][skipped:], roster, strict=True):
                 require(old_item["run_id"] != new_item["run_id"]
-                        and {**old_item, "run_id": new_item["run_id"], "slot": old_item["slot"] - D13B_STARTED}
+                        and {**old_item, "run_id": new_item["run_id"], "slot": old_item["slot"] - skipped}
                         == new_item, "pilot_d13c_input_changed")
         require(all(manifest[k] == previous[k] for k in (
             "budget", "model", "evaluator_only_fault", "source_eligibility", "prompt_hash", "verifier",

@@ -16,7 +16,7 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
 from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
@@ -106,13 +106,13 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
             str(start // SIZE + 1): _group(rows[start:start+SIZE], recovery=True)
             for start in range(0, size, SIZE)
         }
-    if batch["stage"] == D13C.stage:
+    if batch["stage"] in (D13C.stage, D13CR1.stage):
         result["by_block"] = {}
         offset = 0
         for index, count in enumerate(batch["block_sizes"], 1):
             result["by_block"][str(index)] = _group(rows[offset:offset+count], recovery=True)
             offset += count
-    if batch["stage"] in (D13B.stage, D13C.stage):
+    if batch["stage"] in (D13B.stage, D13C.stage, D13CR1.stage):
         split = batch["replication_size"]
         result["by_cohort"] = {
             "replication": _group(rows[:split], recovery=True),
@@ -320,6 +320,27 @@ def verify_d13b_stop(root: Path) -> dict:
             and report["status"] == previous["official_status"], "pilot_d13b_stop_evidence")
     return dict(manifest_sha256=D13B_MANIFEST_SHA, stopped_summary_sha256=D13B_STOP_SHA,
                 process_check_sha256=sha(path), started=4, audited=3, unstarted=20)
+
+
+def verify_d13c_stop(root: Path) -> dict:
+    """Require the archived first start, its absent labels and the independent process check."""
+    diagnostic = root / AUDITS / "p2_d13c_cpu_diagnostic_20261215.json"
+    require(sha(diagnostic) == "f98ddf71b98b271c43c8231be09b658c2e8f31dd8b2eaa257ffcb37d3a23ed82",
+            "pilot_d13c_process_check")
+    check = read(diagnostic)
+    require(check["original_summary_sha256"] == D13C_STOP_SHA and check["local_proxy_exited"] is True
+            and check["observation"] == dict(hostname_matches=True, uid_matches=True, boot_matches=True,
+                                             matching_session_processes=0, unreadable_candidates=0),
+            "pilot_d13c_lingering_process")
+    report = review(root, protocol=D13C)
+    previous = read(root / AUDITS / "p2_d13c_stopped_20261215_results.json")
+    require(previous["status"] == "BLOCKED" and previous["retry_allowed"] is False
+            and (report["started"], report["audited"], report["unstarted"]) == (1, 0, 19)
+            and report["totals"]["model_requests"] == 0
+            and all(report[k] == previous[k] for k in report if k != "status")
+            and report["status"] == previous["official_status"], "pilot_d13c_stop_evidence")
+    return dict(manifest_sha256=D13C_MANIFEST_SHA, stopped_summary_sha256=D13C_STOP_SHA,
+                process_check_sha256=sha(diagnostic), started=1, audited=0, unstarted=19)
 
 
 def verify_d12_stop(root: Path) -> dict:

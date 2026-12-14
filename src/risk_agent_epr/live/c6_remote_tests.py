@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
                         audited_planner_protocol, remote_protocol, require, sha)
 from .c6_remote_protocol import digest
 
@@ -29,17 +29,23 @@ def remote_suites(root,protocol=C6_REMOTE):
         groups['d12r1_new'] = ['tests/test_p2_d12r1.py']
     if d13_protocol(protocol):
         groups['d13_new'] = ['tests/test_p2_d13.py']
-    if protocol is D13B or protocol is D13C:
+    if protocol is D13B or protocol is D13C or protocol is D13CR1:
         groups['d13b_new'] = ['tests/test_p2_d13b.py']
         groups['d13b_repair'] = ['tests/test_p2_d13b_repair.py']
-    if protocol is D13C:
+    if protocol is D13C or protocol is D13CR1:
         groups['d13c_new'] = ['tests/test_p2_d13c.py']
         groups['pilot_delegation'] = ['tests/test_p2_pilot_delegation.py']
+    if protocol is D13CR1:
+        groups['d13cr1_new'] = ['tests/test_p2_d13cr1.py']
     return groups
 
 
 def previous_suites(root, protocol):
-    if protocol is D13C:
+    if protocol is D13CR1:
+        path = root/'runs/phase2_p2_d13c_offline/delegation_20261215_01/freeze/freeze.json'
+        require(sha(path) == '996cd24b689233e0823f829c5eb9302bf21496a0a57957aaff5fceed956f832a',
+                'D13CR1_previous_freeze_changed')
+    elif protocol is D13C:
         # Only the frozen node IDs are inherited. No test receipt is reused.
         path = root/'runs/phase2_p2_d13c_offline/20261215_01/freeze/freeze.json'
         require(sha(path) == '515e37d433504ffed31a109e7f7d1da340411d2268bc6a7e45436ae80b26fd15',

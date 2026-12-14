@@ -25,7 +25,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
-from .contracts import D11, D13B, D13C, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
+from .contracts import D11, D13B, D13C, D13CR1, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
 from . import pilot_delegation
 from .pilot import checked_size, pilot_size, select
 from .pilot_analysis import aggregate, audit_member
@@ -193,6 +193,9 @@ def run(root: Path, *, protocol=D11) -> dict:
     if protocol is D13C:
         prompt += (f"\n限原 D13-B 未启动的第 5–24 项，前 12 项平衡复现，后 8 项均值专项。"
                    f"授权有效期 {batch['proposed_grant_validity_seconds']} 秒，含预检，不续期。")
+    if protocol is D13CR1:
+        prompt += ("\n仅原 D13-C 未启动的第 2–20 项。分组为 3、8、8，第一组不平衡。"
+                   "整批授权 18000 秒，含预检，不续期。")
     delegated = "delegation_sha256" in batch["entry"]
     if delegated:
         print(f"{protocol.stage} 本机项目委托，批次 {batch['batch_id']}，{size} 项串行，"
