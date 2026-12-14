@@ -291,7 +291,30 @@ def require_user_confirmation_witness(witness, *, scope_hash: str, now: datetime
             or witness.record['scope_hash'] != scope_hash
             or not _date(witness.record['issued_at']) <= now < _date(witness.record['expires_at'])):
         raise LiveAdmissionDenied('trusted_user_confirmation_witness_missing_or_changed')
+    if 'delegation_sha256' in witness.record:
+        from risk_agent_epr.live.pilot_delegation import active_policy
+        if active_policy(Path(witness.record['project_root'])) != witness.record['delegation_sha256']:
+            raise LiveAdmissionDenied('pilot_delegation_revoked')
     return dict(witness.record)
+
+
+def witness_delegated_pilot(*, root: Path, batch: dict, grant: dict, protocol) -> UserConfirmationWitness:
+    """Issue an in-memory grant witness from project delegation, never from a terminal transcript."""
+    from risk_agent_epr.live.contracts import receipt_scope, require
+    from risk_agent_epr.live.pilot_delegation import MODE as delegated_mode, event_hash, validate_live_policy
+    policy = validate_live_policy(root, batch, protocol, grant['manifest_sha256'])
+    require(grant['evidence_role'] == delegated_mode and grant['delegation_sha256'] == policy
+            and grant['reference'].startswith(protocol.approval_prefix)
+            and grant['run_id'] in {r['run_id'] for r in batch['roster']}, 'delegation_grant')
+    event = event_hash(batch, grant['final_head'], grant['manifest_sha256'], grant['reference'],
+                       grant['issued_at'], grant['expires_at'])
+    witness = UserConfirmationWitness.__new__(UserConfirmationWitness)
+    witness.record = dict(approval_mode=delegated_mode, stage=protocol.stage, project_root=str(root.resolve()),
+        delegation_sha256=policy, delegation_event_sha256=event, final_head=grant['final_head'],
+        manifest_sha256=grant['manifest_sha256'], reference=grant['reference'], scope_hash=receipt_scope(grant),
+        issued_at=grant['issued_at'], expires_at=grant['expires_at'])
+    _USER_WITNESSES[witness] = canonical_bytes(witness.record)
+    return witness
 
 
 def witness_c6_user_message(*, user_message: str, user_event_id: str, final_head: str,

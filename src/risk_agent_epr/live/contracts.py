@@ -259,6 +259,8 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol
         require(canonical_hash(manifest.get('inference_policy')) == canonical_hash(policy)
                 and ident['model_id'] == policy['model_id'], 'C8_inference_scope')
         result['inference_policy'] = policy
+    if timed_pilot(protocol) and 'delegation_sha256' in manifest['entry']:
+        result['delegation_sha256'] = manifest['entry']['delegation_sha256']
     return result
 
 
@@ -270,7 +272,13 @@ def validate_grant(grant: dict, expected: dict, *, now, fixture: bool, protocol=
     require(type(grant['reference']) is str and grant['reference'].startswith(
         'fixture:' if fixture else protocol.approval_prefix), 'new_reference')
     require(type(grant['nonce']) is str and len(grant['nonce']) >= 24, 'nonce_required')
-    require(grant['evidence_role'] == (ROLE if fixture else 'USER_CONFIRMED_LOCAL_NOT_INDEPENDENTLY_SIGNED'), 'grant_role')
+    from risk_agent.intervention.user_confirmed_admission import MODE
+    role = MODE
+    if 'delegation_sha256' in expected:
+        from .pilot_delegation import MODE as delegated_mode
+        require(timed_pilot(protocol), 'delegation_protocol')
+        role = delegated_mode
+    require(grant['evidence_role'] == (ROLE if fixture else role), 'grant_role')
     require(_date(grant['issued_at']) <= now < _date(grant['expires_at'])
         and 0 < (_date(grant['expires_at'])-_date(grant['issued_at'])).total_seconds() <= 18000, 'grant_expired')
     return dict(grant)

@@ -1,4 +1,4 @@
-"""One real terminal event, a fixed ordered cohort and one owned local forward."""
+"""One finite approval, a fixed ordered cohort and one owned local forward."""
 from __future__ import annotations
 
 from contextlib import redirect_stderr, redirect_stdout
@@ -26,6 +26,7 @@ from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
 from .contracts import D11, D13B, D13C, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
+from . import pilot_delegation
 from .pilot import checked_size, pilot_size, select
 from .pilot_analysis import aggregate, audit_member
 from .runner import execute_live
@@ -35,7 +36,7 @@ _ACTIVE = ContextVar("pilot_current_admission", default=None)
 
 
 def require_active_member(root, manifest, raw_manifest, grant, witness, *, protocol=D11) -> None:
-    """A terminal witness alone cannot launch a member outside its batch turn."""
+    """A witness alone cannot launch a member outside its batch turn."""
     require(pilot_protocol(protocol), "pilot_protocol")
     active = _ACTIVE.get()
     require(active is not None and active[0] is witness and active[1] == receipt_scope(grant)
@@ -70,6 +71,8 @@ def prepare(root: Path, *, protocol=D11) -> tuple:
     batch = read(root/protocol.manifest)
     require("slot" not in batch and checked_size(batch) == pilot_size(protocol.stage), "pilot_whole_roster")
     validate_remote_evidence(root, batch, read(root/protocol.acceptance), protocol=protocol)
+    if "delegation_sha256" in batch["entry"]:
+        pilot_delegation.validate_live_policy(root, batch, protocol, sha(root/protocol.manifest))
     settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
     require(bool(settings.resolve_api_key()), "pilot_local_credentials")
     tls_metadata(settings)
@@ -84,21 +87,34 @@ def _confirmed(root, batch, head, manifest_sha, event, reference, *, protocol=D1
     origin = time.monotonic_ns()
     start = datetime.now(timezone.utc)
     end = start + timedelta(seconds=batch["proposed_grant_validity_seconds"])
-    event_id = "user:tty:" + uuid.uuid4().hex
-    require(event == f"批准执行 {protocol.stage} {head} {manifest_sha} {reference}", "pilot_confirmation")
+    delegated = "delegation_sha256" in batch["entry"]
+    if delegated:
+        from risk_agent.intervention.user_confirmed_admission import witness_delegated_pilot
+        require(event is None, "delegation_not_terminal")
+        pilot_delegation.validate_live_policy(root, batch, protocol, manifest_sha)
+        event_sha = pilot_delegation.event_hash(batch, head, manifest_sha, reference, start.isoformat(), end.isoformat())
+    else:
+        event_id = "user:tty:" + uuid.uuid4().hex
+        require(event == f"批准执行 {protocol.stage} {head} {manifest_sha} {reference}", "pilot_confirmation")
+        event_sha = hashlib.sha256(event.encode()).hexdigest()
     grants = {}
     for row in batch["roster"]:
         member = select(batch, row["run_id"])
         grant = dict(bindings(member, manifest_sha, head, settings, protocol=protocol),
                      reference=reference, nonce=secrets.token_hex(32), issued_at=start.isoformat(),
-                     expires_at=end.isoformat(), evidence_role=MODE)
-        witness = witness_c6_user_message(user_message=event, user_event_id=event_id, final_head=head,
-            manifest_sha256=manifest_sha, approval_reference=reference, scope_hash=receipt_scope(grant),
-            issued_at=grant["issued_at"], expires_at=grant["expires_at"], protocol=protocol)
+                     expires_at=end.isoformat(), evidence_role=pilot_delegation.MODE if delegated else MODE)
+        if delegated:
+            witness = witness_delegated_pilot(root=root, batch=batch, grant=grant, protocol=protocol)
+        else:
+            witness = witness_c6_user_message(user_message=event, user_event_id=event_id, final_head=head,
+                manifest_sha256=manifest_sha, approval_reference=reference, scope_hash=receipt_scope(grant),
+                issued_at=grant["issued_at"], expires_at=grant["expires_at"], protocol=protocol)
         grants[row["run_id"]] = (grant, witness)
     scope = dict(head=head, manifest_sha256=manifest_sha, issued_at=start.isoformat(), expires_at=end.isoformat(),
-                 event_sha256=hashlib.sha256(event.encode()).hexdigest(), source="controlling_terminal",
+                 event_sha256=event_sha, source=pilot_delegation.SOURCE if delegated else "controlling_terminal",
                  reference=reference, grants={name: receipt_scope(g) for name, (g, _) in grants.items()})
+    if delegated:
+        scope["delegation_sha256"] = batch["entry"]["delegation_sha256"]
     if timed_pilot(protocol):
         scope["issued_monotonic_ns"] = origin
     return grants, scope
@@ -177,7 +193,11 @@ def run(root: Path, *, protocol=D11) -> dict:
     if protocol is D13C:
         prompt += (f"\n限原 D13-B 未启动的第 5–24 项，前 12 项平衡复现，后 8 项均值专项。"
                    f"授权有效期 {batch['proposed_grant_validity_seconds']} 秒，含预检，不续期。")
-    event = terminal_confirmation(prompt, expected)
+    delegated = "delegation_sha256" in batch["entry"]
+    if delegated:
+        print(f"{protocol.stage} 本机项目委托，批次 {batch['batch_id']}，{size} 项串行，"
+              f"最多 {limits['model_requests']} 次生成。", flush=True)
+    event = None if delegated else terminal_confirmation(prompt, expected)
     require(prepare(root, protocol=protocol) == (batch, argv, head, manifest_sha), "pilot_delivery_changed")
     grants, scope = _confirmed(root, batch, head, manifest_sha, event, reference, protocol=protocol)
     folder.mkdir(parents=True, exist_ok=False, mode=0o700)
@@ -194,12 +214,16 @@ def run(root: Path, *, protocol=D11) -> dict:
             write_json(folder/"preconnect_clock.json", observation)
             check_clock(scope, observation)
             ledger.claim_record(protocol.namespace+":clock:"+batch["batch_id"], canonical_hash(observation))
+        if delegated:
+            pilot_delegation.validate_live_policy(root, batch, protocol, manifest_sha)
         with (folder/"forward.stderr").open("xb") as err:
             child = subprocess.Popen(argv, env={k:v for k,v in os.environ.items() if k != "RISK_AGENT_API_KEY"},
                                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, start_new_session=True)
         record = _owned(child, argv, folder)
 
         def dispatch(spec):
+            if delegated:
+                require(pilot_delegation.active_policy(root) == scope["delegation_sha256"], "pilot_delegation_changed")
             require(child.poll() is None and validate_process(record, expected=argv)["owned"], "pilot_forward_lost")
             require(shutil.disk_usage(root).free > 2*1024**3, "pilot_disk")
             grant, witness = grants.pop(spec["run_id"])

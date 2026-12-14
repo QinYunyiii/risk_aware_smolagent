@@ -1,0 +1,12 @@
+{
+  "suite": "remote_new",
+  "exit_code": 0,
+  "freeze_sha256": "996cd24b689233e0823f829c5eb9302bf21496a0a57957aaff5fceed956f832a",
+  "code_hashes_sha256": "9e8a46a7c5330c327375966fbe9995d409a5f7321779947cc4fd4ce89851e37c",
+  "nodeids_sha256": "fb55ed7b803f5f1b32822a31127071959e9024f58cc46edc6afbece0e55f7c9f",
+  "junit_sha256": "f4d29d6405606c085a90e8cd47b3821e1ea6e30bc2e187b7b24c09e9215bb4d5",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true
+}

@@ -21,6 +21,8 @@ from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
 
+D13C_MANIFEST_SHA = "b2c0393983df1204108c9dbe7f9a62ad023acc6b2eabdb6006c42688c65da496"
+D13C_STOP_SHA = "797f3de8237cf248ddfa7fb1f1e956775658685abfd281bcb7d512f12cdf5d83"
 D13B_MANIFEST_SHA = "0efe0ae81e0310442d954b5134f61850243972f346e48246e6b589db6d6cc29e"
 D13B_STOP_SHA = "5b4d20fa9cf44a8d3e574934b0d237de7cccd30c8f164a5900f99c7c4e48989f"
 COSTS = tuple(PARENT_LIMITS)
@@ -201,31 +203,52 @@ def audit_member(root: Path, batch: dict, item: dict, scope: dict, *, protocol=D
     return extract_row(directory, member, audit, protocol=protocol)
 
 
+def verify_scope(batch: dict, protocol, scope: dict, manifest_sha: str) -> None:
+    """Reconcile the original approval mode even after local delegation is revoked."""
+    from . import pilot_delegation
+    if "delegation_sha256" in batch["entry"]:
+        require(scope["source"] == batch["entry"]["confirmation_scope"] == pilot_delegation.SOURCE
+                and batch["trusted_confirmation"]["mode"] == pilot_delegation.MODE and timed_pilot(protocol)
+                and scope.get("delegation_sha256") == batch["entry"]["delegation_sha256"]
+                and batch["entry"]["actual_TTY_confirmation_required"] is False, "pilot_delegation_scope")
+        expected = pilot_delegation.event_hash(batch, scope["head"], manifest_sha, scope["reference"],
+                                              scope["issued_at"], scope["expires_at"])
+    else:
+        require(scope["source"] == "controlling_terminal" and "delegation_sha256" not in scope
+                and batch["entry"]["actual_TTY_confirmation_required"] is True,
+                "pilot_terminal_scope")
+        event = f"批准执行 {protocol.stage} {scope['head']} {manifest_sha} {scope['reference']}"
+        expected = hashlib.sha256(event.encode()).hexdigest()
+    require(scope["manifest_sha256"] == manifest_sha and scope["event_sha256"] == expected
+            and list(scope["grants"]) == [s["run_id"] for s in batch["roster"]], "pilot_batch_confirmation")
+
+
 def review(root: Path, *, protocol=D11) -> dict:
     """Read back the confirmed roster. Missing suffixes can never become observations."""
     require(pilot_protocol(protocol), "pilot_protocol")
     batch = read(root/protocol.manifest)
     size = checked_size(batch)
     if protocol is D13C:
-        from .c6_remote_proposal import validate_remote_manifest
-        validate_remote_manifest(root, batch, protocol=protocol)
+        require(sha(root/protocol.manifest) == D13C_MANIFEST_SHA, "pilot_d13c_archived_manifest")
+        _check_stopped_tree(root / batch["private_output"], root / AUDITS / "p2_d13c_stopped_20261215_results.json",
+                            D13C_STOP_SHA, "d13c")
     elif protocol is D13B:
         # This exact batch stopped before Source 4. The later logging repair
         # must never synthesize the missing parent receipts or re-admit it.
         require(sha(root/protocol.manifest) == D13B_MANIFEST_SHA, "pilot_d13b_archived_manifest")
         _check_d13b_tree(root / batch["private_output"], root / AUDITS / "p2_d13b_stopped_20261215_results.json")
-    else:
+    elif protocol in (D11, D11B, D12, D12R1, D13):
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
         expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA,
                     D12R1: D12R1_MANIFEST_SHA, D13: D13_MANIFEST_SHA}[protocol]
         require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
+    else:
+        from .c6_remote_proposal import validate_remote_manifest
+        validate_remote_manifest(root, batch, protocol=protocol)
     folder = root/batch["private_output"]
     scope = read(folder/"scope.json")
-    event = f"批准执行 {protocol.stage} {scope['head']} {sha(root/protocol.manifest)} {scope['reference']}"
-    require(scope["source"] == "controlling_terminal" and scope["manifest_sha256"] == sha(root/protocol.manifest)
-            and scope["event_sha256"] == hashlib.sha256(event.encode()).hexdigest()
-            and list(scope["grants"]) == [s["run_id"] for s in batch["roster"]], "pilot_batch_confirmation")
+    verify_scope(batch, protocol, scope, sha(root/protocol.manifest))
     _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
              protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope)})
     if timed_pilot(protocol) and ((folder/"owned.json").exists() or (folder/"start_01.json").exists()
@@ -266,14 +289,17 @@ def review(root: Path, *, protocol=D11) -> dict:
 
 
 def _check_d13b_tree(folder: Path, summary: Path) -> None:
-    """The fourth parent could not seal a manifest. Bind the entire stopped tree."""
-    require(sha(summary) == D13B_STOP_SHA and not folder.is_symlink(), "pilot_d13b_stop_summary")
+    _check_stopped_tree(folder, summary, D13B_STOP_SHA, "d13b")
+
+
+def _check_stopped_tree(folder: Path, summary: Path, expected: str, name: str) -> None:
+    require(sha(summary) == expected and not folder.is_symlink(), f"pilot_{name}_stop_summary")
     previous = read(summary)
     paths = list(folder.rglob("*"))
-    require(not any(p.is_symlink() for p in paths), "pilot_d13b_link")
+    require(not any(p.is_symlink() for p in paths), f"pilot_{name}_link")
     inventory = {p.relative_to(folder).as_posix(): sha(p) for p in paths if p.is_file()}
     require(len(inventory) == previous["private_files"]
-            and canonical_hash(inventory) == previous["private_tree_sha256"], "pilot_d13b_stopped_tree")
+            and canonical_hash(inventory) == previous["private_tree_sha256"], f"pilot_{name}_stopped_tree")
 
 
 def verify_d13b_stop(root: Path) -> dict:

@@ -105,7 +105,7 @@ def remote_dependencies(root):
     return dict(sorted({**c6_dependencies(root),MEASUREMENT:MEASUREMENT_SHA256,C6_DELIVERY:C6_DELIVERY_SHA}.items()))
 
 
-def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protocol=C6_REMOTE):
+def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protocol=C6_REMOTE,delegation_sha256=None):
     from .c6_remote_meter import program_sha
     require(remote_protocol(protocol),'remote_protocol_required')
     prefix = 'p2_'+protocol.namespace
@@ -153,13 +153,18 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
     if pilot_protocol(protocol):
         from .pilot import expand
         expand(root, value, protocol=protocol)
+    if delegation_sha256 is not None:
+        from .pilot_delegation import bind
+        bind(value, protocol, delegation_sha256)
     return value
 
 
 def validate_remote_manifest(root,manifest,*,protocol=C6_REMOTE):
+    require(isinstance(manifest.get('entry'), dict), 'remote_manifest_entry')
     run_id = manifest['batch_id'] if pilot_protocol(protocol) else manifest['run_id']
     expected = manifest_remote(root,code_freeze_commit=manifest['code_freeze_commit'],run_id=run_id,
-                               renderer_audit=manifest['renderer_audit'],protocol=protocol)
+                               renderer_audit=manifest['renderer_audit'],protocol=protocol,
+                               delegation_sha256=manifest['entry'].get('delegation_sha256'))
     if pilot_protocol(protocol) and 'slot' in manifest:
         from .pilot import select
         expected = select(expected, manifest['run_id'])
@@ -260,7 +265,8 @@ def validate_remote_readiness(root,manifest,acceptance,*,protocol=C6_REMOTE):
     require(bool(settings.resolve_api_key()),'remote_model_API_key_required');tls_metadata(settings)
     require(not (root/manifest['private_output']).exists(),'remote_new_run_required')
     require_worker_listener(settings)
-    return dict(status='READY_FOR_ACTUAL_TTY_CONFIRMATION',renderer='REMOTE_CPU',research_dataset_eligible=False)
+    status = 'READY_FOR_DELEGATED_PILOT' if 'delegation_sha256' in manifest['entry'] else 'READY_FOR_ACTUAL_TTY_CONFIRMATION'
+    return dict(status=status,renderer='REMOTE_CPU',research_dataset_eligible=False)
 
 
 def open_remote_parent(*,root,grant_bytes,confirmation_witness,protocol=C6_REMOTE):
@@ -271,7 +277,7 @@ def open_remote_parent(*,root,grant_bytes,confirmation_witness,protocol=C6_REMOT
     from datetime import datetime,timezone
     grant = strict_json(grant_bytes)
     record = require_user_confirmation_witness(confirmation_witness,scope_hash=receipt_scope(grant),now=datetime.now(timezone.utc))
-    require(remote_protocol(protocol) and record.get('stage') == protocol.stage,'remote_actual_TTY_witness_stage')
+    require(remote_protocol(protocol) and record.get('stage') == protocol.stage,'remote_witness_stage')
     raw = (root/protocol.manifest).read_bytes();manifest = read(root/protocol.manifest)
     if pilot_protocol(protocol):
         from .pilot import select

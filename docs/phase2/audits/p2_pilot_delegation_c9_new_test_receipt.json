@@ -1,0 +1,12 @@
+{
+  "suite": "c9_new",
+  "exit_code": 0,
+  "freeze_sha256": "996cd24b689233e0823f829c5eb9302bf21496a0a57957aaff5fceed956f832a",
+  "code_hashes_sha256": "9e8a46a7c5330c327375966fbe9995d409a5f7321779947cc4fd4ce89851e37c",
+  "nodeids_sha256": "7d80473bdce474dae143b482ca41a15015885a5b1f2c41e88ce128cbb1f57973",
+  "junit_sha256": "a5e9bba38920a8582c2164de1a8b17be4c81c56feefa258eb60ba5651855d96a",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true
+}

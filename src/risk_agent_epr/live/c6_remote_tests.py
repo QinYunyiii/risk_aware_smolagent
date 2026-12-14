@@ -34,14 +34,15 @@ def remote_suites(root,protocol=C6_REMOTE):
         groups['d13b_repair'] = ['tests/test_p2_d13b_repair.py']
     if protocol is D13C:
         groups['d13c_new'] = ['tests/test_p2_d13c.py']
+        groups['pilot_delegation'] = ['tests/test_p2_pilot_delegation.py']
     return groups
 
 
 def previous_suites(root, protocol):
     if protocol is D13C:
         # Only the frozen node IDs are inherited. No test receipt is reused.
-        path = root/'runs/phase2_p2_d13b_offline/repair_20261215_01/freeze/freeze.json'
-        require(sha(path) == '0837a7bc252c1b14e13676d515ecf77f6cc2b235dbbd095faf408498f1ab8468',
+        path = root/'runs/phase2_p2_d13c_offline/20261215_01/freeze/freeze.json'
+        require(sha(path) == '515e37d433504ffed31a109e7f7d1da340411d2268bc6a7e45436ae80b26fd15',
                 'D13C_previous_freeze_changed')
     elif protocol is D13B:
         path = root/'runs/phase2_p2_d13b_offline/20261214_01/freeze/freeze.json'

@@ -126,7 +126,8 @@ class SingleTaskParent:
         self._root_identity = self.session
         write_json(self.output/'parent_receipt.json', dict(schema=self.protocol.grant_schema,
             grant=self.grant, grant_digest=self.digest, confirmation_sha256=None if self.offline else
-            self.witness.record['source_message_sha256'], evidence_role=ROLE if self.offline else self.grant['evidence_role'],
+            self.witness.record['delegation_event_sha256' if 'delegation_sha256' in self.grant else 'source_message_sha256'],
+            evidence_role=ROLE if self.offline else self.grant['evidence_role'],
             research_dataset_eligible=False))
 
     @staticmethod
@@ -168,6 +169,8 @@ class SingleTaskParent:
             require_clean_worktree(self.root)
             require(sha(self.root/self.protocol.manifest) == self.manifest_sha, 'manifest_changed')
             record = require_user_confirmation_witness(self.witness, scope_hash=self.digest, now=now)
+            require(record['approval_mode'] == self.grant['evidence_role']
+                and record.get('delegation_sha256') == self.grant.get('delegation_sha256'), 'witness_mode')
             require(record['reference'] == self.reference and record['final_head'] == self.commit
                 and record['manifest_sha256'] == self.manifest_sha
                 and record['issued_at'] == self.grant['issued_at']

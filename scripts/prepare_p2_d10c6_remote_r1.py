@@ -120,7 +120,9 @@ def build(freeze,tests,commit,cpu_receipt,protocol=C6_REMOTE):
     binding = dict(path=cpu_receipt.relative_to(ROOT).as_posix(),sha256=sha(cpu_receipt))
     verify_cpu_audit(ROOT,binding)
     run_id = 'p2_'+protocol.namespace+'_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]
-    manifest = manifest_remote(ROOT,code_freeze_commit=commit,run_id=run_id,renderer_audit=binding,protocol=protocol)
+    from risk_agent_epr.live.pilot_delegation import for_registration
+    manifest = manifest_remote(ROOT,code_freeze_commit=commit,run_id=run_id,renderer_audit=binding,protocol=protocol,
+                               delegation_sha256=for_registration(ROOT, protocol))
     verify_remote_freeze(ROOT,manifest,protocol=protocol)
     write_new(ROOT/protocol.manifest,manifest)
     acceptance = dict(schema='p2_'+protocol.namespace+'_acceptance_v1',status=protocol.acceptance_status,

@@ -33,7 +33,8 @@ def main(protocol=D11) -> None:
         raise SystemExit(int(report["status"] != "COMPLETE"))
     batch = prepare(ROOT, protocol=protocol)[0] if mode == "check" else read(ROOT/protocol.manifest)
     print(json.dumps(dict(stage=protocol.stage, mode=mode, batch=batch["batch_id"], limits=batch["batch_limits"],
-          manifest_sha256=sha(ROOT/protocol.manifest), actual_terminal_confirmation_required=True,
+          manifest_sha256=sha(ROOT/protocol.manifest), actual_terminal_confirmation_required=batch["entry"]["actual_TTY_confirmation_required"],
+          confirmation_scope=batch["entry"]["confirmation_scope"],
           real_network_operations=0, production_nonce_claims=0, research_dataset_eligible=False), indent=2))
 
 
