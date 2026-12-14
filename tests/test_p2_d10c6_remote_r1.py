@@ -277,16 +277,16 @@ def test_complete_wire_mutations_change_hash_and_preserve_tool_key_order(jobs,fi
     assert wire_hash(transported) == wire_hash(original)
 
 
-def native_parent(tmp_path,monkeypatch,jobs):
-    manifest = manifest_remote(ROOT,code_freeze_commit='f'*40,
-        run_id='p2_d10c6_remote_r1_20261212T000000Z_'+uuid.uuid4().hex[:8])
+def native_parent(tmp_path,monkeypatch,jobs,*,protocol=C6_REMOTE):
+    manifest = manifest_remote(ROOT,code_freeze_commit='f'*40,protocol=protocol,
+        run_id='p2_'+protocol.namespace+'_20261212T000000Z_'+uuid.uuid4().hex[:8])
     raw = json.dumps(manifest).encode();now = datetime.now(timezone.utc)
     grant = dict(bindings(manifest,hashlib.sha256(raw).hexdigest(),git_head(ROOT),
-        RemoteModelSettings.from_yaml(ROOT/'configs/remote_model_continue_v2_2.yaml'),protocol=C6_REMOTE),
+        RemoteModelSettings.from_yaml(ROOT/'configs/remote_model_continue_v2_2.yaml'),protocol=protocol),
         reference='fixture:'+uuid.uuid4().hex,nonce='fixture:'+uuid.uuid4().hex,
         issued_at=(now-timedelta(seconds=2)).isoformat(),expires_at=(now+timedelta(hours=4)).isoformat(),evidence_role=ROLE)
     parent = _open(root=ROOT,directory=tmp_path/'parent',manifest=manifest,raw_manifest=raw,grant=grant,
-        witness=None,offline=True,ledger=NonceLedger(tmp_path/'fixture_remote.sqlite3'),protocol=C6_REMOTE)
+        witness=None,offline=True,ledger=NonceLedger(tmp_path/'fixture_remote.sqlite3'),protocol=protocol)
     original = identity_fixture.packet
     def packet(*args,**kwargs):
         value = original(*args,**kwargs);doc = value['document']

@@ -12,11 +12,11 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'));sys.path.insert(0,str(ROOT))
-from risk_agent_epr.live.contracts import C6_REMOTE,require,sha
+from risk_agent_epr.live.contracts import C6_REMOTE,C7,require,sha
 from risk_agent_epr.live.c6_remote_protocol import digest
 from risk_agent_epr.live.c6_offline import read
 from risk_agent_epr.live.c6_remote_proposal import remote_dependencies,manifest_remote,verify_c6_history,verify_cpu_audit
-from risk_agent_epr.live.c6_remote_tests import remote_suites,validate_remote_tests
+from risk_agent_epr.live.c6_remote_tests import remote_suites,previous_suites,validate_remote_tests
 from run_p2_d10c5_offline_tests import Collection,offline_guard
 
 
@@ -26,26 +26,28 @@ def write_new(path,value):
         json.dump(value,file,ensure_ascii=False,indent=2,allow_nan=False);file.write('\n')
 
 
-def freeze_tests(output):
+def freeze_tests(output,protocol=C6_REMOTE):
     import pytest
     output.mkdir(parents=True,exist_ok=False)
-    frozen = dict(stage=C6_REMOTE.stage,code_hashes=remote_dependencies(ROOT),suites={})
-    previous = read(ROOT/'docs/phase2/audits/p2_d10c6_offline_test_freeze.json')
-    for name,files in remote_suites(ROOT).items():
+    frozen = dict(stage=protocol.stage,code_hashes=remote_dependencies(ROOT),suites={})
+    previous = previous_suites(ROOT,protocol)
+    for name,files in remote_suites(ROOT,protocol).items():
         collection = Collection()
         with (output/(name+'_collection.txt')).open('x') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
             code = pytest.main(['--collect-only','-q',*files],plugins=[collection])
         require(code == 0 and len(set(collection.nodes)) == len(collection.nodes) > 0,'remote_collection_failed:'+name)
-        if name != 'remote_new':require(collection.nodes == previous['suites'][name]['nodeids'],'remote_old_collection_changed')
+        if name in previous:require(collection.nodes == previous[name]['nodeids'],'remote_old_collection_changed')
         frozen['suites'][name] = dict(files=files,nodeids=collection.nodes,count=len(collection.nodes),nodeids_sha256=digest(collection.nodes))
     require(frozen['code_hashes'] == remote_dependencies(ROOT),'remote_code_changed_during_collection')
     write_new(output/'freeze.json',frozen)
     return dict(freeze=str(output/'freeze.json'),sha256=sha(output/'freeze.json'),counts={n:s['count'] for n,s in frozen['suites'].items()})
 
 
-def run_test(freeze,output,suite):
+def run_test(freeze,output,suite,protocol=C6_REMOTE):
     import pytest
-    frozen = read(freeze);require(frozen['code_hashes'] == remote_dependencies(ROOT),'remote_test_source_changed')
+    frozen = read(freeze)
+    require(frozen['stage'] == protocol.stage and frozen['code_hashes'] == remote_dependencies(ROOT)
+            and frozen['suites'][suite]['files'] == remote_suites(ROOT,protocol)[suite], 'remote_test_source_changed')
     output.mkdir(parents=True,exist_ok=False);spec = frozen['suites'][suite]
     main_input = output.parent/'main/test_receipt.json'
     if suite == 'c5_regression':
@@ -112,38 +114,42 @@ def cpu_audit(freeze,tests,approval_reference):
     return dict(status=receipt['status'],binding=binding,calibrations=17,production_nonce_claims=0,real_gate_authorized=False)
 
 
-def build(freeze,tests,commit,cpu_receipt):
+def build(freeze,tests,commit,cpu_receipt,protocol=C6_REMOTE):
     from risk_agent_epr.live.c6_remote_proposal import verify_remote_freeze
-    evidence = validate_remote_tests(ROOT,tests,freeze)
+    evidence = validate_remote_tests(ROOT,tests,freeze,protocol=protocol)
     binding = dict(path=cpu_receipt.relative_to(ROOT).as_posix(),sha256=sha(cpu_receipt))
     verify_cpu_audit(ROOT,binding)
-    run_id = 'p2_d10c6_remote_r1_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]
-    manifest = manifest_remote(ROOT,code_freeze_commit=commit,run_id=run_id,renderer_audit=binding)
-    verify_remote_freeze(ROOT,manifest)
-    write_new(ROOT/C6_REMOTE.manifest,manifest)
-    acceptance = dict(schema='p2_d10c6_remote_r1_acceptance_v1',status=C6_REMOTE.acceptance_status,
-        manifest_sha256=sha(ROOT/C6_REMOTE.manifest),code_freeze_commit=commit,
+    run_id = 'p2_'+protocol.namespace+'_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+uuid.uuid4().hex[:8]
+    manifest = manifest_remote(ROOT,code_freeze_commit=commit,run_id=run_id,renderer_audit=binding,protocol=protocol)
+    verify_remote_freeze(ROOT,manifest,protocol=protocol)
+    write_new(ROOT/protocol.manifest,manifest)
+    acceptance = dict(schema='p2_'+protocol.namespace+'_acceptance_v1',status=protocol.acceptance_status,
+        manifest_sha256=sha(ROOT/protocol.manifest),code_freeze_commit=commit,
         dependencies_hash=digest(manifest['dependencies']),renderer_audit=binding,tests=evidence,
         offline_evidence=dict(directory=tests.relative_to(ROOT).as_posix(),freeze=freeze.relative_to(ROOT).as_posix(),
-                              validation_hash=digest(evidence)),provenance=verify_c6_history(ROOT),
+                              validation_hash=digest(evidence)),provenance=verify_c6_history(ROOT,protocol=protocol),
         real_gate_authorized=False,production_nonce_claims=0,research_dataset_eligible=False)
-    write_new(ROOT/C6_REMOTE.acceptance,acceptance)
+    write_new(ROOT/protocol.acceptance,acceptance)
     return acceptance
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('freeze','test','validate','cpu-audit','build'))
+def main(protocol=C6_REMOTE):
+    parser = argparse.ArgumentParser(description='C7 offline preparation' if protocol is C7 else __doc__)
+    modes = ['freeze','test','validate','build']
+    if protocol is C6_REMOTE:
+        modes.append('cpu-audit')
+        parser.add_argument('--approval-reference')
+    parser.add_argument('mode',choices=modes)
     for option in ('output','freeze','tests','cpu-receipt'):parser.add_argument('--'+option,type=Path)
-    parser.add_argument('--suite',choices=tuple(remote_suites(ROOT)))
-    parser.add_argument('--code-freeze-commit');parser.add_argument('--approval-reference')
+    parser.add_argument('--suite',choices=tuple(remote_suites(ROOT,protocol)))
+    parser.add_argument('--code-freeze-commit')
     args = parser.parse_args()
     if args.mode != 'cpu-audit':sys.addaudithook(offline_guard)
-    if args.mode == 'freeze':result = freeze_tests(args.output.resolve())
-    elif args.mode == 'test':run_test(args.freeze.resolve(),args.output.resolve(),args.suite)
-    elif args.mode == 'validate':result = validate_remote_tests(ROOT,args.tests.resolve(),args.freeze.resolve())
+    if args.mode == 'freeze':result = freeze_tests(args.output.resolve(),protocol)
+    elif args.mode == 'test':run_test(args.freeze.resolve(),args.output.resolve(),args.suite,protocol)
+    elif args.mode == 'validate':result = validate_remote_tests(ROOT,args.tests.resolve(),args.freeze.resolve(),protocol=protocol)
     elif args.mode == 'cpu-audit':result = cpu_audit(args.freeze.resolve(),args.tests.resolve(),args.approval_reference)
-    else:result = build(args.freeze.resolve(),args.tests.resolve(),args.code_freeze_commit,args.cpu_receipt.resolve())
+    else:result = build(args.freeze.resolve(),args.tests.resolve(),args.code_freeze_commit,args.cpu_receipt.resolve(),protocol)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 

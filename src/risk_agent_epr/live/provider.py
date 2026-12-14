@@ -17,7 +17,7 @@ from risk_agent_epr.integration.context import build_context
 from risk_agent_epr.integration.context_budget import render_hash, wire_input, ContextBlocked
 from risk_agent_epr.integration.recorder import ResultRecorder, CandidateAuditFailure
 from .admission import SingleTaskParent
-from .contracts import require, C6, C6_REMOTE, c6_protocol
+from .contracts import require, C7, ROLE, remote_protocol, c6_protocol
 
 
 class SingleTaskProvider(D9Provider):
@@ -102,6 +102,17 @@ class SingleTaskProvider(D9Provider):
         self._source_system = agent.memory.system_prompt.system_prompt
         self._schema = copy.deepcopy(typed_wire_tools(list(agent.tools.values()), self.contract))
 
+    @property
+    def planner_type(self):
+        if self.batch.protocol is C7:
+            from risk_agent_epr.integration.c7_planner import C7PlanGenerator
+            return C7PlanGenerator
+        return PlanGenerator
+
+    def epr_provenance(self):
+        return dict(evidence_role=ROLE if self.batch.offline else 'live_d10c_single_task_engineering',
+                    real_qwen_calls=0 if self.batch.offline else len(self.wire_records))
+
     def register_context(self, context, state):
         self._validate()
         p = self.batch.active
@@ -113,7 +124,7 @@ class SingleTaskProvider(D9Provider):
             budget=state.budget.frame(planning=True, sync=False))
         self._require(authoritative == context, "planning_projection_not_bound_to_restore")
         self._epr_budget = state.budget
-        schema = PlanGenerator(self.root).bound_schema(authoritative)
+        schema = self.planner_type(self.root).bound_schema(authoritative)
         tools = [*state.agent.tools.values(), CandidateTool(schema)]
         self._expected_wire = typed_wire_tools(tools, self.contract)
         schema_hash = canonical_hash(schema)
@@ -139,14 +150,14 @@ class SingleTaskProvider(D9Provider):
                 self._require(self._dynamic_context is not None, "dynamic_schema_not_registered")
                 self._require(canonical_hash([serialize_chat_message(m) for m in current]) ==
                         self.batch.pair["source_prefix_hash"], "source_prefix_changed")
-                current = planning_messages(self._dynamic_context)
+                current = planning_messages(self._dynamic_context, self.planner_type.prompt)
             self._require(actual == [serialize_chat_message(m) for m in current], 'request_not_live_agent_memory')
             wire = typed_wire_tools(kwargs.get('tools_to_call_from') or [], self.contract)
             self._require(wire == self._expected_wire, 'dynamic_or_base_schema_mismatch')
             if self.phase == 'EPR':
                 self._require(self._dynamic_context is not None and self.batch.active['dynamic_schema'] is not None,
                         'dynamic_schema_not_registered')
-                self._require(self.batch.active['dynamic_schema'] == canonical_hash(PlanGenerator(self.root).bound_schema(self._dynamic_context))
+                self._require(self.batch.active['dynamic_schema'] == canonical_hash(self.planner_type(self.root).bound_schema(self._dynamic_context))
                     and self.batch.active['context'] == self._dynamic_context.hashes, 'dynamic_schema_hash_or_context_changed')
                 index = len(self.wire_records)
                 expected = 'epr_candidate_plan' if index == 0 else 'final_answer'
@@ -155,7 +166,7 @@ class SingleTaskProvider(D9Provider):
                 return original(messages, *args, **kwargs)
             self._require(self._window_admission is None,'C6_nested_window_admission')
             try:
-                if not self.batch.offline or self.batch.protocol is C6_REMOTE:
+                if not self.batch.offline or remote_protocol(self.batch.protocol):
                     self.batch.renderer_seal.check()
                 requested = wire_input(messages,kwargs.get('tools_to_call_from') or [],self.contract,
                     recorder.underlying,kwargs.get('tool_choice','required'))
@@ -202,7 +213,7 @@ class SingleTaskProvider(D9Provider):
         try:
             self._require(admission is not None and render_hash(body) == admission['wire_hash'],
                     'C6_unmetered_or_changed_wire')
-            if not self.batch.offline or self.batch.protocol is C6_REMOTE:
+            if not self.batch.offline or remote_protocol(self.batch.protocol):
                 self.batch.renderer_seal.check()
             response = super()._send(request,backend)
             self.wire_records[-1]['context_admission'] = admission

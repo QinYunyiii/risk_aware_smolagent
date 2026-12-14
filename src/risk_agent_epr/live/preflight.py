@@ -3,7 +3,7 @@ from risk_agent_d93.preflight import ContinuationEpoch, ContinuationPreflight, F
 from risk_agent_epr.integration.harness import scoped
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from .admission import SingleTaskParent
-from .contracts import BASE, C6, C6_REMOTE, c6_protocol, require
+from .contracts import BASE, C6, remote_protocol, c6_protocol, require
 
 
 class SingleIdentityEpoch(ContinuationEpoch):
@@ -25,7 +25,7 @@ class SinglePreflight(ContinuationPreflight):
         self._get_ticket = None
         self._started = parent.clock()
         self.renderer_fixture = renderer_fixture
-        if parent.protocol is C6_REMOTE:
+        if remote_protocol(parent.protocol):
             from .c6_remote_meter import RemoteFixture
             require((parent.offline and type(renderer_fixture) is RemoteFixture) or
                 (not parent.offline and renderer_fixture is None),'remote_fixture_live_separation')
@@ -51,7 +51,7 @@ class SinglePreflight(ContinuationPreflight):
         self.batch._settle(self.batch.session, self.batch.session.settle, self._get_ticket,
                           dict(prompt=0, completion=0, elapsed=proof['b0']['elapsed_seconds']))
         self.batch._root_snapshot = self.batch._snapshot(self.batch.session)
-        if self.batch.protocol is C6_REMOTE:
+        if remote_protocol(self.batch.protocol):
             from .c6_remote_meter import RemoteMeterLease
             from .c6_remote_spec import calibration_jobs
             self.batch.renderer_quota.reserve('persistent_cpu',dict(ssh=1))

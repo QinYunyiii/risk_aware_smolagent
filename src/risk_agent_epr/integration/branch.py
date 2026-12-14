@@ -74,6 +74,11 @@ def final_answer(state, tools, recorder):
     return result
 
 
+def _epr_provenance() -> dict:
+    """Overridden by the registered provider only in the scoped runner."""
+    return dict(evidence_role="offline_fixture_not_formal", real_qwen_calls=0)
+
+
 def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None, before_dispatch=None, clock=None,
             context_meter=None, owned_lease=None):
     admit_offline(client, checkpoint.task)
@@ -84,8 +89,8 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
     state = None
     primary_error = None
     result = dict(action="EPR", status="INFRASTRUCTURE_CENSORING", y=None,
-        checkpoint_id=checkpoint.checkpoint_id, directory=str(directory), real_qwen_calls=0,
-        research_dataset_eligible=False, evidence_role="offline_fixture_not_formal",
+        checkpoint_id=checkpoint.checkpoint_id, directory=str(directory), real_qwen_calls=None,
+        research_dataset_eligible=False, evidence_role=None,
         candidate_requests=0, final_answer_requests=0, fallback_used=False, correction_requests=0)
     try:
         directory.mkdir(parents=True, exist_ok=False, mode=0o700)
@@ -209,6 +214,9 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
         result.update(reason=str(exc), exception_chain=exception_chain(exc))
     finally:
         failure = CandidateAuditFailure(primary_error)
+        provenance = failure.attempt("provider.provenance", _epr_provenance)
+        if provenance is not None:
+            result.update(provenance)
         failure.attempt("lease.close", lease.close)
         release = failure.attempt("lease.receipt", lease.receipt)
         result["resource_release"] = release

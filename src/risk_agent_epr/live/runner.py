@@ -24,7 +24,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .admission import SingleTaskParent, open_live_parent, open_c6_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
-from .contracts import ROLE, ORDER, require, C4, C6, C6_REMOTE, c6_protocol, registered_protocol
+from .contracts import ROLE, ORDER, require, C4, remote_protocol, c6_protocol, registered_protocol
 
 
 class FirstPublicBoundary:
@@ -100,7 +100,8 @@ class SingleTaskRunner:
     def source(self):
         def identity(**kwargs):
             kwargs['experiment_id'] = 'p2_d10c6_single_task' if c6_protocol(self.parent.protocol) else 'p2_d10c4_single_task'
-            if self.parent.protocol is C6_REMOTE:kwargs['experiment_id'] = 'p2_d10c6_remote_r1'
+            if remote_protocol(self.parent.protocol):
+                kwargs['experiment_id'] = 'p2_'+self.parent.protocol.namespace
             return CheckpointIdentityV2(**kwargs)
         method = harness.scoped(D9Runner.source,
             PublicSampler=lambda: FirstPublicBoundary(self), CheckpointIdentityV2=identity)
@@ -140,22 +141,21 @@ class SingleTaskRunner:
                     state = method(checkpoint, contract, client, directory, root)
                     state_box['state'] = state
                     return state
-                class RegisteredGenerator(epr_engine.PlanGenerator):
+                class RegisteredGenerator(adapter.planner_type):
                     def generate(generator, **kwargs):
                         adapter.register_context(kwargs['context'], state_box['state'])
                         return super().generate(**kwargs)
                 method = harness.scoped(epr_engine.run_epr, admit_offline=adapter.require_owned_client,
-                    restore_branch=restore, PlanGenerator=RegisteredGenerator)
+                    restore_branch=restore, PlanGenerator=RegisteredGenerator, _epr_provenance=adapter.epr_provenance)
                 result = method(root=self.root, directory=self.directory/'EPR', checkpoint=parent.checkpoint,
                     contract=parent.contract, client=lease.model, owned_lease=lease,
                     context_meter=self.context_meter(),before_dispatch=(lambda *_:parent.check())
-                    if parent.protocol is C6_REMOTE else None)
+                    if remote_protocol(parent.protocol) else None)
                 state = result.pop('_retained', state_box.get('state'))
                 self.retained.append(state)
                 require(state is not None, 'EPR_restore_failed')
                 agent, runtime = state.agent, state.runtime
-                result['evidence_role'] = ROLE if parent.offline else 'live_d10c_single_task_engineering'
-                result['real_qwen_calls'] = 0 if parent.offline else len(adapter.wire_records)
+                require(all(result[k] == v for k,v in adapter.epr_provenance().items()), 'EPR_provider_provenance')
             else:
                 method = harness.scoped(self.branch_engine._run_checkpoint_engine.__func__, build_agent=self.builder(adapter))
                 result = method(self.branch_engine, parent.checkpoint, Action(action), lease.model,
@@ -227,9 +227,10 @@ def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
     runner = None
     finalization = CandidateAuditFailure()
     try:
-        if protocol is C6_REMOTE:
+        if remote_protocol(protocol):
             from .c6_remote_proposal import open_remote_parent
-            opener = open_remote_parent
+            from functools import partial
+            opener = partial(open_remote_parent, protocol=protocol)
         else:
             opener = open_c6_parent if c6_protocol(protocol) else open_live_parent
         parent = opener(root=root, grant_bytes=grant_bytes, confirmation_witness=confirmation_witness)
@@ -250,7 +251,7 @@ def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
         raise
     finally:
         if parent is not None:
-            if protocol is C6_REMOTE and parent.renderer_lease is not None:
+            if remote_protocol(protocol) and parent.renderer_lease is not None:
                 finalization.attempt('remote_renderer.close',parent.renderer_lease.close)
                 release = finalization.attempt('remote_renderer.receipt',parent.renderer_lease.receipt)
                 if release is None or not release['closed'] or release['cleanup_errors']:

@@ -12,7 +12,7 @@ from risk_agent.intervention.live_preflight import require_clean_worktree,git_he
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent_epr.integration.identity_observation import checked_path,checked_json
 from risk_agent_epr.integration.cpu_calibration import MEASUREMENT,MEASUREMENT_SHA256
-from .contracts import C6_REMOTE,require,sha
+from .contracts import C6_REMOTE, C7, remote_protocol, require, sha
 from .c6_proposal import manifest_c6,c6_dependencies,verify_c5
 from .c6_offline import read
 from .c6_remote_spec import remote_spec,calibration_jobs
@@ -22,7 +22,11 @@ C6_DELIVERY = 'docs/phase2/audits/p2_d10c6_offline_delivery_manifest.json'
 C6_DELIVERY_SHA = '02ed6fe000b2c8901b5a332c52e1865c5210e15bd184b2be69e60086fbdba2e6'
 
 
-def verify_c6_history(root):
+R1_DELIVERY = 'docs/phase2/audits/p2_d10c6_remote_r1_tty_delivery_manifest.json'
+R1_DELIVERY_SHA = '6b3bf906debb7e767e38d39dfeff4580490475bca3c3b8a71949f7c6056767ee'
+
+
+def verify_c6_history(root, *, protocol=C6_REMOTE):
     require(sha(root/C6_DELIVERY) == C6_DELIVERY_SHA,'remote_C6_delivery_history_changed')
     doc = read(root/C6_DELIVERY)
     for name,spec in {**doc['members_excluding_this_manifest'],**doc['source_changes']}.items():
@@ -30,24 +34,32 @@ def verify_c6_history(root):
         require(hashlib.sha256(raw).hexdigest() == spec['sha256'],'remote_C6_historical_blob_changed:'+name)
         if name in doc['members_excluding_this_manifest']:
             require(sha(root/name) == spec['sha256'],'remote_C6_historical_artifact_changed:'+name)
-    return dict(c5=verify_c5(root),c6_commit=C6_REMOTE.base,c6_manifest_sha256=C6_DELIVERY_SHA)
+    result = dict(c5=verify_c5(root),c6_commit=C6_REMOTE.base,c6_manifest_sha256=C6_DELIVERY_SHA)
+    if protocol is C7:
+        require(sha(root/R1_DELIVERY) == R1_DELIVERY_SHA,'C7_R1_delivery_changed')
+        for name, spec in read(root/R1_DELIVERY)['members_excluding_this_manifest'].items():
+            require(sha(root/name) == spec['sha256'], 'C7_R1_artifact_changed:'+name)
+        result.update(remote_r1_commit=C7.base,remote_r1_delivery_sha256=R1_DELIVERY_SHA)
+    return result
 
 
 def remote_dependencies(root):
     return dict(sorted({**c6_dependencies(root),MEASUREMENT:MEASUREMENT_SHA256,C6_DELIVERY:C6_DELIVERY_SHA}.items()))
 
 
-def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None):
+def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protocol=C6_REMOTE):
     from .c6_remote_meter import program_sha
-    require(re.fullmatch(r'p2_d10c6_remote_r1_[0-9]{8}T[0-9]{6}Z_[0-9a-f]{8}',run_id) is not None,'remote_run_id')
+    require(remote_protocol(protocol),'remote_protocol_required')
+    prefix = 'p2_'+protocol.namespace
+    require(re.fullmatch(prefix+r'_[0-9]{8}T[0-9]{6}Z_[0-9a-f]{8}',run_id) is not None,'remote_run_id')
     # Build the exact unchanged task/budget definition through the C6 factory.
     value = manifest_c6(root,code_freeze_commit=code_freeze_commit,
-                        run_id=run_id.replace('p2_d10c6_remote_r1_','p2_d10c6_single_'))
+                        run_id=run_id.replace(prefix+'_','p2_d10c6_single_'))
     spec = remote_spec(root)
-    value.update(schema_version='p2_d10c6_remote_r1_manifest_v1',stage=C6_REMOTE.stage,
-        previous_delivery_head=C6_REMOTE.base,previous_manifest_sha256=C6_DELIVERY_SHA,
+    value.update(schema_version=prefix+'_manifest_v1',stage=protocol.stage,
+        previous_delivery_head=protocol.base,previous_manifest_sha256=R1_DELIVERY_SHA if protocol is C7 else C6_DELIVERY_SHA,
         dependencies=remote_dependencies(root),run_id=run_id,
-        private_output='runs/phase2_p2_d10c6_remote_r1/'+run_id+'/',grant_schema=C6_REMOTE.grant_schema,
+        private_output='runs/phase2_'+prefix+'/'+run_id+'/',grant_schema=protocol.grant_schema,
         renderer_spec=spec,renderer_program_sha256=program_sha(),renderer_audit=renderer_audit,renderer_prepared=renderer_audit is not None,
         context_identity=dict(schema='p2_d10c6_remote_renderer_binding_v1',spec_sha256=digest(spec),
                               protocol=PROTOCOL,backend='PERSISTENT_SSH_CPU'),
@@ -56,14 +68,26 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None):
             response_bytes=RESPONSE_BYTES,calibration_RPC=17,live_RPC=21,total_RPC=38,
             stderr_bytes=1024*1024,RSS_max_bytes=2*1024**3,
             automatic_reconnect=0,automatic_retries=0,CPU_threads=1),
-        entry=dict(module='risk_agent_epr.live.runner.execute_live',CLI='scripts/run_p2_d10c6_remote_r1.py',
+        entry=dict(module='risk_agent_epr.live.runner.execute_live',CLI='scripts/run_'+prefix+'.py',
                    CLI_default='plan',actual_TTY_confirmation_required=True,scope_overrides=False))
+    if protocol is C7:
+        from risk_agent_epr.integration.c7_planner import C7PlanGenerator
+        planner = C7PlanGenerator(root)
+        value['task']['task_selection'] = 'Proposed same-instance engineering check, pending separate C7 approval'
+        value['prompt_hash'] = hashlib.sha256(planner.prompt.encode()).hexdigest()
+        value['prompt_hashes']['epr_candidate'] = value['prompt_hash']
+        value['candidate_schema_base_hash'] = canonical_hash(planner.schema)
+        value['dynamic_schema_rule'].update(authority='C7PlanGenerator.bound_schema(actual_public_context)',
+                                            candidate_base_hash=value['candidate_schema_base_hash'])
+        value['dynamic_schema_rule']['same_bound_tools_on_final'] = True
+        value['adapter_entry'].update(planner='risk_agent_epr.integration.c7_planner.C7PlanGenerator.generate',
+                                      shipped_cli=value['entry']['CLI'])
     return value
 
 
-def validate_remote_manifest(root,manifest):
+def validate_remote_manifest(root,manifest,*,protocol=C6_REMOTE):
     expected = manifest_remote(root,code_freeze_commit=manifest['code_freeze_commit'],run_id=manifest['run_id'],
-                               renderer_audit=manifest['renderer_audit'])
+                               renderer_audit=manifest['renderer_audit'],protocol=protocol)
     require(manifest == expected,'remote_manifest_not_exact')
 
 
@@ -112,9 +136,9 @@ def verify_cpu_audit(root,binding):
     return receipt
 
 
-def verify_remote_freeze(root,manifest):
+def verify_remote_freeze(root,manifest,*,protocol=C6_REMOTE):
     from .c6_validation import verify_freeze_blobs
-    subprocess.run(['git','merge-base','--is-ancestor',C6_REMOTE.base,manifest['code_freeze_commit']],
+    subprocess.run(['git','merge-base','--is-ancestor',protocol.base,manifest['code_freeze_commit']],
                    cwd=root,check=True,capture_output=True)
     verify_freeze_blobs(root,manifest)
 
@@ -132,19 +156,31 @@ def require_worker_listener(settings: RemoteModelSettings) -> None:
             'remote_worker0_local_forward_missing_before_nonce')
 
 
-def validate_remote_readiness(root,manifest,acceptance):
-    require_clean_worktree(root);verify_c6_history(root);validate_remote_manifest(root,manifest)
-    require(acceptance['schema'] == 'p2_d10c6_remote_r1_acceptance_v1' and
-        acceptance['status'] == C6_REMOTE.acceptance_status and
-        acceptance['manifest_sha256'] == sha(root/C6_REMOTE.manifest) and
+def validate_remote_evidence(root,manifest,acceptance,*,protocol=C6_REMOTE):
+    validate_remote_manifest(root,manifest,protocol=protocol)
+    provenance = verify_c6_history(root,protocol=protocol)
+    require(acceptance['schema'] == 'p2_'+protocol.namespace+'_acceptance_v1' and
+        acceptance['status'] == protocol.acceptance_status and
+        acceptance['manifest_sha256'] == sha(root/protocol.manifest) and
         acceptance['dependencies_hash'] == digest(manifest['dependencies']) and
         acceptance['code_freeze_commit'] == manifest['code_freeze_commit'],'remote_offline_acceptance_binding')
-    verify_remote_freeze(root,manifest)
+    verify_remote_freeze(root,manifest,protocol=protocol)
     verify_cpu_audit(root,manifest['renderer_audit'])
     from .c6_remote_tests import validate_remote_tests
     proof = acceptance['offline_evidence']
-    tested = validate_remote_tests(root,checked_path(root,proof['directory']),checked_path(root,proof['freeze']))
+    tested = validate_remote_tests(root,checked_path(root,proof['directory']),checked_path(root,proof['freeze']),protocol=protocol)
     require(digest(tested) == proof['validation_hash'],'remote_offline_tests_changed')
+    if protocol is C7:
+        require(acceptance['tests'] == tested and acceptance['renderer_audit'] == manifest['renderer_audit']
+                and acceptance['provenance'] == provenance and acceptance['real_gate_authorized'] is False
+                and acceptance['production_nonce_claims'] == 0 and acceptance['research_dataset_eligible'] is False,
+                'C7_acceptance_changed')
+    return tested
+
+
+def validate_remote_readiness(root,manifest,acceptance,*,protocol=C6_REMOTE):
+    require_clean_worktree(root)
+    validate_remote_evidence(root,manifest,acceptance,protocol=protocol)
     settings = RemoteModelSettings.from_yaml(root/'configs/remote_model_continue_v2_2.yaml')
     require(bool(settings.resolve_api_key()),'remote_model_API_key_required');tls_metadata(settings)
     require(not (root/manifest['private_output']).exists(),'remote_new_run_required')
@@ -152,7 +188,7 @@ def validate_remote_readiness(root,manifest,acceptance):
     return dict(status='READY_FOR_ACTUAL_TTY_CONFIRMATION',renderer='REMOTE_CPU',research_dataset_eligible=False)
 
 
-def open_remote_parent(*,root,grant_bytes,confirmation_witness):
+def open_remote_parent(*,root,grant_bytes,confirmation_witness,protocol=C6_REMOTE):
     from .admission import _open
     from .contracts import receipt_scope
     from risk_agent.intervention.operator_trust_store import strict_json
@@ -160,7 +196,7 @@ def open_remote_parent(*,root,grant_bytes,confirmation_witness):
     from datetime import datetime,timezone
     grant = strict_json(grant_bytes)
     record = require_user_confirmation_witness(confirmation_witness,scope_hash=receipt_scope(grant),now=datetime.now(timezone.utc))
-    require(record.get('stage') == C6_REMOTE.stage,'remote_actual_TTY_witness_stage')
-    raw = (root/C6_REMOTE.manifest).read_bytes();manifest = read(root/C6_REMOTE.manifest)
+    require(remote_protocol(protocol) and record.get('stage') == protocol.stage,'remote_actual_TTY_witness_stage')
+    raw = (root/protocol.manifest).read_bytes();manifest = read(root/protocol.manifest)
     return _open(root=root,directory=root.resolve()/manifest['private_output'],manifest=manifest,raw_manifest=raw,
-        grant=grant,witness=confirmation_witness,offline=False,protocol=C6_REMOTE)
+        grant=grant,witness=confirmation_witness,offline=False,protocol=protocol)

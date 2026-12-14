@@ -1,30 +1,48 @@
-"""Five frozen offline ledgers, preserving all four previous collections."""
+"""Separate offline ledgers, preserving all previously frozen collections."""
 from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import C6_REMOTE,require,sha
+from .contracts import C6_REMOTE,C7,remote_protocol,require,sha
 from .c6_remote_protocol import digest
 
 
-def remote_suites(root):
-    return {**suites(root),'remote_new':['tests/test_p2_d10c6_remote_r1.py']}
+def remote_suites(root,protocol=C6_REMOTE):
+    require(remote_protocol(protocol), 'remote_protocol_required')
+    groups = {**suites(root),'remote_new':['tests/test_p2_d10c6_remote_r1.py']}
+    if protocol is C7:
+        groups['c7_new'] = ['tests/test_p2_d10c7.py']
+    return groups
 
 
-def validate_remote_tests(root,directory,freeze):
+def previous_suites(root, protocol):
+    if protocol is C7:
+        path = root/'docs/phase2/audits/p2_d10c6_remote_r1_tty_test_freeze.json'
+        require(sha(path) == '5d3e909a6682316fe7d1572c15ae0213412f5ee032ef97f1a1ec81c2cb364f6d',
+                'C7_previous_freeze_changed')
+    else:
+        path = root/'docs/phase2/audits/p2_d10c6_offline_test_freeze.json'
+    return read(path)['suites']
+
+
+def validate_remote_tests(root,directory,freeze,*,protocol=C6_REMOTE):
     frozen = read(freeze)
-    require(frozen['stage'] == C6_REMOTE.stage and frozen['code_hashes'] == remote_dependencies(root),'remote_frozen_source_changed')
-    require(set(frozen['suites']) == set(remote_suites(root)),'remote_five_suites_required')
-    baseline = read(root/'docs/phase2/audits/p2_d10c6_offline_test_freeze.json')
+    require(frozen['stage'] == protocol.stage and frozen['code_hashes'] == remote_dependencies(root),'remote_frozen_source_changed')
+    require(set(frozen['suites']) == set(remote_suites(root,protocol)),'remote_all_suites_required')
+    baseline = previous_suites(root,protocol)
     auditor = legacy_audit(root);result = {}
-    for name,files in remote_suites(root).items():
+    for name,files in remote_suites(root,protocol).items():
         spec = frozen['suites'][name];receipt = read(directory/name/'test_receipt.json')
         require(spec['files'] == files and spec['count'] == len(spec['nodeids']) > 0 and
             digest(spec['nodeids']) == spec['nodeids_sha256'],'remote_collection_binding')
-        if name != 'remote_new':require(spec['nodeids'] == baseline['suites'][name]['nodeids'],'remote_old_nodeids_changed')
+        if name in baseline:require(spec['nodeids'] == baseline[name]['nodeids'],'remote_old_nodeids_changed')
         require(receipt['suite'] == name and receipt['exit_code'] == 0 and receipt['freeze_sha256'] == sha(freeze)
             and receipt['nodeids_sha256'] == spec['nodeids_sha256'] and
             receipt['code_hashes_sha256'] == digest(frozen['code_hashes']),'remote_test_receipt_binding')
+        if protocol is C7:
+            require(receipt['real_network_operations'] == receipt['production_nonce_claims'] == 0
+                    and receipt['synthetic_fixture_only'] is True
+                    and len(set(spec['nodeids'])) == spec['count'], 'C7_offline_receipt_scope')
         result[name] = auditor.validate_junit((directory/name/'junit.xml').read_bytes(),spec['nodeids'],receipt['junit_sha256'])
     summaries = [p for p in sorted((directory/'main/pytest').glob('*/c5_scenario.json')) if not p.parent.is_symlink()]
     require(read(directory/'main/test_receipt.json')['scenario_sha256'] ==

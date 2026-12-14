@@ -95,19 +95,22 @@ def parse_response(message):
     return args["candidate"], parse_candidate(args["candidate"])
 
 
-def planning_messages(context):
+def planning_messages(context, prompt=PLAN_PROMPT):
     def message(role, text):
         return ChatMessage(role=role, content=[{"type": "text", "text": text}])
-    return [message(MessageRole.SYSTEM, PLAN_PROMPT),
+    return [message(MessageRole.SYSTEM, prompt),
             message(MessageRole.USER, "PUBLIC EPR CONTEXT\n"+context.planning_json)]
 
 
-def read_candidate(response, model, recorder):
+def read_candidate(response, model, recorder, *, check=None):
     summary = ProviderResponseAudit.response_summary(response)
     try:
         if summary["finish_reason"] == "length":
             raise CandidateFailure("TRUNCATED_OUTPUT", "provider_finish_reason_length")
-        return parse_response(response)
+        raw, plan = parse_response(response)
+        if check is not None:
+            check(raw)
+        return raw, plan
     except (ValueError, TypeError) as primary:
         status = getattr(primary, "status", "CANDIDATE_PARSE_FAILURE")
         errors = []
@@ -128,12 +131,14 @@ def read_candidate(response, model, recorder):
 
 
 class PlanGenerator:
+    prompt = PLAN_PROMPT
+
     def __init__(self, root):
         self.schema = candidate_schema(root)
         self.tool = None
         self.used = False
 
-    def bound_schema(self, context):
+    def _bind_identity(self, context):
         """Authoritative context binding, also used by the production wire gate."""
         bound_schema = copy.deepcopy(self.schema)
         fixed = dict(checkpoint_id=context.body["evidence"]["checkpoint_id"],
@@ -141,6 +146,10 @@ class PlanGenerator:
             consumed_budget=context.body["budget"]["consumed"])
         for key, value in fixed.items():
             bound_schema["properties"][key] = {**bound_schema["properties"][key], "const": value}
+        return bound_schema
+
+    def bound_schema(self, context):
+        bound_schema = self._bind_identity(context)
         executable = {"read_csv", "read_file", "list_files", "filter_data", "filter_records", "aggregate_data", "aggregate_records"}
         item = bound_schema["properties"]["steps"]["items"]["properties"]
         bound_schema["properties"]["steps"]["maxItems"] = MAX_CONTROLLED_TOOLS
@@ -149,6 +158,9 @@ class PlanGenerator:
         for key in ("model_requests", "joint_tokens"):
             bound_schema["properties"]["budget_estimate"]["properties"][key]["const"] = 0
         return bound_schema
+
+    def check_candidate(self, raw: dict, schema: dict) -> None:
+        """Legacy plans use the original parse_candidate and Validator."""
 
     def generate(self, *, agent, model, baseline, context, budget, recorder):
         if self.used:
@@ -161,7 +173,7 @@ class PlanGenerator:
             raise ValueError("planning_reserve_unavailable")
         if context.hashes["source_prefix_hash"] != baseline.next_model_input_hash:
             raise ValueError("original_source_prefix_changed_before_EPR")
-        messages = planning_messages(context)
+        messages = planning_messages(context, self.prompt)
         schemas = [*agent.tools.values(), self.tool]
         before = budget.spent()
         expected = replace(baseline, messages=[serialize_chat_message(m) for m in messages],
@@ -171,14 +183,15 @@ class PlanGenerator:
             tokens_used=before["joint_tokens"], tool_calls_used=before["tool_attempts"],
             latency_seconds_used=before["wall_seconds"])
         choice = {"type": "function", "function": {"name": CandidateTool.name}}
-        binding = dict(instruction_hash=hashlib.sha256(PLAN_PROMPT.encode()).hexdigest(),
+        binding = dict(instruction_hash=hashlib.sha256(self.prompt.encode()).hexdigest(),
             action_delta_hash=digest(expected.messages), expected_first_model_input_hash=expected.next_model_input_hash)
         recorder.append("candidate_input", binding)
         budget.check_input(messages, schemas, choice, "planning", recorder)
         model.expect(expected)
         response = budget.generate("planning", messages, schemas, choice)
         parse_started = time.perf_counter_ns()
-        raw, plan = read_candidate(response, model, recorder)
+        raw, plan = read_candidate(response, model, recorder,
+            check=lambda payload: self.check_candidate(payload, bound_schema))
         model.record_parsing_outcome(response, parsing_status="success", reason="candidate_parsed_not_executed")
         recorder.append("candidate", dict(raw=raw, candidate_hash=digest(raw), context_hash=context.hashes["context_hash"],
             parse_latency_ns=time.perf_counter_ns()-parse_started, **binding))

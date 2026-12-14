@@ -304,8 +304,8 @@ def witness_c6_user_message(*, user_message: str, user_event_id: str, final_head
     """
     stage,prefix = 'P2-D10-C6','USER_CONFIRMED_P2_D10C6_'
     if protocol is not None:
-        from risk_agent_epr.live.contracts import C6_REMOTE
-        if protocol is not C6_REMOTE:
+        from risk_agent_epr.live.contracts import remote_protocol
+        if not remote_protocol(protocol):
             raise LiveAdmissionDenied('unregistered_C6_terminal_protocol')
         stage,prefix = protocol.stage,protocol.approval_prefix
     if (type(user_message) is not str or not user_event_id.startswith('user:tty:')

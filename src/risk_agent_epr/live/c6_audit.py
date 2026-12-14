@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from risk_agent.collection.day5_gate import checkpoint_inventory
 from risk_agent.agent.agent_state_adapter import canonical_hash
-from .contracts import ORDER,require,sha,C6_REMOTE
+from .contracts import ORDER,require,sha,C7,remote_protocol
 from .c6_results import strict_verdict
 
 
@@ -41,7 +41,7 @@ def accounting_receipt(parent,runner):
     cleanup = bool(providers) and all(p['resource_release'] and p['resource_release']['closed'] and
         not p['resource_release']['cleanup_errors'] for p in providers)
     renderer = None
-    if parent.protocol is C6_REMOTE:
+    if remote_protocol(parent.protocol):
         try:
             from .c6_remote_audit import verify_renderer_accounting
             renderer = verify_renderer_accounting(parent.renderer_lease.receipt(),providers,grant=parent.grant)
@@ -50,20 +50,31 @@ def accounting_receipt(parent,runner):
     totals = complete and all(p['totals_match'] for p in providers) and len(providers) == 4 and (
         sum(c['model_requests'] for c in costs) == parent.session.model_requests and
         sum(c['joint_tokens'] for c in costs) == parent.session.prompt_tokens+parent.session.completion_tokens)
+    receipt_error = None
+    if parent.protocol is C7 and complete:
+        from .c7_audit import verify_epr_receipts
+        from risk_agent_epr.integration.recorder import error_detail
+        try:
+            verify_epr_receipts(parent.output, branches[1], providers, parent.offline)
+        except Exception as exc:
+            # Persist the mismatched receipts and costs for diagnosis. Never award PASS.
+            receipt_error = error_detail(exc)
+            totals = False
     unchanged = parent.checkpoint is not None and checkpoint_inventory(parent.checkpoint.checkpoint_path) == parent.cp_inventory
     return dict(schema='p2_d10c6_accounting_v1',providers=providers,parent_session=parent.session.receipt(),
         parent_phase_receipts=parent.receipts,quota=parent.quota.receipt(),
         valid=bool(totals and unchanged and parent.closed and not parent.failed),
+        **({'epr_receipt_error':receipt_error} if parent.protocol is C7 else {}),
         checkpoint_unchanged=unchanged,isolation_valid=bool(isolation),cleanup_valid=cleanup,
         preflight_wall_seconds=(parent.task_started or parent.clock())-parent.started,
         actual_task_wall_seconds=parent.clock()-parent.task_started if parent.task_started else 0,
         source_counted_once=complete,real_qwen_calls=0 if parent.offline else sum(p['model_requests'] for p in providers),
         synthetic_fixture=parent.offline,remote_renderer=renderer,preflight_quota=parent.preflight_quota.receipt(),
-        renderer_quota=parent.renderer_quota.receipt() if parent.protocol is C6_REMOTE else None,
+        renderer_quota=parent.renderer_quota.receipt() if remote_protocol(parent.protocol) else None,
         research_dataset_eligible=False)
 
 
-def audit_run(directory: Path):
+def audit_run(directory: Path, *, expected_protocol=None):
     # Recursively verify each sealed manifest. Extra receipts cannot replace raw evidence.
     from risk_agent_epr.integration.identity_observation import checked_path
     root_manifest = directory/'artifact_manifest.json'
@@ -82,7 +93,18 @@ def audit_run(directory: Path):
     read = lambda name:json.loads((directory/name).read_bytes())
     result = read('final_result.json');accounting = read('accounting.json')
     phases = accounting['providers']
-    if 'renderer_spec_sha256' in read('parent_receipt.json')['grant']:
+    parent = read('parent_receipt.json')
+    if expected_protocol is not None:
+        require(parent['schema'] == expected_protocol.grant_schema, 'audit_protocol_mismatch')
+    c7 = (parent['schema'] == C7.grant_schema or parent['grant']['schema'] == C7.grant_schema
+          or parent['grant']['run_id'].startswith('p2_d10c7_'))
+    if c7:
+        synthetic = accounting['synthetic_fixture']
+        require('renderer_spec_sha256' in parent['grant'] and read('renderer_release.json')['synthetic_fixture'] is synthetic
+                and accounting['real_qwen_calls'] == (0 if synthetic else sum(len(p['wire']) for p in phases))
+                and all(accounting[key] is True for key in ('valid', 'isolation_valid', 'cleanup_valid',
+                    'checkpoint_unchanged', 'source_counted_once')), 'C7_accounting_disagreement')
+    if 'renderer_spec_sha256' in parent['grant']:
         from .c6_remote_audit import verify_renderer_accounting
         remote = verify_renderer_accounting(read('renderer_release.json'),phases,grant=read('parent_receipt.json')['grant'])
         require(remote == accounting['remote_renderer'],'remote_audit_accounting_receipt_changed')
@@ -140,6 +162,9 @@ def audit_run(directory: Path):
     isolation = len(branches) == 3 and len({b['workspace'] for b in branches}) == 3 and len({b['sqlite_inode'] for b in branches}) == 3
     isolation = isolation and all(len({p['objects'][k] for p in phases[1:]}) == 3 for k in phases[1]['objects'])
     epr = next(b for b in branches if b['action'] == 'EPR')
+    if c7:
+        from .c7_audit import verify_epr_receipts
+        verify_epr_receipts(directory, epr, phases, synthetic)
     native = epr['budget']
     from risk_agent.agent.agent_state_adapter import deserialize_memory_step
     from risk_agent_epr.integration.budget import BranchBudget
@@ -155,6 +180,8 @@ def audit_run(directory: Path):
         len(native['step_events']) == phases[2]['parent_cost']['agent_steps'],'C6_audit_native_steps')
     verdict = strict_verdict(result,eligibility=read('source_eligibility.json'),accounting_valid=True,
                              isolation_valid=isolation,cleanup_valid=bool(cleanup))
+    if c7:
+        require(verdict == read('gate_verdict.json'), 'C7_verdict_disagreement')
     return dict(verdict=verdict,inventory=inventory,accounting_totals=totals,
                 evidence_role='SYNTHETIC_AUTH_FIXTURE_NOT_LIVE_AUTHORIZATION' if accounting['synthetic_fixture'] else 'LIVE_SINGLE_TASK_ENGINEERING',
                 real_gate_pass=verdict['status'] == 'PASS' and accounting['synthetic_fixture'] is False,
