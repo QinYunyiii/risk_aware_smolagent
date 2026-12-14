@@ -1,0 +1,751 @@
+{
+  "schema": "p2_d13cr2_comparable_slots_v1",
+  "manifest_sha256": "26809c886620693c65200598c0bfa7a23bd09b6b944439c3e4226cf8aecf55f6",
+  "research_dataset_eligible": false,
+  "overall": {
+    "EPR_vs_CONTINUE": {
+      "rescue": [
+        10,
+        12,
+        16
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "REPLAN_vs_CONTINUE": {
+      "rescue": [
+        10,
+        12,
+        16
+      ],
+      "harm": [
+        5,
+        7
+      ],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "EPR_vs_REPLAN": {
+      "rescue": [
+        5,
+        7
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    }
+  },
+  "by_block": {
+    "1": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [],
+        "harm": [],
+        "both_success": [
+          1,
+          2
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [],
+        "harm": [],
+        "both_success": [
+          1,
+          2
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [],
+        "harm": [],
+        "both_success": [
+          1,
+          2
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    },
+    "2": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          10
+        ],
+        "harm": [],
+        "both_success": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          10
+        ],
+        "harm": [
+          5,
+          7
+        ],
+        "both_success": [
+          3,
+          4,
+          6,
+          8,
+          9
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [
+          5,
+          7
+        ],
+        "harm": [],
+        "both_success": [
+          3,
+          4,
+          6,
+          8,
+          9,
+          10
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    },
+    "3": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          12,
+          16
+        ],
+        "harm": [],
+        "both_success": [
+          11,
+          13,
+          14,
+          15,
+          17,
+          18
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          12,
+          16
+        ],
+        "harm": [],
+        "both_success": [
+          11,
+          13,
+          14,
+          15,
+          17,
+          18
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [],
+        "harm": [],
+        "both_success": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    }
+  },
+  "replication": {
+    "EPR_vs_CONTINUE": {
+      "rescue": [
+        10
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "REPLAN_vs_CONTINUE": {
+      "rescue": [
+        10
+      ],
+      "harm": [
+        5,
+        7
+      ],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "EPR_vs_REPLAN": {
+      "rescue": [
+        5,
+        7
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    }
+  },
+  "mean_followup": {
+    "EPR_vs_CONTINUE": {
+      "rescue": [
+        12,
+        16
+      ],
+      "harm": [],
+      "both_success": [
+        11,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "REPLAN_vs_CONTINUE": {
+      "rescue": [
+        12,
+        16
+      ],
+      "harm": [],
+      "both_success": [
+        11,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "EPR_vs_REPLAN": {
+      "rescue": [],
+      "harm": [],
+      "both_success": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    }
+  },
+  "rescued_by_both": [
+    10,
+    12,
+    16
+  ],
+  "cases": [
+    {
+      "slot": 1,
+      "d13b_slot": 7,
+      "d13c_slot": 3,
+      "d13cr1_slot": 2,
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 14,
+      "max_prompt_tokens": 5917,
+      "joint_tokens": 55126,
+      "accounting_sha256": "9942bfe308bf0c38d091367bb0fdadb64efdc062b2ab0623e8c0af83ebc538bd"
+    },
+    {
+      "slot": 2,
+      "d13b_slot": 8,
+      "d13c_slot": 4,
+      "d13cr1_slot": 3,
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6125,
+      "joint_tokens": 46630,
+      "accounting_sha256": "8353dfd116f9f5a1d113aa7439a1cbb426502409b368545f71551306d3e50749"
+    },
+    {
+      "slot": 3,
+      "d13b_slot": 9,
+      "d13c_slot": 5,
+      "d13cr1_slot": 4,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 5907,
+      "joint_tokens": 52126,
+      "accounting_sha256": "c4ce2b20ca806fcfafe242b7b28370316934b150582f8a2bccc339642381cc5a"
+    },
+    {
+      "slot": 4,
+      "d13b_slot": 10,
+      "d13c_slot": 6,
+      "d13cr1_slot": 5,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6014,
+      "joint_tokens": 45970,
+      "accounting_sha256": "76fe382f112147015baf21bf3753522fd2096ce019232259226a5be9ef1274f5"
+    },
+    {
+      "slot": 5,
+      "d13b_slot": 11,
+      "d13c_slot": 7,
+      "d13cr1_slot": 6,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 12,
+      "max_prompt_tokens": 6248,
+      "joint_tokens": 47921,
+      "accounting_sha256": "fd37a244221609c1da60cfe21d74cdb6605b9d5981e3f01c29d3c21924310c1c"
+    },
+    {
+      "slot": 6,
+      "d13b_slot": 12,
+      "d13c_slot": 8,
+      "d13cr1_slot": 7,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5717,
+      "joint_tokens": 44368,
+      "accounting_sha256": "e8696afd1bcd2751afa87a44598cbcf9c32e01067ffc24409ff2ed7d0f014bcc"
+    },
+    {
+      "slot": 7,
+      "d13b_slot": 13,
+      "d13c_slot": 9,
+      "d13cr1_slot": 8,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 12,
+      "max_prompt_tokens": 6240,
+      "joint_tokens": 47919,
+      "accounting_sha256": "4d80565292afde3d0f467a090ea3dac9ba5eb8a54901a7309bd0a1555d0cf074"
+    },
+    {
+      "slot": 8,
+      "d13b_slot": 14,
+      "d13c_slot": 10,
+      "d13cr1_slot": 9,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5618,
+      "joint_tokens": 43825,
+      "accounting_sha256": "6e5285afc7156e59f754d8103e02b8136fc9014a856525fe39163e368c05f026"
+    },
+    {
+      "slot": 9,
+      "d13b_slot": 15,
+      "d13c_slot": 11,
+      "d13cr1_slot": 10,
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5813,
+      "joint_tokens": 45786,
+      "accounting_sha256": "dc6ea69131866c3abe95552d67f4c578aa15d207d5ed3486f45819b704e81fb7"
+    },
+    {
+      "slot": 10,
+      "d13b_slot": 16,
+      "d13c_slot": 12,
+      "d13cr1_slot": 11,
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 6020,
+      "joint_tokens": 41110,
+      "accounting_sha256": "edb28bd1a0cdf44a7efb2ffff9538b298898597da2c99cc343245c308ead81f4"
+    },
+    {
+      "slot": 11,
+      "d13b_slot": 17,
+      "d13c_slot": 13,
+      "d13cr1_slot": 12,
+      "block": 3,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5612,
+      "joint_tokens": 43780,
+      "accounting_sha256": "1fa5d37b215c241c3f0dc73425f895082753ce28bca096af5c3e3fed8e118516"
+    },
+    {
+      "slot": 12,
+      "d13b_slot": 18,
+      "d13c_slot": 14,
+      "d13cr1_slot": 13,
+      "block": 3,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 6142,
+      "joint_tokens": 41644,
+      "accounting_sha256": "94a1dd5d06f1709700d1bba4330af2663c9d3adb8d390b6c0a48cfdbe424105e"
+    },
+    {
+      "slot": 13,
+      "d13b_slot": 19,
+      "d13c_slot": 15,
+      "d13cr1_slot": 14,
+      "block": 3,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6025,
+      "joint_tokens": 46047,
+      "accounting_sha256": "f693f0b3976a519847c2f0830232ce952f4c027433af29c3e30f7fa9b2a9e6f8"
+    },
+    {
+      "slot": 14,
+      "d13b_slot": 20,
+      "d13c_slot": 16,
+      "d13cr1_slot": 15,
+      "block": 3,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5710,
+      "joint_tokens": 44358,
+      "accounting_sha256": "5dfe2eb1d27c2f1601bd711facb55899d4b7dbb144510baff5bfc8f63cb92a8e"
+    },
+    {
+      "slot": 15,
+      "d13b_slot": 21,
+      "d13c_slot": 17,
+      "d13cr1_slot": 16,
+      "block": 3,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6130,
+      "joint_tokens": 46593,
+      "accounting_sha256": "233e9bdc6b17b999c8b10b0526a91399e1712b948ce09ee58651bf11b308e589"
+    },
+    {
+      "slot": 16,
+      "d13b_slot": 22,
+      "d13c_slot": 18,
+      "d13cr1_slot": 17,
+      "block": 3,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 5705,
+      "joint_tokens": 39792,
+      "accounting_sha256": "67ee9cfdd4a889dc1360e5795f7bb93ad21cc7a2fcbe99eeb1911951afe2b1ce"
+    },
+    {
+      "slot": 17,
+      "d13b_slot": 23,
+      "d13c_slot": 19,
+      "d13cr1_slot": 18,
+      "block": 3,
+      "rows": 12,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5715,
+      "joint_tokens": 44349,
+      "accounting_sha256": "ff67c07d580401cc45fe437d8c5a4b6b9a76c584f0ff34c9aafab9b554cf8587"
+    },
+    {
+      "slot": 18,
+      "d13b_slot": 24,
+      "d13c_slot": 20,
+      "d13cr1_slot": 19,
+      "block": 3,
+      "rows": 16,
+      "eligible": true,
+      "observed_503": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6020,
+      "joint_tokens": 45946,
+      "accounting_sha256": "ea5cc30aa37c3fc475c3eb9aedd900cc4365a7e68a3de7ad74ca81fcf2613564"
+    }
+  ]
+}

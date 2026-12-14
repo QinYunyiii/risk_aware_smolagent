@@ -4,6 +4,13 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-15 · P2-D13-C-R2 真实续批完成，未达到两组同时正向复现的标准。**
+18 个未启动过的实例均通过逐项审计。CONTINUE 成功 15/18，EPR 18/18，REPLAN 16/18。
+EPR 和 REPLAN 挽救了相同的 3 个均值任务，REPLAN 另在两项漏报计数。
+两个复现组中 EPR 对 CONTINUE 的成功率差分别为 0 和 +12.5 个百分点，另 8 项均值专项单列。
+旧批次和 R1 保持中止状态，未重复运行。见[真实实验报告](docs/phase2/daily_reports/p2_d13cr2_live_20261215_report.md)、
+[配对明细](docs/phase2/audits/p2_d13cr2_comparable_slots_20261215.json)和[离线验收](docs/phase2/daily_reports/p2_d13cr2_offline_20261215_report.md)。
+
 **2026-12-14 · P2-D13 多任务故障恢复扩展实验完成。**
 16 个新 Train 实例均触发首次读取 503，获得 16 个合格检查点和 48 个有效标签。
 CONTINUE 成功 13/16，EPR 16/16，REPLAN 15/16。EPR 和 REPLAN 挽救了相同的 3 个均值任务，

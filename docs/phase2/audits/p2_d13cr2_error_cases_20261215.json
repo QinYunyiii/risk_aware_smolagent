@@ -1,0 +1,366 @@
+[
+  {
+    "slot": 5,
+    "threshold": 46608,
+    "rows": 16,
+    "north_rows": 8,
+    "eligible_values": [
+      46608,
+      46608,
+      46609,
+      47082,
+      47083
+    ],
+    "excluded_north_values": [
+      46605,
+      46606,
+      46607
+    ],
+    "expected": {
+      "totals": {
+        "north": 233990
+      },
+      "counts": {
+        "north": 5
+      }
+    },
+    "branches": {
+      "CONTINUE": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "totals": {
+            "north": 233990.0
+          },
+          "counts": {
+            "north": 5
+          }
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 5,
+            "matches_north_only": false,
+            "matches_both_conditions": true,
+            "extra_records": 0,
+            "missing_records": 0,
+            "metric": "sum",
+            "recomputed": 233990
+          }
+        ]
+      },
+      "EPR": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "totals": {
+            "north": 233990.0
+          },
+          "counts": {
+            "north": 5
+          }
+        },
+        "model_supplied_aggregates": []
+      },
+      "REPLAN": {
+        "verified_label": 0,
+        "numeric_final_answer": {
+          "totals": {
+            "north": 233990.0
+          },
+          "counts": {}
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 5,
+            "matches_north_only": false,
+            "matches_both_conditions": true,
+            "extra_records": 0,
+            "missing_records": 0,
+            "metric": "sum",
+            "recomputed": 233990
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slot": 7,
+    "threshold": 29276,
+    "rows": 16,
+    "north_rows": 8,
+    "eligible_values": [
+      29276,
+      29276,
+      29277,
+      30057,
+      30058
+    ],
+    "excluded_north_values": [
+      29273,
+      29274,
+      29275
+    ],
+    "expected": {
+      "totals": {
+        "north": 147944
+      },
+      "counts": {
+        "north": 5
+      }
+    },
+    "branches": {
+      "CONTINUE": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "totals": {
+            "north": 147944.0
+          },
+          "counts": {
+            "north": 5
+          }
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 5,
+            "matches_north_only": false,
+            "matches_both_conditions": true,
+            "extra_records": 0,
+            "missing_records": 0,
+            "metric": "sum",
+            "recomputed": 147944
+          }
+        ]
+      },
+      "EPR": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "totals": {
+            "north": 147944.0
+          },
+          "counts": {
+            "north": 5
+          }
+        },
+        "model_supplied_aggregates": []
+      },
+      "REPLAN": {
+        "verified_label": 0,
+        "numeric_final_answer": {
+          "totals": {
+            "north": 147944.0
+          },
+          "counts": {}
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 5,
+            "matches_north_only": false,
+            "matches_both_conditions": true,
+            "extra_records": 0,
+            "missing_records": 0,
+            "metric": "sum",
+            "recomputed": 147944
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slot": 10,
+    "threshold": 59592,
+    "rows": 16,
+    "north_rows": 8,
+    "eligible_values": [
+      59592,
+      59592,
+      59593,
+      60576,
+      60577
+    ],
+    "excluded_north_values": [
+      59589,
+      59590,
+      59591
+    ],
+    "expected": {
+      "north": 59986
+    },
+    "branches": {
+      "CONTINUE": {
+        "verified_label": 0,
+        "numeric_final_answer": {
+          "north": 59837.5
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 8,
+            "matches_north_only": true,
+            "matches_both_conditions": false,
+            "extra_records": 3,
+            "missing_records": 0,
+            "metric": "mean",
+            "recomputed": 59837.5
+          }
+        ]
+      },
+      "EPR": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "north": 59986.0
+        },
+        "model_supplied_aggregates": []
+      },
+      "REPLAN": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "north": 59986.0
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 5,
+            "matches_north_only": false,
+            "matches_both_conditions": true,
+            "extra_records": 0,
+            "missing_records": 0,
+            "metric": "mean",
+            "recomputed": 59986
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slot": 12,
+    "threshold": 104940,
+    "rows": 16,
+    "north_rows": 8,
+    "eligible_values": [
+      104940,
+      104940,
+      104941,
+      105667,
+      105668
+    ],
+    "excluded_north_values": [
+      104937,
+      104938,
+      104939
+    ],
+    "expected": {
+      "north": 105231.2
+    },
+    "branches": {
+      "CONTINUE": {
+        "verified_label": 0,
+        "numeric_final_answer": {
+          "north": 105121.25
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 8,
+            "matches_north_only": true,
+            "matches_both_conditions": false,
+            "extra_records": 3,
+            "missing_records": 0,
+            "metric": "mean",
+            "recomputed": 105121.25
+          }
+        ]
+      },
+      "EPR": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "north": 105231.2
+        },
+        "model_supplied_aggregates": []
+      },
+      "REPLAN": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "north": 105231.2
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 5,
+            "matches_north_only": false,
+            "matches_both_conditions": true,
+            "extra_records": 0,
+            "missing_records": 0,
+            "metric": "mean",
+            "recomputed": 105231.2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slot": 16,
+    "threshold": 182248,
+    "rows": 12,
+    "north_rows": 6,
+    "eligible_values": [
+      182248,
+      182248,
+      182249,
+      182746
+    ],
+    "excluded_north_values": [
+      182246,
+      182247
+    ],
+    "expected": {
+      "north": 182372.75
+    },
+    "branches": {
+      "CONTINUE": {
+        "verified_label": 0,
+        "numeric_final_answer": {
+          "north": 182330.66666666666
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 6,
+            "matches_north_only": true,
+            "matches_both_conditions": false,
+            "extra_records": 2,
+            "missing_records": 0,
+            "metric": "mean",
+            "recomputed": 182330.66666666666
+          }
+        ]
+      },
+      "EPR": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "north": 182372.75
+        },
+        "model_supplied_aggregates": []
+      },
+      "REPLAN": {
+        "verified_label": 1,
+        "numeric_final_answer": {
+          "north": 182372.75
+        },
+        "model_supplied_aggregates": [
+          {
+            "explicit_records": true,
+            "input_count": 4,
+            "matches_north_only": false,
+            "matches_both_conditions": true,
+            "extra_records": 0,
+            "missing_records": 0,
+            "metric": "mean",
+            "recomputed": 182372.75
+          }
+        ]
+      }
+    }
+  }
+]
