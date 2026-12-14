@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from risk_agent.collection.day5_gate import checkpoint_inventory
 from risk_agent.agent.agent_state_adapter import canonical_hash
-from .contracts import ORDER,require,sha,C7,C8,C9,C10,D11,D11B,pilot_protocol,audited_planner_protocol,remote_protocol
+from .contracts import ORDER,require,sha,C7,C8,C9,C10,D11,D11B,D12,pilot_protocol,audited_planner_protocol,remote_protocol
 from .c6_results import strict_verdict
 
 
@@ -96,7 +96,7 @@ def audit_run(directory: Path, *, expected_protocol=None):
     parent = read('parent_receipt.json')
     if expected_protocol is not None:
         require(parent['schema'] == expected_protocol.grant_schema, 'audit_protocol_mismatch')
-    planner_protocol = next((proto for proto in (D11B, D11, C10, C9, C8, C7)
+    planner_protocol = next((proto for proto in (D12, D11B, D11, C10, C9, C8, C7)
         if proto.grant_schema in (parent['schema'],parent['grant']['schema'])
         or parent['grant']['run_id'].startswith('p2_'+proto.namespace+'_')), None)
     source_only = pilot_protocol(planner_protocol) and result.get('status') == 'NO_ELIGIBLE_CHECKPOINT'

@@ -12,7 +12,8 @@ from risk_agent_epr.integration.context import public_view
 from risk_agent_epr.integration.fixtures import fixture_task
 from risk_agent_epr.integration.proposal import prospective_task, public_tools
 from .c6_offline import read
-from .contracts import C10, D11, D11B, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
+from .d12_tasks import ROW_COUNTS, stress_instance
+from .contracts import C10, D11, D11B, D12, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
 
 AUDITS = Path("docs/phase2/audits")
 HISTORY = Path("runs/phase2_p2_d10c10/p2_d10c10_20261214T085748Z_9867970e")
@@ -21,6 +22,8 @@ SIZE = 8
 SEED = 20261214
 D11_MANIFEST_SHA = "fb02ccfd12054889f6337ccafc3b5a78b332a3ad5915432e855a2ed84cb960f2"
 D11_RESULTS_SHA = "68a79b2c954a0e8c51f2c24eba49d3138d05cd358dcb1162b7abecb3ac7d51d8"
+D11B_MANIFEST_SHA = "5dfdd681d027be2e7c8fb1dc01f842b80b753a84fd606704d2fb8fee4102a416"
+D11B_RESULTS_SHA = "9f843fb548f2ebe6f816d6bfce1636570cb509b8359e06871be2d04b4a96d352"
 
 
 def verify_predecessor(root: Path) -> dict:
@@ -43,6 +46,8 @@ def instance(root: Path, slot: int, *, protocol=D11):
     kind = TEMPLATES[(slot - 1) % len(TEMPLATES)]
     n = 10000 + int(hashlib.sha256(f"{protocol.stage}|{SEED}|{slot}|v1".encode()).hexdigest()[:12], 16) % 90000
     task, contract = fixture_task(root, kind=kind, n=n, task_id=f"{protocol.namespace}_{kind}_{slot:02d}")
+    if protocol is D12:
+        task = stress_instance(task, n, ROW_COUNTS[slot - 1])
     # Keep the original injector, target, seed and public eligibility rule.
     _, _, fault, _ = prospective_task(root)
     return task, contract, fault, n
@@ -58,9 +63,15 @@ def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
     ids = {c["task_id"] for c in prior} | {old["task_id"]} | set(manifest["excluded_historical_task_ids"])
     parameters = {c["instance_parameter_n"] for c in prior} | {old["instance_parameter_n"]}
     files = {c["hashes"]["fixture_hash"] for c in prior} | {old["fixture_hash"]}
-    if protocol is D11B:
-        require(sha(root/D11.manifest) == D11_MANIFEST_SHA, "pilot_prior_manifest")
-        for row in read(root/D11.manifest)["roster"]:
+    previous_batches = []
+    if protocol is D11B or protocol is D12:
+        previous_batches.append((D11, D11_MANIFEST_SHA))
+    if protocol is D12:
+        previous_batches.append((D11B, D11B_MANIFEST_SHA))
+        manifest["input_row_counts"] = list(ROW_COUNTS)
+    for archived, expected in previous_batches:
+        require(sha(root/archived.manifest) == expected, "pilot_prior_manifest")
+        for row in read(root/archived.manifest)["roster"]:
             previous = row["task"]
             ids.add(previous["task_id"])
             parameters.add(previous["instance_parameter_n"])

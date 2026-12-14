@@ -89,8 +89,15 @@ D11B = GateProtocol('P2-D11-B','14a2b67972477fb43f52f9773f4766100ec414ff',
     'D11B_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
 
 
+D12 = GateProtocol('P2-D12','d48ec0cf26b68206dad649ab6b3d905c01bbac52',
+    'runs/phase2_p2_d12_offline/registration/manifest_v1.json',
+    'runs/phase2_p2_d12_offline/registration/acceptance_v1.json',
+    'p2_d12_grant_v1','d12','P2_D12_SCOPED_',
+    'D12_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+
+
 def pilot_protocol(protocol):
-    return protocol is D11 or protocol is D11B
+    return protocol is D11 or protocol is D11B or protocol is D12
 
 
 def chain_protocol(protocol):
@@ -129,7 +136,7 @@ def planner_for(protocol):
     """Select the same generator for the proposal, provider and audit."""
     from risk_agent_epr.integration.planner import PlanGenerator
     registered_protocol(protocol)
-    if protocol is D11B:
+    if protocol is D11B or protocol is D12:
         from risk_agent_epr.integration.d11b_planner import D11BPlanGenerator
         return D11BPlanGenerator
     if protocol is C10 or protocol is D11:

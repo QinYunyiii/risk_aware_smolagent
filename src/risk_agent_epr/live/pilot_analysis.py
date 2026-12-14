@@ -16,8 +16,8 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
-from .pilot import AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, SIZE, select
+from .contracts import D11, D11B, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .pilot import AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA, SIZE, select
 
 COSTS = tuple(PARENT_LIMITS)
 CHECKS = {"result", "typed_result", "exact_orders", "exact_inventory", "idempotency_count",
@@ -28,15 +28,19 @@ def _stats(values):
     return dict(mean=mean(values) if values else None, sample_sd=stdev(values) if len(values) > 1 else None)
 
 
-def _paired(rows: list[dict], base: str, target: str) -> dict:
+def _paired(rows: list[dict], base: str, target: str, *, recovery: bool = False) -> dict:
     pairs = [r for r in rows if all(r["labels"].get(a) is not None for a in (base, target))]
     delta = [r["labels"][target] - r["labels"][base] for r in pairs]
-    return dict(n=len(pairs), rescue=delta.count(1), harm=delta.count(-1), same=delta.count(0),
+    comparison = dict(n=len(pairs), rescue=delta.count(1), harm=delta.count(-1), same=delta.count(0),
                 success_rate_delta=mean(delta) if delta else None,
                 cost_delta={k: _stats([r["cost"][target][k]-r["cost"][base][k] for r in pairs]) for k in COSTS})
+    if recovery:
+        failed = sum(r["labels"][base] == 0 for r in pairs)
+        comparison.update(paired_control_failures=failed, rescue_rate=delta.count(1)/failed if failed else None)
+    return comparison
 
 
-def _group(rows: list[dict]) -> dict:
+def _group(rows: list[dict], *, recovery: bool = False) -> dict:
     actions = {}
     for action in ORDER:
         observed = [r for r in rows if action in r["labels"]]
@@ -52,7 +56,7 @@ def _group(rows: list[dict]) -> dict:
                 epr_entered=len(executed), epr_executed_successes=sum(r["labels"]["EPR"] == 1 for r in executed),
                 costs={a: {k: _stats([r["cost"][a][k] for r in rows if a in r["cost"]]) for k in COSTS}
                        for a in ("source", *ORDER)},
-                comparisons={target+"_vs_"+base: _paired(rows, base, target)
+                comparisons={target+"_vs_"+base: _paired(rows, base, target, recovery=recovery)
                              for base, target in (("CONTINUE", "EPR"), ("CONTINUE", "REPLAN"), ("REPLAN", "EPR"))})
 
 
@@ -74,14 +78,23 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
     totals = {k: sum(p[k] for r in rows for p in r["cost"].values()) for k in COSTS}
     require(all(totals[k] <= batch["batch_limits"][k] for k in COSTS), "pilot_total_budget")
     templates = sorted({c["task"]["template_id"] for c in batch["roster"]})
-    strata = {t: _group([r for r in rows if r["template"] == t]) for t in templates}
-    overall = _group(rows)
+    recovery = "input_row_counts" in batch
+    strata = {t: _group([r for r in rows if r["template"] == t], recovery=recovery) for t in templates}
+    overall = _group(rows, recovery=recovery)
     # Two clusters only. Deleting either leaves the other, not an iid confidence interval.
     for name, pair in overall["comparisons"].items():
         effects = [s["comparisons"][name]["success_rate_delta"] for s in strata.values()]
         pair["leave_one_template_out_range"] = None if None in effects else [min(effects), max(effects)]
-    return dict(planned=SIZE, audited=len(rows), pending=SIZE-len(rows), coverage_at_least_five=overall["eligible"] >= 5,
+    result = dict(planned=SIZE, audited=len(rows), pending=SIZE-len(rows), coverage_at_least_five=overall["eligible"] >= 5,
                 totals=totals, overall=overall, by_template=strata, rows=rows, research_dataset_eligible=False)
+    if recovery:
+        from .d12_tasks import ROW_COUNTS
+        require(batch["input_row_counts"] == list(ROW_COUNTS), "pilot_size_strata")
+        result["by_input_rows"] = {
+            str(n): _group([r for r in rows if ROW_COUNTS[r["slot"] - 1] == n], recovery=True)
+            for n in sorted(set(ROW_COUNTS))
+        }
+    return result
 
 
 def _claims(items: dict[str, str]) -> None:
@@ -171,10 +184,11 @@ def review(root: Path, *, protocol=D11) -> dict:
     from .c6_remote_proposal import validate_remote_manifest
     require(pilot_protocol(protocol), "pilot_protocol")
     batch = read(root/protocol.manifest)
-    if protocol is D11:
+    if protocol is D11 or protocol is D11B:
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
-        require(sha(root/protocol.manifest) == D11_MANIFEST_SHA, "pilot_archived_manifest")
+        expected = D11_MANIFEST_SHA if protocol is D11 else D11B_MANIFEST_SHA
+        require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
     else:
         validate_remote_manifest(root, batch, protocol=protocol)
     folder = root/batch["private_output"]
@@ -218,14 +232,22 @@ def review(root: Path, *, protocol=D11) -> dict:
 
 def verify_d11(root: Path) -> dict:
     """Replay every sealed predecessor member, including its four null labels."""
-    path = root / AUDITS / "p2_d11_live_20261214_results.json"
-    require(sha(path) == D11_RESULTS_SHA, "pilot_prior_results")
+    return _verify_batch(root, D11, D11_MANIFEST_SHA, D11_RESULTS_SHA)
+
+
+def verify_d11b(root: Path) -> dict:
+    return _verify_batch(root, D11B, D11B_MANIFEST_SHA, D11B_RESULTS_SHA)
+
+
+def _verify_batch(root: Path, protocol, manifest_sha: str, result_sha: str) -> dict:
+    path = root / AUDITS / f"p2_{protocol.namespace}_live_20261214_results.json"
+    require(sha(path) == result_sha, "pilot_prior_results")
     previous = read(path)
-    report = review(root, protocol=D11)
-    original = root/read(root/D11.manifest)["private_output"]/"report.json"
+    report = review(root, protocol=protocol)
+    original = root/read(root/protocol.manifest)["private_output"]/"report.json"
     require(report["status"] == "COMPLETE" and report["audited"] == SIZE
             and sha(original) == previous["private_report_sha256"]
             and canonical_hash(report) == canonical_hash({key: previous[key] for key in report}),
             "pilot_prior_evidence")
-    return dict(manifest_sha256=D11_MANIFEST_SHA, results_sha256=D11_RESULTS_SHA,
+    return dict(manifest_sha256=manifest_sha, results_sha256=result_sha,
                 report_sha256=sha(original), audited=report["audited"])
