@@ -45,7 +45,8 @@ def fixture_grant(m,raw,**changes):
     now=datetime.now(timezone.utc)
     g=dict(bindings(m,hashlib.sha256(raw).hexdigest(),git_head(ROOT),settings),
         reference='fixture:'+uuid.uuid4().hex,nonce='fixture:'+uuid.uuid4().hex,
-        issued_at=(now-timedelta(seconds=2)).isoformat(),expires_at=(now+timedelta(hours=4)).isoformat(),evidence_role=ROLE)
+        # Keep this synthetic grant active across short WSL UTC steps, preserving its 14,402 s lifetime.
+        issued_at=(now-timedelta(seconds=8)).isoformat(),expires_at=(now+timedelta(hours=4,seconds=-6)).isoformat(),evidence_role=ROLE)
     return {**g,**changes}
 
 

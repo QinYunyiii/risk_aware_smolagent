@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
                         audited_planner_protocol, remote_protocol, require, sha)
 from .c6_remote_protocol import digest
 
@@ -29,15 +29,23 @@ def remote_suites(root,protocol=C6_REMOTE):
         groups['d12r1_new'] = ['tests/test_p2_d12r1.py']
     if d13_protocol(protocol):
         groups['d13_new'] = ['tests/test_p2_d13.py']
-    if protocol is D13B:
+    if protocol is D13B or protocol is D13C:
         groups['d13b_new'] = ['tests/test_p2_d13b.py']
+        groups['d13b_repair'] = ['tests/test_p2_d13b_repair.py']
+    if protocol is D13C:
+        groups['d13c_new'] = ['tests/test_p2_d13c.py']
     return groups
 
 
 def previous_suites(root, protocol):
-    if protocol is D13B:
-        path = root/'runs/phase2_p2_d13_offline/20261214_01/freeze/freeze.json'
-        require(sha(path) == '9efad09bbed114ebe76161bded37c302944370fcac5f4aa0ca8c85d180e5c026',
+    if protocol is D13C:
+        # Only the frozen node IDs are inherited. No test receipt is reused.
+        path = root/'runs/phase2_p2_d13b_offline/repair_20261215_01/freeze/freeze.json'
+        require(sha(path) == '0837a7bc252c1b14e13676d515ecf77f6cc2b235dbbd095faf408498f1ab8468',
+                'D13C_previous_freeze_changed')
+    elif protocol is D13B:
+        path = root/'runs/phase2_p2_d13b_offline/20261214_01/freeze/freeze.json'
+        require(sha(path) == '6b23c12552a1c410a3d117c79af7f63e9b696ea1ad34bb27c33be56355a5391e',
                 'D13B_previous_freeze_changed')
     elif protocol is D13:
         path = root/'runs/phase2_p2_d12r1_offline/20261214_01/freeze/freeze.json'

@@ -64,8 +64,18 @@ class CandidateAuditFailure(EvidenceWriteFailure):
             if isinstance(exc, CandidateAuditFailure):
                 previous = self.original
                 self.set_primary(exc)
-                if previous is not None:
-                    self.audit_errors.append(dict(phase=phase, **exc.primary))
+                if previous is not None and exc is not self:
+                    # A failed finalizer may carry the very same execution error.
+                    # Preserve its phase without counting that error twice.
+                    if exc.primary is not None and exc.original is previous:
+                        if "phase" in exc.primary:
+                            self.primary.setdefault("phase", exc.primary["phase"])
+                    elif exc.primary is not None:
+                        detail = dict(exc.primary)
+                        if "phase" in detail:
+                            detail["nested_phase"] = detail["phase"]
+                        detail["phase"] = phase
+                        self.audit_errors.append(detail)
                     self.audit_errors.extend(exc.audit_errors)
             else:
                 self.set_primary(exc, phase)

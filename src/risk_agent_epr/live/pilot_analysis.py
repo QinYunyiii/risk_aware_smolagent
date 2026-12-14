@@ -16,11 +16,13 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, D13, D13B, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
 from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
 
+D13B_MANIFEST_SHA = "0efe0ae81e0310442d954b5134f61850243972f346e48246e6b589db6d6cc29e"
+D13B_STOP_SHA = "5b4d20fa9cf44a8d3e574934b0d237de7cccd30c8f164a5900f99c7c4e48989f"
 COSTS = tuple(PARENT_LIMITS)
 CHECKS = {"result", "typed_result", "exact_orders", "exact_inventory", "idempotency_count",
           "idempotency_business_identity", "immutable_file:data/a.csv", "immutable_file:data/b.csv", "exact_files"}
@@ -102,7 +104,13 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
             str(start // SIZE + 1): _group(rows[start:start+SIZE], recovery=True)
             for start in range(0, size, SIZE)
         }
-    if batch["stage"] == D13B.stage:
+    if batch["stage"] == D13C.stage:
+        result["by_block"] = {}
+        offset = 0
+        for index, count in enumerate(batch["block_sizes"], 1):
+            result["by_block"][str(index)] = _group(rows[offset:offset+count], recovery=True)
+            offset += count
+    if batch["stage"] in (D13B.stage, D13C.stage):
         split = batch["replication_size"]
         result["by_cohort"] = {
             "replication": _group(rows[:split], recovery=True),
@@ -195,18 +203,23 @@ def audit_member(root: Path, batch: dict, item: dict, scope: dict, *, protocol=D
 
 def review(root: Path, *, protocol=D11) -> dict:
     """Read back the confirmed roster. Missing suffixes can never become observations."""
-    from .c6_remote_proposal import validate_remote_manifest
     require(pilot_protocol(protocol), "pilot_protocol")
     batch = read(root/protocol.manifest)
     size = checked_size(batch)
-    if protocol is not D13B:
+    if protocol is D13C:
+        from .c6_remote_proposal import validate_remote_manifest
+        validate_remote_manifest(root, batch, protocol=protocol)
+    elif protocol is D13B:
+        # This exact batch stopped before Source 4. The later logging repair
+        # must never synthesize the missing parent receipts or re-admit it.
+        require(sha(root/protocol.manifest) == D13B_MANIFEST_SHA, "pilot_d13b_archived_manifest")
+        _check_d13b_tree(root / batch["private_output"], root / AUDITS / "p2_d13b_stopped_20261215_results.json")
+    else:
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
         expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA,
                     D12R1: D12R1_MANIFEST_SHA, D13: D13_MANIFEST_SHA}[protocol]
         require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
-    else:
-        validate_remote_manifest(root, batch, protocol=protocol)
     folder = root/batch["private_output"]
     scope = read(folder/"scope.json")
     event = f"批准执行 {protocol.stage} {scope['head']} {sha(root/protocol.manifest)} {scope['reference']}"
@@ -250,6 +263,37 @@ def review(root: Path, *, protocol=D11) -> dict:
     return dict(report, execution_head=scope["head"], manifest_sha256=scope["manifest_sha256"],
                 status="COMPLETE" if complete else "BLOCKED_OR_IN_PROGRESS", started=len(started),
                 unstarted=size-len(started), attempted_unaudited=len(started)-len(rows), automatic_retries=0)
+
+
+def _check_d13b_tree(folder: Path, summary: Path) -> None:
+    """The fourth parent could not seal a manifest. Bind the entire stopped tree."""
+    require(sha(summary) == D13B_STOP_SHA and not folder.is_symlink(), "pilot_d13b_stop_summary")
+    previous = read(summary)
+    paths = list(folder.rglob("*"))
+    require(not any(p.is_symlink() for p in paths), "pilot_d13b_link")
+    inventory = {p.relative_to(folder).as_posix(): sha(p) for p in paths if p.is_file()}
+    require(len(inventory) == previous["private_files"]
+            and canonical_hash(inventory) == previous["private_tree_sha256"], "pilot_d13b_stopped_tree")
+
+
+def verify_d13b_stop(root: Path) -> dict:
+    """Admit only the untouched suffix of a stopped, non-retryable batch."""
+    path = root / AUDITS / "p2_d13b_process_check_20261215.json"
+    require(sha(path) == "521ca9363fddec31f7f14589bc85f65c162d5409e6a12e5f892f0de4aca280e9",
+            "pilot_d13b_process_check")
+    check = read(path)
+    require(check["ssh_attempts"] == 1 and check["local_proxy_exited"] is True
+            and check["observation"] == dict(hostname_matches=True, uid_matches=True, boot_matches=True,
+                                             matching_session_processes=0, unreadable_candidates=0),
+            "pilot_d13b_lingering_process")
+    report = review(root, protocol=D13B)
+    previous = read(root / AUDITS / "p2_d13b_stopped_20261215_results.json")
+    require(previous["status"] == "BLOCKED" and previous["retry_allowed"] is False
+            and (report["started"], report["audited"], report["unstarted"]) == (4, 3, 20)
+            and all(report[k] == previous[k] for k in report if k != "status")
+            and report["status"] == previous["official_status"], "pilot_d13b_stop_evidence")
+    return dict(manifest_sha256=D13B_MANIFEST_SHA, stopped_summary_sha256=D13B_STOP_SHA,
+                process_check_sha256=sha(path), started=4, audited=3, unstarted=20)
 
 
 def verify_d12_stop(root: Path) -> dict:

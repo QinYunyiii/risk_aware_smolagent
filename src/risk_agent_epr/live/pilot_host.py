@@ -25,7 +25,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
-from .contracts import D11, D13B, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
+from .contracts import D11, D13B, D13C, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
 from .pilot import checked_size, pilot_size, select
 from .pilot_analysis import aggregate, audit_member
 from .runner import execute_live
@@ -174,6 +174,9 @@ def run(root: Path, *, protocol=D11) -> dict:
     if protocol is D13B:
         prompt += (f"\n前 16 项平衡复现，后 8 项均值专项。整批授权有效期为 "
                    f"{batch['proposed_grant_validity_seconds']} 秒，含预检，任务时间之和不延长授权。")
+    if protocol is D13C:
+        prompt += (f"\n限原 D13-B 未启动的第 5–24 项，前 12 项平衡复现，后 8 项均值专项。"
+                   f"授权有效期 {batch['proposed_grant_validity_seconds']} 秒，含预检，不续期。")
     event = terminal_confirmation(prompt, expected)
     require(prepare(root, protocol=protocol) == (batch, argv, head, manifest_sha), "pilot_delivery_changed")
     grants, scope = _confirmed(root, batch, head, manifest_sha, event, reference, protocol=protocol)
