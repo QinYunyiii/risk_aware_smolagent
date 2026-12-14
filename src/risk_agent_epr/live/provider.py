@@ -12,12 +12,12 @@ from risk_agent.intervention.live_preflight import configuration_identity
 from risk_agent.intervention.model_backed_runner import write_json
 from risk_agent_d9.d9_provider import D9Provider
 from risk_agent_epr.integration.harness import scoped
-from risk_agent_epr.integration.planner import PlanGenerator, CandidateTool, planning_messages
+from risk_agent_epr.integration.planner import CandidateTool, planning_messages
 from risk_agent_epr.integration.context import build_context
 from risk_agent_epr.integration.context_budget import render_hash, wire_input, ContextBlocked
 from risk_agent_epr.integration.recorder import ResultRecorder, CandidateAuditFailure
 from .admission import SingleTaskParent
-from .contracts import require, C7, C8, ROLE, remote_protocol, c6_protocol
+from .contracts import require, planner_for, ROLE, remote_protocol, c6_protocol
 
 
 class SingleTaskProvider(D9Provider):
@@ -104,13 +104,7 @@ class SingleTaskProvider(D9Provider):
 
     @property
     def planner_type(self):
-        if self.batch.protocol is C8:
-            from risk_agent_epr.integration.c8_planner import C8PlanGenerator
-            return C8PlanGenerator
-        if self.batch.protocol is C7:
-            from risk_agent_epr.integration.c7_planner import C7PlanGenerator
-            return C7PlanGenerator
-        return PlanGenerator
+        return planner_for(self.batch.protocol)
 
     def epr_provenance(self):
         return dict(evidence_role=ROLE if self.batch.offline else 'live_d10c_single_task_engineering',

@@ -1,4 +1,4 @@
-"""Cross-check C7 and C8 receipts against the parent, renderer, wire and SDK evidence."""
+"""Cross-check planner receipts against the parent, renderer, wire and SDK evidence."""
 from __future__ import annotations
 
 import hashlib
@@ -8,23 +8,20 @@ from types import SimpleNamespace
 
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import MODE
-from risk_agent_epr.integration.c7_planner import PROMPT
 from risk_agent_epr.integration.planner import CandidateTool
-from .contracts import C7, C8, ROLE, require, receipt_scope, self_hosted_inference_policy
+from .contracts import C7, C9, ROLE, require, receipt_scope, self_hosted_inference_policy, scoped_inference_protocol, planner_for
 from .c6_offline import read
 
 
 def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synthetic: bool, *, protocol=C7) -> None:
-    prompt_text = PROMPT
-    if protocol is C8:
-        from risk_agent_epr.integration.c8_planner import PROMPT as prompt_text
+    prompt_text = planner_for(protocol).prompt
     parent = read(directory / "parent_receipt.json")
     grant = parent["grant"]
     require(parent["schema"] == grant["schema"] == protocol.grant_schema
             and parent["grant_digest"] == receipt_scope(grant)
             and grant["run_id"].startswith("p2_" + protocol.namespace + "_")
             and grant["nonce_scope"] == "p2_" + protocol.namespace + ":" + grant["run_id"], "C7_parent_scope")
-    if protocol is C8:
+    if scoped_inference_protocol(protocol):
         require(canonical_hash(grant.get("inference_policy")) == canonical_hash(self_hosted_inference_policy())
                 and grant["worker_id"] == grant["inference_policy"]["worker_id"]
                 and grant["model_id"] == grant["inference_policy"]["model_id"], "C8_inference_scope")
@@ -65,8 +62,8 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
             and registered["checkpoint_id"] == inner["checkpoint_id"]
             and registered["context_hash"] == inner["context_hashes"]["context_hash"], "C7_EPR_schema_receipt")
     planning = wire[0]["context_wire"]
-    if protocol is C8:
-        _verify_public_binding(directory, inner, registered, wire[0])
+    if scoped_inference_protocol(protocol):
+        _verify_public_binding(directory, inner, registered, wire[0], protocol)
     declaration = planning["tools"][-1]["function"]
     require(declaration["name"] == CandidateTool.name and
             declaration["parameters"]["properties"]["candidate"] == CandidateTool(registered["schema"]).inputs["candidate"]
@@ -90,9 +87,8 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
                 "C7_EPR_provider_binding")
 
 
-def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: dict) -> None:
-    """Rebuild the C8 declaration from the public ledger and compare original arguments."""
-    from risk_agent_epr.integration.c8_planner import C8PlanGenerator
+def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: dict, protocol) -> None:
+    """Rebuild the declaration from the public ledger and compare original arguments."""
     from risk_agent_epr.models import canonical, digest
 
     path = directory / "collection/EPR/epr_audit.jsonl"
@@ -102,7 +98,7 @@ def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: 
     frame = contexts[0]
     body = frame["public"]
     context = SimpleNamespace(body=body, view=SimpleNamespace(**body["public_view"]))
-    planner = C8PlanGenerator(Path(__file__).resolve().parents[3])
+    planner = planner_for(protocol)(Path(__file__).resolve().parents[3])
     schema = planner.bound_schema(context)
     message = row["context_wire"]["messages"][1]
     require(digest(body) == registered["context_hash"] and frame["hashes"] == inner["context_hashes"]
@@ -126,3 +122,29 @@ def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: 
                 and digest(raw) == candidate["candidate_hash"] == inner["candidate_plan_hash"]
                 and candidate["context_hash"] == registered["context_hash"], "C8_candidate_payload")
         planner.check_candidate(raw, schema)
+    if protocol is C9:
+        require(all(event["index"] == index and event["value_hash"] == digest(event["value"])
+                    for index, event in enumerate(events, 1)), "C9_event_integrity")
+        if inner["status"] == "CANDIDATE_PARSE_FAILURE":
+            _verify_failure(events, row, inner, planner, schema)
+
+
+def _verify_failure(events, row, inner, planner, schema) -> None:
+    """Independently reproduce a rejected candidate from the unchanged wire envelope."""
+    from risk_agent.monitoring.provider_response_audit import sanitize_audit_value
+    from risk_agent_epr.integration.planner import parse_response
+
+    failures = [e["value"] for e in events if e["kind"] == "candidate_parse_failed"]
+    choice = row["raw_response_snapshot"]["choices"][0]
+    require(len(failures) == 1 and failures[0]["status"] == inner["status"]
+            and choice["finish_reason"] != "length", "C9_failure_provenance")
+    calls = [SimpleNamespace(function=SimpleNamespace(**c["function"]))
+             for c in choice["message"].get("tool_calls") or []]
+    try:
+        raw, _ = parse_response(SimpleNamespace(tool_calls=calls))
+        planner.check_candidate(raw, schema)
+    except (ValueError, TypeError) as error:
+        require(sanitize_audit_value(str(error)) == inner["reason"] and getattr(error, "status", inner["status"]) == inner["status"],
+                "C9_failure_reason")
+    else:
+        require(False, "C9_unreproducible_failure")

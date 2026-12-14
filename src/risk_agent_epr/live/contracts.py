@@ -61,6 +61,17 @@ C8 = GateProtocol('P2-D10-C8','751bcfc758928887c6b9bf6d4d2217ea00a13d7a',
     'C8_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
 
 
+C9 = GateProtocol('P2-D10-C9','234dcce6d1115078096bae836da4df1818e12bed',
+    'docs/phase2/audits/p2_d10c9_manifest_v1.json',
+    'docs/phase2/audits/p2_d10c9_acceptance_v1.json',
+    'p2_d10c9_grant_v1','d10c9','P2_D10C9_SCOPED_',
+    'C9_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+
+
+def scoped_inference_protocol(protocol):
+    return protocol is C8 or protocol is C9
+
+
 def self_hosted_inference_policy() -> dict:
     """Standing inference consent grants no infrastructure or execution capability."""
     return dict(scope='existing_project_self_hosted_inference_only', worker_id='worker-0',
@@ -69,7 +80,7 @@ def self_hosted_inference_policy() -> dict:
 
 
 def audited_planner_protocol(protocol):
-    return protocol is C7 or protocol is C8
+    return protocol is C7 or scoped_inference_protocol(protocol)
 
 
 def remote_protocol(protocol):
@@ -83,6 +94,22 @@ def c6_protocol(protocol):
 def registered_protocol(protocol):
     require(protocol is C4 or c6_protocol(protocol), 'unregistered_gate_protocol')
     return protocol
+
+
+def planner_for(protocol):
+    """Select the same generator for the proposal, provider and audit."""
+    from risk_agent_epr.integration.planner import PlanGenerator
+    registered_protocol(protocol)
+    if protocol is C9:
+        from risk_agent_epr.integration.c9_planner import C9PlanGenerator
+        return C9PlanGenerator
+    if protocol is C8:
+        from risk_agent_epr.integration.c8_planner import C8PlanGenerator
+        return C8PlanGenerator
+    if protocol is C7:
+        from risk_agent_epr.integration.c7_planner import C7PlanGenerator
+        return C7PlanGenerator
+    return PlanGenerator
 
 
 def require(ok: bool, reason: str) -> None:
@@ -145,7 +172,7 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol
                 renderer_audit_hash=canonical_hash(manifest['renderer_audit']),
                 renderer_spec_sha256=manifest['context_identity']['spec_sha256'],
                 renderer_program_sha256=manifest['renderer_program_sha256'])
-    if protocol is C8:
+    if scoped_inference_protocol(protocol):
         policy = self_hosted_inference_policy()
         require(canonical_hash(manifest.get('inference_policy')) == canonical_hash(policy)
                 and ident['model_id'] == policy['model_id'], 'C8_inference_scope')
