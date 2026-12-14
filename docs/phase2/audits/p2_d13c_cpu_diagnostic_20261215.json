@@ -1,0 +1,199 @@
+{
+  "schema": "p2_d13c_cpu_startup_diagnostic_v1",
+  "stage": "P2-D13-C",
+  "evidence_role": "SEPARATE_CPU_DIAGNOSTIC",
+  "original_run_status": "BLOCKED",
+  "original_summary_sha256": "797f3de8237cf248ddfa7fb1f1e956775658685abfd281bcb7d512f12cdf5d83",
+  "research_dataset_eligible": false,
+  "independent_server_attestation": false,
+  "private_sha256": {
+    "claim.json": "73656bb47e3277947541369f6351d0b7532b1c771b42a65d862ea16051a9d3c2",
+    "payload.bin": "177d1120b119f8b3038c8599fbe42188d4ad239f18e9f66bdf37308928a469bd",
+    "result.json": "06ef22ca4ac03dd94f89e6e2b0c89493d6bc83dbb0abcfe1e33e46ca28414a21",
+    "ssh_client.log": "200ae6a77d7e2b7b3f26fbe2ee85a9a4053467b50bae3bd30b44387ec82b78ec",
+    "stderr.raw": "aae93ee00eb9680b3e396d04cebbc513991d4085d792c64153e11d2114637ee2",
+    "stdout.raw": "3ace4079dd9c834240ae6631408ee33e64ab0184e863d2b1ee1f8382cfeeee37"
+  },
+  "collector_sha256": "710201dbd59639399582da39235b55f81cc5e56a84b92a500208a4e9d41df469",
+  "ssh_exit_code": 2,
+  "diagnostic_primary": {
+    "type": "TimeoutError",
+    "reason": "remote_renderer_deadline"
+  },
+  "diagnostic_secondary": [],
+  "diagnostic_clean": false,
+  "diagnostic_result": "STARTUP_TIMEOUT",
+  "completed_intervals": {
+    "child_start": {
+      "wall_seconds": 0.1943,
+      "process_cpu_seconds": 0.0005
+    },
+    "worker_identity": {
+      "wall_seconds": 2.2548,
+      "process_cpu_seconds": 0.1077
+    },
+    "versions": {
+      "wall_seconds": 0.09,
+      "process_cpu_seconds": 0.0141
+    },
+    "tokenizer_assets": {
+      "wall_seconds": 0.4026,
+      "process_cpu_seconds": 0.0483
+    },
+    "package_files": {
+      "wall_seconds": 0.1312,
+      "process_cpu_seconds": 0.0036
+    },
+    "transformers_import": {
+      "wall_seconds": 124.6533,
+      "process_cpu_seconds": 4.0921
+    }
+  },
+  "last_started": "auto_tokenizer_class",
+  "last_interval_lower_bound_seconds": 21.6357,
+  "tokenizer_load_started": false,
+  "tokenizer_load_seconds": null,
+  "observed_at": "2026-12-14T18:31:48.234841+00:00",
+  "mode": "session_check_and_cpu_startup_timing",
+  "timing": {
+    "status": "CPU_STARTUP_DIAGNOSTIC",
+    "stages": [
+      {
+        "diagnostic": "child_start",
+        "elapsed": 0.6411,
+        "cpu": 0.0036
+      },
+      {
+        "diagnostic": "worker_identity",
+        "elapsed": 0.8354,
+        "cpu": 0.0041
+      },
+      {
+        "diagnostic": "versions",
+        "elapsed": 3.0902,
+        "cpu": 0.1118
+      },
+      {
+        "diagnostic": "tokenizer_assets",
+        "elapsed": 3.1802,
+        "cpu": 0.1259
+      },
+      {
+        "diagnostic": "package_files",
+        "elapsed": 3.5828,
+        "cpu": 0.1742
+      },
+      {
+        "diagnostic": "transformers_import",
+        "elapsed": 3.714,
+        "cpu": 0.1778
+      },
+      {
+        "diagnostic": "auto_tokenizer_class",
+        "elapsed": 128.3673,
+        "cpu": 4.2699
+      }
+    ],
+    "progress": [
+      {
+        "progress_seconds": 10.016,
+        "cpu_seconds": 0.38,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 20.001,
+        "cpu_seconds": 0.65,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 30.083,
+        "cpu_seconds": 0.93,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 40.066,
+        "cpu_seconds": 1.58,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 50.047,
+        "cpu_seconds": 1.86,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 60.031,
+        "cpu_seconds": 2.96,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 70.014,
+        "cpu_seconds": 3.13,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 80.0,
+        "cpu_seconds": 3.3,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 90.087,
+        "cpu_seconds": 3.44,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 100.075,
+        "cpu_seconds": 3.68,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 110.063,
+        "cpu_seconds": 3.87,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 120.045,
+        "cpu_seconds": 4.07,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 130.031,
+        "cpu_seconds": 4.72,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 140.015,
+        "cpu_seconds": 5.04,
+        "state": "D"
+      },
+      {
+        "progress_seconds": 150.003,
+        "cpu_seconds": 5.19,
+        "state": "D"
+      }
+    ],
+    "successful": false,
+    "diagnostic_child_reaped": true,
+    "temporary_removed": true,
+    "measurements": 0,
+    "startup_seconds": 150,
+    "diagnostic_session_only": true
+  },
+  "ssh_attempts": 1,
+  "automatic_retries": 0,
+  "model_calls": 0,
+  "http_requests": 0,
+  "other_processes_touched": false,
+  "strict_host_key_checking": true,
+  "publickey_authenticated": true,
+  "local_proxy_exited": true,
+  "closed_frame_recovered": false,
+  "claim_sha256": "73656bb47e3277947541369f6351d0b7532b1c771b42a65d862ea16051a9d3c2",
+  "stdout_sha256": "3ace4079dd9c834240ae6631408ee33e64ab0184e863d2b1ee1f8382cfeeee37",
+  "observation": {
+    "hostname_matches": true,
+    "uid_matches": true,
+    "boot_matches": true,
+    "matching_session_processes": 0,
+    "unreadable_candidates": 0
+  }
+}
