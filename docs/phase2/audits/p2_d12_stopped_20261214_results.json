@@ -1,0 +1,51 @@
+{
+  "schema": "p2_d12_stopped_v1",
+  "status": "BLOCKED",
+  "execution_head": "8f19f0ff0b1d21f820fc0fdb6e3e1d0be161f3ee",
+  "manifest_sha256": "b7c5db776cb2749e018ee6a1e54bd7dcd8027d14e53b0007c135bb17d7cb43cf",
+  "source_commit": "c4503669006044ba3a26489d5fa501c784447620",
+  "scope_consumed": true,
+  "official_status": "BLOCKED_OR_IN_PROGRESS",
+  "planned": 8,
+  "slot_markers": 1,
+  "unstarted": 7,
+  "admitted_parents": 0,
+  "audited": 0,
+  "source_executions": 0,
+  "branch_executions": 0,
+  "verification_labels": [],
+  "model_requests": 0,
+  "identity_ssh": 0,
+  "meter_ssh": 0,
+  "GET": 0,
+  "forward_ssh": 1,
+  "forward_released": true,
+  "proxy_released": true,
+  "automatic_retries": 0,
+  "primary": {
+    "type": "LiveAdmissionDenied",
+    "message": "trusted_user_confirmation_witness_missing_or_changed",
+    "phase": "pilot"
+  },
+  "secondary": [],
+  "retry_allowed": false,
+  "evidence_role": "ENGINEERING_INFRASTRUCTURE_ONLY",
+  "research_dataset_eligible": false,
+  "file_mtime_minus_grant_issued_seconds": {
+    "scope.json": 0.008266,
+    "start_01.json": -0.504696,
+    "closed.json": -0.302898,
+    "stopped.json": -0.302808
+  },
+  "clock_diagnosis": "consistent_with_local_UTC_rollback",
+  "evidence_sha256": {
+    "closed.json": "d0b2092b1fe773d1eb3157d4a83094f61dca88cf75de288584cce59e2f1a4e45",
+    "forward.log": "479ead290a344ce41d0d23804c864b11d0adfc20a69f69fc2f89aed425d4a47d",
+    "forward.stderr": "3b00fe7da77f6a4351474d1036dbec54dab0aec90e91d285c473e7d7036237b8",
+    "owned.json": "61f932548658e0221284136125d0c6a048415c81a825728ddb392a1dc34e9e29",
+    "scope.json": "ea21de7e81ae3aba1cdb3dc68000943fb86ef70513e6e9c4323c80a165a67cd7",
+    "start_01.json": "86a73aadd35a3e6cc688c3a2dbf408bce727ffabfc55b85108120646e08757e7",
+    "stopped.json": "53f227a6f34c50f3f5aa8411c3d5e95be5b042fc360134c77dce9d858b898353",
+    "task_01.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
