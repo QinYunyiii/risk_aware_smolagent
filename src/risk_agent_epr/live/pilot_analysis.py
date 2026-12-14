@@ -16,8 +16,10 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
-from .pilot import AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA, D12_MANIFEST_SHA, D12_STOP_SHA, SIZE, select
+from .contracts import D11, D11B, D12, D12R1, D13, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
+                    D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
+                    D13_ROWS, SIZE, checked_size, pilot_size, select)
 
 COSTS = tuple(PARENT_LIMITS)
 CHECKS = {"result", "typed_result", "exact_orders", "exact_inventory", "idempotency_count",
@@ -62,7 +64,8 @@ def _group(rows: list[dict], *, recovery: bool = False) -> dict:
 
 def aggregate(batch: dict, rows: list[dict]) -> dict:
     """Only a contiguous pre-registered prefix may be reported."""
-    require(len(rows) <= SIZE == len(batch["roster"]), "pilot_size")
+    size = checked_size(batch)
+    require(len(rows) <= size, "pilot_size")
     for spec, row in zip(batch["roster"], rows):
         require(row["slot"] == spec["slot"] and row["template"] == spec["task"]["template_id"]
                 and row["task_id"] == spec["task"]["task_id"], "pilot_order")
@@ -85,14 +88,20 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
     for name, pair in overall["comparisons"].items():
         effects = [s["comparisons"][name]["success_rate_delta"] for s in strata.values()]
         pair["leave_one_template_out_range"] = None if None in effects else [min(effects), max(effects)]
-    result = dict(planned=SIZE, audited=len(rows), pending=SIZE-len(rows), coverage_at_least_five=overall["eligible"] >= 5,
+    result = dict(planned=size, audited=len(rows), pending=size-len(rows), coverage_at_least_five=overall["eligible"] >= 5,
                 totals=totals, overall=overall, by_template=strata, rows=rows, research_dataset_eligible=False)
     if recovery:
         from .d12_tasks import ROW_COUNTS
-        require(batch["input_row_counts"] == list(ROW_COUNTS), "pilot_size_strata")
+        counts = D13_ROWS if batch["stage"] == D13.stage else ROW_COUNTS
+        require(batch["input_row_counts"] == list(counts), "pilot_size_strata")
         result["by_input_rows"] = {
-            str(n): _group([r for r in rows if ROW_COUNTS[r["slot"] - 1] == n], recovery=True)
-            for n in sorted(set(ROW_COUNTS))
+            str(n): _group([r for r in rows if counts[r["slot"] - 1] == n], recovery=True)
+            for n in sorted(set(counts))
+        }
+    if batch["stage"] == D13.stage:
+        result["by_block"] = {
+            str(start // SIZE + 1): _group(rows[start:start+SIZE], recovery=True)
+            for start in range(0, size, SIZE)
         }
     return result
 
@@ -184,10 +193,12 @@ def review(root: Path, *, protocol=D11) -> dict:
     from .c6_remote_proposal import validate_remote_manifest
     require(pilot_protocol(protocol), "pilot_protocol")
     batch = read(root/protocol.manifest)
-    if protocol is D11 or protocol is D11B or protocol is D12:
+    size = checked_size(batch)
+    if protocol is not D13:
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
-        expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA}[protocol]
+        expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA,
+                    D12R1: D12R1_MANIFEST_SHA}[protocol]
         require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
     else:
         validate_remote_manifest(root, batch, protocol=protocol)
@@ -199,7 +210,7 @@ def review(root: Path, *, protocol=D11) -> dict:
             and list(scope["grants"]) == [s["run_id"] for s in batch["roster"]], "pilot_batch_confirmation")
     _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
              protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope)})
-    if protocol is D12R1 and ((folder/"owned.json").exists() or (folder/"start_01.json").exists()
+    if timed_pilot(protocol) and ((folder/"owned.json").exists() or (folder/"start_01.json").exists()
                                or (folder/"report.json").exists()):
         from .pilot_clock import check_clock
         observation = read(folder/"preconnect_clock.json")
@@ -218,13 +229,13 @@ def review(root: Path, *, protocol=D11) -> dict:
         rows.append(row)
     report = aggregate(batch, rows)
     started = sorted(folder.glob("start_*.json"))
-    require(len(started) in (len(rows), len(rows)+1) and len(started) <= SIZE and
+    require(len(started) in (len(rows), len(rows)+1) and len(started) <= size and
             [read(p) for p in started] == [dict(slot=s["slot"], run_id=s["run_id"], attempt=1)
                                            for s in batch["roster"][:len(started)]], "pilot_start_order")
     tasks = {p.name for p in (folder/"tasks").glob("*") if p.is_dir()}
     require(tasks <= set(list(scope["grants"])[:len(started)]) and
             len(list(folder.glob("audit_*.json"))) == len(rows), "pilot_extra_task")
-    complete = len(rows) == SIZE and (folder/"report.json").exists() and not (folder/"stopped.json").exists()
+    complete = len(rows) == size and (folder/"report.json").exists() and not (folder/"stopped.json").exists()
     if complete:
         closed = read(folder/"closed.json")
         require(read(folder/"owned.json")["owned"] is True and closed["released"] is True and
@@ -233,7 +244,7 @@ def review(root: Path, *, protocol=D11) -> dict:
                 "pilot_batch_reconciliation")
     return dict(report, execution_head=scope["head"], manifest_sha256=scope["manifest_sha256"],
                 status="COMPLETE" if complete else "BLOCKED_OR_IN_PROGRESS", started=len(started),
-                unstarted=SIZE-len(started), attempted_unaudited=len(started)-len(rows), automatic_retries=0)
+                unstarted=size-len(started), attempted_unaudited=len(started)-len(rows), automatic_retries=0)
 
 
 def verify_d12_stop(root: Path) -> dict:
@@ -262,13 +273,17 @@ def verify_d11b(root: Path) -> dict:
     return _verify_batch(root, D11B, D11B_MANIFEST_SHA, D11B_RESULTS_SHA)
 
 
+def verify_d12r1(root: Path) -> dict:
+    return _verify_batch(root, D12R1, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA)
+
+
 def _verify_batch(root: Path, protocol, manifest_sha: str, result_sha: str) -> dict:
     path = root / AUDITS / f"p2_{protocol.namespace}_live_20261214_results.json"
     require(sha(path) == result_sha, "pilot_prior_results")
     previous = read(path)
     report = review(root, protocol=protocol)
     original = root/read(root/protocol.manifest)["private_output"]/"report.json"
-    require(report["status"] == "COMPLETE" and report["audited"] == SIZE
+    require(report["status"] == "COMPLETE" and report["audited"] == pilot_size(protocol.stage)
             and sha(original) == previous["private_report_sha256"]
             and canonical_hash(report) == canonical_hash({key: previous[key] for key in report}),
             "pilot_prior_evidence")

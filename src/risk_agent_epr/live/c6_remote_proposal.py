@@ -12,11 +12,11 @@ from risk_agent.intervention.live_preflight import require_clean_worktree,git_he
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent_epr.integration.identity_observation import checked_path,checked_json
 from risk_agent_epr.integration.cpu_calibration import MEASUREMENT,MEASUREMENT_SHA256
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, d12_protocol, pilot_protocol, audited_planner_protocol, chain_protocol, planner_for,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, timed_pilot, stress_protocol, pilot_protocol, audited_planner_protocol, chain_protocol, planner_for,
                         remote_protocol, require, scoped_inference_protocol, self_hosted_inference_policy, sha)
 from .c6_proposal import manifest_c6,c6_dependencies,verify_c5
 from .c6_offline import read
-from .pilot import D11_MANIFEST_SHA, D11B_MANIFEST_SHA, D12_MANIFEST_SHA
+from .pilot import D11_MANIFEST_SHA, D11B_MANIFEST_SHA, D12_MANIFEST_SHA, D12R1_MANIFEST_SHA
 from .c6_remote_spec import remote_spec,calibration_jobs
 from .c6_remote_protocol import digest,PROTOCOL,STARTUP_SECONDS,RPC_SECONDS,REQUEST_BYTES,RESPONSE_BYTES
 
@@ -80,15 +80,18 @@ def verify_c6_history(root, *, protocol=C6_REMOTE):
         from .pilot import verify_predecessor
         _verify_delivery(root, 'docs/phase2/audits/p2_d10c10_delivery_manifest.json', C10_DELIVERY_SHA, D11.base)
         result.update(c10_commit=D11.base, c10_delivery_sha256=C10_DELIVERY_SHA, c10_inventory=verify_predecessor(root))
-    if protocol is D11B or d12_protocol(protocol):
+    if protocol is D11B or stress_protocol(protocol):
         from .pilot_analysis import verify_d11
         result.update(d11_commit=D11B.base, d11=verify_d11(root))
-    if d12_protocol(protocol):
+    if stress_protocol(protocol):
         from .pilot_analysis import verify_d11b
         result.update(d11b_commit=D12.base, d11b=verify_d11b(root))
-    if protocol is D12R1:
+    if timed_pilot(protocol):
         from .pilot_analysis import verify_d12_stop
         result.update(d12_commit=D12R1.base, d12_stop=verify_d12_stop(root))
+    if protocol is D13:
+        from .pilot_analysis import verify_d12r1
+        result.update(d12r1_commit=D13.base, d12r1=verify_d12r1(root))
     return result
 
 
@@ -126,7 +129,7 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
             value['entry']['confirmation_scope'] = 'single_gate_shared_infrastructure'
             value['previous_manifest_sha256'] = {
                 C8: C7_DELIVERY_SHA, C9: C8_DELIVERY_SHA, C10: C9_DELIVERY_SHA, D11: C10_DELIVERY_SHA, D11B: D11_MANIFEST_SHA,
-                D12: D11B_MANIFEST_SHA, D12R1: D12_MANIFEST_SHA,
+                D12: D11B_MANIFEST_SHA, D12R1: D12_MANIFEST_SHA, D13: D12R1_MANIFEST_SHA,
             }[protocol]
             value['task']['task_selection'] = f'Same-instance engineering check under {protocol.stage.split("-")[-1]} only'
         else:

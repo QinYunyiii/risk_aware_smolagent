@@ -25,8 +25,8 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
-from .contracts import D11, D12R1, pilot_protocol, bindings, receipt_scope, require, sha
-from .pilot import SIZE, select
+from .contracts import D11, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
+from .pilot import checked_size, pilot_size, select
 from .pilot_analysis import aggregate, audit_member
 from .runner import execute_live
 
@@ -68,7 +68,7 @@ def prepare(root: Path, *, protocol=D11) -> tuple:
     require(pilot_protocol(protocol), "pilot_protocol")
     require_clean_worktree(root)
     batch = read(root/protocol.manifest)
-    require("slot" not in batch and len(batch["roster"]) == SIZE, "pilot_whole_roster")
+    require("slot" not in batch and checked_size(batch) == pilot_size(protocol.stage), "pilot_whole_roster")
     validate_remote_evidence(root, batch, read(root/protocol.acceptance), protocol=protocol)
     settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
     require(bool(settings.resolve_api_key()), "pilot_local_credentials")
@@ -99,7 +99,7 @@ def _confirmed(root, batch, head, manifest_sha, event, reference, *, protocol=D1
     scope = dict(head=head, manifest_sha256=manifest_sha, issued_at=start.isoformat(), expires_at=end.isoformat(),
                  event_sha256=hashlib.sha256(event.encode()).hexdigest(), source="controlling_terminal",
                  reference=reference, grants={name: receipt_scope(g) for name, (g, _) in grants.items()})
-    if protocol is D12R1:
+    if timed_pilot(protocol):
         scope["issued_monotonic_ns"] = origin
     return grants, scope
 
@@ -135,17 +135,18 @@ def _release(child, folder: Path, failures: CandidateAuditFailure) -> None:
 
 def sequence(batch, folder, dispatch, verify):
     """Admit a slot only after the preceding sealed evidence passed reconciliation."""
+    size = checked_size(batch)
     rows = []
     for slot, spec in enumerate(batch["roster"], 1):
-        require(spec["slot"] == slot <= SIZE, "pilot_slot_order")
+        require(spec["slot"] == slot <= size, "pilot_slot_order")
         write_json(folder/f"start_{slot:02d}.json", dict(slot=slot, run_id=spec["run_id"], attempt=1))
         dispatch(spec)
         row = verify(spec)
         rows.append(row)
         aggregate(batch, rows)
         write_json(folder/f"audit_{slot:02d}.json", row)
-        print(f"已审计 {slot}/{SIZE}，结果 {row['labels'] or 'NO_ELIGIBLE_CHECKPOINT'}", flush=True)
-    require(len(rows) == SIZE, "pilot_short_batch")
+        print(f"已审计 {slot}/{size}，结果 {row['labels'] or 'NO_ELIGIBLE_CHECKPOINT'}", flush=True)
+    require(len(rows) == size, "pilot_short_batch")
     return aggregate(batch, rows)
 
 
@@ -155,15 +156,19 @@ def run(root: Path, *, protocol=D11) -> dict:
     folder = root/batch["private_output"]
     reference = protocol.approval_prefix + uuid.uuid4().hex[:16]
     expected = f"批准执行 {protocol.stage} {head} {manifest_sha} {reference}"
+    size = checked_size(batch)
+    limits = batch["batch_limits"]
     prompt = (
         f"{protocol.stage} 单次多任务工程实验。仅确认共享基础设施。\n"
-        "8 个新实例串行，每项 1 个 Source，合格后 CONTINUE → EPR → REPLAN。\n"
-        "自部署 worker-0，临时转发 1 条，身份 SSH 最多 16 次，CPU 计量 SSH 最多 8 条，GET 最多 8 次。\n"
-        "校验权重合计只读最多 131.1 GB。最多 152 次生成、947456 Token、7200 秒任务时间。\n"
+        f"{size} 个新实例串行，每项 1 个 Source，合格后 CONTINUE → EPR → REPLAN。\n"
+        f"自部署 worker-0，临时转发 1 条，身份 SSH 最多 {limits['identity_ssh']} 次，"
+        f"CPU 计量 SSH 最多 {limits['cpu_ssh']} 条，GET 最多 {limits['GET']} 次。\n"
+        f"校验权重合计只读最多 {limits['weight_read_bytes']} 字节。最多 {limits['model_requests']} 次生成、"
+        f"{limits['joint_tokens']} Token、{limits['wall_seconds']} 秒任务时间。\n"
         "严格 TLS 和主机密钥检查，不改动 GPU 或 vLLM。无重试、替换、重连。\n"
         "授权将一次性消费，预检失败也不能复用。按 Ctrl+C 取消。\n"
         f"批次 {batch['batch_id']}，请保持此窗口打开。")
-    if protocol is D12R1:
+    if timed_pilot(protocol):
         from .pilot_clock import WAIT_SECONDS
         prompt += f"\n确认后本地等待 {WAIT_SECONDS} 秒再检查 UTC，校验通过才建立连接。"
     event = terminal_confirmation(prompt, expected)
@@ -177,7 +182,7 @@ def run(root: Path, *, protocol=D11) -> dict:
         ledger = _open_local_ledger()
         ledger.claim_record(protocol.namespace+":batch:"+batch["batch_id"], canonical_hash(scope))
         ledger.claim_record(protocol.namespace+":approval:"+reference, canonical_hash(scope))
-        if protocol is D12R1:
+        if timed_pilot(protocol):
             from .pilot_clock import observe_clock, check_clock
             observation = observe_clock(scope)
             write_json(folder/"preconnect_clock.json", observation)
@@ -193,7 +198,7 @@ def run(root: Path, *, protocol=D11) -> dict:
             require(shutil.disk_usage(root).free > 2*1024**3, "pilot_disk")
             grant, witness = grants.pop(spec["run_id"])
             require(scope["grants"][spec["run_id"]] == receipt_scope(grant), "pilot_grant_changed")
-            print(f"正在预检并执行 {spec['slot']}/{SIZE}。", flush=True)
+            print(f"正在预检并执行 {spec['slot']}/{size}。", flush=True)
             token = _ACTIVE.set((witness, receipt_scope(grant), spec["slot"]))
             try:
                 with (folder/f"task_{spec['slot']:02d}.log").open("x") as out, redirect_stdout(out), redirect_stderr(out):
