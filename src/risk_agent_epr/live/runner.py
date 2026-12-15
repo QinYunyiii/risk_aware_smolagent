@@ -24,7 +24,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .admission import SingleTaskParent, open_live_parent, open_c6_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
-from .contracts import ROLE, ORDER, require, C4, remote_protocol, c6_protocol, registered_protocol
+from .contracts import ROLE, ORDER, require, C4, D14, D15, remote_protocol, c6_protocol, registered_protocol
 
 
 class FirstPublicBoundary:
@@ -42,6 +42,33 @@ class FirstPublicBoundary:
             self.selected = True
             return ['first_public_unfinished_boundary']
         return []
+
+
+class FirstPublicToolError(FirstPublicBoundary):
+    """Decide once at the first settled public business tool error, before inspecting any fault."""
+    def observe(self, event, history):
+        from risk_agent.agent import ModelRequestRejected
+        from .d15 import TRIGGER
+
+        if self.selected or event.is_final_answer:
+            return []
+        if not (any(h.error_type is not None for h in history) or (event.error and event.tool_calls)):
+            return []
+        self.selected = True
+        parent = self.runner.parent
+        agent = parent.active["agent"]
+        view = public_view(parent.contract.public_task, list(agent.tools.values()), parent.slot)
+        ledger = prefix_ledger(view, parent.slot, agent, parent.active["runtime"])
+        prior = any(e.available_at_step < event.step_number and e.metric_semantics in ("records", "filtered_records")
+                    and e.status in ("TOOL_REPORTED", "PUBLIC_RELATION_CHECKED") and isinstance(e.payload, list)
+                    for e in ledger.current.values())
+        if not prior:
+            raise ModelRequestRejected("D15_NO_PRIOR_PUBLIC_RECORDS")
+        unfinished = any(o["status"] in ("UNRESOLVED", "PARTIALLY_SUPPORTED", "UNKNOWN")
+                         for o in ObligationLedger(view).snapshot(ledger))
+        if not unfinished or view.extraction_status != "SUPPORTED_PUBLIC_FORM":
+            raise ModelRequestRejected("D15_NO_UNFINISHED_OBLIGATION")
+        return [TRIGGER]
 
 
 class SingleTaskRunner:
@@ -104,7 +131,7 @@ class SingleTaskRunner:
                 kwargs['experiment_id'] = 'p2_'+self.parent.protocol.namespace
             return CheckpointIdentityV2(**kwargs)
         method = harness.scoped(D9Runner.source,
-            PublicSampler=lambda: FirstPublicBoundary(self), CheckpointIdentityV2=identity)
+            PublicSampler=lambda: (FirstPublicToolError if self.parent.protocol is D15 else FirstPublicBoundary)(self), CheckpointIdentityV2=identity)
         checkpoint = method(self, self.parent.binding)
         self.sources = [{**row, 'evidence_role':ROLE if self.parent.offline else 'live_d10c_single_task_engineering',
                          'synthetic_fixture':self.parent.offline} for row in self.sources]
@@ -120,8 +147,11 @@ class SingleTaskRunner:
                 agent = self.clients[0]._agent
                 prefix = [serialize_chat_message(m) for m in agent.write_memory_to_messages()]
             directory = Path(self.sources[0]['directory'])
-            from .contracts import D14
-            if self.parent.protocol is D14:
+            if self.parent.protocol is D15:
+                from .d15 import eligibility
+                self.eligibility = eligibility(directory, prefix, self.parent.pair, self.parent.fault,
+                                               self.parent.grant["fault_config_hash"])
+            elif self.parent.protocol is D14:
                 from .d14 import eligibility
                 events = json.loads((directory / "fault_events.json").read_bytes())
                 self.eligibility = eligibility(events, prefix, self.parent.pair, self.parent.fault,

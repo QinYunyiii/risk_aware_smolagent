@@ -1,0 +1,2088 @@
+{
+  "schema": "p2_d15_engineering_review_v1",
+  "engineering_checks": "PASS",
+  "suites": {
+    "main": {
+      "tests": 481,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f03c411ca9a6363b02db4c0982cceef2b7a29df4398600c30a9029054fe11cdf",
+      "receipt_sha256": "791b0faae6c13a96ef2616d47705c9dc7ddbc8a2fd1d2c97702f05d904665bd3",
+      "nodeids_sha256": "cfe084708f5e2eeeae2bada5105199cb817a7ff679fb3da659b7d7e8665d3f18"
+    },
+    "provider": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "1802020562ecc56b1b1ca9bc993031f21ffd59784ec789f865457ef2349559e8",
+      "receipt_sha256": "48121d20253fb16c30d98a6c785824991c82c399de3804e52c742620ef446103",
+      "nodeids_sha256": "de87f2bf2a8de3c51c7289ff18e5a2a1bf77466698554325d4fcabc49200a885"
+    },
+    "c5_regression": {
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "10f044f4b3692592399e7b811bdb50c463f0e811b35fb18f63b7f244b8e53372",
+      "receipt_sha256": "2b74837387b9fb53723e5829eb80731be06488ec097fed2321397f53cfcc81e1",
+      "nodeids_sha256": "841c67e3dbf0d15e89aef43e3ce873078d81c9d6b65b6ead2dd6c8460ee7d098"
+    },
+    "c6_new": {
+      "tests": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "5e7605f970c6216431c30dead63c8b70d01583b97920828aa808801bc0eddf29",
+      "receipt_sha256": "3b30d2504529c179aabda73bf3198a7bedbad06a40d14f1ac0225d95ca8b98d9",
+      "nodeids_sha256": "180f1aa68c942e8a2c12ee3a16fa499968ce3469207a2d5f617eeaec7a565662"
+    },
+    "remote_new": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "9aaf51610d5b643c58a5571d73543168ff2c602f248d5d3b253612bced9e6208",
+      "receipt_sha256": "f2fa0d0b8e7123edbb449392e05da0e4f49c95849f4c0c510075fcebf1c64be0",
+      "nodeids_sha256": "fb55ed7b803f5f1b32822a31127071959e9024f58cc46edc6afbece0e55f7c9f"
+    },
+    "c7_new": {
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "a69045b6c72c9f480971c1de5d84d2968d34599fca9a4cf808c6c78cced1b96e",
+      "receipt_sha256": "2f92b16a98ef254f0f4f2be97f4a9953c62481a0dad69b2134a39d32eee1c42b",
+      "nodeids_sha256": "9be66c129aafdfd9114c067e2cd743c04d2ee8999217537ef3e0866755ba3ee4"
+    },
+    "c8_new": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "80b0e64e7380895c4d555e45c98879c63c797f5c9e292d01b376bb788b6af091",
+      "receipt_sha256": "a2d923151aca08631bf7a8986b594a14bb5eea786c6121a350c176dd4abc6299",
+      "nodeids_sha256": "e9e793aaa5891dcab88bc8b2740f85c2968259cc4b495cf33ad5db8910cf321b"
+    },
+    "c9_new": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e8c5f820f3223f33b544c60b7b97318083448f9e3283359e06500d2fbad2affa",
+      "receipt_sha256": "f01986693cb924968da21463ab0fccc4441265f4600b67f4ddaf9be3bae62389",
+      "nodeids_sha256": "7d80473bdce474dae143b482ca41a15015885a5b1f2c41e88ce128cbb1f57973"
+    },
+    "c10_new": {
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "ff7c1af38ecc0f8ce685f51f6e17e9782f484b32d774d5d5c81df0919053296e",
+      "receipt_sha256": "5e6e48d602a9389ecfaf17e6abf4a87967bfff39cd52db4e687f38e8743e7bd7",
+      "nodeids_sha256": "2eed9f3eac56d8bbaa564c114937883014aea04130b56466a4d50b3e413c281d"
+    },
+    "d11_new": {
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "69ed5578e0deb9c94eb5ae851ae29aeb24859c950db111a8785ed2e446f0c6f9",
+      "receipt_sha256": "47260f9689ffe490d7f901eaae64660a3363f73c30277afd7d47927c00d471b8",
+      "nodeids_sha256": "c81036cc44c743959bd8a56519796efe79790c9263449c254a0b3004465a3f78"
+    },
+    "d11b_new": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "c10af47e627d044ad734f2986a983494ec91aded9ec8975643e8e11a25b159de",
+      "receipt_sha256": "e1c195bcc952648a498c5254d3464d9bf9440f61da9ee59428d5e84638e47856",
+      "nodeids_sha256": "c3db22df026147de333b3b4dc2271f4dfd161a57a1ec346d31c34140c93f4ea7"
+    },
+    "d12_new": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "9c68fff8ac78e51df4bb5229d36b9e9b497b888336c769288e4cb9bd40e751c4",
+      "receipt_sha256": "cdc9f96b80aa11db68833cb4c4258fd8aebe86291d2f977186f07021db007246",
+      "nodeids_sha256": "cea4d74af45e180ff6ef89aac7b869a7ef4b51d73d35c7be4999b84ca4880d3a"
+    },
+    "d12r1_new": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "450a867ece4ca3d91d6115ce6e8f8c676b62f76be9970c9cd130a514f40eb104",
+      "receipt_sha256": "50d2951e3a2647ca40c1ade9a383c449104c6751ab0f2d071b632b1518502fff",
+      "nodeids_sha256": "ce265d07730029c82cf153c229bd94cbb97d6acf69fb79702aa376f1243d872b"
+    },
+    "d13_new": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "fc8e4cf3c982f65d1e7a4a04c66d69b06c11b9c2f9201928d609f5876edd27a8",
+      "receipt_sha256": "9d000c6ea1314d82f909f8d257399422112225d1397ef774ce980f2091ffff6b",
+      "nodeids_sha256": "eb8840f877b31154409799787c26dc9f177da5f6cfc979951a2b28cbe4aadbaa"
+    },
+    "d13b_new": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "bbbc59721f06b5865567d2b0ed7e0a229bdb234efbccfbb21462b84b23db810e",
+      "receipt_sha256": "5557a132155fe3227eb4132cc3d4bfed0f0f3229f4743a4c17a5aee6d9f89f76",
+      "nodeids_sha256": "fcadbee5b4aedccaf39eb1b5be37419b944bad38d749cead232715acdc9fdd29"
+    },
+    "d13b_repair": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "7781f7fabca1d9a329048ee83c21ba22ec42dcfa74d2d009e8355563652ddfd3",
+      "receipt_sha256": "98a2e6837814cba9d7fbd59b96471dd5b72417d86038ad9bd05aa0ffe892fde8",
+      "nodeids_sha256": "97b66bb728812dc911eb40939d322b5908f9d6ef2c7ad89ca3c55edb594deea0"
+    },
+    "d13c_new": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "eea3dd18e5f876d43af38ff3910c04c2fe96080d8332830170d2914a4f116cf2",
+      "receipt_sha256": "e50e0001dda9cf0245bd4626918196aa214f6db0cc848ba1cb1abf106e0827ab",
+      "nodeids_sha256": "aa8a5d3cef1e3dcf1f5995a1fce646c075a9047c9ee41fdae835dee63733c066"
+    },
+    "pilot_delegation": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f9e088a0ef5a66d5de4ca490d5d39331b5a72f9a1dfaa3d27f8c2586117027ee",
+      "receipt_sha256": "8aaa82c515cc647b22754967d8e6b5213d5e96e77ea7f979ce1d5671e267f970",
+      "nodeids_sha256": "2479568848e6aeccce3b5bb679f9214942f3157cf536f64d463ec361f20ea2f6"
+    },
+    "d13cr1_new": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "146699a6817c0d1b3564af9f5659422e33431f18e998d50d759de3908b48f910",
+      "receipt_sha256": "5dc6bf48d116959afefd2ede991718a64a9ccbb28d046c58200f48b14d08b80c",
+      "nodeids_sha256": "de7520c5582eca99342d1af01ea38f72cfb51f375cf618429dd77e92a9afe300"
+    },
+    "d13cr2_new": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e19e9b7740b069b4eb79a176f30376be2e5fa8b42494495c084a681dede50f8f",
+      "receipt_sha256": "59aa60819e561bace1d50eea8cf410f04d1a127b419dc627e899a87b5d3e0b13",
+      "nodeids_sha256": "811fb366b8a36876e021cb0f830c30584d1e7fcba70c14580b6902727c7bea58"
+    },
+    "d14_new": {
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "1d0482d8fe9ed451afe2a4a22c00b33c2a496b5b6ad510660e91daa68173421a",
+      "receipt_sha256": "0892c1b9fcd25ed6e0e7dbaacc44b83308459f97507e5bb6e70aa7840c404469",
+      "nodeids_sha256": "5fcba366aa8e0823b7bc2c0fe147d7ad8243f2f0c340f5c152b65fe6f80b1bad"
+    },
+    "d15_new": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "3e34cc121e5ad3df33de5fc1b2a513fe5488e2b40460d20135f5caa36cd74fe1",
+      "receipt_sha256": "c66fbde2eef9f35642594345ae2b8e0c391785c5e6b732a74c01a2f0dfd4fef4",
+      "nodeids_sha256": "6afae41e1e0ad82bc16cfb9e108d913b02299dfe1affbc0a0f55c4d1b738ef9b"
+    }
+  },
+  "scenarios": {
+    "valid": "VERIFIED",
+    "reject": "REJECT",
+    "truncated": "TRUNCATED_OUTPUT",
+    "over_budget": "BLOCKED_CONTEXT_BUDGET",
+    "audit_failure": "INFRASTRUCTURE_CENSORING",
+    "cleanup_failure": "INFRASTRUCTURE_CENSORING",
+    "count_failure": "INFRASTRUCTURE_CENSORING"
+  },
+  "freeze_sha256": "91b764b4a7ee99209fdbf03e1c375edeacb3e30b27010d44aa710582378a5c6a",
+  "code_hashes_sha256": "758761e17ed89370fc00979f4cd0b9b011cab0303e01f563a30a7f3e54848d91",
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "merged_junit": false,
+  "superseded_attempt_sha256": "9fcfc017cc9d3f843d8e50abca3d13c58dc899abd11312d5db17dc4f1ab4fdfc",
+  "rechecked": [
+    {
+      "suite": "c7_new",
+      "node": "test_native_success_with_exact_steps_and_resealed_tampering[path_after_read-5]",
+      "seconds": 30.0,
+      "timeout_seconds": 30,
+      "new_seconds": 18.097
+    },
+    {
+      "suite": "d11_new",
+      "node": "test_real_engines_synthetic_transport[1-empty]",
+      "seconds": 30.126,
+      "timeout_seconds": 30,
+      "new_seconds": 17.82
+    },
+    {
+      "suite": "d11_new",
+      "node": "test_real_engines_synthetic_transport[5-empty]",
+      "seconds": 30.0,
+      "timeout_seconds": 30,
+      "new_seconds": 17.83
+    },
+    {
+      "suite": "d13cr1_new",
+      "node": "test_d13cr1_sdk[2]",
+      "seconds": 30.038,
+      "timeout_seconds": 30,
+      "new_seconds": 17.713
+    }
+  ],
+  "synthetic": {
+    "test_full_sdk_10_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "1b159f16cbb0c9076fa526b00e19aba9f2c0f58c83aaba3aa866482775c19619",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_11_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "68087280ec0436ecbdf123939e5821e266ae91017a40aac3d467357a2920cc71",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_12_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "065324052542f81a45e5d18015e69abc77b85214adb8ed2dcbe5763e9daf575a",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_13_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "64b05a9f0bf7e4fa2af51824ffcd818fab2a559644e06911c39f23d9516523e1",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_14_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "385b37134fefddcbb395329281d0e302407dcd75d41b24b28c7b7862c5fb48b8",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_15_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "356faba65f7814ece2888acdaa4c5b6a273ebc5329e3f3a51f30172032c4f886",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_16_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "e4c56441600b5a3a8e973631dff99dd8ed83d574bc5b4129037840ecae8054d8",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_17_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "a085507f7c053a358aa16293d5dd315f3a4cde372b052153434a44ca08bb73b6",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_18_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 2,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "0f51fd79f413a1bfad7c4503e63a049049be977eeb0a468072d8cab4303042a3",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_19_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 4,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "00b71a7a363449b5c6086d9cf3433a44432b590b5bfcb3b909697eddb6d96a9a",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_1_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 4,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "b9ac36d9e386397fba79d42435a728e98bf061790256c9bc5f5cd96a7a608586",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_20_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "dee148d6ace55607e15e6e88fd51af4f7a9875a00ed8e3b67476fcb6ca324817",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_21_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 4,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "a0ae8f2ce5c7baaa98d48847118a2438b48a8e67e34cef0ba843a3635726399b",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_22_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 2,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "39d3650581a79aeea707c19acd117656f60f2bafffb98fb8dddefdca90f22efd",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_23_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 4,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "143b55abec5b03624b6e06090a9c4075f45034af9e0190744fc92298b30fe649",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_24_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 2,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "01be71207cd745f14bd2f0515547c9fa058791b9cbfb609cff0fd0abbc48135d",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_2_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 2,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "07da97577247888902ddb61a968a6c1b2050c395223fc3381f05494809a5032a",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_3_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 4,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "1458e4d55432caa0a4f8437ff315a19f2529e8db7363f272c45d8caea4ff5590",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_4_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 2,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "ab017099fc2a613ffefb579e9f294d457799a5793a0d6754b349f96a7000c9a0",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_5_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 4,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "022cef4c8c9c875622bc8faf195e35367d847a102fb96c8aba94b01b82fd2be2",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_6_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "7c8f43327296893845ec8e83f9103d8a6b7c3f9cd228240b5cfdf263a6d3416a",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_7_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "b31176c954eaffe28f2e23ac5780a91835c8e55123bd19f9308f671dfb745adf",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_8_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 2,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "f39469e123fceb370b4faebf6847f5c8f67c54e7879b1fd513bbc16450cf08e9",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_full_sdk_9_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "filtered_records"
+      ],
+      "including_transitive": [
+        "filtered_records",
+        "records"
+      ],
+      "dispatches": 3,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        },
+        {
+          "role": "final",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 1
+        }
+      },
+      "root_sha256": "9e2cb39677f7c46a62d09e834d8d81e9a8f74138edd441a73e1d4983b6b1e0d1",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      }
+    },
+    "test_nonbinary_final_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [
+        "records"
+      ],
+      "including_transitive": [
+        "records"
+      ],
+      "dispatches": 4,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "8fdae241d791dc903bf67b86433ae3383dee845fab354aa4254f1d901c3cf6ff",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": null,
+        "REPLAN": 1
+      }
+    },
+    "test_nonbinary_truncated_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [],
+      "including_transitive": [],
+      "dispatches": 0,
+      "exact_epr_measurements": [
+        {
+          "role": "planning",
+          "tokens": 6656,
+          "reason": "admitted"
+        }
+      ],
+      "operations": {
+        "EPR": {
+          "tools": [],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "ac4f1695ac257bd6bdc2ee024dfa8e0983056bf5cd56dd3bf1ba5d4a9de53c9b",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": null,
+        "REPLAN": 1
+      }
+    },
+    "test_nonbinary_window_0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": true,
+      "direct": [],
+      "including_transitive": [],
+      "dispatches": 0,
+      "exact_epr_measurements": [],
+      "operations": {
+        "EPR": {
+          "tools": [],
+          "reads": 0,
+          "identical_filter_recomputations": 0
+        },
+        "CONTINUE": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        },
+        "REPLAN": {
+          "tools": [
+            "read_csv",
+            "filter_records",
+            "filter_records",
+            "aggregate_records",
+            "aggregate_records"
+          ],
+          "reads": 1,
+          "identical_filter_recomputations": 0
+        }
+      },
+      "root_sha256": "182d8a288ea05a85dc3ae9bb46d90ce5e42308b6a4a18566a33834d58be6d1ef",
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": null,
+        "REPLAN": 1
+      }
+    },
+    "test_source_only_early_D15_NO_0": {
+      "source_tools": [
+        "filter_records"
+      ],
+      "source_reason": "D15_NO_PRIOR_PUBLIC_RECORDS",
+      "filter_index": 1,
+      "triggered": true,
+      "eligible": false,
+      "root_sha256": "23cdc8d46c672e8bcfb4e0bcbde661e26862870343c61ddf3ac3bd05efb59bfd",
+      "labels": {}
+    },
+    "test_source_only_none_SOURCE_M0": {
+      "source_tools": [
+        "read_csv",
+        "read_csv",
+        "read_csv"
+      ],
+      "source_reason": "SOURCE_MODEL_REQUEST_LIMIT_NO_CP",
+      "filter_index": 1,
+      "triggered": false,
+      "eligible": false,
+      "root_sha256": "03ec6042a9a34d2c1ad000c445acf3de43ef59fc4804884b30a65b48907c89b0",
+      "labels": {}
+    },
+    "test_source_only_subset_INEXAC0": {
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "INEXACT_RECORDS_AT_FILTER_1",
+      "filter_index": 2,
+      "triggered": true,
+      "eligible": false,
+      "root_sha256": "dbc71b0100c2242f5d5b1c52e4789c3b3eeb35bc0cee0fa0b996ce6c41553f2f",
+      "labels": {}
+    }
+  }
+}

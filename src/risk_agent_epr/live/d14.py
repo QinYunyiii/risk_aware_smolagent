@@ -150,10 +150,13 @@ def recovery(rows: list[dict]) -> dict:
                 replan_only_rate=n["001"]/failed if failed else None)
 
 
-def summarize(result: dict, rows: list[dict], group: Callable) -> None:
+def summarize(result: dict, rows: list[dict], group: Callable, *, faults=SCHEDULE,
+              previous_failures: int = 3, extra_strata=(), annotate=None) -> None:
     def attach(summary: dict, subset: list[dict]) -> dict:
         info = recovery(subset)
         require(info["total_binary"] == summary["complete_binary_triples"], "d14_triples")
+        if annotate is not None:
+            annotate(summary, subset)
         summary["recovery"] = info
         return summary
 
@@ -162,7 +165,8 @@ def summarize(result: dict, rows: list[dict], group: Callable) -> None:
         ("by_template", list(result["by_template"]), [r["template"] for r in rows]),
         ("by_input_rows", ["12", "16"], list(map(str, ROWS))),
         ("by_block", ["1", "2"], ["1"] * BLOCK + ["2"] * BLOCK),
-        ("by_fault", list(MESSAGES), SCHEDULE),
+        ("by_fault", list(dict.fromkeys(faults)), faults),
+        *extra_strata,
     ):
         groups = result.setdefault(field, {})
         for key in keys:
@@ -171,7 +175,7 @@ def summarize(result: dict, rows: list[dict], group: Callable) -> None:
     blocks = [s["recovery"] for s in result["by_block"].values()]
     evaluable = not result["pending"] and all(b["control_failures"] for b in blocks)
     result["independent_recovery"] = dict(
-        label_order=list(ORDER), previous_control_failures=3,
-        more_control_failures=overall["control_failures"] > 3 if not result["pending"] else None,
+        label_order=list(ORDER), previous_control_failures=previous_failures,
+        more_control_failures=overall["control_failures"] > previous_failures if not result["pending"] else None,
         positive_in_both_blocks=all(b["rescue_net"] > 0 for b in blocks) if evaluable else None,
         evaluable=bool(evaluable), descriptive_only=True)

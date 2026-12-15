@@ -1,0 +1,200 @@
+{
+  "status": "BLOCKED",
+  "concurrent_groups": 12,
+  "freeze_sha256": "91b764b4a7ee99209fdbf03e1c375edeacb3e30b27010d44aa710582378a5c6a",
+  "suites": {
+    "main": {
+      "tests": 481,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "7bc66aec9bea3af97bc2b35e6f0f6965b20870625a91aef414b4f2a69bd9d065",
+      "junit_sha256": "796e9bbf567f98e6adce2b2fce1c41fc4eff5868b5bbbbe07f24341731fcc4c8",
+      "console_sha256": "846937907739a5f6044ced1ca42eb1ab924823f5077d143be2344a3659d460a9"
+    },
+    "provider": {
+      "tests": 16,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "cc638e8e0e82bcdfc15627b3d577b3a9310b8bfc7af153169513a3b68d24b029",
+      "junit_sha256": "59d7f4402fa956776bb5c679f9ea1bef5b9594ed4abde94e438c023c00161502",
+      "console_sha256": "5991210c9591cc909817fe0e5d4f2856d9f57ee5802eddbae620185e94d85305"
+    },
+    "c5_regression": {
+      "tests": 141,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "b6f464f196cabc7a320e9e2ffbee37462fdb5e9c2f31321d151a2d27e770912c",
+      "junit_sha256": "74ad2e7b8cc9a56a412b4c726f502d4c6afdfd4d893e8ae879946f0fd3c337e9",
+      "console_sha256": "70d593058fab8b4bc5ebd260acf8e50ce472b1178a37ef04ede9183679114704"
+    },
+    "c6_new": {
+      "tests": 91,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "753758403453f7de0ebce1235a7776f6abf1fcb3c49311a296c7c1e4b8330c83",
+      "junit_sha256": "e341843fc84ceb6abe8f723624f89b3a6ec484e559a650e69fb61baf97ae8609",
+      "console_sha256": "a52d3da81ed7d6da87acd3ed8cc04732d8c33e6634bebe07d538d6b8c7661b93"
+    },
+    "remote_new": {
+      "tests": 71,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "1a5e6f91667dade36f0afa0466b5114997634d1a94763d12946d9cdf3e1f056e",
+      "junit_sha256": "68f3d9423d0ef3bf920043dbf8e9caa58d52b45adfcdb249e5c62a6ea595e2ec",
+      "console_sha256": "792688761524372e23ea2d46ff79e19f321b61231b5b0e532f4d168757fccf24"
+    },
+    "c7_new": {
+      "tests": 46,
+      "failures": 1,
+      "exit_code": 1,
+      "receipt_sha256": "75c0be40d9cc6c3fb670e8f84d9a17bb804c2ab196e7e82ff7e8f13a9fd97d6d",
+      "junit_sha256": "bc7cf9d5b362b8ba1558d46594880f8c31300c2d531d4e1cd11a911acebdc3f4",
+      "console_sha256": "6e3c5cd7b9d534919ec67f4999338949e62cc13eb5df53bffe67ae89d50f82a5"
+    },
+    "c9_new": {
+      "tests": 40,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "732d8899da7f64ce3b5c519aa388610136409b46e387060e7305dda62ad2f6a5",
+      "junit_sha256": "8308fa307521242b2d5550782e7ef0727d8e48f0e7ff3ac7a931da0c2e0288ca",
+      "console_sha256": "a465e965f713457ebfd93b00e2e46302aca61fee36d73bb167e42e8ab2ef4398"
+    },
+    "c10_new": {
+      "tests": 43,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "cee992376aac631a55fcdf347bc0bd4e278be5efa2cfe3ed99b1f20e1fa712e8",
+      "junit_sha256": "784eccd2f3fc5c2285e27d51e1c1fabd9be70ffdc5c03f5cf600f03e02099cc3",
+      "console_sha256": "4ccfdcf5ffb3cd77a33e7c998e3178a42f4748b3fb6f277e5e2331da8719923d"
+    },
+    "d11_new": {
+      "tests": 41,
+      "failures": 2,
+      "exit_code": 1,
+      "receipt_sha256": "d5c16b60fd544827623ddbfaba2f25907bdf661b556f6aeb97d01ec462978467",
+      "junit_sha256": "b6adb8b28a1ecb1e037bbb1f0364c1bda1097dabe0b496e5839b45d809413dad",
+      "console_sha256": "6bb11ed701484b750cfd94a2281e91de5bb707b7eabbdc6d0a7ec5919963d79d"
+    },
+    "d11b_new": {
+      "tests": 67,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "729c61ebc94f9a5d598c7edbfed073556ea077c6c32f1edd29561519d6e4bb73",
+      "junit_sha256": "c172f7962464df9907620e9a01bbfdaec5ac3f977ad7d6c5314a186351d1d068",
+      "console_sha256": "78695f820e72a401e1cf0831d5c7ad65d371cccd69fe23d0c54a4680b8eff6d1"
+    },
+    "d12_new": {
+      "tests": 30,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "150a3f678a812ae4ef3bfcc1588e834b7aa391748f60c0d0b306cf67e93953b2",
+      "junit_sha256": "14f4eac1dff913d349875c1e848af2fd49501df1209789ee9a6ff08d2cf1de4d",
+      "console_sha256": "250a8a84eaccd4d6041ad29deab0ce8d3363249dada1beefc42e4e1eddf1ba82"
+    },
+    "d13_new": {
+      "tests": 55,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "eb1b20f8df6652b102905ffc7ca685a11348b06d21f1eceb6298227af2c7bf3b",
+      "junit_sha256": "cf35c1de6d4264f112947ea9df0b528d416c2bb2b47a4230a2c72fce4b6908b7",
+      "console_sha256": "ff61de30acbc9ff67296409a60992de4c9b4618dd621a041154ef995f4892000"
+    },
+    "d13b_new": {
+      "tests": 76,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "b47a48b2f394b26c360c902324835364e1224673a5805c9d282fea0648a6fc10",
+      "junit_sha256": "e2c0e68ffe203a3af18c1bb7706524a5004997119f480dfb5a1343c68c7af755",
+      "console_sha256": "9ba2e8918ef2e4cd52723e75b4776fbcb06823df97d9a1c149ca5d08c98fdeb7"
+    },
+    "d13b_repair": {
+      "tests": 8,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "b7ac714bfb3b8f146c81c3293d283bd5cea26d74d36d00c4543a6f6064f71fc5",
+      "junit_sha256": "541d069050870d50f66025455055db65a5cc7965f7b9877f58dce0583e595e20",
+      "console_sha256": "cb40ffd5e77d0a7bee27acdc248ed7cdbf81a8eb09eebb13368f79d2b47c3c4f"
+    },
+    "d13c_new": {
+      "tests": 38,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "5191403818fcbdd11a4ed2176d9e6ff5f3c2257cef32d96b402af95bae37583c",
+      "junit_sha256": "96299f84409780a941aada7405c553a50f21804efa901440cc738bb693dfe3cc",
+      "console_sha256": "1ef8863bd28db80ba5cd3259666e27363cc2e608e5d974bcf7210beaf798c629"
+    },
+    "pilot_delegation": {
+      "tests": 28,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "e83c39ce35210dd616bb2bcfe7ba76c067fe2c0ab2bbdce549b92b9939bf5506",
+      "junit_sha256": "a70679fae9ac710829a6b532924c8738fa6f6380b9c39d3144e6776f9596dc81",
+      "console_sha256": "5e0da8967672a82566a10ede132bef5b1a361cca1653ac03a0585284e92b078d"
+    },
+    "d13cr1_new": {
+      "tests": 34,
+      "failures": 1,
+      "exit_code": 1,
+      "receipt_sha256": "6507a4165f0a7b5ea7a494d02a337697dc246c561be298ce0d3b52f33c1c17b3",
+      "junit_sha256": "3dbbcd70d1a2f5b116d5fe05a6ffcc9f7cdcc7782830492e9b0c48bdfa74c40f",
+      "console_sha256": "bc93dce374a00b2822a383102090d250caa03eca2786330c3e3e51950d7906af"
+    },
+    "d13cr2_new": {
+      "tests": 37,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "549e7314a4e771b4268dbc872cf02f069568438afc20507ba8c98110732eea4c",
+      "junit_sha256": "308806f0ec6b787de7c00a943531a6a7f3a06e5efc47ceba9ae5838cb90a1404",
+      "console_sha256": "ca052ab9140dd1c352efdb413d080bffeb9a9d7446b7f8406ea34ea8cb3a810a"
+    },
+    "d14_new": {
+      "tests": 70,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "a4faa8b77da8883f31e131954aef62f2e9cadac8c97b624af332a853dec00077",
+      "junit_sha256": "24cfffc23e8f5fafec8b9895ac9cd9fb9e78523793884c11bce48fe9491f61ad",
+      "console_sha256": "3e59e417b17eadefb2be58d2e46f1c14d269ebdae493439955c3e17a2eed1054"
+    },
+    "d15_new": {
+      "tests": 58,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt_sha256": "6d6b76f531dbca6bf4ae94e25763450550c495a12c26e105e1951ca5dd2d4098",
+      "junit_sha256": "3d277ade70608d6f674f73c3c371aed3cbd0090cea0c0352cca879602d614cca",
+      "console_sha256": "fddc892008d285029b9d04551e2200fbdeda5333f8b08c192e9587da377d1109"
+    }
+  },
+  "failed_nodes": [
+    {
+      "suite": "c7_new",
+      "node": "test_native_success_with_exact_steps_and_resealed_tampering[path_after_read-5]",
+      "seconds": 30.0,
+      "timeout_seconds": 30
+    },
+    {
+      "suite": "d11_new",
+      "node": "test_real_engines_synthetic_transport[1-empty]",
+      "seconds": 30.126,
+      "timeout_seconds": 30
+    },
+    {
+      "suite": "d11_new",
+      "node": "test_real_engines_synthetic_transport[5-empty]",
+      "seconds": 30.0,
+      "timeout_seconds": 30
+    },
+    {
+      "suite": "d13cr1_new",
+      "node": "test_d13cr1_sdk[2]",
+      "seconds": 30.038,
+      "timeout_seconds": 30
+    }
+  ],
+  "omitted_suites": [
+    "c8_new",
+    "d12r1_new"
+  ],
+  "tests_executed": 1471,
+  "real_network_operations": 0,
+  "production_nonce_claims": 0
+}

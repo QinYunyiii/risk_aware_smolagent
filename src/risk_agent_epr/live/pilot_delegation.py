@@ -9,7 +9,7 @@ import re
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import _check_file
 from .c6_offline import read
-from .contracts import D14, require, sha, timed_pilot
+from .contracts import D14, D15, require, sha, timed_pilot
 from .pilot import batch_limits, checked_size
 
 MODE = "DELEGATED_LOCAL_PROJECT_NOT_INDEPENDENTLY_SIGNED"
@@ -17,6 +17,8 @@ SOURCE = "local_project_delegation"
 POLICY = Path("runs/phase2_pilot_delegation/worker0.json")
 MAX_TASKS = 24
 D14_POLICY = POLICY.with_name("d14.json")
+D15_POLICY = POLICY.with_name("d15.json")
+D15_CONTROLS_SHA256 = "bc69416e1ab4a45e4dc9d6ffddc16b8fa02f84cf6a83a642501c507976b0b6f2"
 # The approved D14 schedule and tool response rules replace just two D13-C controls.
 D14_CONTROLS_SHA256 = "c396bd46d246d6a9c2b560d96c2bac4e65547b7728ba7c67a8d2e042ff4fe7b8"
 # D13-C controls, excluding the roster, execution IDs and release commit.
@@ -44,6 +46,13 @@ def d14_record(root: Path, parent: str, instruction_sha256: str) -> dict:
             "controls_sha256": D14_CONTROLS_SHA256, "tasks": 24, "batches": 1}
 
 
+def d15_record(root: Path, parent: str, instruction_sha256: str) -> dict:
+    from .d15 import INPUTS_SHA
+    return {**policy_record(root, instruction_sha256), "schema": "pilot_delegation_d15_v1",
+            "stage": D15.stage, "parent_policy_sha256": parent, "input_index_sha256": INPUTS_SHA,
+            "controls_sha256": D15_CONTROLS_SHA256, "tasks": 24, "batches": 1}
+
+
 def active_policy(root: Path, stage: str | None = None) -> str:
     path = root / POLICY
     require(path.is_file(), "delegation_absent_or_revoked")
@@ -53,13 +62,15 @@ def active_policy(root: Path, stage: str | None = None) -> str:
     require(isinstance(value, dict) and
             canonical_hash(value) == canonical_hash(policy_record(root, value.get("instruction_sha256", ""))),
             "delegation_scope")
-    if stage == D14.stage:
-        extra = root / D14_POLICY
-        require(extra.is_file(), "delegation_d14_absent_or_revoked")
+    if stage in (D14.stage, D15.stage):
+        protocol, path, record = ((D15, D15_POLICY, d15_record) if stage == D15.stage else
+                                  (D14, D14_POLICY, d14_record))
+        extra = root / path
+        require(extra.is_file(), f"delegation_{protocol.namespace}_absent_or_revoked")
         _check_file(extra)
         scoped = read(extra)
         require(isinstance(scoped, dict) and canonical_hash(scoped) == canonical_hash(
-            d14_record(root, canonical_hash(value), scoped.get("instruction_sha256", ""))), "delegation_d14_scope")
+            record(root, canonical_hash(value), scoped.get("instruction_sha256", ""))), f"delegation_{protocol.namespace}_scope")
         return canonical_hash(scoped)
     return canonical_hash(value)
 
@@ -77,7 +88,7 @@ def bind(batch: dict, protocol, policy_sha256: str) -> None:
     require(timed_pilot(protocol) and batch["stage"] == protocol.stage and
             isinstance(policy_sha256, str) and bool(re.fullmatch(r"[0-9a-f]{64}", policy_sha256)), "delegation_protocol")
     size = checked_size(batch)
-    approved = D14_CONTROLS_SHA256 if protocol is D14 else CONTROLS_SHA256
+    approved = {D14: D14_CONTROLS_SHA256, D15: D15_CONTROLS_SHA256}.get(protocol, CONTROLS_SHA256)
     ids = {r["task"]["task_id"] for r in batch["roster"]}
     require(0 < size <= MAX_TASKS and len(ids) == size and ids.isdisjoint(batch["excluded_historical_task_ids"])
             and canonical_hash(batch["batch_limits"]) == canonical_hash(batch_limits(size))

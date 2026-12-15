@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
                         audited_planner_protocol, remote_protocol, require, sha)
 from .c6_remote_protocol import digest
 
@@ -27,25 +27,31 @@ def remote_suites(root,protocol=C6_REMOTE):
         groups['d12_new'] = ['tests/test_p2_d12.py']
     if timed_pilot(protocol):
         groups['d12r1_new'] = ['tests/test_p2_d12r1.py']
-    if d13_protocol(protocol) or protocol is D14:
+    if d13_protocol(protocol) or protocol in (D14, D15):
         groups['d13_new'] = ['tests/test_p2_d13.py']
-    if protocol in (D13B, D13C, D13CR1, D13CR2, D14):
+    if protocol in (D13B, D13C, D13CR1, D13CR2, D14, D15):
         groups['d13b_new'] = ['tests/test_p2_d13b.py']
         groups['d13b_repair'] = ['tests/test_p2_d13b_repair.py']
-    if protocol in (D13C, D13CR1, D13CR2, D14):
+    if protocol in (D13C, D13CR1, D13CR2, D14, D15):
         groups['d13c_new'] = ['tests/test_p2_d13c.py']
         groups['pilot_delegation'] = ['tests/test_p2_pilot_delegation.py']
-    if protocol in (D13CR1, D13CR2, D14):
+    if protocol in (D13CR1, D13CR2, D14, D15):
         groups['d13cr1_new'] = ['tests/test_p2_d13cr1.py']
-    if protocol in (D13CR2, D14):
+    if protocol in (D13CR2, D14, D15):
         groups['d13cr2_new'] = ['tests/test_p2_d13cr2.py']
-    if protocol is D14:
+    if protocol in (D14, D15):
         groups['d14_new'] = ['tests/test_p2_d14.py']
+    if protocol is D15:
+        groups['d15_new'] = ['tests/test_p2_d15.py']
     return groups
 
 
 def previous_suites(root, protocol):
-    if protocol is D14:
+    if protocol is D15:
+        path = root/'runs/phase2_p2_d14_offline/20261215_02/freeze/freeze.json'
+        require(sha(path) == '19b37b5734310a6375e346ceb7de03877c56b2b856504c0dc81d7c33cf5b68cc',
+                'D15_previous_freeze_changed')
+    elif protocol is D14:
         path = root/'runs/phase2_p2_d13cr2_offline/20261215_01/freeze/freeze.json'
         require(sha(path) == '5bd5c1bb30e0bd5eb765fec202b52a29073de0972e74edf4cadf79b97b300fe8',
                 'D14_previous_freeze_changed')
