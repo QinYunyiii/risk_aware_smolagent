@@ -4,6 +4,13 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-15 · P2-D15 已完成 24 项真实实验，EPR 独立恢复收益无法估计。**
+首次公开工具错误前已有成功记录的合格检查点共 19 个，另 5 项未到达指定故障位置。
+EPR 有 7 项计划输入超窗、7 项最终答案输入超窗、5 项计划解析失败，全部保留空标签。
+CONTINUE 和 REPLAN 各成功 6/19。完整三元组为 0，13 次 CONTINUE 失败均无法用于三方恢复比较。
+见[真实实验报告](docs/phase2/daily_reports/p2_d15_live_20261215_report.md)、
+[逐项明细](docs/phase2/audits/p2_d15_comparable_slots_20261215.json)和[离线登记](docs/phase2/daily_reports/p2_d15_offline_20261215_report.md)。
+
 **2026-12-15 · P2-D14 三类故障实验完成。EPR 总成功率领先，未观察到独立挽救。**
 首次读取超时、503、无进展各 8 项。24 个检查点均通过审计，EPR 成功 24/24，CONTINUE 和 REPLAN 各 20/24。
 4 次 CONTINUE 失败均被两种方法共同挽救。EPR 多成功的 4 项发生在 CONTINUE 已成功的任务上。
