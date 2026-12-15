@@ -1,0 +1,1564 @@
+{
+  "schema": "p2_d18_case_review_v1",
+  "batch_id": "p2_d18_20261215T171552Z_7f2f8c6c",
+  "execution_head": "9cf0169cfda49768ed97be5764e0888c205c1ffa",
+  "manifest_sha256": "347a7f85ca4b81c062119b48a97952560d3babcfcc234d6c2249ab8b7e477f10",
+  "private_report_sha256": "e7eb007d6c640926ebb71a1dbc6cdd16db7f002b1ead1221b1d1dcdc7b9b60cf",
+  "official_replay_sha256": "46b9960795f8378bbc855979b5fd72bae4f21501eca62d630cb84ebf46a5b985",
+  "verified_results_sha256": "ac286bd3e7b6e09beb169c730d766c673425267c3bea241be36c5140f49a8200",
+  "verification_script_sha256": "6ed96e163949d5060bce1161803b7c0fd45abb9ecfcc1c38037bfc796c06254c",
+  "slot_review_script_sha256": "8da8497e4733bb1f9e81c48d48d153d98e36d4ce889141d710798913741fc17e",
+  "approved_prompt_limit": 6656,
+  "nonbinary_preserved": true,
+  "counts": {
+    "model_requests": 256,
+    "live_meter_requests": 296,
+    "joint_tokens": 1094785,
+    "eligible": 20,
+    "complete_triples": 20,
+    "epr_model_requests": 40,
+    "epr_measurements": 40,
+    "epr_tools": 64,
+    "epr_rereads": 0,
+    "real_reuse_instances": 20,
+    "real_reuse_read_with_transitive": 20,
+    "real_reuse_filter_with_transitive": 8,
+    "entered_execution": 20,
+    "final_sent": 20,
+    "planning_sent": 20,
+    "planning_over_limit": 0,
+    "final_over_limit": 0,
+    "candidates_parsed": 20,
+    "valid_wire_schema": 20,
+    "candidates_inspected": 20,
+    "declared_exact_reuse_chain": 20,
+    "planned_reread_first": 0,
+    "source_also_dependency": 0,
+    "source_in_records_step": 0,
+    "steps_with_duplicate_source": 0,
+    "first_dependency_is_suggested": 20,
+    "no_checkpoint": 4
+  },
+  "categories": {
+    "VERIFIED": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "no_checkpoint": [
+      2,
+      8,
+      18,
+      24
+    ]
+  },
+  "pair_order": [
+    "CONTINUE",
+    "REPLAN"
+  ],
+  "pairs": {
+    "11": [
+      1,
+      3,
+      19,
+      21
+    ],
+    "01": [
+      5,
+      14,
+      23
+    ],
+    "10": [
+      4,
+      6,
+      10,
+      11,
+      13,
+      22
+    ],
+    "00": [
+      7,
+      9,
+      12,
+      15,
+      16,
+      17,
+      20
+    ],
+    "incomplete": []
+  },
+  "complete_binary_triples": 20,
+  "examples": [
+    {
+      "slot": 1,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "block": 1,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 12,
+      "model_requests": 14,
+      "joint_tokens": 62712,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": []
+      },
+      "root_sha256": "8ff46442a2dc8d22bfc9c3bfd1d587da01f700662ef162a65fcc7dbae090322d",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3395,
+          "wire_sha256": "4bf1c728234dd2ae739a63d3c056268cd33297c057722d64103cca3ec30763ec",
+          "headroom": 3261
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3600,
+          "wire_sha256": "a4e9a179dc4e3ff85293d97351fa77019a2122e15e2feaf3976a5ba6dac5f4d8",
+          "headroom": 3056
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 4,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 4,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 2,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "block": 1,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 16,
+      "model_requests": 3,
+      "joint_tokens": 9803,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "aggregate_records"
+      ],
+      "source_reason": "SOURCE_MODEL_REQUEST_LIMIT_NO_CP",
+      "eligible": false,
+      "statuses": {},
+      "labels": {},
+      "failed_checks": {},
+      "root_sha256": "8c11286acd0d42d203ba77b61d5ee58efa1ef4c607656d5c30e45fe88a2c53c7",
+      "category": "no_checkpoint"
+    },
+    {
+      "slot": 3,
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "block": 1,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 16,
+      "model_requests": 12,
+      "joint_tokens": 57475,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": []
+      },
+      "root_sha256": "d5cd3fd0ee66fb75c3dd41ddfd5842e11f0efcd20a2aed0544888176d755d8dc",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3482,
+          "wire_sha256": "51798c4f908535528b2b86db3647ceda7600a3fd6cbbb697ea13d1501a27f262",
+          "headroom": 3174
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3683,
+          "wire_sha256": "a92ffb0cf8c2b452b893c004251586e9f61c616da0a88e0ccb2fdf29fccbdc7a",
+          "headroom": 2973
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 4,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 4,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 4,
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "block": 1,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 12,
+      "model_requests": 12,
+      "joint_tokens": 47780,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "714b350899fd4bba9d322912ce932de10cbd7e7bff63dec797f3b2cacecd77a5",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3167,
+          "wire_sha256": "ff8871de22475b49561917915fe97a9100e2eba164526656078f086b56956c95",
+          "headroom": 3489
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 2944,
+          "wire_sha256": "0d6e1e7a7c31f70e4b537b05420e4e90749920c53407fca331d44b6809887be9",
+          "headroom": 3712
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 2,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 2,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 5,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "block": 1,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 12,
+      "model_requests": 13,
+      "joint_tokens": 56041,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": []
+      },
+      "root_sha256": "86b470ddd358ab2a38b0b9d5b4080da9bd444014874a277cc963e6b6401a5fa3",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3391,
+          "wire_sha256": "9596e2cbb3415229aa920479c7569192d83ce9d65333d5c5aab712cb72fbab0b",
+          "headroom": 3265
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3590,
+          "wire_sha256": "41ad34852b11b232fa059555ea3d33ede96128cdf4c8f84868f64bee9027be5b",
+          "headroom": 3066
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 4,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 4,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 6,
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "block": 1,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 16,
+      "model_requests": 13,
+      "joint_tokens": 55302,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "b797186d239b24baffe997015f51f3014599c903e86d47d665c3890e3bc9825c",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3125,
+          "wire_sha256": "9782486a3952430af8f94f78756a653f99c8d3adbeb468fb2adaef04e7170f2b",
+          "headroom": 3531
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3113,
+          "wire_sha256": "5602dc20b9a4d77ea3a3267f1bd227f3c0543a218b56e853e94961b72fec0bb5",
+          "headroom": 3543
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 7,
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "block": 1,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 16,
+      "model_requests": 11,
+      "joint_tokens": 49784,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "ea1c34ba9c0b289a05f4bf9207c7333ae18111b89408cd163a3a5bb895b16aaf",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3621,
+          "wire_sha256": "746d326df3db140cd63de85eb49ad45b4bea4e891c19029eb5943e5eebb524b3",
+          "headroom": 3035
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3619,
+          "wire_sha256": "8297e32b3c35dedd0a21bfcbf144d434eea90fbfaa912b4962c30efdc1f3536b",
+          "headroom": 3037
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 8,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "block": 1,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 12,
+      "model_requests": 3,
+      "joint_tokens": 9247,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "aggregate_records"
+      ],
+      "source_reason": "SOURCE_MODEL_REQUEST_LIMIT_NO_CP",
+      "eligible": false,
+      "statuses": {},
+      "labels": {},
+      "failed_checks": {},
+      "root_sha256": "62a75bcba809cb3371b37da9f3b670e28fc2f6138aacb7fed465aa8b0323f772",
+      "category": "no_checkpoint"
+    },
+    {
+      "slot": 9,
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "block": 1,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 12,
+      "model_requests": 10,
+      "joint_tokens": 40757,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "e444d91f68af9c76a2e18679f7354b9dc4ea8aa56300700dd2c012c6a2c96827",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3530,
+          "wire_sha256": "e88a449d68685689ca254e409ba3171778863ba1031864c0d305ec02125aa20e",
+          "headroom": 3126
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3524,
+          "wire_sha256": "8f5b24a6e362f4c4349dbe74bb4785120a6fa3ee904472467aa0b09ab40cab37",
+          "headroom": 3132
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 10,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "block": 1,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 16,
+      "model_requests": 15,
+      "joint_tokens": 68092,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "ab2c07fb3aceca76e014bf6b49ab686d473eb3e0d5909e0db558b5af7e18be4d",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3164,
+          "wire_sha256": "c824708a92b8425719a1a451e0737d9f5c4e9410f9007411b7259f3b4fd86726",
+          "headroom": 3492
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3151,
+          "wire_sha256": "f1c034247fae5aeea2039d409619a5850da52e736291eacf48d729929d466a3c",
+          "headroom": 3505
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 11,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "block": 1,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 16,
+      "model_requests": 12,
+      "joint_tokens": 55662,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "5462024cf2ca9a209c7cd9c068d2b3c8e7b882ce5fd3732a6620d1a2aa85ba1c",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3619,
+          "wire_sha256": "c3f92211dc85d32b2b385f61122717606060c77e0a275cfbd70b77acfeba3cb8",
+          "headroom": 3037
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3612,
+          "wire_sha256": "981c00c4e9be9b312e0ef35b478bdf70f30d22f83690286817860c4679d8b717",
+          "headroom": 3044
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 12,
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "block": 1,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 12,
+      "model_requests": 12,
+      "joint_tokens": 46411,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "54b9529a179ebb18b564b567333937bd9528c1c9f990ec7adfd77fdae03ad818",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3041,
+          "wire_sha256": "893ac3296d7ca8109211143da198c2d04a71d125b0101c4950f8cd78cbca1294",
+          "headroom": 3615
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3022,
+          "wire_sha256": "afa7018dd8bd05fa1e0f533afa0124f7fd5a3f4d01694bbb21e3c3f4dc0a03cb",
+          "headroom": 3634
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 13,
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "block": 2,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 12,
+      "model_requests": 12,
+      "joint_tokens": 51154,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "27c25f53f1c604e10fdfe10b905998634f78db411d83ad26990d8cefeea114af",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3537,
+          "wire_sha256": "406423fe5c83dee208cb439a9794e062aa90e8ba32c9ccdce728d89e79a885c5",
+          "headroom": 3119
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3526,
+          "wire_sha256": "6eb018e56767c0a2efbe0e09d70ab945a6c9907c593979562aa6ad33079b6d67",
+          "headroom": 3130
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 14,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "block": 2,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 16,
+      "model_requests": 13,
+      "joint_tokens": 55469,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": []
+      },
+      "root_sha256": "dcce26ae06d54aa0c19936deb576874d90fe7102f9c035ee6c95d527155df5ca",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3132,
+          "wire_sha256": "24647ec4396294584ff90cb1cc32d069866f991d77325513d399889f4b40624f",
+          "headroom": 3524
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3116,
+          "wire_sha256": "85d17c5ada573b50bb938af2fabce830307c46dbdd59e9f251c3c52275f6b0ca",
+          "headroom": 3540
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 15,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "block": 2,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 16,
+      "model_requests": 11,
+      "joint_tokens": 48719,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "58b53594c5e9c2c72c26b407cec1d4140d894526f3ce14e2dfd1805f82a58ef1",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3589,
+          "wire_sha256": "4c1db0598759f802eae868e35109d6ad3a78b31a72dc03926db9b57dd00f91ce",
+          "headroom": 3067
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3580,
+          "wire_sha256": "0ff84e904386a8a08862d773fff5642086ad10264cb6f8592382564729c2d144",
+          "headroom": 3076
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 16,
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "block": 2,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 12,
+      "model_requests": 12,
+      "joint_tokens": 45467,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "fee8efd1d72d2afc5961033e02c5154c75ff54de542099e4f0b12586d56c3215",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3044,
+          "wire_sha256": "4625cea4341ce4ca8049827c6a5ccbfe9348cdeb1aa0f9692cbc31b51f407a2e",
+          "headroom": 3612
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3027,
+          "wire_sha256": "cf01ce26cfa5686a21443f63cc209d8f0d30eb29c44b06e7a9aaf5a0086305a1",
+          "headroom": 3629
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 17,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "block": 2,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 12,
+      "model_requests": 11,
+      "joint_tokens": 45806,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "4bb7eb1456eada411a1520731d637b68f524d30b468919c3ae5f32a79dc89006",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3538,
+          "wire_sha256": "637aaaadce19471e68ba33f26345c3c6751a88abecd63c1ad2144aefd3f6f706",
+          "headroom": 3118
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3527,
+          "wire_sha256": "98217aa69ee9d595a0c20e7494999e5b788cb6cfbc5be840c9e9dc88511bbd19",
+          "headroom": 3129
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 18,
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "block": 2,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 16,
+      "model_requests": 3,
+      "joint_tokens": 9794,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "aggregate_records"
+      ],
+      "source_reason": "SOURCE_MODEL_REQUEST_LIMIT_NO_CP",
+      "eligible": false,
+      "statuses": {},
+      "labels": {},
+      "failed_checks": {},
+      "root_sha256": "79ec6cfe3b5d02e1abe59eec9bc27f6e34389914ba916ef550932861fb403786",
+      "category": "no_checkpoint"
+    },
+    {
+      "slot": 19,
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "block": 2,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 16,
+      "model_requests": 13,
+      "joint_tokens": 65256,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": []
+      },
+      "root_sha256": "cf7e9151126bd86928750edca0bf2ec0c6d7705672cca8265cfb8f064297fc1a",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3496,
+          "wire_sha256": "4c205b3fd114335968ee40187a1c601e277d5b716e1a805d07871c1bf32ca4bc",
+          "headroom": 3160
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3708,
+          "wire_sha256": "a75e2f77716658fededfc02e363675ba4d9e2b676995e3bd97a2d0afa9213b64",
+          "headroom": 2948
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 4,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 4,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 20,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "block": 2,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 12,
+      "model_requests": 12,
+      "joint_tokens": 45823,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "a770f963747a93266b897e10692cddc88caa53d288f65233ad931e3beed42b95",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3032,
+          "wire_sha256": "705acf75dfe1fcc31b7c595896487da4d1b752b2d4c1f10aa7f4c6d0f5f4d016",
+          "headroom": 3624
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3018,
+          "wire_sha256": "50cc7cdeee8962c3c406ae316c9ca370fe16bce2a0a76716d717104f5226a5d3",
+          "headroom": 3638
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 3,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 3,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 21,
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "block": 2,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 12,
+      "model_requests": 14,
+      "joint_tokens": 61482,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": []
+      },
+      "root_sha256": "6a3c3edf12d5aa96e5fcf1c5f1a16774f3a4d06c409b8eccb9e2a71cb17c4e65",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3380,
+          "wire_sha256": "4d75b62e56bf33b04bbdd4217711eb44b37bc56b2c0f05e97fe4ad1e67562a10",
+          "headroom": 3276
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3576,
+          "wire_sha256": "944226073855035c1e75a5391943a8ecdc551e8e470df4a9d15cf61df8d255a0",
+          "headroom": 3080
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 4,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 4,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 22,
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "block": 2,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 16,
+      "model_requests": 10,
+      "joint_tokens": 40849,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFIED",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFICATION_FAILURE"
+      },
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "CONTINUE": [],
+        "EPR": [],
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "root_sha256": "b6e8432f7c3f6ac634d5e518cc5e0d2a2f0dd1b7ef2ff96d5dfd8cd2d76a8b27",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3243,
+          "wire_sha256": "17a129f40bb5637b73a2e037fa07db0633f00dcaee510d2c536167100d9bf5c7",
+          "headroom": 3413
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3026,
+          "wire_sha256": "8227139c571d40d5e90c4ea0944e7ed10177b3e70b72e39311dcfed98873917f",
+          "headroom": 3630
+        }
+      ],
+      "suggested": [
+        "E0001",
+        "E0002"
+      ],
+      "dispatched_direct": [
+        "filtered_records"
+      ],
+      "tool_attempts": 2,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 2,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 23,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "block": 2,
+      "template": "iexp_data_twostage_threshold_total",
+      "rows": 16,
+      "model_requests": 12,
+      "joint_tokens": 56648,
+      "source_tools": [
+        "read_csv",
+        "filter_records"
+      ],
+      "source_reason": "ELIGIBLE",
+      "eligible": true,
+      "statuses": {
+        "CONTINUE": "VERIFICATION_FAILURE",
+        "EPR": "VERIFIED",
+        "REPLAN": "VERIFIED"
+      },
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ],
+        "EPR": [],
+        "REPLAN": []
+      },
+      "root_sha256": "2d55da956796c74cb5dd2ac333d85c19e51b3dbbf35118b69e15e84178ad86fc",
+      "decision": "ACCEPT",
+      "measurements": [
+        {
+          "role": "planning",
+          "sent": true,
+          "prompt_tokens": 3514,
+          "wire_sha256": "2e0665fe1841313020552a355f9fad94c3d1e0bfacaf9bca34d69aa0798d5764",
+          "headroom": 3142
+        },
+        {
+          "role": "final",
+          "sent": true,
+          "prompt_tokens": 3710,
+          "wire_sha256": "1bab982aaaefc99c0888b821097405db931e89828554d39f06f4c44dc06edb51",
+          "headroom": 2946
+        }
+      ],
+      "suggested": [
+        "E0001"
+      ],
+      "dispatched_direct": [
+        "records"
+      ],
+      "tool_attempts": 4,
+      "actual_rereads": 0,
+      "schema_valid": true,
+      "declared_exact_chain": true,
+      "read_first": false,
+      "proposed_steps": 4,
+      "duplicate_source_steps": [],
+      "source_on_records_steps": [],
+      "category": "VERIFIED"
+    },
+    {
+      "slot": 24,
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "block": 2,
+      "template": "iexp_data_dualpredicate_groupmean",
+      "rows": 12,
+      "model_requests": 3,
+      "joint_tokens": 9252,
+      "source_tools": [
+        "read_csv",
+        "filter_records",
+        "aggregate_records"
+      ],
+      "source_reason": "SOURCE_MODEL_REQUEST_LIMIT_NO_CP",
+      "eligible": false,
+      "statuses": {},
+      "labels": {},
+      "failed_checks": {},
+      "root_sha256": "4151dbe2d8f12b99893d24d2a069b7baeaa023fc7a0474053d406d00b84b1156",
+      "category": "no_checkpoint"
+    }
+  ],
+  "research_dataset_eligible": false
+}

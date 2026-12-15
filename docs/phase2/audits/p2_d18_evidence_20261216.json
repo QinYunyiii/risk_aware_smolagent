@@ -1,0 +1,514 @@
+{
+  "schema": "p2_d18_evidence_accounting_v1",
+  "scope": "post_run_engineering_diagnostic",
+  "manifest_sha256": "347a7f85ca4b81c062119b48a97952560d3babcfcc234d6c2249ab8b7e477f10",
+  "batch_id": "p2_d18_20261215T171552Z_7f2f8c6c",
+  "verified_sha256": "ac286bd3e7b6e09beb169c730d766c673425267c3bea241be36c5140f49a8200",
+  "slot_review_sha256": "7d217195c547152e9ba9edab5332694d6a12e436832dd3e082dde0ad2817d968",
+  "independent_script_sha256": "a1b7a1a8277c70d69471565b93e44fa7ceef8414c9e0abca26772bd3e1ca5ad9",
+  "closure_sha256": "8e22ceacb58aecd30e6228aeea0d7233d4ad5903dfebb40ff4dc1eb2211bdd90",
+  "live_prospective_refusals": 0,
+  "labels_changed": false,
+  "records_comparison": "Input row multiplicities against both public predicates. File-based aggregates excluded.",
+  "totals": {
+    "epr_exact_population_inputs": 32,
+    "metric_sum": 12,
+    "metric_row_count": 12,
+    "epr_final_step_matched_once": 20,
+    "epr_steps_4": 6,
+    "epr_original_plans": 20,
+    "epr_filter_calls": 32,
+    "CONTINUE_records_aggregates": 25,
+    "CONTINUE_different_record_multisets": 9,
+    "REPLAN_records_aggregates": 26,
+    "REPLAN_different_record_multisets": 17,
+    "source_limit_without_checkpoint": 4,
+    "metric_mean": 8,
+    "epr_steps_2": 2,
+    "REPLAN_slots_with_difference": 11,
+    "CONTINUE_slots_with_difference": 6,
+    "epr_steps_3": 12
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "label_order": "111",
+      "prefix_length": 1,
+      "charged_steps": 6,
+      "controlled_steps": 4,
+      "metric_calls": 2,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "38768f8ccdefca90dca402a483200d592547674ce666e5a536e0ae5cd292454c",
+      "inventory_hash": "8ff46442a2dc8d22bfc9c3bfd1d587da01f700662ef162a65fcc7dbae090322d",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "label_order": "111",
+      "prefix_length": 1,
+      "charged_steps": 6,
+      "controlled_steps": 4,
+      "metric_calls": 2,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "582ec6e01f4aa258edfb8273a9834826edc3dc8c46e5ed339e868e22d6d97037",
+      "inventory_hash": "d5cd3fd0ee66fb75c3dd41ddfd5842e11f0efcd20a2aed0544888176d755d8dc",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "label_order": "110",
+      "prefix_length": 2,
+      "charged_steps": 4,
+      "controlled_steps": 2,
+      "metric_calls": 1,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "ab9d2ede2a0337c97f1eb2f60be7ad7f4133381c0572f25d8d7e621d9c529965",
+      "inventory_hash": "714b350899fd4bba9d322912ce932de10cbd7e7bff63dec797f3b2cacecd77a5",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "label_order": "011",
+      "prefix_length": 1,
+      "charged_steps": 6,
+      "controlled_steps": 4,
+      "metric_calls": 2,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "ab3f096902e0bbb7c49a7f563dbd0405bdf77eb715dc9b22284fa4de8725f3b7",
+      "inventory_hash": "86b470ddd358ab2a38b0b9d5b4080da9bd444014874a277cc963e6b6401a5fa3",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 6,
+      "label_order": "110",
+      "prefix_length": 1,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 1,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "07c2d484d5c6b35f4470e68274ef6c28491cb29d1ced3a353f105b9ed07f72d8",
+      "inventory_hash": "b797186d239b24baffe997015f51f3014599c903e86d47d665c3890e3bc9825c",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 0,
+          "different_record_multisets": 0,
+          "path_aggregates": 1
+        }
+      }
+    },
+    {
+      "slot": 7,
+      "label_order": "010",
+      "prefix_length": 2,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 2,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "76cfa92309cef8fbda17d91cd45ecceffa9c3fb9f1a1449a6de7440960635056",
+      "inventory_hash": "ea1c34ba9c0b289a05f4bf9207c7333ae18111b89408cd163a3a5bb895b16aaf",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 9,
+      "label_order": "010",
+      "prefix_length": 2,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 2,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "a0f5909613ad82dc10f38503aadaafa76c925faa101113b08ba547ac82e23c37",
+      "inventory_hash": "e444d91f68af9c76a2e18679f7354b9dc4ea8aa56300700dd2c012c6a2c96827",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 10,
+      "label_order": "110",
+      "prefix_length": 1,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 1,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "9ad6258720717e66019fb1aad45fa94aa058eacaf468cef74b939e5bb1e69fde",
+      "inventory_hash": "ab2c07fb3aceca76e014bf6b49ab686d473eb3e0d5909e0db558b5af7e18be4d",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 1
+        }
+      }
+    },
+    {
+      "slot": 11,
+      "label_order": "110",
+      "prefix_length": 2,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 2,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "888963811f71c75bd7e2ecbc545acd009d1a8072edf35a81542eaffed6098107",
+      "inventory_hash": "5462024cf2ca9a209c7cd9c068d2b3c8e7b882ce5fd3732a6620d1a2aa85ba1c",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 12,
+      "label_order": "010",
+      "prefix_length": 1,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 1,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "a7d3bc811b1deed038faa995c0232940c4bb267e3936b17fdce91ea7cf220772",
+      "inventory_hash": "54b9529a179ebb18b564b567333937bd9528c1c9f990ec7adfd77fdae03ad818",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 13,
+      "label_order": "110",
+      "prefix_length": 2,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 2,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "9199d00fa425a43115dd89433c9987ad280e53fd6c9984bf5fe61ca52870a7cd",
+      "inventory_hash": "27c25f53f1c604e10fdfe10b905998634f78db411d83ad26990d8cefeea114af",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 14,
+      "label_order": "011",
+      "prefix_length": 1,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 1,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "d86db4fa15436c545a5050a31f17a222c56e1df366c6a9d5a34bc70afeff88d3",
+      "inventory_hash": "dcce26ae06d54aa0c19936deb576874d90fe7102f9c035ee6c95d527155df5ca",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 0,
+          "different_record_multisets": 0,
+          "path_aggregates": 1
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 15,
+      "label_order": "010",
+      "prefix_length": 2,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 2,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "1a6bb29a9244fa5ed1dce8cb7a566a8962cbaef5fd8b059cbf3126a68a995e87",
+      "inventory_hash": "58b53594c5e9c2c72c26b407cec1d4140d894526f3ce14e2dfd1805f82a58ef1",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 16,
+      "label_order": "010",
+      "prefix_length": 1,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 1,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "d63c76607628f5e888ac74d65583fe10fc8479bd10aaeb2eb82c7bca686c1fc3",
+      "inventory_hash": "fee8efd1d72d2afc5961033e02c5154c75ff54de542099e4f0b12586d56c3215",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 0,
+          "different_record_multisets": 0,
+          "path_aggregates": 1
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 0,
+          "different_record_multisets": 0,
+          "path_aggregates": 1
+        }
+      }
+    },
+    {
+      "slot": 17,
+      "label_order": "010",
+      "prefix_length": 2,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 2,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "d7ead7d607f8fe5250eb25ded10023a3bf0d9f455b889896e6d4ee55cb527884",
+      "inventory_hash": "4bb7eb1456eada411a1520731d637b68f524d30b468919c3ae5f32a79dc89006",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 19,
+      "label_order": "111",
+      "prefix_length": 1,
+      "charged_steps": 6,
+      "controlled_steps": 4,
+      "metric_calls": 2,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "3b73ab0f54397bdbd2562711e6016e49dc9f988caed1ec69052f02ae1411cfca",
+      "inventory_hash": "cf7e9151126bd86928750edca0bf2ec0c6d7705672cca8265cfb8f064297fc1a",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 20,
+      "label_order": "010",
+      "prefix_length": 1,
+      "charged_steps": 5,
+      "controlled_steps": 3,
+      "metric_calls": 1,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "23181b972034093683c9d070c39d313d266ec5766a741ef6179409970f456a41",
+      "inventory_hash": "a770f963747a93266b897e10692cddc88caa53d288f65233ad931e3beed42b95",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 0,
+          "different_record_multisets": 0,
+          "path_aggregates": 1
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 21,
+      "label_order": "111",
+      "prefix_length": 1,
+      "charged_steps": 6,
+      "controlled_steps": 4,
+      "metric_calls": 2,
+      "qualifying_rows": 4,
+      "unique_rows": 3,
+      "candidate_hash": "72b1d6f3b578f9398c64dd9dfa28fdc068925cefb2f10199fc0cc349b1ff88d4",
+      "inventory_hash": "6a3c3edf12d5aa96e5fcf1c5f1a16774f3a4d06c409b8eccb9e2a71cb17c4e65",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 22,
+      "label_order": "110",
+      "prefix_length": 2,
+      "charged_steps": 4,
+      "controlled_steps": 2,
+      "metric_calls": 1,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "f82591ecb2629242e40828a617b9180f520c875147aae579319f66b57d0741c4",
+      "inventory_hash": "b6e8432f7c3f6ac634d5e518cc5e0d2a2f0dd1b7ef2ff96d5dfd8cd2d76a8b27",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 1,
+          "path_aggregates": 0
+        }
+      }
+    },
+    {
+      "slot": 23,
+      "label_order": "011",
+      "prefix_length": 1,
+      "charged_steps": 6,
+      "controlled_steps": 4,
+      "metric_calls": 2,
+      "qualifying_rows": 5,
+      "unique_rows": 4,
+      "candidate_hash": "5e428feadbc891745464f86bbea8e3ca3bd42936287fc384de2b64113f110a53",
+      "inventory_hash": "2d55da956796c74cb5dd2ac333d85c19e51b3dbbf35118b69e15e84178ad86fc",
+      "ordinary": {
+        "CONTINUE": {
+          "aggregate_records_calls": 2,
+          "different_record_multisets": 2,
+          "path_aggregates": 0
+        },
+        "REPLAN": {
+          "aggregate_records_calls": 1,
+          "different_record_multisets": 0,
+          "path_aggregates": 0
+        }
+      }
+    }
+  ]
+}

@@ -4,6 +4,13 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-16 · P2-D18 真实多任务工程验证通过。**
+24 个新实例全部审计，20 项形成完整配对，4 项未取得合格检查点。EPR 的 20 条原始计划均一次通过并完成验证。
+10 项 CONTINUE 失败中，7 项只有 EPR 恢复，3 项 EPR 与 REPLAN 共同恢复。两个区组方向一致。
+复用受公开证据约束，结果限于本批两个已见模板。工具额度拦截在离线测试中通过，本批真实运行未触发。
+见[真实验证报告](docs/phase2/daily_reports/p2_d18_live_20261216_report.md)、
+[离线验收](docs/phase2/daily_reports/p2_d18_engineering_20261216_report.md)及[逐项证据](docs/phase2/audits/p2_d18_evidence_20261216.json)。
+
 **2026-12-15 · P2-D17 真实验证已停批，状态 BLOCKED。**
 24 项中前 19 项完成审计，第 20 项 CONTINUE 达到 6 次工具上限后，下一次派发被本地拦截并触发停批。最后 4 项未启动。
 16 个可比较检查点的计划输入均未超窗，但全部因过滤步骤多填 `source` 被拒绝。完整三元组为 0，EPR 恢复收益无法估计。
