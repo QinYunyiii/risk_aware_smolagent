@@ -1,0 +1,346 @@
+{
+  "engineering_checks": "PASS",
+  "suites": {
+    "main": {
+      "tests": 481,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "70ca6fddb225cc75037b71a36ad3d549e4c50c2797b2bfad79d7daa8374fb6c1"
+    },
+    "provider": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "19fab11733586144b34f1a8fe8f25613d09045626a19085fc36b0f250ee42ac4"
+    },
+    "c5_regression": {
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "178b0b319ecd2e414793b5361261b8592cac303c1525e96f351db0d83522f0f0"
+    },
+    "c6_new": {
+      "tests": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "ca87e389eee87acfecf2bb08280ca269e54afce8dd72e3261629be2519a33e61"
+    },
+    "remote_new": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "6f4d52c08a282ea402b2e9cfb735cccde42b26a44359e32e49058b610d1b1682"
+    },
+    "c7_new": {
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "57b7a15be22ca47c17458b899ac8aad573c52d22bd214e907d861f8d436f829e"
+    },
+    "c8_new": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f64cf1dd1322273c1a0b15a860d721040b0727abec23631926971f590a5c71d4"
+    },
+    "c9_new": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "5dff37d25b073ab783f21d3ebfeed24b0122801d6e544b07fd94ecc2af85391a"
+    },
+    "c10_new": {
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "8907e20adf7ab9cd9a8ef075d4286d6a935083d8f4b82034648a3f5545c78ef3"
+    },
+    "d11_new": {
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "7fdb6e89e2045471c15a75d5e1c2c08729011f4202b00324172772a8b7bae3c5"
+    },
+    "d11b_new": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "d671911397a323f7a77f025aeb49cd7d58ad9f9947718eba78851ecac8a30b4e"
+    },
+    "d12_new": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "5cf2a9041002409d4e9fd76e8d9a5b3d9c90378392f961ffe5c2a4edffa6b91e"
+    },
+    "d12r1_new": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "14e37ea4a91faa46aadd5f8a23934da6c480ff8a88390cc2dc3710aa8ad9ccec"
+    },
+    "d13_new": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "149a07c5df9251a996b51b29566b92b3a93bfeb29c1c276c87ae001fca0aab19"
+    },
+    "d13b_new": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "b5104c67edb344a0dada8bee4aeed9a7ec76fcf19cd51b31fb7e61c9d3287b07"
+    },
+    "d13b_repair": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "c3b29b9d7e19072752a8c91814d988886b51da0e5772ff8926a5febcbf5e986f"
+    },
+    "d13c_new": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "c0ea7ef2e7f08dd9e7570cdb6d72daf5da97b4aa03253a5d4d3bd7387912ae67"
+    },
+    "pilot_delegation": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "a2673f9865b710124dc8b86cbe33aae3effc08d6e1809d558eb16b4f829170b4"
+    },
+    "d13cr1_new": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f3665df847d8aeddff148d837edf7736115f226291aa3b33184a853584a3e20b"
+    },
+    "d13cr2_new": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "72f06110ab1707422ce73bed9349914a9347f11417c91e98cbabbc4ad0227e6e"
+    },
+    "d14_new": {
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "33ae29a3a6f3e39ca276ebc634dbfe6829a06c79da515ed9adb59caa4ffa279d"
+    },
+    "d15_new": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "8913cb037dfe4c48276b864b6d4d735f0d5e5427c7c4a2f3e220194c492cdea6"
+    },
+    "d16_new": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "9e3a58fe291a9e3e6cba2464eca49dd8e1d808eaf5e343ab17b1b4872745536c"
+    },
+    "d17_new": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "abee78a6e40c5486d074d01c9093ab33c5a565c4a09fd417eb9459bfe3e37068"
+    },
+    "d18_new": {
+      "tests": 83,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "3c083fadef4c471aa6a94d56a8972d38335edfb930a0cfe8f878785fb314c92c"
+    }
+  },
+  "scenarios": {
+    "valid": "VERIFIED",
+    "reject": "REJECT",
+    "truncated": "TRUNCATED_OUTPUT",
+    "over_budget": "BLOCKED_CONTEXT_BUDGET",
+    "audit_failure": "INFRASTRUCTURE_CENSORING",
+    "cleanup_failure": "INFRASTRUCTURE_CENSORING",
+    "count_failure": "INFRASTRUCTURE_CENSORING"
+  },
+  "freeze_sha256": "b07e4378cc7c57bd211ade8087a505788993a4e587d2bb4ff37704e7fc05ccac",
+  "code_hashes_sha256": "b607951e5ed305adb32fff07a9fd939fea839cae76f991b3536a692a3f59f8e4",
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "merged_junit": false,
+  "receipt_sha256": {
+    "main": "00caec698d60a6566f1bae498173fcacca26d1b2a9f21466f7f2eb2e15aac4d8",
+    "provider": "dd290821ca71abda3b6aaeb4a3d178ff1acc27e362728a14a8ad27a8caf610a2",
+    "c5_regression": "301aff458825571f4f2d725da2a4774b25b138e86f1f44b6749058d5eddb430e",
+    "c6_new": "72915a28b6ed3d8c9075d0be3a1152c94f755776952156261834da3bf548cf32",
+    "remote_new": "8e5a8084d54bd75de20fa933513d48e3c26e7522c7dcec1515bba6b5ba5bae16",
+    "c7_new": "4890a8520e43c0a3bae0f73242947dcae0c339a5b1855484901c3539e77be891",
+    "c8_new": "bda913885bfbe28fbd74bdf85567aaf42e8194c54aa54569bf8e0e7f2e44b67b",
+    "c9_new": "41a7615ce2a1c803bf3ef918f89ab35dc924a9b73dd773a1a5e64a0fb9f6bc24",
+    "c10_new": "768b32d4f5db7ae5a0e7baf300515ad2ecb4aa573b6470790cf3835fa1aef0a9",
+    "d11_new": "ca7061bf6bb4e68b56d01baedc2fa48d627c281c3142ba7d2c93cb72ad84731f",
+    "d11b_new": "68590af0e87a8b881f98fc5cd30113bc8a2061815bbfa360624ead193a98f015",
+    "d12_new": "1971b527c92bca9ee0716116f94350486fa027bb29490bc4d845ea71b6528cbc",
+    "d12r1_new": "5cb8686bf35786819d7345045f4270ba5e209ebce09a1814c12b9c72bac1fca2",
+    "d13_new": "42541c3e89d5f5dc31b74749964ecf9091568e98b704c15c434b8c51172f0092",
+    "d13b_new": "a0140fc9169930cb7c40fbf7b522d122c3aaad237bdce5d9ede24c3cf9ce7a4e",
+    "d13b_repair": "4fa5d1d44cb388d10560f8cda5559aa89accc88a896fbf5dcf8b144388c15a39",
+    "d13c_new": "0cb7ea1fb6f2a15c6927fa47c7ef2995dfa8a16253bb645ab6b9cba9f546ac73",
+    "pilot_delegation": "139ce38cee53423ecc27e71a59f22b094e75724035b10cd8cf8e4828ff20e2b1",
+    "d13cr1_new": "70a24ea97dad6b3ea1c4effdafbfbe7c411f9faf8893594389e8ff330184045a",
+    "d13cr2_new": "fa9a90564a666d2195dc48acc5865694702ebbb6afe8052ca5d4f366cbc7383a",
+    "d14_new": "9b10db71019fba7c0a3bed699afe9fa468469a4c873b35d57ec3cd738a7ba0d4",
+    "d15_new": "c781cd4e9218325142cc2f2c655403758cd6f5b546cfa83aeb033d7c5e431b11",
+    "d16_new": "99c64a1df9b5022d528ab1b10a17bf1f9d8b1772a4b38020278e6ef25eff99dd",
+    "d17_new": "63dbaf5969f5c35581cd7b2345067157ea08ad61f61266b1617d2024140c6d99",
+    "d18_new": "d57bdd0670fd5cbb4107f146937da2e4a7813e35bd7236b87f01e4bf64773f32"
+  },
+  "total_tests": 1707,
+  "new_nodeids": [
+    "tests/test_p2_d18.py::test_independent_batch_with_frozen_controls",
+    "tests/test_p2_d18.py::test_scoped_delegation",
+    "tests/test_p2_d18.py::test_cannot_expand[prompt]",
+    "tests/test_p2_d18.py::test_cannot_expand[budget]",
+    "tests/test_p2_d18.py::test_cannot_expand[contract]",
+    "tests/test_p2_d18.py::test_cannot_expand[input]",
+    "tests/test_p2_d18.py::test_cannot_expand[schedule]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[1]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[2]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[3]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[4]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[5]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[6]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[7]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[9]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[10]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[11]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[12]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[14]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[15]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[16]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[17]",
+    "tests/test_p2_d18.py::test_original_rejected_separate_synthetic_valid[19]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[count]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[attempts]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[boolean]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[duplicate]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[omit]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[group]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[column]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[input]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[chain]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[reread]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[predicate]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[step_id]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[obligation]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[prefix]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[answer]",
+    "tests/test_p2_d18.py::test_mutation_rejected_by_both_validators[source]",
+    "tests/test_p2_d18.py::test_metric_order_is_free_and_prefix_must_be_verified",
+    "tests/test_p2_d18.py::test_full_transport[1]",
+    "tests/test_p2_d18.py::test_full_transport[2]",
+    "tests/test_p2_d18.py::test_full_transport[3]",
+    "tests/test_p2_d18.py::test_full_transport[4]",
+    "tests/test_p2_d18.py::test_full_transport[5]",
+    "tests/test_p2_d18.py::test_full_transport[6]",
+    "tests/test_p2_d18.py::test_full_transport[7]",
+    "tests/test_p2_d18.py::test_full_transport[8]",
+    "tests/test_p2_d18.py::test_full_transport[9]",
+    "tests/test_p2_d18.py::test_full_transport[10]",
+    "tests/test_p2_d18.py::test_full_transport[11]",
+    "tests/test_p2_d18.py::test_full_transport[12]",
+    "tests/test_p2_d18.py::test_full_transport[13]",
+    "tests/test_p2_d18.py::test_full_transport[14]",
+    "tests/test_p2_d18.py::test_full_transport[15]",
+    "tests/test_p2_d18.py::test_full_transport[16]",
+    "tests/test_p2_d18.py::test_full_transport[17]",
+    "tests/test_p2_d18.py::test_full_transport[18]",
+    "tests/test_p2_d18.py::test_full_transport[19]",
+    "tests/test_p2_d18.py::test_full_transport[20]",
+    "tests/test_p2_d18.py::test_full_transport[21]",
+    "tests/test_p2_d18.py::test_full_transport[22]",
+    "tests/test_p2_d18.py::test_full_transport[23]",
+    "tests/test_p2_d18.py::test_full_transport[24]",
+    "tests/test_p2_d18.py::test_nonbinary[window]",
+    "tests/test_p2_d18.py::test_nonbinary[final]",
+    "tests/test_p2_d18.py::test_nonbinary[truncated]",
+    "tests/test_p2_d18.py::test_nonbinary[extra_field]",
+    "tests/test_p2_d18.py::test_nonbinary[missing_metric]",
+    "tests/test_p2_d18.py::test_nonbinary[underestimate]",
+    "tests/test_p2_d18.py::test_nonbinary[failed_input]",
+    "tests/test_p2_d18.py::test_prospective_refusal[CONTINUE-1]",
+    "tests/test_p2_d18.py::test_prospective_refusal[REPLAN-2]",
+    "tests/test_p2_d18.py::test_service_errors_are_not_budget_outcomes[error0]",
+    "tests/test_p2_d18.py::test_service_errors_are_not_budget_outcomes[error1]",
+    "tests/test_p2_d18.py::test_service_errors_are_not_budget_outcomes[error2]",
+    "tests/test_p2_d18.py::test_dispatch_is_atomic_and_fails_closed[multiple]",
+    "tests/test_p2_d18.py::test_dispatch_is_atomic_and_fails_closed[final]",
+    "tests/test_p2_d18.py::test_dispatch_is_atomic_and_fails_closed[pending]",
+    "tests/test_p2_d18.py::test_dispatch_is_atomic_and_fails_closed[failed]",
+    "tests/test_p2_d18.py::test_dispatch_is_atomic_and_fails_closed[overrun]",
+    "tests/test_p2_d18.py::test_dispatch_is_atomic_and_fails_closed[step]",
+    "tests/test_p2_d18.py::test_dispatch_is_atomic_and_fails_closed[legacy]"
+  ],
+  "test_groups": [
+    [
+      "d16_new",
+      "d15_new",
+      "c7_new",
+      "pilot_delegation",
+      "provider",
+      "c9_new"
+    ],
+    [
+      "d14_new",
+      "d11_new",
+      "c8_new",
+      "d13b_repair",
+      "c6_new"
+    ],
+    [
+      "d13b_new",
+      "main",
+      "c5_regression",
+      "c10_new",
+      "remote_new"
+    ],
+    [
+      "d13c_new",
+      "d13cr2_new",
+      "d11b_new"
+    ],
+    [
+      "d13cr1_new",
+      "d13_new",
+      "d12_new",
+      "d17_new"
+    ],
+    [
+      "d18_new",
+      "d12r1_new"
+    ]
+  ]
+}

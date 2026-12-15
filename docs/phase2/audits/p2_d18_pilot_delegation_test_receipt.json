@@ -1,0 +1,12 @@
+{
+  "suite": "pilot_delegation",
+  "exit_code": 0,
+  "freeze_sha256": "b07e4378cc7c57bd211ade8087a505788993a4e587d2bb4ff37704e7fc05ccac",
+  "code_hashes_sha256": "b607951e5ed305adb32fff07a9fd939fea839cae76f991b3536a692a3f59f8e4",
+  "nodeids_sha256": "2479568848e6aeccce3b5bb679f9214942f3157cf536f64d463ec361f20ea2f6",
+  "junit_sha256": "a2673f9865b710124dc8b86cbe33aae3effc08d6e1809d558eb16b4f829170b4",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true
+}
