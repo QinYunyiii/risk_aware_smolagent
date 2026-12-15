@@ -20,6 +20,8 @@ from .d14 import BLOCK, ROWS, EVENTS, F1, F2, MESSAGES
 
 INPUTS = "docs/phase2/audits/p2_d15_feasibility_20261215.json"
 INPUTS_SHA = "8f04add749087197292c64f2f7104d1fbfc8aa9ec4172f7e3a5f78d4945aa9cc"
+D17_INPUTS = "docs/phase2/audits/p2_d17_inputs_20261215.json"
+D17_INPUTS_SHA = "ce20cfcea937c9476ad1075e842eb6b96dcca12163f7186c3dfe9d97ecd8ea92"
 SCHEDULE = (
     (F1, 1), (F1, 2), (F2, 1), (F2, 2), (F1, 1), (F2, 1),
     (F2, 2), (F1, 2), (F2, 2), (F1, 1), (F1, 2), (F2, 1),
@@ -58,15 +60,19 @@ def controls() -> dict:
 
 def check_roster(batch: dict) -> None:
     from .pilot import TEMPLATES
+    from .contracts import D15, D17
+    require(batch["stage"] in (D15.stage, D17.stage), "filter_sampling_stage")
+    current = batch["stage"] == D17.stage
+    namespace = D17.namespace if current else D15.namespace
     expected = controls()
     require(batch["input_row_counts"] == list(ROWS) and batch["block_sizes"] == [BLOCK, BLOCK]
-            and batch["input_index_sha256"] == INPUTS_SHA
+            and batch["input_index_sha256"] == (D17_INPUTS_SHA if current else INPUTS_SHA)
             and canonical_hash({k: batch[k] for k in expected}) == canonical_hash(expected), "d15_design")
     for slot, (row, (kind, index)) in enumerate(zip(batch["roster"], SCHEDULE, strict=True), 1):
         task = row["task"]
         template = TEMPLATES[(slot - 1) % 2]
         require(row["run_id"] == f"{batch['batch_id']}_{slot:02d}"
-                and task["task_id"] == f"d15_{template}_{slot:02d}" and task["split"] == "train"
+                and task["task_id"] == f"{namespace}_{template}_{slot:02d}" and task["split"] == "train"
                 and task["template_id"] == "iexp_" + template and row["fault_type"] == kind
                 and type(row["filter_index"]) is int and row["filter_index"] == index
                 and task["fault_config_hash"] == canonical_hash(configuration(kind, index))
@@ -79,12 +85,15 @@ def check_roster(batch: dict) -> None:
 
 def check_inputs(root: Path, batch: dict) -> None:
     check_roster(batch)
-    path = root / INPUTS
-    require(sha(path) == INPUTS_SHA, "d15_input_index")
+    from .contracts import D17
+    current = batch["stage"] == D17.stage
+    path = root / (D17_INPUTS if current else INPUTS)
+    require(sha(path) == batch["input_index_sha256"], "d15_input_index")
     approved = read(path)
-    require(approved["alternatives"]["early_and_late"]["schedule"] == batch["evaluator_only_fault"]["schedule"],
-            "d15_schedule_changed")
-    for row, spec in zip(batch["roster"], approved["candidates"]["roster"], strict=True):
+    schedule = approved if current else approved["alternatives"]["early_and_late"]
+    candidates = approved if current else approved["candidates"]
+    require(schedule["schedule"] == batch["evaluator_only_fault"]["schedule"], "d15_schedule_changed")
+    for row, spec in zip(batch["roster"], candidates["roster"], strict=True):
         t = row["task"]
         require(spec == dict(slot=row["slot"], template=t["template_id"].removeprefix("iexp_"),
             rows=ROWS[row["slot"]-1], n=t["instance_parameter_n"], task_hash=t["task_spec_hash"],

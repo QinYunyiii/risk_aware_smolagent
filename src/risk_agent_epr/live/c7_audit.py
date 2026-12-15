@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import MODE
 from risk_agent_epr.integration.planner import CandidateTool
-from .contracts import (C7, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy,
+from .contracts import (C7, D17, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy,
                         scoped_inference_protocol, planner_for, timed_pilot, sha)
 from .c6_offline import read
 
@@ -100,10 +100,14 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
     planning = wire[0]["context_wire"]
     if scoped_inference_protocol(protocol):
         _verify_public_binding(directory, inner, registered, wire[0], protocol)
+    if protocol is D17:
+        from .d17 import verify_requests
+        verify_requests(directory, grant, providers, registered["schema"], wire)
+    else:
+        require(canonical_hash(planning["tools"][:-1]) == grant["tool_schema_hash"], "C7_EPR_registry")
     declaration = planning["tools"][-1]["function"]
     require(declaration["name"] == CandidateTool.name and
-            declaration["parameters"]["properties"]["candidate"] == CandidateTool(registered["schema"]).inputs["candidate"]
-            and canonical_hash(planning["tools"][:-1]) == grant["tool_schema_hash"], "C7_EPR_candidate_declaration")
+            declaration["parameters"]["properties"]["candidate"] == CandidateTool(registered["schema"]).inputs["candidate"], "C7_EPR_candidate_declaration")
     prompt = planning["messages"][0]
     require(prompt["role"] == "system" and prompt["content"] == [{"type": "text", "text": prompt_text}]
             and grant["prompt_hashes"]["epr_candidate"] == inner["instruction_hash"] ==
@@ -136,11 +140,15 @@ def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: 
     context = SimpleNamespace(body=body, view=SimpleNamespace(**body["public_view"]))
     planner = planner_for(protocol)(Path(__file__).resolve().parents[3])
     schema = planner.bound_schema(context)
+    projection = frame["planning"]
+    if protocol is D17:
+        from risk_agent_epr.integration.d16_projection import encode
+        projection, _ = encode(projection)
     message = row["context_wire"]["messages"][1]
     require(digest(body) == registered["context_hash"] and frame["hashes"] == inner["context_hashes"]
             and digest(frame["planning"]) == frame["hashes"]["planning_projection_hash"]
             and message == {"role": "user", "content": [
-                {"type": "text", "text": "PUBLIC EPR CONTEXT\n" + canonical(frame["planning"])}]}
+                {"type": "text", "text": "PUBLIC EPR CONTEXT\n" + canonical(projection)}]}
             and canonical(schema) == canonical(registered["schema"]), "C8_public_declaration")
     candidates = [event["value"] for event in events if event["kind"] == "candidate"]
     require(len(candidates) == int("candidate_plan_hash" in inner) and

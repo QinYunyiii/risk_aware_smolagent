@@ -16,7 +16,7 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
 from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
@@ -109,7 +109,7 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
             str(n): _group([r for r in rows if counts[r["slot"] - 1] == n], recovery=True)
             for n in sorted(set(counts))
         }
-    if batch["stage"] == D15.stage:
+    if batch["stage"] in (D15.stage, D17.stage):
         from .d15 import summarize
         summarize(result, rows, _group)
     if batch["stage"] == D14.stage:
@@ -184,7 +184,7 @@ def extract_row(directory: Path, member: dict, audit: dict, *, protocol=D11) -> 
         labels[action], statuses[action] = label, branch["status"]
     require(labels == audit["verdict"]["raw_labels"], "pilot_labels_changed")
     fields = {}
-    if protocol is D15:
+    if protocol in (D15, D17):
         fields = {key: eligibility[key] for key in ("fault_type", "filter_index", "triggered_matching_faults", "source_reason")}
         require(all(fields[k] == member[k] for k in ("fault_type", "filter_index")), "d15_assignment")
     return dict(**fields, slot=member["slot"], template=member["task"]["template_id"], task_id=source["task_id"],
@@ -274,7 +274,7 @@ def review(root: Path, *, protocol=D11) -> dict:
     verify_scope(batch, protocol, scope, sha(root/protocol.manifest))
     _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
              protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope)})
-    if protocol in (D14, D15) and "delegation_sha256" in batch["entry"]:
+    if protocol in (D14, D15, D17) and "delegation_sha256" in batch["entry"]:
         _claims({protocol.namespace + ":delegation:" + scope["delegation_sha256"]: canonical_hash(scope)})
     if timed_pilot(protocol) and ((folder/"owned.json").exists() or (folder/"start_01.json").exists()
                                or (folder/"report.json").exists()):

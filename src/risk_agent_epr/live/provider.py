@@ -17,7 +17,7 @@ from risk_agent_epr.integration.context import build_context
 from risk_agent_epr.integration.context_budget import render_hash, wire_input, ContextBlocked
 from risk_agent_epr.integration.recorder import ResultRecorder, CandidateAuditFailure
 from .admission import SingleTaskParent
-from .contracts import require, planner_for, ROLE, remote_protocol, c6_protocol
+from .contracts import D17, require, planner_for, ROLE, remote_protocol, c6_protocol
 
 
 class SingleTaskProvider(D9Provider):
@@ -116,13 +116,19 @@ class SingleTaskProvider(D9Provider):
         self._require(self.phase == 'EPR' and self._dynamic_context is None
             and state.agent is self._agent and context.hashes['source_prefix_hash'] == self.batch.pair['source_prefix_hash']
             and context.view.view_hash == self.batch.manifest['task']['public_task_view_hash'], 'EPR_context_owner')
-        authoritative, _, _ = build_context(public_task=self.contract.public_task, agent=state.agent,
+        authoritative, prefix, _ = build_context(public_task=self.contract.public_task, agent=state.agent,
             runtime=state.runtime, tools=list(state.agent.tools.values()), checkpoint_id=self.batch.checkpoint.checkpoint_id,
             budget=state.budget.frame(planning=True, sync=False))
         self._require(authoritative == context, "planning_projection_not_bound_to_restore")
         self._epr_budget = state.budget
         schema = self.planner_type(self.root).bound_schema(authoritative)
-        tools = [*state.agent.tools.values(), CandidateTool(schema)]
+        if self.batch.protocol is D17:
+            from .d17 import request_contract
+            self._require(self.batch.manifest["epr_request_contract"] == request_contract(), "d17_request_contract")
+            self._prefix_ledger = prefix
+            tools = [state.agent.tools["final_answer"], CandidateTool(schema)]
+        else:
+            tools = [*state.agent.tools.values(), CandidateTool(schema)]
         self._expected_wire = typed_wire_tools(tools, self.contract)
         schema_hash = canonical_hash(schema)
         self._require(schema['properties']['checkpoint_id']['const'] == self.batch.checkpoint.checkpoint_id, 'dynamic_checkpoint_binding')
@@ -147,7 +153,15 @@ class SingleTaskProvider(D9Provider):
                 self._require(self._dynamic_context is not None, "dynamic_schema_not_registered")
                 self._require(canonical_hash([serialize_chat_message(m) for m in current]) ==
                         self.batch.pair["source_prefix_hash"], "source_prefix_changed")
-                current = planning_messages(self._dynamic_context, self.planner_type.prompt)
+                context = self._dynamic_context
+                if self.batch.protocol is D17:
+                    from risk_agent_epr.integration.d16_planner import projected_context
+                    context = projected_context(context)
+                current = planning_messages(context, self.planner_type.prompt)
+            elif self.phase == "EPR" and self.batch.protocol is D17:
+                from .d17 import execution_messages
+                current = execution_messages(self._dynamic_context, self._prefix_ledger, self._agent,
+                                             recorder.live_runtime, self.wire_records[0])
             self._require(actual == [serialize_chat_message(m) for m in current], 'request_not_live_agent_memory')
             wire = typed_wire_tools(kwargs.get('tools_to_call_from') or [], self.contract)
             self._require(wire == self._expected_wire, 'dynamic_or_base_schema_mismatch')
