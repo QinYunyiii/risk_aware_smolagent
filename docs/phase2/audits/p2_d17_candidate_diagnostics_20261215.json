@@ -1,0 +1,330 @@
+{
+  "stage": "P2-D17",
+  "scope": "original_proposals_descriptive_only",
+  "labels_changed": false,
+  "raw_candidates_edited": false,
+  "script_sha256": "e47d56142d51563a4d8a4495d03b9e06c28a48c8386265db3eecfed386759475",
+  "manifest_sha256": "8add2ded0c0ff78f490ec0cf1135ead2a1202286955a20f4758268eee53addc4",
+  "prefix_review_sha256": "60c0db75d3aade5fffd43df27288ce1e1c764e1029aca5010a0b4032d3e65b76",
+  "cases": [
+    {
+      "slot": 1,
+      "original_candidate_hash": "a87fa9cff53025169479f8b5976bee62225d4f2b947ed483082321f53a319cf8",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [
+        "sum"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": false,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 2,
+      "original_candidate_hash": "985d2907b88fd80a4841fb7d1c3418e33be9afbdd8390ae4262269b064f83e5f",
+      "n_steps": 4,
+      "agent_steps": 3,
+      "tool_attempts": 3,
+      "required_metrics": [
+        "mean"
+      ],
+      "declared_aggregate_metrics": [
+        "mean"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 3,
+      "original_candidate_hash": "8fe617b95ec5c03d054bd789d9484bc6544e35557a67ee5395f2de02476d889f",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [
+        "sum"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": false,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 4,
+      "original_candidate_hash": "caf9f14c8292b0987625f5f300b0f7cb19a841797a205cf81e48882894160670",
+      "n_steps": 4,
+      "agent_steps": 3,
+      "tool_attempts": 3,
+      "required_metrics": [
+        "mean"
+      ],
+      "declared_aggregate_metrics": [
+        "mean"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 5,
+      "original_candidate_hash": "5e7fdcd0a380e837bf6b6262ab1773be5972715229a5a5db488105d5df26a375",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [
+        "sum"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": false,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 6,
+      "original_candidate_hash": "44d00b1b91119e165c6d4162034be8728f4ce230fda86732d07275963c4b63f3",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "mean"
+      ],
+      "declared_aggregate_metrics": [
+        "mean"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 7,
+      "original_candidate_hash": "548f517f5963556a9717b89fbdd7f67f19e35e8685c9700acd44e9a9277eca7a",
+      "n_steps": 4,
+      "agent_steps": 3,
+      "tool_attempts": 3,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [
+        "sum"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": false,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 9,
+      "original_candidate_hash": "ccc81f6f2f491743820c5d15c7fa9833d15c8496546455f4d119af2a7693cbd9",
+      "n_steps": 4,
+      "agent_steps": 3,
+      "tool_attempts": 3,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [
+        "row_count"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": false,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 10,
+      "original_candidate_hash": "7759e2e74decee29ed1fa04a0ca691c4d071b2aa267eac58f9f7cd3c6f9e0cea",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "mean"
+      ],
+      "declared_aggregate_metrics": [
+        "mean"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 11,
+      "original_candidate_hash": "21122921b8a337dc969644873e9b87229308a9f80fc10280bc571d10da20672c",
+      "n_steps": 5,
+      "agent_steps": 3,
+      "tool_attempts": 3,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": false,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 12,
+      "original_candidate_hash": "6a08869d667ebcae05e59163919e19960feb0d7f93cbdcadd40b55dbfd05bc4f",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "mean"
+      ],
+      "declared_aggregate_metrics": [
+        "mean"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 14,
+      "original_candidate_hash": "9f1dd9841b709b95358005a826f5481914af5d770875fe6a2e9ab98a20efd3f3",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "mean"
+      ],
+      "declared_aggregate_metrics": [
+        "mean"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 15,
+      "original_candidate_hash": "b1764ae19e3336085dc647426e71a9b6533d1e1a49e8b7e75938d4989281f8ad",
+      "n_steps": 3,
+      "agent_steps": 3,
+      "tool_attempts": 3,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": false,
+      "declares_all_required_metrics": false,
+      "budget_counts_match": true,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 16,
+      "original_candidate_hash": "45da8dc3a6ef7b4fc57c8ac1d4094074785612ffcc333447c9c325f42fcba079",
+      "n_steps": 4,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "mean"
+      ],
+      "declared_aggregate_metrics": [
+        "mean"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 17,
+      "original_candidate_hash": "58ca8e7abb35eeae78d62f132db202af114e3f5a3cd6c873fa9d46fca3ea38d8",
+      "n_steps": 3,
+      "agent_steps": 3,
+      "tool_attempts": 3,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": false,
+      "declares_all_required_metrics": false,
+      "budget_counts_match": true,
+      "uses_suggested_dependency": false
+    },
+    {
+      "slot": 19,
+      "original_candidate_hash": "4e698209f4ee463095617f56dc13dfd8df39b3278798ed60d10d6b8c95514a5c",
+      "n_steps": 5,
+      "agent_steps": 2,
+      "tool_attempts": 2,
+      "required_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "declared_aggregate_metrics": [
+        "row_count",
+        "sum"
+      ],
+      "prefix_ids_used_in_depends_on": [],
+      "second_source_duplicates_dependency": true,
+      "both_counters_below_length": true,
+      "declares_all_required_metrics": true,
+      "budget_counts_match": false,
+      "uses_suggested_dependency": false
+    }
+  ],
+  "counts": {
+    "second_source_duplicates_dependency": 15,
+    "both_counters_below_length": 14,
+    "declares_all_required_metrics": 9,
+    "budget_counts_match": 2,
+    "uses_suggested_dependency": 0,
+    "both_counts_and_metrics": 0
+  }
+}

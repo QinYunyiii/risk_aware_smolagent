@@ -4,6 +4,12 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-15 · P2-D17 真实验证已停批，状态 BLOCKED。**
+24 项中前 19 项完成审计，第 20 项 CONTINUE 达到 6 次工具上限后，下一次派发被本地拦截并触发停批。最后 4 项未启动。
+16 个可比较检查点的计划输入均未超窗，但全部因过滤步骤多填 `source` 被拒绝。完整三元组为 0，EPR 恢复收益无法估计。
+见[真实验证报告](docs/phase2/daily_reports/p2_d17_live_20261215_report.md)、
+[计划诊断](docs/phase2/audits/p2_d17_candidate_diagnostics_20261215.json)和[停止审计](docs/phase2/audits/p2_d17_stopped_20261215_results.json)。
+
 **2026-12-15 · P2-D16 工程修复已通过离线验收和 CPU Tokenizer 复测。**
 按新格式重建 D15 的 26 条输入，合计缩小 40.35%。原先超窗的 14 条均进入 6656 token 输入上限，最少剩余 2283。
 24 个脚本模型用例均复用已有证据并通过原验证器。未新增 Qwen 推理，D15 的空标签保留。
