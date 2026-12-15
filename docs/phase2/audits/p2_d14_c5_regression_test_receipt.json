@@ -1,0 +1,13 @@
+{
+  "suite": "c5_regression",
+  "exit_code": 0,
+  "freeze_sha256": "19b37b5734310a6375e346ceb7de03877c56b2b856504c0dc81d7c33cf5b68cc",
+  "code_hashes_sha256": "6e9ee96885326e811c14479c816f86c43d88dd22472553351204b4aaf591a43b",
+  "nodeids_sha256": "841c67e3dbf0d15e89aef43e3ce873078d81c9d6b65b6ead2dd6c8460ee7d098",
+  "junit_sha256": "c6e689bd5edaddca6b7320fd3286315df58c658317bf26dba263999bcb75fe10",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true,
+  "main_receipt_sha256": "c62606234b8daad5bfbd41e0d2edb51b3b18e2e2747155516ae51d2cb60e044e"
+}

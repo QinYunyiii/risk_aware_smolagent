@@ -16,11 +16,13 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
 from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
 
+D13CR2_MANIFEST_SHA = "26809c886620693c65200598c0bfa7a23bd09b6b944439c3e4226cf8aecf55f6"
+D13CR2_RESULTS_SHA = "4e4bdc4195ab2b6b3cc3548f0a9509c58d75befd603a472c7493bf8798804355"
 D13CR1_MANIFEST_SHA = "f53712479eef4ce599a9772a2888fc016bf4c0eea89ff1c3b2613da09c0dfe09"
 D13CR1_STOP_SHA = "b99a71a63d802dd15c49ec164db26fcc0e50f8c0e6e7a0681d4f8a56dea73e68"
 D13C_MANIFEST_SHA = "b2c0393983df1204108c9dbe7f9a62ad023acc6b2eabdb6006c42688c65da496"
@@ -103,6 +105,9 @@ def aggregate(batch: dict, rows: list[dict]) -> dict:
             str(n): _group([r for r in rows if counts[r["slot"] - 1] == n], recovery=True)
             for n in sorted(set(counts))
         }
+    if batch["stage"] == D14.stage:
+        from .d14 import summarize
+        summarize(result, rows, _group)
     if batch["stage"] in (D13.stage, D13B.stage):
         result["by_block"] = {
             str(start // SIZE + 1): _group(rows[start:start+SIZE], recovery=True)
@@ -243,11 +248,11 @@ def review(root: Path, *, protocol=D11) -> dict:
         # must never synthesize the missing parent receipts or re-admit it.
         require(sha(root/protocol.manifest) == D13B_MANIFEST_SHA, "pilot_d13b_archived_manifest")
         _check_d13b_tree(root / batch["private_output"], root / AUDITS / "p2_d13b_stopped_20261215_results.json")
-    elif protocol in (D11, D11B, D12, D12R1, D13):
+    elif protocol in (D11, D11B, D12, D12R1, D13, D13CR2):
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
         expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA,
-                    D12R1: D12R1_MANIFEST_SHA, D13: D13_MANIFEST_SHA}[protocol]
+                    D12R1: D12R1_MANIFEST_SHA, D13: D13_MANIFEST_SHA, D13CR2: D13CR2_MANIFEST_SHA}[protocol]
         require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
     else:
         from .c6_remote_proposal import validate_remote_manifest
@@ -257,6 +262,8 @@ def review(root: Path, *, protocol=D11) -> dict:
     verify_scope(batch, protocol, scope, sha(root/protocol.manifest))
     _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
              protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope)})
+    if protocol is D14 and "delegation_sha256" in batch["entry"]:
+        _claims({"d14:delegation:" + scope["delegation_sha256"]: canonical_hash(scope)})
     if timed_pilot(protocol) and ((folder/"owned.json").exists() or (folder/"start_01.json").exists()
                                or (folder/"report.json").exists()):
         from .pilot_clock import check_clock
@@ -398,8 +405,13 @@ def verify_d13(root: Path) -> dict:
     return _verify_batch(root, D13, D13_MANIFEST_SHA, D13_RESULTS_SHA)
 
 
+def verify_d13cr2(root: Path) -> dict:
+    return _verify_batch(root, D13CR2, D13CR2_MANIFEST_SHA, D13CR2_RESULTS_SHA)
+
+
 def _verify_batch(root: Path, protocol, manifest_sha: str, result_sha: str) -> dict:
-    path = root / AUDITS / f"p2_{protocol.namespace}_live_20261214_results.json"
+    date = "20261215" if protocol is D13CR2 else "20261214"
+    path = root / AUDITS / f"p2_{protocol.namespace}_live_{date}_results.json"
     require(sha(path) == result_sha, "pilot_prior_results")
     previous = read(path)
     report = review(root, protocol=protocol)

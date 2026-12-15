@@ -1,0 +1,12 @@
+{
+  "suite": "d13b_repair",
+  "exit_code": 0,
+  "freeze_sha256": "19b37b5734310a6375e346ceb7de03877c56b2b856504c0dc81d7c33cf5b68cc",
+  "code_hashes_sha256": "6e9ee96885326e811c14479c816f86c43d88dd22472553351204b4aaf591a43b",
+  "nodeids_sha256": "97b66bb728812dc911eb40939d322b5908f9d6ef2c7ad89ca3c55edb594deea0",
+  "junit_sha256": "3373f2cbeed28dc5590eac165ad84b288f30e7525233545f9f2d0f5454ae158e",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true
+}

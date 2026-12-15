@@ -25,7 +25,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
-from .contracts import D11, D13B, D13C, D13CR1, D13CR2, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
+from .contracts import D11, D13B, D13C, D13CR1, D13CR2, D14, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
 from . import pilot_delegation
 from .pilot import checked_size, pilot_size, select
 from .pilot_analysis import aggregate, audit_member
@@ -193,6 +193,9 @@ def run(root: Path, *, protocol=D11) -> dict:
     if protocol is D13C:
         prompt += (f"\n限原 D13-B 未启动的第 5–24 项，前 12 项平衡复现，后 8 项均值专项。"
                    f"授权有效期 {batch['proposed_grant_validity_seconds']} 秒，含预检，不续期。")
+    if protocol is D14:
+        prompt += ("\n24 个全新实例，首次读取超时、503、无进展各 8 项。两组各 12 项。"
+                   "整批授权 18000 秒，含预检，不续期。")
     if protocol is D13CR2:
         prompt += ("\n仅原 D13-C-R1 未启动的第 2–19 项。分组为 2、8、8，第一组不平衡。"
                    "整批授权 18000 秒，含预检，不续期。")
@@ -212,6 +215,8 @@ def run(root: Path, *, protocol=D11) -> dict:
     child = None
     try:
         ledger = _open_local_ledger()
+        if protocol is D14 and delegated:
+            ledger.claim_record("d14:delegation:" + scope["delegation_sha256"], canonical_hash(scope))
         ledger.claim_record(protocol.namespace+":batch:"+batch["batch_id"], canonical_hash(scope))
         ledger.claim_record(protocol.namespace+":approval:"+reference, canonical_hash(scope))
         if timed_pilot(protocol):
@@ -229,7 +234,7 @@ def run(root: Path, *, protocol=D11) -> dict:
 
         def dispatch(spec):
             if delegated:
-                require(pilot_delegation.active_policy(root) == scope["delegation_sha256"], "pilot_delegation_changed")
+                require(pilot_delegation.active_policy(root, protocol.stage) == scope["delegation_sha256"], "pilot_delegation_changed")
             require(child.poll() is None and validate_process(record, expected=argv)["owned"], "pilot_forward_lost")
             require(shutil.disk_usage(root).free > 2*1024**3, "pilot_disk")
             grant, witness = grants.pop(spec["run_id"])

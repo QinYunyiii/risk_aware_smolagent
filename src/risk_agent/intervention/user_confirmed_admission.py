@@ -293,7 +293,7 @@ def require_user_confirmation_witness(witness, *, scope_hash: str, now: datetime
         raise LiveAdmissionDenied('trusted_user_confirmation_witness_missing_or_changed')
     if 'delegation_sha256' in witness.record:
         from risk_agent_epr.live.pilot_delegation import active_policy
-        if active_policy(Path(witness.record['project_root'])) != witness.record['delegation_sha256']:
+        if active_policy(Path(witness.record['project_root']), witness.record['stage']) != witness.record['delegation_sha256']:
             raise LiveAdmissionDenied('pilot_delegation_revoked')
     return dict(witness.record)
 

@@ -120,7 +120,14 @@ class SingleTaskRunner:
                 agent = self.clients[0]._agent
                 prefix = [serialize_chat_message(m) for m in agent.write_memory_to_messages()]
             directory = Path(self.sources[0]['directory'])
-            self.eligibility = source_eligibility(directory,prefix,self.parent.pair)
+            from .contracts import D14
+            if self.parent.protocol is D14:
+                from .d14 import eligibility
+                events = json.loads((directory / "fault_events.json").read_bytes())
+                self.eligibility = eligibility(events, prefix, self.parent.pair, self.parent.fault,
+                                               self.parent.grant["fault_config_hash"])
+            else:
+                self.eligibility = source_eligibility(directory, prefix, self.parent.pair)
             engine.write_json(self.parent.output/'source_eligibility.json',self.eligibility)
             if not self.eligibility['eligible']:
                 checkpoint = None
