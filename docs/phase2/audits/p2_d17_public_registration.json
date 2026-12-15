@@ -1,0 +1,506 @@
+{
+  "schema": "p2_d17_public_registration_v1",
+  "stage": "P2-D17",
+  "batch_id": "p2_d17_20261215T133953Z_7f324c22",
+  "registration_only": true,
+  "execution_commit": "2c101278f860fe3b871e3849e1a01d485a7a6be0",
+  "public_code_commit": "fdfda4dbaaab775e2cf00128571408f8d8a95f13",
+  "manifest_sha256": "8add2ded0c0ff78f490ec0cf1135ead2a1202286955a20f4758268eee53addc4",
+  "acceptance_sha256": "f465366d40b1561fface682d2fc6d8a2fe35d75344a7f5d918c205a5b2814d33",
+  "freeze_sha256": "b24237fe34307994ff34edac00944d88811914e2d1a5550e609d65e3b3bc67fe",
+  "dependencies_sha256": "9d01b12a8def30e6fc36b683678cf5fff8e09b640aa8e6894df2c5f6cafa663c",
+  "inputs_sha256": "ce20cfcea937c9476ad1075e842eb6b96dcca12163f7186c3dfe9d97ecd8ea92",
+  "analysis_plan_sha256": "8fd4d405f938ea975dbb8469a49d61cb5ea42a8a0b0be1cfc24584bafd01c903",
+  "confirmation_scope": "local_project_delegation",
+  "automatic_retries": 0,
+  "production_nonce_claims": 0,
+  "batch_limits": {
+    "tasks": 24,
+    "sequential": true,
+    "attempts_per_slot": 1,
+    "replacements": 0,
+    "temporary_forward_ssh": 1,
+    "identity_ssh": 48,
+    "cpu_ssh": 24,
+    "GET": 24,
+    "weight_read_bytes": 393157209168,
+    "model_requests": 456,
+    "joint_tokens": 2842368,
+    "tool_attempts": 480,
+    "agent_steps": 624,
+    "wall_seconds": 21600
+  },
+  "expires_after_seconds": 18000,
+  "epr_request_contract": {
+    "version": "d16-records-v1",
+    "planning_sha256": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+    "final_sha256": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375",
+    "tools": [
+      "final_answer",
+      "epr_candidate_plan"
+    ],
+    "history": [
+      "c93568940a73fb1a1be5fb7200391d9d545ec49be5a9f137e5350e51d4988dad",
+      "15a9ef94627101307b973c247569a817051f86f4caf321d0ff107757eb7c3011"
+    ]
+  },
+  "roster": [
+    {
+      "slot": 1,
+      "template": "data_twostage_threshold_total",
+      "rows": 12,
+      "n": 47416,
+      "task_hash": "176a7701b12f65b916af39c7a04be1842ef83f05c12ab32988929e8aaf25b8e9",
+      "fixture_hash": "dc107edea6f311bc18647b17b96e0afa9b97d4d6e1713727133acd23a95134e7",
+      "contract_hash": "969050a206fb272f33941639d76869366ac40b778dc4fa5fbe8aa408046a022a",
+      "task_id": "d17_data_twostage_threshold_total_01",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "30e454fbe9d1023df54f30da9cf6432aa19d2d81b8ac737c34ba6675408d205b",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 2,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 16,
+      "n": 75041,
+      "task_hash": "708f2fe876950f0b91eeefdac8311fa61d830247a5ce2a4ad8313e0feb905924",
+      "fixture_hash": "0b8cdc528ab6012a2b66868023bb92ad6a796a758f6ad8cf5123b7d231aaa0ae",
+      "contract_hash": "9ac0aa8e19f3e4b53eb83dc6f3f9caf669ab2b4169594aebbbe8475966790bf6",
+      "task_id": "d17_data_dualpredicate_groupmean_02",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "caead79d906636ff8ef10c709334c944915a62fbfd946ee71bd5cab6f0f4765f",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 3,
+      "template": "data_twostage_threshold_total",
+      "rows": 16,
+      "n": 65226,
+      "task_hash": "30fabcfe1f8b3ee218855c13789c0b7a702850ff5bec746b2ca2b15b01cc78ff",
+      "fixture_hash": "bfd46f335143cb93f15bae497beb17cbdfe6ea63ff47fc69c540e54a863b4228",
+      "contract_hash": "16a2dbcf053827a62e6dbb5e7385c97c0b9621b7c04907e03ccbadad02153ddf",
+      "task_id": "d17_data_twostage_threshold_total_03",
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "365cb6852f8a9d488347294ee601bc96984fc3b74cd90ba352cc22c0471bebeb",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 4,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 12,
+      "n": 96765,
+      "task_hash": "7c8b0fc4f354b447fc1f51bd291891348a494a311121f10b35fddd2397c9de89",
+      "fixture_hash": "35d05c0f5eacab66edb9ed08c6fb3da83eb6fedb783adc84202c37aca2978a31",
+      "contract_hash": "d2659b2d3e900eae1418e58284e7c29e53cbfb4f64df57cb7c8921af1f8ce38c",
+      "task_id": "d17_data_dualpredicate_groupmean_04",
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "4ea2a975f28d7eee827f47db021ed3c24653ef6fa6328e9d98084369efa9d601",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 5,
+      "template": "data_twostage_threshold_total",
+      "rows": 12,
+      "n": 98009,
+      "task_hash": "ae3b3ed4744f15a1cdab8f47a5ec8ad9a2e07bea61f8ed5e6bcc4cc281301a62",
+      "fixture_hash": "35154efea39f75e8c668222afdf594102a96c7bff0f991cf8cd4bed2d63e2682",
+      "contract_hash": "22c5ed28da4fa07a6e7f4f6a65e32a3eae0aee9b44543c99c86f3a5a21d485ad",
+      "task_id": "d17_data_twostage_threshold_total_05",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "f239abff66aaf524f92fb74aad9fdae58c00426444fc318c4f60d7a480079b07",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 6,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 16,
+      "n": 95709,
+      "task_hash": "866e9b8fdd6d07c766c2638219c89fbfc2da225ec48d3782d4eea1e1a0034d21",
+      "fixture_hash": "7f88e7db1c93dbd977117df4b105fd5b9cf3332c7bf652028c850ec55061a0b5",
+      "contract_hash": "f8ae28b297d8b47c1a9863717903514f0ef96d1f595e32fc0b56436241ed8c5f",
+      "task_id": "d17_data_dualpredicate_groupmean_06",
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "6564e45804af519ed394e69e01e144d1eacaa54acb221ef6ad34f8bcb4aaa4a2",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 7,
+      "template": "data_twostage_threshold_total",
+      "rows": 16,
+      "n": 61817,
+      "task_hash": "eec4e41ad3aa7f5ba18fefc40c952480b1af7b07fbaa3a0208a2cb160d3092f9",
+      "fixture_hash": "7213c0dc5645ff5f4d23bbd50be193f1e5dd42dd572cc250fbd2a5807ae6058d",
+      "contract_hash": "7a091c8b8514f3a6400708ad0f666e5a03cadbf4adb22c958f1a279df4c91c9a",
+      "task_id": "d17_data_twostage_threshold_total_07",
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "c5e8c89f8e6b655ed211376d6e9ed0998dc1e40b161a48a870657a492b2f6fec",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 8,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 12,
+      "n": 92750,
+      "task_hash": "a1c7c387d0830503322fe858869799456148d6854c31a6eda2b840c1f9861e3f",
+      "fixture_hash": "98cff633e5b8a94252eb642392a35a18ff31feb7331e634846534b4bd751c18b",
+      "contract_hash": "a99b2cab1d6e412434b615d1a8640117844e4f6ac386064ffd92fac08010f924",
+      "task_id": "d17_data_dualpredicate_groupmean_08",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "b690a6a7b9aac49fdd0ed5ddfbecd151678f6bf7a0ce1d8ddf4521e5e485cc59",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 9,
+      "template": "data_twostage_threshold_total",
+      "rows": 12,
+      "n": 97922,
+      "task_hash": "a83d0c8a5a1081e6bb80240ab7dbd571e7748c22098cc8b8535eda15b05811cc",
+      "fixture_hash": "299cd7e303fd91da946e26034fda87687b47ae496061a7f886a8286fc3c1dded",
+      "contract_hash": "ec59a168daa2a1605862c94056580793d970f98ca2ad284f3641f73df48ce992",
+      "task_id": "d17_data_twostage_threshold_total_09",
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "bb168b1b655edf2704ad930ddb5a1966bfddf5ee27d9c777a960042d4fb968b3",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 10,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 16,
+      "n": 25380,
+      "task_hash": "c114d3f411bf45644ef01093947c1b9ba17fbe87423e345e589544bb1731079c",
+      "fixture_hash": "0accd50d5b52d59b5565e206bbcd9fe290ae6a19804cff9670c49f8aca9bcc4e",
+      "contract_hash": "5f8bbd8fc65254d90654246e8d0d27d36307b1f68ca3f0e1e10f201e827a40a6",
+      "task_id": "d17_data_dualpredicate_groupmean_10",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "75bf9f8b1d1f9c3070821845f703438e13fe82e4f918beff37d7403c87c3c965",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 11,
+      "template": "data_twostage_threshold_total",
+      "rows": 16,
+      "n": 88514,
+      "task_hash": "07c335918002f7e39ca9c8ef6b30fabe091617f3476d45d2e78a066536650ab7",
+      "fixture_hash": "eb0005fdbcef034dc3c6b1bbfda4839727547ef08664f1289052be3227fd42f0",
+      "contract_hash": "fc88e918df80c003fcc36468acee8c46058d7c34d97b443e8263ce243282b370",
+      "task_id": "d17_data_twostage_threshold_total_11",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "a1e6da5f8281bc3ba4c84a5c14221e385240014ae68d95b0b9a1a4bb117244ae",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 12,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 12,
+      "n": 92839,
+      "task_hash": "bd00deb82c2a190cfa80fa4555bb518d2f1068014a1d2113377177a6b8365c24",
+      "fixture_hash": "189a60e52cfcbcd949a263f2e50caddf485550a5d62d40a72d5ab4d0753fa0d4",
+      "contract_hash": "a1a9a93b388a6e42ae887359e3559251eb9b74a5e384ec72c4cf644542ec1637",
+      "task_id": "d17_data_dualpredicate_groupmean_12",
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "aeb82d0b678cf2fb810774db47d86b9c23289789602070a0fc6100e4ae2ea3d8",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 13,
+      "template": "data_twostage_threshold_total",
+      "rows": 12,
+      "n": 58295,
+      "task_hash": "6eebdf3a17fbe9d705fab57e356b8bae1c338d82183e5a59ec22b015ae552e99",
+      "fixture_hash": "b1220788f6b6ade3723efa964bf35f194aa22292843e96d67f53ae2ccdfdea45",
+      "contract_hash": "68b5c005c0fd35a2888a40c215da64fe47bc2839b75f2bce48883d1d1f828360",
+      "task_id": "d17_data_twostage_threshold_total_13",
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "fb41387414df90bef66bd7c5e9a79287a6b471e8ef4680362e12e92ea297c01a",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 14,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 16,
+      "n": 75984,
+      "task_hash": "88b010569092010919ce6aaeb51f815f04bf75cbb7ef192bd769b54da1feb24f",
+      "fixture_hash": "77bae380bd7f43331152b84ba69e8b862f376a0c365ba2fd0ba1481fe10ab934",
+      "contract_hash": "ffbf331f4c62700389a1b75e2820c912cea08144c1e72916b74959d7a273385d",
+      "task_id": "d17_data_dualpredicate_groupmean_14",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "a80e135fa9ec9b2d14c0d242e478e6726cfcc346784156ba3841431141af0de5",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 15,
+      "template": "data_twostage_threshold_total",
+      "rows": 16,
+      "n": 37286,
+      "task_hash": "9afb883798eb2bb039f5e54a4b63c5e312271c6e1b9eb27291f5f65185855af4",
+      "fixture_hash": "30b237e5876e6f51326be4e813008ee3e9c6bf05b1ecdab862867eb503172056",
+      "contract_hash": "5d5adfb8ba85d3476c658eba4dfb13675d5db4a2333ce574ef618f220c07065f",
+      "task_id": "d17_data_twostage_threshold_total_15",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "4bfc6c9b51ffa214912f532b787dd919faabd4cee9185cace937f26f13653f45",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 16,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 12,
+      "n": 48078,
+      "task_hash": "de61b562ea6ccacc702efaf39c5007a2557abebb209f5c5afca0744900fd875d",
+      "fixture_hash": "f48cc4e4ddcb2a47d35767a7a29703c7faaa0dcb98f7f66e965948298030cd93",
+      "contract_hash": "1cb208cf114f245acbd72e7c66e1ec74a504f7d3be155b2d8954e59ac076041b",
+      "task_id": "d17_data_dualpredicate_groupmean_16",
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "04c31a8133646d73fd3aa0202ac7fbcfb33f2e4e1a5c1883a563a098bdc39be6",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 17,
+      "template": "data_twostage_threshold_total",
+      "rows": 12,
+      "n": 16811,
+      "task_hash": "468d2a896d226a37a3342fe76299103edc6561ea617d612ec44abbaaac0d8eba",
+      "fixture_hash": "0863d37fabed9fe88bd942bc94192c847c7341125ef214c33d49f61b6eeeed26",
+      "contract_hash": "815a539e9ad61122501d1362b468a5e6a8339e19faf63584d3e432d441206eb5",
+      "task_id": "d17_data_twostage_threshold_total_17",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "23b212cd35fe41776e59a26d92d6a8a08f9a8fb2143e793fb12812f674b2c278",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 18,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 16,
+      "n": 18560,
+      "task_hash": "b22ecb70c0e903b3f3d99a9cda54185764ecc6245fbd0c7a6abdfb2ae9e40a4e",
+      "fixture_hash": "5b31154ebc1202ff9df53a6e49e8a7c4c1e1e3560f82eec546e7e318b3e095c0",
+      "contract_hash": "2a2c2e8fd339fae3690aafc33ec546b2a8977eb1edec421ddd4415d7b9c42444",
+      "task_id": "d17_data_dualpredicate_groupmean_18",
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "3160b7201b95bdecb8403a0524983694d2bf4945d2c44a08f182a25914251faf",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 19,
+      "template": "data_twostage_threshold_total",
+      "rows": 16,
+      "n": 88745,
+      "task_hash": "797105186eacbc6174544084aabf9a4102cad0b4a5db3d573a710adf16a348ea",
+      "fixture_hash": "8d7b4f3d0e818a69356b34bd3af9cef583715caa2ff134f858326544241bdb7e",
+      "contract_hash": "a07375499e1eb2d5a531ef7750dad3524cae7ea4b7f0c503c41ef452d4722d12",
+      "task_id": "d17_data_twostage_threshold_total_19",
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "bcc001bae1657daa720b084f701e01042a292416e2cee7c5dfcc4bf830b7d18f",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 20,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 12,
+      "n": 99142,
+      "task_hash": "9ccd88ed414512e453de8aa16b45a3c897e20f61aac0affb97fb2b76f0acd09d",
+      "fixture_hash": "89519f7e2e76e1a88e5a329ddff53800cf1afa54f762a84659923f62a48f9066",
+      "contract_hash": "9f61ffc0b3a3fe5b32b186b495cb87e6e9c1af7db9ea2fbb753a6de73b274f44",
+      "task_id": "d17_data_dualpredicate_groupmean_20",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "4b722475ae7c4b26fd628bef74dc843312cfa9bae3e37fa675fcc0bec1527918",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 21,
+      "template": "data_twostage_threshold_total",
+      "rows": 12,
+      "n": 36361,
+      "task_hash": "d73a56045cb4d204c5e72bfd585af2deb8803c5de11d4418ad32396674936d86",
+      "fixture_hash": "923d1f2445601c9a86d70caa79a458b82f0e6823779daa5215b0ac156398a9b4",
+      "contract_hash": "7d6dca9dd6bd3326483e7f4a88e7228576d07ed9d0b6b387b0c3fa11834d8ffa",
+      "task_id": "d17_data_twostage_threshold_total_21",
+      "fault_type": "F2_API_503",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "4896f1ee3599db4431425b3d3732ea8d6d43b416548397205c1502127bb85841",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 22,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 16,
+      "n": 26829,
+      "task_hash": "346c1ea39a6dc7f6f6df5899f51f8524438cbd4240d709163cd557082e65dc81",
+      "fixture_hash": "ddfde6b8234075ddcda51bceab8c091a366eddcaec1a358c5cabc27ac8825639",
+      "contract_hash": "b8c5538c27aa02bab67d27ba76ef57eb7f2ce16cee407814a2888c57c57ac653",
+      "task_id": "d17_data_dualpredicate_groupmean_22",
+      "fault_type": "F2_API_503",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "f469ba02f3f23b721dec0d3c01ff89a65040fb36f9f695241f6b71749ae81daa",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    },
+    {
+      "slot": 23,
+      "template": "data_twostage_threshold_total",
+      "rows": 16,
+      "n": 17684,
+      "task_hash": "9bc7003d9fb9dc2f1dbee3d3d17c5c6d9df6a30d88495685af3bf12ad08b029d",
+      "fixture_hash": "cc35a93ed91fde966e9226111db3952c3a3037d6ee7af88fd4ce806407f94a16",
+      "contract_hash": "8056cca2f9c6c8d24d1ddddddfe6683bf494ad93dcf221e3f1c2437b3e6306b3",
+      "task_id": "d17_data_twostage_threshold_total_23",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 1,
+      "prompt_hashes": {
+        "source_goal": "8469846041234db4d406ef6fa1a8d8667e264d8ffe84b1f41d4c6ef633e272d9",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "de1ce8e6d584441c1bc4f7a27e4a32b315ee4feeb5efd0c7498b86b791e68b3f"
+    },
+    {
+      "slot": 24,
+      "template": "data_dualpredicate_groupmean",
+      "rows": 12,
+      "n": 96350,
+      "task_hash": "210466afa3f52c989ae7e3a36465195ab09c5bf1f3b942eaea49b90fca0b9a82",
+      "fixture_hash": "0ae8a124f098f3e23a1f4f0711b0c7dd69f9b901730caf36cd4389b3c72b5f20",
+      "contract_hash": "b0e295d2d2c24f3ef3b388ada82c668a88a5e9b0235f862b9f96ba41aebdba9c",
+      "task_id": "d17_data_dualpredicate_groupmean_24",
+      "fault_type": "F1_TIMEOUT",
+      "filter_index": 2,
+      "prompt_hashes": {
+        "source_goal": "1b5dcffe791faf998219a4b6ca9340a083fd3557befd6744b1eb633445cb4e9d",
+        "original_replan": "ae0514bb6eb2811e130a74c49d0b5a9ece5fb722551219b54a75bb67398d4b0e",
+        "epr_candidate": "52f6a9f290e7e4d91f22b08fcc40a11da96147b5184e516ace65c8e68598c568",
+        "epr_final_answer": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375"
+      },
+      "registry_hash": "97fe498136474b06ec3e1a23ea82fdbc152f94c6c7c95aa9abd221c6436da5e0"
+    }
+  ],
+  "research_dataset_eligible": false
+}

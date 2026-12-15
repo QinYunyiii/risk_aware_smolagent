@@ -1,0 +1,294 @@
+{
+  "engineering_checks": "PASS",
+  "suites": {
+    "main": {
+      "tests": 481,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e6f12825316eeef834559a88a5c34bf7b3293bdda32749a9ca712c191f580fc2"
+    },
+    "provider": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "34f76b74a6eed0b2a8f8e0f06b4ee389fcfb6c560e7e5456a8d7bc69e7df452f"
+    },
+    "c5_regression": {
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "11ba12a3f5fb529f7679259839ccfa36eac7c77c027d98d6596edfe391af739a"
+    },
+    "c6_new": {
+      "tests": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "59b82174fcb2a81f605e499953796f051f454d5770695f517822dea318e28bc1"
+    },
+    "remote_new": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "86a923c56a8e10f9d4d9f5b2d912c4b12cd5ec9a16563b15aa37d5fb2ff73b3c"
+    },
+    "c7_new": {
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "613a9c4014c274f95a14d06705d10705523b7dd62d928990703666162e319d0d"
+    },
+    "c8_new": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "7caf7718c43c8734283d6462c79b00e77933acd0a62850646b3f66070651f728"
+    },
+    "c9_new": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "603eb5445272e838a86234ff3305acb54cd12c6012c5db99f0ef0df71146c68d"
+    },
+    "c10_new": {
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "5ff04034e7d63ab344bfa568b9889b121ab34a82fc99b66929d5b5841d3e851e"
+    },
+    "d11_new": {
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "48294967ad1d58ad147f35564c9ec191f7c67187a88dcdbce3b76a10dc7be061"
+    },
+    "d11b_new": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "4bf6e40ee35c8bcbae404be164d40773c47afa2a84c076602fb4eba7d2d4e03e"
+    },
+    "d12_new": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "609ded91cfa0fe88174c1d9664d99d970d1a7e9d2711d8e07b4b5a83f46ffad9"
+    },
+    "d12r1_new": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "bb2eac95bc1be46d41fae18ae5c0988af6d5aaf00d179fd573e17a8d98de5ae4"
+    },
+    "d13_new": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "d7b84d0f80f93b64f8dae7918b68803c338f864b2622f353062244210eac37e5"
+    },
+    "d13b_new": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "28d7c31b8950b69dd2c762b5e7f926733c389eebc5d3f502f0a9f98787b346a0"
+    },
+    "d13b_repair": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "7d34b66b0c907bb4106a7dd7c657c412204c0d919519095fff08139ab2325196"
+    },
+    "d13c_new": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "4d896a5520fc4bcebe9def392b9daa2d2ec0abe3eead999639d2e4268066fbd6"
+    },
+    "pilot_delegation": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "09911f63bf95e02a80055f617cf6cecf38d38d309f9d7358e4f5bbe17eccaaec"
+    },
+    "d13cr1_new": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f2c060c451c5537fcf8d986802d3e977ffbcb00ed0eb31efc59fc5fc092a8be0"
+    },
+    "d13cr2_new": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "d1eec99cec47f48995ccd76a68aed91b498579cf7f87c7f1242867fd868e9993"
+    },
+    "d14_new": {
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "7ba00b0369b9bbf881117473342bda7b9d1537d28c4960c5e74a7334b6f5ff41"
+    },
+    "d15_new": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e4213ebc83722f17f0cc3b1c4522f23ade701fbf56789f9b9414150a68cc6d6e"
+    },
+    "d16_new": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "fa381270bae68a9572a9d9592edb28fed16500f1c3fd7a0c77aec77eba5688e0"
+    },
+    "d17_new": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "a8cff7654202be78f05bf018e921f6f8cf23f9cd327c9a451b13582ac9f29c17"
+    }
+  },
+  "scenarios": {
+    "valid": "VERIFIED",
+    "reject": "REJECT",
+    "truncated": "TRUNCATED_OUTPUT",
+    "over_budget": "BLOCKED_CONTEXT_BUDGET",
+    "audit_failure": "INFRASTRUCTURE_CENSORING",
+    "cleanup_failure": "INFRASTRUCTURE_CENSORING",
+    "count_failure": "INFRASTRUCTURE_CENSORING"
+  },
+  "freeze_sha256": "b24237fe34307994ff34edac00944d88811914e2d1a5550e609d65e3b3bc67fe",
+  "code_hashes_sha256": "9d01b12a8def30e6fc36b683678cf5fff8e09b640aa8e6894df2c5f6cafa663c",
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "merged_junit": false,
+  "receipt_sha256": {
+    "main": "a92e4a46b1d30bf93b3bf6561c94ab20eeae643217f04466a70175ebc5d81ca7",
+    "provider": "d1552f05de62273c8bf51f794928e64825953ffba3b7e25bcba5eb0cf45311a6",
+    "c5_regression": "3af4aa7f5c743cb610082336556b0fa89bf5f00cd3576072f9ba0dafec635ffc",
+    "c6_new": "2fe366aa9bbcfa487c83ea42b8979602c85bb35a30b754583f76d00bd8acc217",
+    "remote_new": "e36096db0a40204cf703ff3549a30d4650055ef13cf10f1bff127cc9f4baaf0d",
+    "c7_new": "2e232fd2100d59f57d8c80514de5bd40408469d2bf756c55475a7fc7f4fef9be",
+    "c8_new": "e817240bc97d9877ae21f5303f1507c723f5f3814561e20a981a834779f592f4",
+    "c9_new": "0ade730f8545ca010b7ccb58228b2892f72865812a33156650aed2a2af09118a",
+    "c10_new": "e1b1400b5b1095abfed9196450eb55629cd6d27ff8cdda515aeb504e67f89894",
+    "d11_new": "340ce01508ebbc531ed24090a45de72a1bd47ee8da8e0deb0c656b053b4f4274",
+    "d11b_new": "975efd5314905c5f2a37d48331b8891e9ef7fa3180943f9d36cf5b78ffdc1417",
+    "d12_new": "c6cf36001787efc66e061988c63b7c5b03598157eb3fcc3dc89f33c57765a429",
+    "d12r1_new": "0028a26c4c2ca7ae3f3d79133127bf325bf89e3a685b1aa0ca57710d705524ea",
+    "d13_new": "fa0565bf5c0f65c3d2ef9a4d4dd8b247a93e6d7a67a67414d5568834f1ca2dd3",
+    "d13b_new": "5176956991f3aea4fe49c2b7d5619869c20c409a86ba391124adfc153d5b37d5",
+    "d13b_repair": "467ed60141a11f03f340f2ea0298918a53721ad50b860b1ddf2d8a7f3fea451a",
+    "d13c_new": "cf868ed14d58a20971ce80adcba22e4d5e7a82dfab4f68477dc0865754b344fd",
+    "pilot_delegation": "a2602f143666a042a0b7b9e0970a41735566390526a0bb4e247675d2b0802eb8",
+    "d13cr1_new": "545a87bd5a9b9c5ee2c765f03a9f4f273d200f6478d81fd0837e306f588d7bed",
+    "d13cr2_new": "ca2687dd59dda2e4fee8c7a0b6b06be17e6202f3dc43abbe0057061bfc259418",
+    "d14_new": "59b6bd07a9600dd7a9bda941f7a52730be1b9e64d7985424466f50c1f2bedb4d",
+    "d15_new": "3b77179ec91b4eb588cbe90b4aad226e2215d94460a1bb86303880b5baf1cde1",
+    "d16_new": "fbdcd58f61272ce64613111e93fa2699ad2ff369a3cf93520b829638bedca361",
+    "d17_new": "fde1b9fe1d8eaa7a8907e75ee03e4e76b1a4dbb52505c15b84624e482a74d948"
+  },
+  "total_tests": 1624,
+  "new_nodeids": [
+    "tests/test_p2_d17.py::test_roster_changes_only_instances_and_epr_requests",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[prompt]",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[final]",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[contract]",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[fault]",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[limit]",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[index]",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[order]",
+    "tests/test_p2_d17.py::test_cannot_expand_scope[registry]",
+    "tests/test_p2_d17.py::test_legacy_delegation_cannot_authorize_d17",
+    "tests/test_p2_d17.py::test_new_grants_and_revocation",
+    "tests/test_p2_d17.py::test_full_transport[1]",
+    "tests/test_p2_d17.py::test_full_transport[2]",
+    "tests/test_p2_d17.py::test_full_transport[3]",
+    "tests/test_p2_d17.py::test_full_transport[4]",
+    "tests/test_p2_d17.py::test_full_transport[5]",
+    "tests/test_p2_d17.py::test_full_transport[6]",
+    "tests/test_p2_d17.py::test_full_transport[7]",
+    "tests/test_p2_d17.py::test_full_transport[8]",
+    "tests/test_p2_d17.py::test_full_transport[9]",
+    "tests/test_p2_d17.py::test_full_transport[10]",
+    "tests/test_p2_d17.py::test_full_transport[11]",
+    "tests/test_p2_d17.py::test_full_transport[12]",
+    "tests/test_p2_d17.py::test_full_transport[13]",
+    "tests/test_p2_d17.py::test_full_transport[14]",
+    "tests/test_p2_d17.py::test_full_transport[15]",
+    "tests/test_p2_d17.py::test_full_transport[16]",
+    "tests/test_p2_d17.py::test_full_transport[17]",
+    "tests/test_p2_d17.py::test_full_transport[18]",
+    "tests/test_p2_d17.py::test_full_transport[19]",
+    "tests/test_p2_d17.py::test_full_transport[20]",
+    "tests/test_p2_d17.py::test_full_transport[21]",
+    "tests/test_p2_d17.py::test_full_transport[22]",
+    "tests/test_p2_d17.py::test_full_transport[23]",
+    "tests/test_p2_d17.py::test_full_transport[24]",
+    "tests/test_p2_d17.py::test_nonbinary[window]",
+    "tests/test_p2_d17.py::test_nonbinary[final]",
+    "tests/test_p2_d17.py::test_nonbinary[truncated]",
+    "tests/test_p2_d17.py::test_nonbinary[missing_operation]",
+    "tests/test_p2_d17.py::test_nonbinary[extra_field]"
+  ],
+  "test_groups": [
+    [
+      "d16_new",
+      "d15_new",
+      "c7_new",
+      "pilot_delegation",
+      "provider",
+      "c9_new"
+    ],
+    [
+      "d14_new",
+      "d11_new",
+      "c8_new",
+      "d13b_repair",
+      "c6_new"
+    ],
+    [
+      "d13b_new",
+      "main",
+      "c5_regression",
+      "c10_new",
+      "remote_new"
+    ],
+    [
+      "d13c_new",
+      "d13cr2_new",
+      "d11b_new"
+    ],
+    [
+      "d13cr1_new",
+      "d13_new",
+      "d12_new"
+    ],
+    [
+      "d17_new",
+      "d12r1_new"
+    ]
+  ]
+}
