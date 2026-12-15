@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from risk_agent.collection.day5_gate import checkpoint_inventory
 from risk_agent.agent.agent_state_adapter import canonical_hash
-from .contracts import ORDER,require,sha,C7,C8,C9,C10,D11,D11B,D12,D12R1,D13,D13B,D13C,D13CR1,D13CR2,D14,D15,D17,pilot_protocol,audited_planner_protocol,remote_protocol
+from .contracts import ORDER,require,sha,C7,C8,C9,C10,D11,D11B,D12,D12R1,D13,D13B,D13C,D13CR1,D13CR2,D14,D15,D17,D18,pilot_protocol,audited_planner_protocol,remote_protocol
 from .c6_results import strict_verdict
 
 
@@ -96,7 +96,7 @@ def audit_run(directory: Path, *, expected_protocol=None):
     parent = read('parent_receipt.json')
     if expected_protocol is not None:
         require(parent['schema'] == expected_protocol.grant_schema, 'audit_protocol_mismatch')
-    planner_protocol = next((proto for proto in (D17, D15, D14, D13CR2, D13CR1, D13C, D13B, D13, D12R1, D12, D11B, D11, C10, C9, C8, C7)
+    planner_protocol = next((proto for proto in (D18, D17, D15, D14, D13CR2, D13CR1, D13C, D13B, D13, D12R1, D12, D11B, D11, C10, C9, C8, C7)
         if proto.grant_schema in (parent['schema'],parent['grant']['schema'])
         or parent['grant']['run_id'].startswith('p2_'+proto.namespace+'_')), None)
     source_only = pilot_protocol(planner_protocol) and result.get('status') == 'NO_ELIGIBLE_CHECKPOINT'
@@ -159,7 +159,7 @@ def audit_run(directory: Path, *, expected_protocol=None):
     from risk_agent_epr.live.c6_results import source_eligibility
     source_state = json.loads((source_directory/'agent_state.json').read_bytes())
     prefix = source_state['payload']['canonical_next_model_input'] if pair is not None else []
-    if planner_protocol in (D15, D17):
+    if planner_protocol in (D15, D17, D18):
         from .d15 import eligibility as d15_eligibility
         expected = d15_eligibility(source_directory, prefix, pair, read("collection/fault_private.json"),
                                    parent["grant"]["fault_config_hash"])
@@ -192,6 +192,9 @@ def audit_run(directory: Path, *, expected_protocol=None):
     if planner_protocol:
         from .c7_audit import verify_epr_receipts
         verify_epr_receipts(directory, epr, phases, synthetic, protocol=planner_protocol)
+    if planner_protocol is D18:
+        from .d18 import verify_budget
+        verify_budget(directory, branches, accounting)
     native = epr['budget']
     from risk_agent.agent.agent_state_adapter import deserialize_memory_step
     from risk_agent_epr.integration.budget import BranchBudget

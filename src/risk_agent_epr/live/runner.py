@@ -24,7 +24,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .admission import SingleTaskParent, open_live_parent, open_c6_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
-from .contracts import ROLE, ORDER, require, C4, D14, D15, D17, remote_protocol, c6_protocol, registered_protocol
+from .contracts import ROLE, ORDER, require, C4, D14, D15, D17, D18, remote_protocol, c6_protocol, registered_protocol
 
 
 class FirstPublicBoundary:
@@ -131,7 +131,7 @@ class SingleTaskRunner:
                 kwargs['experiment_id'] = 'p2_'+self.parent.protocol.namespace
             return CheckpointIdentityV2(**kwargs)
         method = harness.scoped(D9Runner.source,
-            PublicSampler=lambda: (FirstPublicToolError if self.parent.protocol in (D15, D17) else FirstPublicBoundary)(self), CheckpointIdentityV2=identity)
+            PublicSampler=lambda: (FirstPublicToolError if self.parent.protocol in (D15, D17, D18) else FirstPublicBoundary)(self), CheckpointIdentityV2=identity)
         checkpoint = method(self, self.parent.binding)
         self.sources = [{**row, 'evidence_role':ROLE if self.parent.offline else 'live_d10c_single_task_engineering',
                          'synthetic_fixture':self.parent.offline} for row in self.sources]
@@ -147,7 +147,7 @@ class SingleTaskRunner:
                 agent = self.clients[0]._agent
                 prefix = [serialize_chat_message(m) for m in agent.write_memory_to_messages()]
             directory = Path(self.sources[0]['directory'])
-            if self.parent.protocol in (D15, D17):
+            if self.parent.protocol in (D15, D17, D18):
                 from .d15 import eligibility
                 self.eligibility = eligibility(directory, prefix, self.parent.pair, self.parent.fault,
                                                self.parent.grant["fault_config_hash"])

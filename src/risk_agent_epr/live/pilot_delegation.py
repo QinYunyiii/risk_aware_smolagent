@@ -9,7 +9,7 @@ import re
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import _check_file
 from .c6_offline import read
-from .contracts import D14, D15, D17, require, sha, timed_pilot
+from .contracts import D14, D15, D17, D18, require, sha, timed_pilot
 from .pilot import batch_limits, checked_size
 
 MODE = "DELEGATED_LOCAL_PROJECT_NOT_INDEPENDENTLY_SIGNED"
@@ -18,6 +18,8 @@ POLICY = Path("runs/phase2_pilot_delegation/worker0.json")
 MAX_TASKS = 24
 D14_POLICY = POLICY.with_name("d14.json")
 D15_POLICY = POLICY.with_name("d15.json")
+D18_POLICY = POLICY.with_name("d18.json")
+D18_CONTROLS_SHA256 = "913a4f63bf8f2d4f0227b165dc2c4bba801d84937f34864c965bf9b2f06fe277"
 D17_POLICY = POLICY.with_name("d17.json")
 D17_CONTROLS_SHA256 = "3ac86461309e82fa81823876826fa9d3ac56da5b13b0332d30e40619569b8e7c"
 D15_CONTROLS_SHA256 = "bc69416e1ab4a45e4dc9d6ffddc16b8fa02f84cf6a83a642501c507976b0b6f2"
@@ -64,6 +66,15 @@ def d17_record(root: Path, parent: str, instruction_sha256: str) -> dict:
             "epr_request_contract": request_contract()}
 
 
+def d18_record(root: Path, parent: str, instruction_sha256: str) -> dict:
+    from .d15 import D18_INPUTS_SHA
+    from .d17 import request_contract
+    return {**policy_record(root, instruction_sha256), "schema": "pilot_delegation_d18_v1",
+            "stage": D18.stage, "parent_policy_sha256": parent, "input_index_sha256": D18_INPUTS_SHA,
+            "controls_sha256": D18_CONTROLS_SHA256, "tasks": 24, "batches": 1,
+            "epr_request_contract": request_contract(D18)}
+
+
 def active_policy(root: Path, stage: str | None = None) -> str:
     path = root / POLICY
     require(path.is_file(), "delegation_absent_or_revoked")
@@ -74,7 +85,7 @@ def active_policy(root: Path, stage: str | None = None) -> str:
             canonical_hash(value) == canonical_hash(policy_record(root, value.get("instruction_sha256", ""))),
             "delegation_scope")
     scoped_stages = {D14.stage: (D14, D14_POLICY, d14_record), D15.stage: (D15, D15_POLICY, d15_record),
-                     D17.stage: (D17, D17_POLICY, d17_record)}
+                     D17.stage: (D17, D17_POLICY, d17_record), D18.stage: (D18, D18_POLICY, d18_record)}
     if stage in scoped_stages:
         protocol, path, record = scoped_stages[stage]
         extra = root / path
@@ -101,10 +112,10 @@ def bind(batch: dict, protocol, policy_sha256: str) -> None:
             isinstance(policy_sha256, str) and bool(re.fullmatch(r"[0-9a-f]{64}", policy_sha256)), "delegation_protocol")
     size = checked_size(batch)
     approved = {D14: D14_CONTROLS_SHA256, D15: D15_CONTROLS_SHA256,
-                D17: D17_CONTROLS_SHA256}.get(protocol, CONTROLS_SHA256)
-    if protocol is D17:
+                D17: D17_CONTROLS_SHA256, D18: D18_CONTROLS_SHA256}.get(protocol, CONTROLS_SHA256)
+    if protocol in (D17, D18):
         from .d17 import request_contract
-        contract = request_contract()
+        contract = request_contract(protocol)
         require(batch.get("epr_request_contract") == contract
                 and all(r["prompt_hashes"]["epr_candidate"] == contract["planning_sha256"]
                         and r["prompt_hashes"]["epr_final_answer"] == contract["final_sha256"]

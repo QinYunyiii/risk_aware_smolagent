@@ -18,7 +18,7 @@ from risk_agent_epr.integration.planner import CandidateTool, planning_messages
 from risk_agent_epr.models import PublicEvent, canonical, digest
 from risk_agent_epr.updater import RollingEvidenceUpdater
 from .c6_offline import read
-from .contracts import D17, planner_for, require, sha
+from .contracts import D17, D18, planner_for, require, sha
 
 D16_TESTS = "c93568940a73fb1a1be5fb7200391d9d545ec49be5a9f137e5350e51d4988dad"
 D16_WINDOW = "15a9ef94627101307b973c247569a817051f86f4caf321d0ff107757eb7c3011"
@@ -39,7 +39,12 @@ def verify_d16(root: Path) -> dict:
     return dict(tests=D16_TESTS, window=D16_WINDOW)
 
 
-def request_contract() -> dict:
+def request_contract(protocol=D17) -> dict:
+    if protocol is D18:
+        from .d18 import D17_PREFIX, D17_STOP
+        return {**request_contract(), "version": VERSION + "+d18-positions-v1",
+                "planning_sha256": hashlib.sha256(planner_for(protocol).prompt.encode()).hexdigest(),
+                "history": [D16_TESTS, D16_WINDOW, D17_PREFIX, D17_STOP]}
     return dict(version=VERSION, planning_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),
                 final_sha256=hashlib.sha256(FINAL.encode()).hexdigest(),
                 tools=["final_answer", CandidateTool.name], history=[D16_TESTS, D16_WINDOW])
@@ -74,26 +79,28 @@ def execution_messages(context, prefix, agent, runtime, sent: dict) -> list:
     return final_messages(frame)
 
 
-def verify_requests(directory: Path, grant: dict, providers: list, schema: dict, wire: list) -> None:
+def verify_requests(directory: Path, grant: dict, providers: list, schema: dict, wire: list, *, protocol=D17) -> None:
     """Rebuild both projections from original sealed observations, without trusting the sidecars."""
     source, = [p for p in providers if p["phase"] == "source"]
     registry = source["wire"][0]["context_wire"]["tools"]
     require(digest(registry) == grant["tool_schema_hash"], "d17_source_registry")
     answer, = [t for t in registry if t["function"]["name"] == "final_answer"]
     tools = [answer, get_tool_json_schema(CandidateTool(schema))]
-    contract = request_contract()
+    contract = request_contract(protocol)
     require(grant["prompt_hashes"]["epr_final_answer"] == contract["final_sha256"]
             and grant["prompt_hashes"]["epr_candidate"] == contract["planning_sha256"], "d17_prompt_hash")
     path = directory/"collection/EPR/epr_audit.jsonl"
     events = [json.loads(line) for line in path.read_bytes().splitlines()]
     original, = [e["value"] for e in events if e["kind"] == "context"]
     context, ledger = reconstruct(directory, original)
-    generator = planner_for(D17)(Path(__file__).resolve().parents[3])
+    generator = planner_for(protocol)(Path(__file__).resolve().parents[3])
     require(canonical(generator.bound_schema(context)) == canonical(schema), "d17_bound_schema")
     planning, = [e["value"] for e in events if e["kind"] == "d16_planning"]
     frame, index = encode(original["planning"])
     require(digest(planning) == digest(dict(frame=frame, index=index)), "d17_planning_sidecar")
-    messages = [planning_messages(projected_context(context), generator.prompt)]
+    from risk_agent_epr.integration.d18_planner import prepare_context
+    request = prepare_context(context) if protocol is D18 else projected_context(context)
+    messages = [planning_messages(request, generator.prompt)]
     final = [e["value"] for e in events if e["kind"] == "d16_final"]
     require(len(final) <= 1 and (len(wire) != 2 or final), "d17_final_count")
     if final:

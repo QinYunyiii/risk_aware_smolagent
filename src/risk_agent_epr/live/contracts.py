@@ -151,6 +151,13 @@ D17 = GateProtocol('P2-D17','02f2c5b8fefd995d87754d51d1b6178719deafc0',
     'D17_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
 
 
+D18 = GateProtocol('P2-D18','d3d503fc6f3d9fdba687be24b85e21e931cae2c2',
+    'runs/phase2_p2_d18_offline/registration/manifest_v1.json',
+    'runs/phase2_p2_d18_offline/registration/acceptance_v1.json',
+    'p2_d18_grant_v1','d18','P2_D18_SCOPED_',
+    'D18_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+
+
 def d12_protocol(protocol) -> bool:
     return protocol is D12 or protocol is D12R1
 
@@ -160,11 +167,11 @@ def d13_protocol(protocol) -> bool:
 
 
 def timed_pilot(protocol) -> bool:
-    return protocol is D12R1 or d13_protocol(protocol) or protocol in (D14, D15, D17)
+    return protocol is D12R1 or d13_protocol(protocol) or protocol in (D14, D15, D17, D18)
 
 
 def stress_protocol(protocol) -> bool:
-    return d12_protocol(protocol) or d13_protocol(protocol) or protocol in (D14, D15, D17)
+    return d12_protocol(protocol) or d13_protocol(protocol) or protocol in (D14, D15, D17, D18)
 
 
 def pilot_protocol(protocol):
@@ -207,6 +214,9 @@ def planner_for(protocol):
     """Select the same generator for the proposal, provider and audit."""
     from risk_agent_epr.integration.planner import PlanGenerator
     registered_protocol(protocol)
+    if protocol is D18:
+        from risk_agent_epr.integration.d18_planner import D18PlanGenerator
+        return D18PlanGenerator
     if protocol is D17:
         from risk_agent_epr.integration.d16_planner import D16PlanGenerator
         return D16PlanGenerator

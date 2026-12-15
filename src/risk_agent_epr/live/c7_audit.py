@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import MODE
 from risk_agent_epr.integration.planner import CandidateTool
-from .contracts import (C7, D17, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy,
+from .contracts import (C7, D17, D18, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy,
                         scoped_inference_protocol, planner_for, timed_pilot, sha)
 from .c6_offline import read
 
@@ -100,9 +100,9 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
     planning = wire[0]["context_wire"]
     if scoped_inference_protocol(protocol):
         _verify_public_binding(directory, inner, registered, wire[0], protocol)
-    if protocol is D17:
+    if protocol in (D17, D18):
         from .d17 import verify_requests
-        verify_requests(directory, grant, providers, registered["schema"], wire)
+        verify_requests(directory, grant, providers, registered["schema"], wire, protocol=protocol)
     else:
         require(canonical_hash(planning["tools"][:-1]) == grant["tool_schema_hash"], "C7_EPR_registry")
     declaration = planning["tools"][-1]["function"]
@@ -139,11 +139,16 @@ def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: 
     body = frame["public"]
     context = SimpleNamespace(body=body, view=SimpleNamespace(**body["public_view"]))
     planner = planner_for(protocol)(Path(__file__).resolve().parents[3])
-    schema = planner.bound_schema(context)
     projection = frame["planning"]
-    if protocol is D17:
+    if protocol is D18:
+        from risk_agent_epr.integration.d16_replay import reconstruct
+        from risk_agent_epr.integration.d18_planner import prepare_context
+        context, _ = reconstruct(directory, frame)
+        projection = json.loads(prepare_context(context).planning_json)
+    elif protocol is D17:
         from risk_agent_epr.integration.d16_projection import encode
         projection, _ = encode(projection)
+    schema = planner.bound_schema(context)
     message = row["context_wire"]["messages"][1]
     require(digest(body) == registered["context_hash"] and frame["hashes"] == inner["context_hashes"]
             and digest(frame["planning"]) == frame["hashes"]["planning_projection_hash"]

@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
                         audited_planner_protocol, remote_protocol, require, sha)
 from .c6_remote_protocol import digest
 
@@ -14,6 +14,8 @@ class D16Offline:
 
 
 def remote_suites(root,protocol=C6_REMOTE):
+    if protocol is D18:
+        return {**remote_suites(root, D17), "d18_new": ["tests/test_p2_d18.py"]}
     if protocol is D17:
         return {**remote_suites(root, D16Offline), "d17_new": ["tests/test_p2_d17.py"]}
     if protocol is D16Offline:
@@ -56,7 +58,10 @@ def remote_suites(root,protocol=C6_REMOTE):
 
 
 def previous_suites(root, protocol):
-    if protocol is D17:
+    if protocol is D18:
+        path = root/'runs/phase2_p2_d17_offline/20261215_01/freeze/freeze.json'
+        require(sha(path) == 'b24237fe34307994ff34edac00944d88811914e2d1a5550e609d65e3b3bc67fe', 'D18_previous_freeze_changed')
+    elif protocol is D17:
         path = root/'runs/phase2_p2_d16_offline/20261215_01/freeze/freeze.json'
         require(sha(path) == '0fb76788ced8927db71f065373b2eae2f0c6b15abcad836e3cb024f26d8a6f58', 'D17_previous_freeze_changed')
     elif protocol is D16Offline:

@@ -22,6 +22,8 @@ INPUTS = "docs/phase2/audits/p2_d15_feasibility_20261215.json"
 INPUTS_SHA = "8f04add749087197292c64f2f7104d1fbfc8aa9ec4172f7e3a5f78d4945aa9cc"
 D17_INPUTS = "docs/phase2/audits/p2_d17_inputs_20261215.json"
 D17_INPUTS_SHA = "ce20cfcea937c9476ad1075e842eb6b96dcca12163f7186c3dfe9d97ecd8ea92"
+D18_INPUTS = "docs/phase2/audits/p2_d18_inputs_20261216.json"
+D18_INPUTS_SHA = "fd3bde547d6aa546c579acf952e18627cd5835ca5691926c96cc9bb08c7dc6fb"
 SCHEDULE = (
     (F1, 1), (F1, 2), (F2, 1), (F2, 2), (F1, 1), (F2, 1),
     (F2, 2), (F1, 2), (F2, 2), (F1, 1), (F1, 2), (F2, 1),
@@ -60,13 +62,14 @@ def controls() -> dict:
 
 def check_roster(batch: dict) -> None:
     from .pilot import TEMPLATES
-    from .contracts import D15, D17
-    require(batch["stage"] in (D15.stage, D17.stage), "filter_sampling_stage")
-    current = batch["stage"] == D17.stage
-    namespace = D17.namespace if current else D15.namespace
+    from .contracts import D15, D17, D18
+    stages = {D15.stage: (D15.namespace, INPUTS_SHA), D17.stage: (D17.namespace, D17_INPUTS_SHA),
+              D18.stage: (D18.namespace, D18_INPUTS_SHA)}
+    require(batch["stage"] in stages, "filter_sampling_stage")
+    namespace, expected_sha = stages[batch["stage"]]
     expected = controls()
     require(batch["input_row_counts"] == list(ROWS) and batch["block_sizes"] == [BLOCK, BLOCK]
-            and batch["input_index_sha256"] == (D17_INPUTS_SHA if current else INPUTS_SHA)
+            and batch["input_index_sha256"] == expected_sha
             and canonical_hash({k: batch[k] for k in expected}) == canonical_hash(expected), "d15_design")
     for slot, (row, (kind, index)) in enumerate(zip(batch["roster"], SCHEDULE, strict=True), 1):
         task = row["task"]
@@ -85,9 +88,9 @@ def check_roster(batch: dict) -> None:
 
 def check_inputs(root: Path, batch: dict) -> None:
     check_roster(batch)
-    from .contracts import D17
-    current = batch["stage"] == D17.stage
-    path = root / (D17_INPUTS if current else INPUTS)
+    from .contracts import D15, D17, D18
+    current = batch["stage"] != D15.stage
+    path = root / {D15.stage: INPUTS, D17.stage: D17_INPUTS, D18.stage: D18_INPUTS}[batch["stage"]]
     require(sha(path) == batch["input_index_sha256"], "d15_input_index")
     approved = read(path)
     schedule = approved if current else approved["alternatives"]["early_and_late"]

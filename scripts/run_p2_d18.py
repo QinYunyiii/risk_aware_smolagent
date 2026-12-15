@@ -1,0 +1,7 @@
+"""Run the separate D18 roster with the constrained public planner."""
+from run_p2_d11 import main
+from risk_agent_epr.live.contracts import D18
+
+
+if __name__ == "__main__":
+    main(D18)

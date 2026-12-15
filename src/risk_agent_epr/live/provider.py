@@ -17,7 +17,7 @@ from risk_agent_epr.integration.context import build_context
 from risk_agent_epr.integration.context_budget import render_hash, wire_input, ContextBlocked
 from risk_agent_epr.integration.recorder import ResultRecorder, CandidateAuditFailure
 from .admission import SingleTaskParent
-from .contracts import D17, require, planner_for, ROLE, remote_protocol, c6_protocol
+from .contracts import D17, D18, require, planner_for, ROLE, remote_protocol, c6_protocol
 
 
 class SingleTaskProvider(D9Provider):
@@ -82,6 +82,27 @@ class SingleTaskProvider(D9Provider):
             p = self.batch.active; source = self.batch.source or {}
             count = sum(c.function.name != 'final_answer' for c in message.tool_calls or [])
             used = model.live_runtime.budget.tool_calls_used-source.get('tool_attempts',0)
+            if self.batch.protocol is D18 and self.phase in ('CONTINUE', 'REPLAN'):
+                from risk_agent.agent import ModelRequestRejected
+                from .d18 import TOOL_LIMIT
+                steps = this.step_number - source['agent_steps']
+                limit = p['caps']['tool_attempts']
+                self._require(p['name'] == self.phase and not p['pending'] and not p['session'].failed
+                              and 0 <= used <= limit and 0 < steps <= p['caps']['agent_steps']
+                              and len(model.live_runtime.tool_history) == used + source['tool_attempts'],
+                              'ordinary_phase_integrity')
+                if used + count > limit:
+                    # Reject the entire proposed call set before any tool can be dispatched.
+                    self._require(bool(self.wire_records) and len(self.wire_records) == p["session"].model_requests,
+                                  "ordinary_response_count")
+                    last = self.wire_records[-1]["raw_response_snapshot"]
+                    proposed = [c.function.name for c in message.tool_calls]
+                    calls = last["choices"][0]["message"]["tool_calls"]
+                    self._require(proposed == [c["function"]["name"] for c in calls], "ordinary_tool_binding")
+                    write_json(self.batch.output/(self.phase + "_tool_limit.json"),
+                               dict(phase=self.phase, reason=TOOL_LIMIT, used=used, limit=limit,
+                                    proposed=proposed, step=this.step_number, response_hash=canonical_hash(last)))
+                    raise ModelRequestRejected(TOOL_LIMIT)
             self._require(used+count <= p['caps']['tool_attempts'], 'phase_tool_limit')
             self._require(this.step_number-source.get('agent_steps',0) <= p['caps']['agent_steps'], 'phase_step_limit')
             yield from original(message, memory)
@@ -122,9 +143,9 @@ class SingleTaskProvider(D9Provider):
         self._require(authoritative == context, "planning_projection_not_bound_to_restore")
         self._epr_budget = state.budget
         schema = self.planner_type(self.root).bound_schema(authoritative)
-        if self.batch.protocol is D17:
+        if self.batch.protocol in (D17, D18):
             from .d17 import request_contract
-            self._require(self.batch.manifest["epr_request_contract"] == request_contract(), "d17_request_contract")
+            self._require(self.batch.manifest["epr_request_contract"] == request_contract(self.batch.protocol), "d17_request_contract")
             self._prefix_ledger = prefix
             tools = [state.agent.tools["final_answer"], CandidateTool(schema)]
         else:
@@ -154,11 +175,14 @@ class SingleTaskProvider(D9Provider):
                 self._require(canonical_hash([serialize_chat_message(m) for m in current]) ==
                         self.batch.pair["source_prefix_hash"], "source_prefix_changed")
                 context = self._dynamic_context
-                if self.batch.protocol is D17:
+                if self.batch.protocol is D18:
+                    from risk_agent_epr.integration.d18_planner import prepare_context
+                    context = prepare_context(context)
+                elif self.batch.protocol is D17:
                     from risk_agent_epr.integration.d16_planner import projected_context
                     context = projected_context(context)
                 current = planning_messages(context, self.planner_type.prompt)
-            elif self.phase == "EPR" and self.batch.protocol is D17:
+            elif self.phase == "EPR" and self.batch.protocol in (D17, D18):
                 from .d17 import execution_messages
                 current = execution_messages(self._dynamic_context, self._prefix_ledger, self._agent,
                                              recorder.live_runtime, self.wire_records[0])

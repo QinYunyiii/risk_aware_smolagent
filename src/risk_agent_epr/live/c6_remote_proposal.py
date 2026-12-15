@@ -12,7 +12,7 @@ from risk_agent.intervention.live_preflight import require_clean_worktree,git_he
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent_epr.integration.identity_observation import checked_path,checked_json
 from risk_agent_epr.integration.cpu_calibration import MEASUREMENT,MEASUREMENT_SHA256
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, audited_planner_protocol, chain_protocol, planner_for,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, audited_planner_protocol, chain_protocol, planner_for,
                         remote_protocol, require, scoped_inference_protocol, self_hosted_inference_policy, sha)
 from .c6_proposal import manifest_c6,c6_dependencies,verify_c5
 from .c6_offline import read
@@ -89,31 +89,34 @@ def verify_c6_history(root, *, protocol=C6_REMOTE):
     if timed_pilot(protocol):
         from .pilot_analysis import verify_d12_stop
         result.update(d12_commit=D12R1.base, d12_stop=verify_d12_stop(root))
-    if d13_protocol(protocol) or protocol in (D14, D15, D17):
+    if d13_protocol(protocol) or protocol in (D14, D15, D17, D18):
         from .pilot_analysis import verify_d12r1
         result.update(d12r1_commit=D13.base, d12r1=verify_d12r1(root))
-    if protocol in (D13B, D13C, D13CR1, D13CR2, D14, D15, D17):
+    if protocol in (D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18):
         from .pilot_analysis import verify_d13
         result.update(d13_commit=D13B.base, d13=verify_d13(root))
-    if protocol in (D13C, D13CR1, D13CR2, D14, D15, D17):
+    if protocol in (D13C, D13CR1, D13CR2, D14, D15, D17, D18):
         from .pilot_analysis import verify_d13b_stop
         result.update(d13b_commit=D13C.base, d13b_stop=verify_d13b_stop(root))
-    if protocol in (D13CR1, D13CR2, D14, D15, D17):
+    if protocol in (D13CR1, D13CR2, D14, D15, D17, D18):
         from .pilot_analysis import verify_d13c_stop
         result.update(d13c_commit=D13CR1.base, d13c_stop=verify_d13c_stop(root))
-    if protocol in (D13CR2, D14, D15, D17):
+    if protocol in (D13CR2, D14, D15, D17, D18):
         from .pilot_analysis import verify_d13cr1_stop
         result.update(d13cr1_commit=D13CR2.base, d13cr1_stop=verify_d13cr1_stop(root))
-    if protocol in (D14, D15, D17):
+    if protocol in (D14, D15, D17, D18):
         from .pilot_analysis import verify_d13cr2
         result.update(d13cr2_commit=D14.base, d13cr2=verify_d13cr2(root))
-    if protocol in (D15, D17):
+    if protocol in (D15, D17, D18):
         from .pilot_analysis import verify_d14
         result.update(d14_commit=D15.base, d14=verify_d14(root))
-    if protocol is D17:
+    if protocol in (D17, D18):
         from .pilot_analysis import verify_d15
         from .d17 import verify_d16
         result.update(d15=verify_d15(root), d16_commit=D17.base, d16=verify_d16(root))
+    if protocol is D18:
+        from .d18 import verify_d17_stop
+        result.update(d17_commit=D18.base, d17=verify_d17_stop(root))
     return result
 
 
@@ -130,7 +133,7 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
     value = manifest_c6(root,code_freeze_commit=code_freeze_commit,
                         run_id=run_id.replace(prefix+'_','p2_d10c6_single_'))
     spec = remote_spec(root)
-    if protocol in (D13CR1, D13CR2, D14, D15, D17):
+    if protocol in (D13CR1, D13CR2, D14, D15, D17, D18):
         require(isinstance(renderer_audit, dict) and renderer_audit.get('sha256') ==
                 '973b6fc926c068fcb491089deece8fe88a66535630f5c4a21e8cd0087edb9ea5',
                 'D13CR1_fresh_cpu_readiness')
@@ -153,19 +156,19 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
         if scoped_inference_protocol(protocol):
             value['inference_policy'] = self_hosted_inference_policy()
             value['entry']['confirmation_scope'] = 'single_gate_shared_infrastructure'
-            from .pilot_analysis import D13B_MANIFEST_SHA, D13C_MANIFEST_SHA, D13CR1_MANIFEST_SHA, D13CR2_MANIFEST_SHA, D14_MANIFEST_SHA, D15_MANIFEST_SHA
+            from .pilot_analysis import D13B_MANIFEST_SHA, D13C_MANIFEST_SHA, D13CR1_MANIFEST_SHA, D13CR2_MANIFEST_SHA, D14_MANIFEST_SHA, D15_MANIFEST_SHA, D17_MANIFEST_SHA
             value['previous_manifest_sha256'] = {
                 C8: C7_DELIVERY_SHA, C9: C8_DELIVERY_SHA, C10: C9_DELIVERY_SHA, D11: C10_DELIVERY_SHA, D11B: D11_MANIFEST_SHA,
                 D12: D11B_MANIFEST_SHA, D12R1: D12_MANIFEST_SHA, D13: D12R1_MANIFEST_SHA, D13B: D13_MANIFEST_SHA,
                 D13C: D13B_MANIFEST_SHA, D13CR1: D13C_MANIFEST_SHA, D13CR2: D13CR1_MANIFEST_SHA,
-                D14: D13CR2_MANIFEST_SHA, D15: D14_MANIFEST_SHA, D17: D15_MANIFEST_SHA,
+                D14: D13CR2_MANIFEST_SHA, D15: D14_MANIFEST_SHA, D17: D15_MANIFEST_SHA, D18: D17_MANIFEST_SHA,
             }[protocol]
             value['task']['task_selection'] = f'Same-instance engineering check under {protocol.stage.split("-")[-1]} only'
         else:
             value['task']['task_selection'] = 'Proposed same-instance engineering check, pending separate C7 approval'
-        if protocol is D17:
+        if protocol in (D17, D18):
             from .d17 import request_contract
-            value['epr_request_contract'] = request_contract()
+            value['epr_request_contract'] = request_contract(protocol)
             value['prompt_hashes']['epr_final_answer'] = value['epr_request_contract']['final_sha256']
         value['prompt_hash'] = hashlib.sha256(planner.prompt.encode()).hexdigest()
         value['prompt_hashes']['epr_candidate'] = value['prompt_hash']
