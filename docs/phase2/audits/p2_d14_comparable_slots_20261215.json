@@ -1,0 +1,903 @@
+{
+  "schema": "p2_d14_comparable_slots_v1",
+  "manifest_sha256": "da5036ae13448e63100658a21dec91910458bac5692f4f615403f518c6e80f94",
+  "research_dataset_eligible": false,
+  "overall": {
+    "EPR_vs_CONTINUE": {
+      "rescue": [
+        8,
+        12,
+        18,
+        20
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22,
+        23,
+        24
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "REPLAN_vs_CONTINUE": {
+      "rescue": [
+        8,
+        12,
+        18,
+        20
+      ],
+      "harm": [
+        5,
+        6,
+        13,
+        15
+      ],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        9,
+        10,
+        11,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22,
+        23,
+        24
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    },
+    "EPR_vs_REPLAN": {
+      "rescue": [
+        5,
+        6,
+        13,
+        15
+      ],
+      "harm": [],
+      "both_success": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "both_failure": [],
+      "no_checkpoint": [],
+      "nonbinary": []
+    }
+  },
+  "by_block": {
+    "1": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          8,
+          12
+        ],
+        "harm": [],
+        "both_success": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          8,
+          12
+        ],
+        "harm": [
+          5,
+          6
+        ],
+        "both_success": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          10,
+          11
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [
+          5,
+          6
+        ],
+        "harm": [],
+        "both_success": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    },
+    "2": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          18,
+          20
+        ],
+        "harm": [],
+        "both_success": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          24
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          18,
+          20
+        ],
+        "harm": [
+          13,
+          15
+        ],
+        "both_success": [
+          14,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          24
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [
+          13,
+          15
+        ],
+        "harm": [],
+        "both_success": [
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    }
+  },
+  "by_fault": {
+    "F1_TIMEOUT": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          18
+        ],
+        "harm": [],
+        "both_success": [
+          1,
+          4,
+          7,
+          10,
+          15,
+          21,
+          24
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          18
+        ],
+        "harm": [
+          15
+        ],
+        "both_success": [
+          1,
+          4,
+          7,
+          10,
+          21,
+          24
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [
+          15
+        ],
+        "harm": [],
+        "both_success": [
+          1,
+          4,
+          7,
+          10,
+          18,
+          21,
+          24
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    },
+    "F2_API_503": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          8
+        ],
+        "harm": [],
+        "both_success": [
+          2,
+          5,
+          11,
+          13,
+          16,
+          19,
+          22
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          8
+        ],
+        "harm": [
+          5,
+          13
+        ],
+        "both_success": [
+          2,
+          11,
+          16,
+          19,
+          22
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [
+          5,
+          13
+        ],
+        "harm": [],
+        "both_success": [
+          2,
+          8,
+          11,
+          16,
+          19,
+          22
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    },
+    "F5_REPEATED_ACTION": {
+      "EPR_vs_CONTINUE": {
+        "rescue": [
+          12,
+          20
+        ],
+        "harm": [],
+        "both_success": [
+          3,
+          6,
+          9,
+          14,
+          17,
+          23
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "REPLAN_vs_CONTINUE": {
+        "rescue": [
+          12,
+          20
+        ],
+        "harm": [
+          6
+        ],
+        "both_success": [
+          3,
+          9,
+          14,
+          17,
+          23
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      },
+      "EPR_vs_REPLAN": {
+        "rescue": [
+          6
+        ],
+        "harm": [],
+        "both_success": [
+          3,
+          9,
+          12,
+          14,
+          17,
+          20,
+          23
+        ],
+        "both_failure": [],
+        "no_checkpoint": [],
+        "nonbinary": []
+      }
+    }
+  },
+  "rescued_by_both": [
+    8,
+    12,
+    18,
+    20
+  ],
+  "cases": [
+    {
+      "slot": 1,
+      "fault_type": "F1_TIMEOUT",
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 5817,
+      "joint_tokens": 50457,
+      "accounting_sha256": "783ef8ee258153140b21d41f753408b8fc0a2529db5a9210d48a8eccade6b670"
+    },
+    {
+      "slot": 2,
+      "fault_type": "F2_API_503",
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6019,
+      "joint_tokens": 46007,
+      "accounting_sha256": "8ab985f9e6221105a7ba084ca3e3dff1cc74732bb249ad6c24bb57c60ae06f41"
+    },
+    {
+      "slot": 3,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6352,
+      "joint_tokens": 48494,
+      "accounting_sha256": "499d070f6c82507d5fcc8d6b33d8b2c9b288536105a392622e5b76702dc3969a"
+    },
+    {
+      "slot": 4,
+      "fault_type": "F1_TIMEOUT",
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5706,
+      "joint_tokens": 44324,
+      "accounting_sha256": "8188896e33fc7537f31f5b2b606497259038be6f2d80a299dc65f670e4604186"
+    },
+    {
+      "slot": 5,
+      "fault_type": "F2_API_503",
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 13,
+      "max_prompt_tokens": 5906,
+      "joint_tokens": 51050,
+      "accounting_sha256": "5ce8c48c01d13128086fd28f2f115a9f723acd4832d7b083673529837a3261a4"
+    },
+    {
+      "slot": 6,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 12,
+      "max_prompt_tokens": 6012,
+      "joint_tokens": 45930,
+      "accounting_sha256": "75f2211f6e132fe81d11c546d001cddea3cb5daf04a6c9eaa76ce1621318d438"
+    },
+    {
+      "slot": 7,
+      "fault_type": "F1_TIMEOUT",
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 14,
+      "max_prompt_tokens": 6365,
+      "joint_tokens": 58097,
+      "accounting_sha256": "e6fc38a3d446b67579bd16d9d024eaa6faf992a807d0a69a2c7e3dec30cf1d23"
+    },
+    {
+      "slot": 8,
+      "fault_type": "F2_API_503",
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 5711,
+      "joint_tokens": 39807,
+      "accounting_sha256": "52d36d6e1efa4232b1568f40a198477607d0e81de702e65f81780795fbd9d735"
+    },
+    {
+      "slot": 9,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 5914,
+      "joint_tokens": 50333,
+      "accounting_sha256": "f985faebbeb803dfcbd88b35d322838e83733306716e5be9f03e4d2b88ff143d"
+    },
+    {
+      "slot": 10,
+      "fault_type": "F1_TIMEOUT",
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6019,
+      "joint_tokens": 45963,
+      "accounting_sha256": "ee2d6fe10aa883fe87340619867e671f30fa60aff766885698d4707e68847314"
+    },
+    {
+      "slot": 11,
+      "fault_type": "F2_API_503",
+      "block": 1,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 15,
+      "max_prompt_tokens": 6372,
+      "joint_tokens": 66135,
+      "accounting_sha256": "800cf0e91bc37d31b46a401035a671c5d6bc878aaddbd081c7e1b21cfef7767c"
+    },
+    {
+      "slot": 12,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 1,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 5702,
+      "joint_tokens": 39758,
+      "accounting_sha256": "cfd89a6f97c2590d57103a6f01e78886bd22ae1f412c30ea36c8f4f02c518a37"
+    },
+    {
+      "slot": 13,
+      "fault_type": "F2_API_503",
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 13,
+      "max_prompt_tokens": 5902,
+      "joint_tokens": 51065,
+      "accounting_sha256": "ab75364e088f6966bb97ecb1f49420bb25f6fef1e159cd88f34b37c96b2ee1f1"
+    },
+    {
+      "slot": 14,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 11,
+      "max_prompt_tokens": 6013,
+      "joint_tokens": 39552,
+      "accounting_sha256": "08333f4db2ee278402cb4276339119fc7d6df5922446de99911f86711670aa61"
+    },
+    {
+      "slot": 15,
+      "fault_type": "F1_TIMEOUT",
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 0
+      },
+      "failed_checks": {
+        "REPLAN": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 13,
+      "max_prompt_tokens": 6243,
+      "joint_tokens": 53073,
+      "accounting_sha256": "839c24afa7370ea54340952342dc20b0fc098609ae62406f514709c2ec49f3ce"
+    },
+    {
+      "slot": 16,
+      "fault_type": "F2_API_503",
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5628,
+      "joint_tokens": 43912,
+      "accounting_sha256": "7ee6af0c940d1f9e4c0c39791b3e4cd74b382b49f19b953048ac4395a2be079a"
+    },
+    {
+      "slot": 17,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 11,
+      "max_prompt_tokens": 5918,
+      "joint_tokens": 40454,
+      "accounting_sha256": "bd30533674dcd09e43a273bf97283b2cb9074dc7f38005ed4df3eb092618cdaf"
+    },
+    {
+      "slot": 18,
+      "fault_type": "F1_TIMEOUT",
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 6124,
+      "joint_tokens": 41571,
+      "accounting_sha256": "168fff5d3abba4631f02111917f0e6fe2d2b0b0967ce35ba61890bd088a14ded"
+    },
+    {
+      "slot": 19,
+      "fault_type": "F2_API_503",
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 6370,
+      "joint_tokens": 53886,
+      "accounting_sha256": "11528f1595812d24ac20d1038b0680b69a59aa1b64017aacbe5e32853bc0212c"
+    },
+    {
+      "slot": 20,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 0,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {
+        "CONTINUE": [
+          "result",
+          "typed_result"
+        ]
+      },
+      "model_requests": 11,
+      "max_prompt_tokens": 5625,
+      "joint_tokens": 39430,
+      "accounting_sha256": "0b53769e0aa6dd5936084e74704f6108835aed4eeb4e55815dc144d62dc128d9"
+    },
+    {
+      "slot": 21,
+      "fault_type": "F1_TIMEOUT",
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 15,
+      "max_prompt_tokens": 5907,
+      "joint_tokens": 61848,
+      "accounting_sha256": "d934cb6c80e3b6f02921b87c80ca8b5d3aa3ebea69d9fcac2996a5ffd79775ce"
+    },
+    {
+      "slot": 22,
+      "fault_type": "F2_API_503",
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 6011,
+      "joint_tokens": 45903,
+      "accounting_sha256": "d9e078db4e32bed1fad6532a0139290b379daac5f454d5ad2fe1f79fd4b96b4a"
+    },
+    {
+      "slot": 23,
+      "fault_type": "F5_REPEATED_ACTION",
+      "block": 2,
+      "rows": 16,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 13,
+      "max_prompt_tokens": 6369,
+      "joint_tokens": 53842,
+      "accounting_sha256": "bb1ddad5ba0dbe479aef8e9ec50a70192a76471e0eaf5f952ac61c663bc39b48"
+    },
+    {
+      "slot": 24,
+      "fault_type": "F1_TIMEOUT",
+      "block": 2,
+      "rows": 12,
+      "eligible": true,
+      "observed_error": true,
+      "labels": {
+        "CONTINUE": 1,
+        "EPR": 1,
+        "REPLAN": 1
+      },
+      "failed_checks": {},
+      "model_requests": 12,
+      "max_prompt_tokens": 5698,
+      "joint_tokens": 44288,
+      "accounting_sha256": "24cce01b7abe10c939394210b2b64bf5aaaa1660ded1c3dfcd466624679c2a60"
+    }
+  ]
+}

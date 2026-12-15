@@ -4,6 +4,13 @@
 的成功率与成本。代号 MiniToolBench-R，真实模型 Qwen3-8B；本地执行 Agent 与工具，
 远端现有 vLLM Worker 只负责推理。
 
+**2026-12-15 · P2-D14 三类故障实验完成。EPR 总成功率领先，未观察到独立挽救。**
+首次读取超时、503、无进展各 8 项。24 个检查点均通过审计，EPR 成功 24/24，CONTINUE 和 REPLAN 各 20/24。
+4 次 CONTINUE 失败均被两种方法共同挽救。EPR 多成功的 4 项发生在 CONTINUE 已成功的任务上。
+EPR 分支比 REPLAN 少用 24.1% 的联合 Token，累计分支耗时多 16.9%。
+见[真实实验报告](docs/phase2/daily_reports/p2_d14_live_20261215_report.md)、
+[配对明细](docs/phase2/audits/p2_d14_comparable_slots_20261215.json)和[离线验收](docs/phase2/daily_reports/p2_d14_offline_20261215_report.md)。
+
 **2026-12-15 · P2-D13-C-R2 真实续批完成，未达到两组同时正向复现的标准。**
 18 个未启动过的实例均通过逐项审计。CONTINUE 成功 15/18，EPR 18/18，REPLAN 16/18。
 EPR 和 REPLAN 挽救了相同的 3 个均值任务，REPLAN 另在两项漏报计数。
