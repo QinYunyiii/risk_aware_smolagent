@@ -33,11 +33,14 @@ from .recorder import ResultRecorder, CandidateFailure, CandidateAuditFailure, e
 from .budget import MAX_CONTROLLED_TOOLS
 
 
-def final_answer(state, tools, recorder):
+def final_answer(state, tools, recorder, *, request=None):
     agent, model = state.agent, state.model
     state.budget.require(models=1, tokens=9216, steps=1)
     agent.memory.steps.append(TaskStep(task=FINAL_PROMPT))
-    messages = agent.write_memory_to_messages()
+    if request is None:
+        messages = agent.write_memory_to_messages()
+    else:
+        messages, tools = request
     choice = {"type": "function", "function": {"name": "final_answer"}}
     state.budget.check_input(messages, tools, choice, "final", recorder)
     response = state.budget.generate("final", messages, tools, choice)
@@ -80,7 +83,7 @@ def _epr_provenance() -> dict:
 
 
 def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None, before_dispatch=None, clock=None,
-            context_meter=None, owned_lease=None):
+            context_meter=None, owned_lease=None, planner_factory=None):
     admit_offline(client, checkpoint.task)
     original = None
     created = False
@@ -123,7 +126,7 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
         if context.view.extraction_status == "UNKNOWN":
             result["status"] = "UNKNOWN"
         else:
-            generator = PlanGenerator(root)
+            generator = (planner_factory or PlanGenerator)(root)
             plan_started = time.perf_counter_ns()
             raw, plan, tools = generator.generate(agent=state.agent, model=state.model, baseline=state.baseline,
                 context=context, budget=state.budget, recorder=recorder)
@@ -167,7 +170,12 @@ def run_epr(*, root, directory, checkpoint, contract, client, runtime_hook=None,
                 result["execution_evidence_hash"] = updater.evidence.revision_hash
                 result["rolling_update_count"] = len(updater.evidence.events)-len(ledger.events)
                 if executed == "EXECUTED":
-                    candidate = final_answer(state, tools, recorder)
+                    final_request = getattr(generator, "final_request", None)
+                    if final_request is None:
+                        candidate = final_answer(state, tools, recorder)
+                    else:
+                        request = final_request(context, updater, state.agent, recorder)
+                        candidate = final_answer(state, tools, recorder, request=request)
                     verification = ExpansionVerifier().verify(checkpoint.task, state.environment, candidate)
                     result.update(status="VERIFIED" if verification.passed else "VERIFICATION_FAILURE",
                         y=int(verification.passed), verifier=dict(passed=verification.passed, checks=dict(verification.checks)),

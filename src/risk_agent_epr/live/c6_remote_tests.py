@@ -8,7 +8,14 @@ from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, 
 from .c6_remote_protocol import digest
 
 
+class D16Offline:
+    """Test collection only. No live protocol, grant, manifest or delegation."""
+    stage = "P2-D16-OFFLINE"
+
+
 def remote_suites(root,protocol=C6_REMOTE):
+    if protocol is D16Offline:
+        return {**remote_suites(root, D15), "d16_new": ["tests/test_p2_d16.py"]}
     require(remote_protocol(protocol), 'remote_protocol_required')
     groups = {**suites(root),'remote_new':['tests/test_p2_d10c6_remote_r1.py']}
     if audited_planner_protocol(protocol):
@@ -47,7 +54,11 @@ def remote_suites(root,protocol=C6_REMOTE):
 
 
 def previous_suites(root, protocol):
-    if protocol is D15:
+    if protocol is D16Offline:
+        path = root/'runs/phase2_p2_d15_offline/20261215_02/freeze/freeze.json'
+        require(sha(path) == '91b764b4a7ee99209fdbf03e1c375edeacb3e30b27010d44aa710582378a5c6a',
+                'D16_previous_freeze_changed')
+    elif protocol is D15:
         path = root/'runs/phase2_p2_d14_offline/20261215_02/freeze/freeze.json'
         require(sha(path) == '19b37b5734310a6375e346ceb7de03877c56b2b856504c0dc81d7c33cf5b68cc',
                 'D15_previous_freeze_changed')
@@ -127,7 +138,7 @@ def validate_remote_tests(root,directory,freeze,*,protocol=C6_REMOTE):
         require(receipt['suite'] == name and receipt['exit_code'] == 0 and receipt['freeze_sha256'] == sha(freeze)
             and receipt['nodeids_sha256'] == spec['nodeids_sha256'] and
             receipt['code_hashes_sha256'] == digest(frozen['code_hashes']),'remote_test_receipt_binding')
-        if audited_planner_protocol(protocol):
+        if protocol is D16Offline or audited_planner_protocol(protocol):
             require(receipt['real_network_operations'] == receipt['production_nonce_claims'] == 0
                     and receipt['synthetic_fixture_only'] is True
                     and len(set(spec['nodeids'])) == spec['count'], 'C7_offline_receipt_scope')

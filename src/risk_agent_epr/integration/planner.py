@@ -162,6 +162,9 @@ class PlanGenerator:
     def check_candidate(self, raw: dict, schema: dict) -> None:
         """Legacy plans use the original parse_candidate and Validator."""
 
+    def planning_tools(self, agent):
+        return [*agent.tools.values(), self.tool]
+
     def generate(self, *, agent, model, baseline, context, budget, recorder):
         if self.used:
             raise PermissionError("second_candidate_request_forbidden")
@@ -174,7 +177,7 @@ class PlanGenerator:
         if context.hashes["source_prefix_hash"] != baseline.next_model_input_hash:
             raise ValueError("original_source_prefix_changed_before_EPR")
         messages = planning_messages(context, self.prompt)
-        schemas = [*agent.tools.values(), self.tool]
+        schemas = self.planning_tools(agent)
         before = budget.spent()
         expected = replace(baseline, messages=[serialize_chat_message(m) for m in messages],
             next_model_input_hash=canonical_hash([serialize_chat_message(m) for m in messages]),

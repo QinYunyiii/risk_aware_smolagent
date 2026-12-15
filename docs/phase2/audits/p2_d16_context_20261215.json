@@ -1,0 +1,467 @@
+{
+  "stage": "P2-D16-OFFLINE",
+  "scope": "CPU_AUDIT_ONLY",
+  "status": "PASS",
+  "replay_sha256": "63ac9d5453f4a25b60048a674fd0572f6d4f04f2f8cacd0030491f210adbeb1a",
+  "spec_sha256": "593c5ef2be4b408a7409dfdc410dcf0278ed289af568251d9d58b67ec8c28c26",
+  "tokenizer_identity_hash": "d2add2c7dc6ae02ac0065022f95f085282faaf629052325ff3708a6309b2dcac",
+  "worker_process_identity_sha256": "a956d18d3735c4cf3b939840a0080f95297788d17e9d5647276ea318bec29b0e",
+  "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "renderer_sha256": "0d8971a5bddfee1d90757626f86a4375a0aa7b593085f25f385519aa8fe91eaf",
+  "versions": {
+    "transformers": "5.22.2",
+    "tokenizers": "0.23.3",
+    "jinja2": "3.1.6",
+    "vllm": "0.34.0"
+  },
+  "independent_server_attestation": false,
+  "research_dataset_eligible": false,
+  "context_window": 8192,
+  "output_reserve": 1024,
+  "safety_margin": 512,
+  "input_limit": 6656,
+  "channels": {
+    "planning": {
+      "receipt_sha256": "e1d12c241fe4ee1555f9c347f9b1c1d414e3254e75e776bc8dd9667a1351438d",
+      "clean_close": true,
+      "accounting": {
+        "valid": true,
+        "SSH": 1,
+        "total_RPC": 36,
+        "calibration_RPC": 17,
+        "live_RPC": 19,
+        "HTTP_requests": 0,
+        "meter_requests_billed_as_model": 0,
+        "source_cost_reset": false
+      }
+    },
+    "final": {
+      "receipt_sha256": "6c6fd984f6e6d7ce59e6637c6b77d678b68f49064ad9ba2192fbfe419515cc18",
+      "clean_close": true,
+      "accounting": {
+        "valid": true,
+        "SSH": 1,
+        "total_RPC": 24,
+        "calibration_RPC": 17,
+        "live_RPC": 7,
+        "HTTP_requests": 0,
+        "meter_requests_billed_as_model": 0,
+        "source_cost_reset": false
+      }
+    }
+  },
+  "rows": [
+    {
+      "slot": 1,
+      "role": "planning",
+      "old_tokens": 6258,
+      "old_hash": "23d06d2e7065ecd9e5ce3d19cb51399604d039f140153632db4f7b96dd9b83e0",
+      "old_bytes": 19871,
+      "new_bytes": 13730,
+      "new_hash": "2a235a3b07271190e3c3e6281982d973d15cad3bdfd070baa91cece8619326dd",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3970,
+      "headroom": 2686,
+      "token_ids_sha256": "2fb735bf2aea3e2a5bb07588b05b40c90f72ba22fe08368070d04abd702d4146",
+      "rendered_utf8_sha256": "429547087416faee949de11c06ba67f139debd7fce670ee33180df327c930a95"
+    },
+    {
+      "slot": 3,
+      "role": "planning",
+      "old_tokens": 6500,
+      "old_hash": "7c1aa9b412368bb73f3f91cd1c9c1be1fcefc1c7091d525fd6f294fb62cbb06c",
+      "old_bytes": 20506,
+      "new_bytes": 13908,
+      "new_hash": "0a74f1c40b330f405010c02b23f08be0e765e7b1b7e817a380df57af855c76fb",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 4040,
+      "headroom": 2616,
+      "token_ids_sha256": "d09d56e9c3015ffaaefe52a4add754a36b1accf23ec71fa47bfd82f2de5a8575",
+      "rendered_utf8_sha256": "8f5344d254c789198e1125e3d162198b5778a74d0de7c6e4bceae1fec63ea0af"
+    },
+    {
+      "slot": 4,
+      "role": "planning",
+      "old_tokens": 6733,
+      "old_hash": "c663e3cff8cc15d81c68edadd825e5439a1b056111cd51c80354d465df6936fa",
+      "old_bytes": 20832,
+      "new_bytes": 14010,
+      "new_hash": "ae28eea684a20ff17811074322a85e8da29ca5e7c65b0e9a91aafbb8c9525d9d",
+      "prefix": [
+        "E0001",
+        "E0002"
+      ],
+      "new_tokens": 4027,
+      "headroom": 2629,
+      "token_ids_sha256": "6d60e057c4cd89f014c9eaf7ffd674fee6b6959e04341d998992a595cbd5e65a",
+      "rendered_utf8_sha256": "f76ef3e235e4b9792d2c154f24377f81d6a842d11817ec411646726a40267515"
+    },
+    {
+      "slot": 5,
+      "role": "planning",
+      "old_tokens": 6285,
+      "old_hash": "a377c08d2d09475e61ba119cb7ffbed6990f8c7f01c575b3ffba9b708b0c4a6f",
+      "old_bytes": 19872,
+      "new_bytes": 13731,
+      "new_hash": "a1e033d6e01e4b04a748ac4f0c4777e36825e838a25e2dc61ec9a73b2bea02b2",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3970,
+      "headroom": 2686,
+      "token_ids_sha256": "a2ffda88c30a0de4016e912066f00fb81cfa38b9073b6de6b9c97915c9167324",
+      "rendered_utf8_sha256": "12c78d2f34411e7f8e3d24f1a620c77cabf4bfb25b50acc53b3735f34cf69479"
+    },
+    {
+      "slot": 6,
+      "role": "planning",
+      "old_tokens": 6249,
+      "old_hash": "686eb54b132bb8a0f8bd9cba332f533e403264823259607b52b0e908d8222ba9",
+      "old_bytes": 19576,
+      "new_bytes": 13194,
+      "new_hash": "513ec3b8778aefb2d7930cf8ea8b2f90295035309246a6abc69b64b854f95090",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3864,
+      "headroom": 2792,
+      "token_ids_sha256": "d16fedcea6790df398ae2e2594f8df029d00da98ea07595e1941a85938333d94",
+      "rendered_utf8_sha256": "7af6547b8a94328c39c252102e583866677fb446b6cc913db1b83c78e5bb4175"
+    },
+    {
+      "slot": 7,
+      "role": "planning",
+      "old_tokens": 7150,
+      "old_hash": "1a036e604a874f1c9cdaa083811856749591631bc95236084b2fec6ea737670c",
+      "old_bytes": 22286,
+      "new_bytes": 14848,
+      "new_hash": "e65e5b065d7482d37b400fbda4d8accf1a681ba532731c52f0c8b8dee03145d8",
+      "prefix": [
+        "E0001",
+        "E0002"
+      ],
+      "new_tokens": 4257,
+      "headroom": 2399,
+      "token_ids_sha256": "305c14dce5ce3eb91179608c86962f473545398b6d4e3661e5568ae31815d9ec",
+      "rendered_utf8_sha256": "0d65bf3cb691e60a1296173eed5f12023ada24622b67796d5e906383cab49db5"
+    },
+    {
+      "slot": 9,
+      "role": "planning",
+      "old_tokens": 6945,
+      "old_hash": "0447d7298c336f02b5181c814a281c5833de466b68e820f162dab8f82680ad61",
+      "old_bytes": 21694,
+      "new_bytes": 14689,
+      "new_hash": "c0d80a964452c84ce34e5b71150a657154e72e17da68912741b6f2120c1cefbc",
+      "prefix": [
+        "E0001",
+        "E0002"
+      ],
+      "new_tokens": 4182,
+      "headroom": 2474,
+      "token_ids_sha256": "b27240fb6ac5dc3f06779bf93f835c8d3b6ab6e2f39ff7412f51e8d487d779a2",
+      "rendered_utf8_sha256": "c4b51144d47c4e6a2cd7c9875e330b21dacdd3a9a21d0e92a33678f23edf0ab5"
+    },
+    {
+      "slot": 10,
+      "role": "planning",
+      "old_tokens": 6304,
+      "old_hash": "cefe715e038f3651a6e579c0327d06c220126035a2e002bd0f5aae51305795d9",
+      "old_bytes": 19655,
+      "new_bytes": 13239,
+      "new_hash": "bb1abdadbd2d88c9092056ccf73139f1fa7f1c778a89cd16017da402c51aaf88",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3881,
+      "headroom": 2775,
+      "token_ids_sha256": "78e3769955f641f6a55c340a3f61432f1d3324f827935d3bb61c737b77e9ef07",
+      "rendered_utf8_sha256": "cbe5c1d935f1e51871857a661463489ea26861172a846f7713802eb80571c16c"
+    },
+    {
+      "slot": 11,
+      "role": "planning",
+      "old_tokens": 7172,
+      "old_hash": "58efe0b94b338eabdee66a65663d37a4042ec2c5451f9238bccc61df5fc65872",
+      "old_bytes": 22367,
+      "new_bytes": 14895,
+      "new_hash": "3ff9078cb5cb271408a46c821e0e30d81228b9f514ad517bc473de1dac0b53c1",
+      "prefix": [
+        "E0001",
+        "E0002"
+      ],
+      "new_tokens": 4274,
+      "headroom": 2382,
+      "token_ids_sha256": "9b44c6260cab4adbe59e29478836c4423aa1b77b7b7988a8809b513af33e6d8e",
+      "rendered_utf8_sha256": "363bae3cdd1f29382c33f59de4856cf00a8d010255c5bb0be430b4894a334455"
+    },
+    {
+      "slot": 12,
+      "role": "planning",
+      "old_tokens": 5998,
+      "old_hash": "90af602ebb5f007671ae93f9793746e565b9bc7381525d877289fa0fc25fda73",
+      "old_bytes": 18947,
+      "new_bytes": 13016,
+      "new_hash": "1bf90f955b1a94bdc768959bbc83393f42529368f7617fcebefef1195b6b3dd5",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3778,
+      "headroom": 2878,
+      "token_ids_sha256": "ee0a196856a4f36cdec1292107616af3239f3f1bf8a1198469af952d2d5f5c79",
+      "rendered_utf8_sha256": "899d775c996d3613a9e4eb804368b1f6002a10cae8652b33e5558b958328d3ad"
+    },
+    {
+      "slot": 13,
+      "role": "planning",
+      "old_tokens": 6962,
+      "old_hash": "ba57e3f0eb56073c79c8d3e1d619f89d743bd6e093c957e26f92abf5a7958bf0",
+      "old_bytes": 21694,
+      "new_bytes": 14690,
+      "new_hash": "671970ccfbe4c2c405546a816caed02b7e720b6eedc10df4ca4d45832a2b8c72",
+      "prefix": [
+        "E0001",
+        "E0002"
+      ],
+      "new_tokens": 4204,
+      "headroom": 2452,
+      "token_ids_sha256": "867f9e5d83c574d62adc363df360d3010883cb7a9fa7a9bc07e043dfa3cfa60c",
+      "rendered_utf8_sha256": "08318a3af048e813a31365f6696a41122c3db47b2fb1d5269b8ebbbbffcbbd9a"
+    },
+    {
+      "slot": 14,
+      "role": "planning",
+      "old_tokens": 6182,
+      "old_hash": "27e22baf335bc9469bf5206f343e4600a366a2ec26b8526b8c1452f5f309f220",
+      "old_bytes": 19588,
+      "new_bytes": 13206,
+      "new_hash": "bbd93bd4b34a9f9747f3b26707df7db601c27bd28c06e99e8415131cf389e2ae",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3829,
+      "headroom": 2827,
+      "token_ids_sha256": "140536c41b4a591b3be30bd4df30dcada7897401e1233ea82844f7a01a09e656",
+      "rendered_utf8_sha256": "2a370959b2d516e8229a15404ff2f65333fe129ed95db8ac248ec0b38c2b2960"
+    },
+    {
+      "slot": 16,
+      "role": "planning",
+      "old_tokens": 6009,
+      "old_hash": "979942f61150e64b2ce97a6492fdafe2d3c73b34a4f86edcb62a1316251950df",
+      "old_bytes": 18999,
+      "new_bytes": 13041,
+      "new_hash": "b303860da48fa76884f8cb17e1e25b1113a52a9adb25ae41dcb9bccda154e783",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3775,
+      "headroom": 2881,
+      "token_ids_sha256": "755a365d22d4aec204eeff2004f4a4e5a3ed47c002eed69275dc92eb094c95c0",
+      "rendered_utf8_sha256": "9b350c25d3f69136baf082feccdac23197dcda6ee911fbebbc6c6e1ef2d06206"
+    },
+    {
+      "slot": 17,
+      "role": "planning",
+      "old_tokens": 6875,
+      "old_hash": "8bbfac1fc6c0a88af57d3fbe44926bf672d3296beedf25fd251ad66f2197b50f",
+      "old_bytes": 21649,
+      "new_bytes": 14671,
+      "new_hash": "547c6419b0f740c7137e2c8f1572a1f9eefd5b5562e7b8be0444ae053f856c41",
+      "prefix": [
+        "E0001",
+        "E0002"
+      ],
+      "new_tokens": 4164,
+      "headroom": 2492,
+      "token_ids_sha256": "70487373b7e92824dd64aa3d7138152db0092a7af19e734998565a2aacf13be4",
+      "rendered_utf8_sha256": "41f5947a4c787969f494d3ac1542555386d6da7479e3618d938e2379311e4b64"
+    },
+    {
+      "slot": 19,
+      "role": "planning",
+      "old_tokens": 6505,
+      "old_hash": "a681ead9fdeb32c40c775f2058fd9f0ddf7d58647499d047f0e424c80be20d05",
+      "old_bytes": 20504,
+      "new_bytes": 13905,
+      "new_hash": "9b71190f0bc6fff56fe6b8ab6ff210f8de5e9f6007947ec422499f661cab195d",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 4052,
+      "headroom": 2604,
+      "token_ids_sha256": "56228ffe1cde61fad2c127d241470a309e77feea4a718089c6b0d190fa387a5d",
+      "rendered_utf8_sha256": "4cbd14773a4d59eec92c78673be8fd8e3f980f0463a61e96199bfa21cd246e3e"
+    },
+    {
+      "slot": 20,
+      "role": "planning",
+      "old_tokens": 6004,
+      "old_hash": "b8728b5132d6d7c15d7b88ca653413e54899ed474f91ed4705a0ed1f66d18c4c",
+      "old_bytes": 18959,
+      "new_bytes": 13027,
+      "new_hash": "9a1e4af9b3a646cb87b73366f6b9ce122a27aa596eae70a68c933fc899166397",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3764,
+      "headroom": 2892,
+      "token_ids_sha256": "5a87eee14623f2d3ad2a1e9a4c4fcd35608fe613bdd91e04f81bdf784e86f539",
+      "rendered_utf8_sha256": "6904631878d3ae946c96c0a1037366db5c2f06f429b48cc8a357f434fb296425"
+    },
+    {
+      "slot": 21,
+      "role": "planning",
+      "old_tokens": 6228,
+      "old_hash": "677da5f732ce72254fa8776b71019f6dbf92b03f9c7d09ebbc64fd65c4c5cf58",
+      "old_bytes": 19810,
+      "new_bytes": 13695,
+      "new_hash": "2d110314296fc8efed9bb242484079b800b7c352e8969aaf92437671b51fa36a",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 3945,
+      "headroom": 2711,
+      "token_ids_sha256": "9203ff94a8c4c0dc7a719f1065217c229d149d2dd1b89180930170bf2d7e3421",
+      "rendered_utf8_sha256": "7601adbfa04c18ddd04c72306ec32c75641125b5ba7a2d57da30f74c4ed34d6d"
+    },
+    {
+      "slot": 23,
+      "role": "planning",
+      "old_tokens": 6470,
+      "old_hash": "81039c4faf01bc787f00afc8c659818177cc907c94f6b681daf300b35d631a37",
+      "old_bytes": 20517,
+      "new_bytes": 13918,
+      "new_hash": "f264c417f7659710a71e3b71ec733e0f59728c86c0979827555f0872067c9895",
+      "prefix": [
+        "E0001"
+      ],
+      "new_tokens": 4037,
+      "headroom": 2619,
+      "token_ids_sha256": "46c902ccc9191dbd2fbedaf39668cc87711fca574fa5dc754881ac16a958d6d5",
+      "rendered_utf8_sha256": "327a115836233ffd621055f877d4f21070d2359d61c6a91e65916824792ec36d"
+    },
+    {
+      "slot": 24,
+      "role": "planning",
+      "old_tokens": 6728,
+      "old_hash": "5d6db423d0e225f79e1c996d1bea963774ba364c25a39383d7aed61048b88d9d",
+      "old_bytes": 20789,
+      "new_bytes": 13995,
+      "new_hash": "2d118bdabdbdd393612d8ac93a86eb35d663a338b243ab10b646fd7d0a827fcf",
+      "prefix": [
+        "E0001",
+        "E0002"
+      ],
+      "new_tokens": 4004,
+      "headroom": 2652,
+      "token_ids_sha256": "d465b82892b98e5d0f6dac7c31464fec5c9e40113e856f6c4282dd910705db87",
+      "rendered_utf8_sha256": "be7ada15591619a4fe38cf25ff7a2ce36eb30e13f9e27e417b69ec92aba340bb"
+    },
+    {
+      "slot": 1,
+      "role": "final",
+      "old_tokens": 7474,
+      "old_hash": "9c262287b552d58bb9850ef8be21ecc27e734c6f14d139da5f6fa43c70cc70eb",
+      "old_bytes": 24197,
+      "new_bytes": 15979,
+      "new_hash": "019efc21be266486bf79da8c66bb5945824b677ec33965c87b1152b58d7e517f",
+      "prefix": [],
+      "new_tokens": 4373,
+      "headroom": 2283,
+      "token_ids_sha256": "b3b6047d0d429d0b81ee94b040354ee65d9c49e4a5e49725f191d309d2ecfa1e",
+      "rendered_utf8_sha256": "56f1fa3208ab4923eb83da5ad4b4c6e2e473a1443b67a0986e675aca710587e2"
+    },
+    {
+      "slot": 6,
+      "role": "final",
+      "old_tokens": 7652,
+      "old_hash": "32b19e36210a7ff41f1b898140b5421d47c468262ed898c90eeccded46e2529c",
+      "old_bytes": 24718,
+      "new_bytes": 14469,
+      "new_hash": "24c0ea5c9fa9da3190d5fc696767bda05ecd0e09f2fb817bf3bf00a6f9249da2",
+      "prefix": [],
+      "new_tokens": 4049,
+      "headroom": 2607,
+      "token_ids_sha256": "b14a74302ace81609094d48f62f1d242c9d4410f81560bade98e28da9eb4d29d",
+      "rendered_utf8_sha256": "6f3a5de23b006a166d9ce3b8c954f1f3ecc2b336c8c2aa4969cc8c63bf745165"
+    },
+    {
+      "slot": 10,
+      "role": "final",
+      "old_tokens": 7859,
+      "old_hash": "96ebd431de06e897bd16b9b603c2ddb96a04e1b9628b834a24dc7ca95be8483b",
+      "old_bytes": 24944,
+      "new_bytes": 14516,
+      "new_hash": "72d43386b52ba34247f377cea917b5e1765149d982a202c5957b80cb01b76c3a",
+      "prefix": [],
+      "new_tokens": 4074,
+      "headroom": 2582,
+      "token_ids_sha256": "c5cfc4962308d1ccfcbb15987f63440f2d3ca4a572f13f4381799b10886509a1",
+      "rendered_utf8_sha256": "74fe1e1a401cde087cf967d5be61e5586df373a4ecfbc40ac34259616e15a01a"
+    },
+    {
+      "slot": 12,
+      "role": "final",
+      "old_tokens": 6910,
+      "old_hash": "5da017c548b3d3e544186daf385524057e718b9aff18072800f21b80999007b6",
+      "old_bytes": 22694,
+      "new_bytes": 14286,
+      "new_hash": "59c6162c32dac178427a491c5a9fd141c2bee90830e975c2b684cf1649143453",
+      "prefix": [],
+      "new_tokens": 3960,
+      "headroom": 2696,
+      "token_ids_sha256": "03e20463a1be7e21d25c9106c0fcf7b8eba741106c02844b3d30bdaa3bf67e98",
+      "rendered_utf8_sha256": "d5ad0f8347b6c1f7c0f173b6add16ecaf4508f49a08b116d3d48f22d0ff28989"
+    },
+    {
+      "slot": 14,
+      "role": "final",
+      "old_tokens": 7636,
+      "old_hash": "e261675643aafc443b5b0c235579b491fd585f1b9a5050d488b11ee63c4df192",
+      "old_bytes": 24729,
+      "new_bytes": 14482,
+      "new_hash": "e64cd64e1808d809754b15ea9ab1f718d1ac916ece52915bcb8b2496cd1115c0",
+      "prefix": [],
+      "new_tokens": 4026,
+      "headroom": 2630,
+      "token_ids_sha256": "c7556e7cfba2b55efc7b8f14418330565bb509a1c94a95fb930cc22abeb8f74c",
+      "rendered_utf8_sha256": "c722d2de76659a8d8c38e0eabf96f3d294970fb4c833dc36cca8a3da036ddfeb"
+    },
+    {
+      "slot": 16,
+      "role": "final",
+      "old_tokens": 7059,
+      "old_hash": "ba3d43cf9ecdfb7e1e394bae9cf56330f9f12680e28d7c032e5157565e087ce8",
+      "old_bytes": 22858,
+      "new_bytes": 14311,
+      "new_hash": "c3c9cd24c4ed8339a11d70c8c929e7660ced6813fca8afa4accf022098477a37",
+      "prefix": [],
+      "new_tokens": 3971,
+      "headroom": 2685,
+      "token_ids_sha256": "4ca36101093c68fe272a5b3bfcd38b04081a0be668ff29c7319ada8cf833c0df",
+      "rendered_utf8_sha256": "f9e159d7c362fcc4468c167a9fa8d433190c59db7a7d679fa700cdf577615174"
+    },
+    {
+      "slot": 20,
+      "role": "final",
+      "old_tokens": 6900,
+      "old_hash": "4deaf59d520e9118ee574c000276312484fe4f5b8cc684325ac934b8d60043f7",
+      "old_bytes": 22706,
+      "new_bytes": 14293,
+      "new_hash": "8a1e3c478ca66be654485a3b43e096e2d4762817a0827459ff71455a257933c5",
+      "prefix": [],
+      "new_tokens": 3949,
+      "headroom": 2707,
+      "token_ids_sha256": "0893b360f537532c6d45e9490288ada1994841edc8b0a76778321b3bc581f96d",
+      "rendered_utf8_sha256": "c631dd05c022124547ee9cefdb6d590041a89b40a91e2ebb658078760e30570e"
+    }
+  ],
+  "real_qwen_calls": 0,
+  "HTTP": 0,
+  "production_nonce_claims": 0
+}

@@ -21,6 +21,8 @@ from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
 
+D15_MANIFEST_SHA = "e6a067e698a4a1e7a85805ef47a94a010c2d0f4453a55fe6a58976f3e0f236a3"
+D15_RESULTS_SHA = "a08d0d7fde31d8962d21c2045fed293d2ad8d7f95865c431058a4cf13c61b1dc"
 D14_MANIFEST_SHA = "da5036ae13448e63100658a21dec91910458bac5692f4f615403f518c6e80f94"
 D14_RESULTS_SHA = "a16ff98a64dde923ce679eed316a22af88fb869ddbb63c4bcd12498870000606"
 D13CR2_MANIFEST_SHA = "26809c886620693c65200598c0bfa7a23bd09b6b944439c3e4226cf8aecf55f6"
@@ -257,11 +259,12 @@ def review(root: Path, *, protocol=D11) -> dict:
         # must never synthesize the missing parent receipts or re-admit it.
         require(sha(root/protocol.manifest) == D13B_MANIFEST_SHA, "pilot_d13b_archived_manifest")
         _check_d13b_tree(root / batch["private_output"], root / AUDITS / "p2_d13b_stopped_20261215_results.json")
-    elif protocol in (D11, D11B, D12, D12R1, D13, D13CR2, D14):
+    elif protocol in (D11, D11B, D12, D12R1, D13, D13CR2, D14, D15):
         # Read-only replay binds the archived roster, not today's dependency tree.
         # Live admission always regenerates the entire manifest.
         expected = {D11: D11_MANIFEST_SHA, D11B: D11B_MANIFEST_SHA, D12: D12_MANIFEST_SHA,
-                    D12R1: D12R1_MANIFEST_SHA, D13: D13_MANIFEST_SHA, D13CR2: D13CR2_MANIFEST_SHA, D14: D14_MANIFEST_SHA}[protocol]
+                    D12R1: D12R1_MANIFEST_SHA, D13: D13_MANIFEST_SHA, D13CR2: D13CR2_MANIFEST_SHA, D14: D14_MANIFEST_SHA,
+                    D15: D15_MANIFEST_SHA}[protocol]
         require(sha(root/protocol.manifest) == expected, "pilot_archived_manifest")
     else:
         from .c6_remote_proposal import validate_remote_manifest
@@ -422,8 +425,12 @@ def verify_d14(root: Path) -> dict:
     return _verify_batch(root, D14, D14_MANIFEST_SHA, D14_RESULTS_SHA)
 
 
+def verify_d15(root: Path) -> dict:
+    return _verify_batch(root, D15, D15_MANIFEST_SHA, D15_RESULTS_SHA)
+
+
 def _verify_batch(root: Path, protocol, manifest_sha: str, result_sha: str) -> dict:
-    date = "20261215" if protocol in (D13CR2, D14) else "20261214"
+    date = "20261215" if protocol in (D13CR2, D14, D15) else "20261214"
     path = root / AUDITS / f"p2_{protocol.namespace}_live_{date}_results.json"
     require(sha(path) == result_sha, "pilot_prior_results")
     previous = read(path)
