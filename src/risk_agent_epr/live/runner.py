@@ -24,7 +24,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .admission import SingleTaskParent, open_live_parent, open_c6_parent
 from .provider import SingleTaskProvider
 from .preflight import SinglePreflight
-from .contracts import ROLE, ORDER, require, C4, D14, D15, D17, D18, remote_protocol, c6_protocol, registered_protocol
+from .contracts import ROLE, ORDER, require, C4, D14, D15, D17, D18, D19, epr_phase, order_for, remote_protocol, c6_protocol, registered_protocol
 
 
 class FirstPublicBoundary:
@@ -57,7 +57,10 @@ class FirstPublicToolError(FirstPublicBoundary):
         self.selected = True
         parent = self.runner.parent
         agent = parent.active["agent"]
-        view = public_view(parent.contract.public_task, list(agent.tools.values()), parent.slot)
+        builder = public_view
+        if parent.protocol is D19:
+            from risk_agent_epr.integration.d19_view import view as builder
+        view = builder(parent.contract.public_task, list(agent.tools.values()), parent.slot)
         ledger = prefix_ledger(view, parent.slot, agent, parent.active["runtime"])
         prior = any(e.available_at_step < event.step_number and e.metric_semantics in ("records", "filtered_records")
                     and e.status in ("TOOL_REPORTED", "PUBLIC_RELATION_CHECKED") and isinstance(e.payload, list)
@@ -131,7 +134,7 @@ class SingleTaskRunner:
                 kwargs['experiment_id'] = 'p2_'+self.parent.protocol.namespace
             return CheckpointIdentityV2(**kwargs)
         method = harness.scoped(D9Runner.source,
-            PublicSampler=lambda: (FirstPublicToolError if self.parent.protocol in (D15, D17, D18) else FirstPublicBoundary)(self), CheckpointIdentityV2=identity)
+            PublicSampler=lambda: (FirstPublicToolError if self.parent.protocol in (D15, D17, D18, D19) else FirstPublicBoundary)(self), CheckpointIdentityV2=identity)
         checkpoint = method(self, self.parent.binding)
         self.sources = [{**row, 'evidence_role':ROLE if self.parent.offline else 'live_d10c_single_task_engineering',
                          'synthetic_fixture':self.parent.offline} for row in self.sources]
@@ -147,7 +150,7 @@ class SingleTaskRunner:
                 agent = self.clients[0]._agent
                 prefix = [serialize_chat_message(m) for m in agent.write_memory_to_messages()]
             directory = Path(self.sources[0]['directory'])
-            if self.parent.protocol in (D15, D17, D18):
+            if self.parent.protocol in (D15, D17, D18, D19):
                 from .d15 import eligibility
                 self.eligibility = eligibility(directory, prefix, self.parent.pair, self.parent.fault,
                                                self.parent.grant["fault_config_hash"])
@@ -171,7 +174,7 @@ class SingleTaskRunner:
         result = None
         before = parent.cp_inventory
         try:
-            if action == 'EPR':
+            if epr_phase(parent.protocol,action):
                 def restore(checkpoint, contract, client, directory, root):
                     method = harness.scoped(harness.restore_branch, admit_offline=adapter.require_owned_client,
                         typed_builder=lambda contract, started: self.builder(adapter, bind_recorder=True))
@@ -184,7 +187,10 @@ class SingleTaskRunner:
                         return super().generate(**kwargs)
                 method = harness.scoped(epr_engine.run_epr, admit_offline=adapter.require_owned_client,
                     restore_branch=restore, PlanGenerator=RegisteredGenerator, _epr_provenance=adapter.epr_provenance)
-                result = method(root=self.root, directory=self.directory/'EPR', checkpoint=parent.checkpoint,
+                if parent.protocol is D19:
+                    from .d19_wire import adapt, policy_for
+                    method = adapt(method,policy_for(action,parent.run_id))
+                result = method(root=self.root, directory=self.directory/action, checkpoint=parent.checkpoint,
                     contract=parent.contract, client=lease.model, owned_lease=lease,
                     context_meter=self.context_meter(),before_dispatch=(lambda *_:parent.check())
                     if remote_protocol(parent.protocol) else None)
@@ -211,7 +217,9 @@ class SingleTaskRunner:
             # Wall has separate physical and native-runtime clocks; token/tool/
             # request/step floors are exact. Do not rewrite the snapshot clock.
             cost = parent.finish_phase(runtime, agent, source_floor=floor, cleanup=lease.receipt(),
-                    epr_budget=result.get('budget') if action == 'EPR' else None)['cost']
+                    epr_budget=result.get('budget') if epr_phase(parent.protocol,action) else None)['cost']
+            if parent.protocol is D19 and epr_phase(parent.protocol,action):
+                result.update(action=action)
             result.update(cost=cost, source_counted_again=False, research_dataset_eligible=False,
                           paired_budget_hash=parent.pair['paired_budget_hash'])
             self.results.append(result)
@@ -241,7 +249,7 @@ class SingleTaskRunner:
         if checkpoint is None:
             self.parent.close(no_checkpoint=True)
             return dict(summarize([], integrity=True), status="NO_ELIGIBLE_CHECKPOINT", sources=self.sources, branches=[])
-        for action in ORDER: self.branch(action)
+        for action in order_for(self.parent.protocol,self.parent.manifest): self.branch(action)
         require(len({r['workspace'] for r in self.results}) == 3
             and len({r['sqlite_inode'] for r in self.results}) == 3, 'branch_workspace_or_SQLite_shared')
         adapters=self.clients[1:]
@@ -250,6 +258,9 @@ class SingleTaskRunner:
             lambda a:a._recorder.live_runtime.budget, lambda a:a.models[0], lambda a:a.models[0].client,
             lambda a:a.session)), 'branch_mutable_object_or_session_shared')
         self.parent.close()
+        if self.parent.protocol is D19:
+            from .d19_reporting import summary
+            return dict(summary(self.results),sources=self.sources,branches=self.results)
         return dict(summarize(self.results, integrity=True), sources=self.sources, branches=self.results)
 
 
@@ -273,6 +284,10 @@ def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
         parent = opener(root=root, grant_bytes=grant_bytes, confirmation_witness=confirmation_witness)
         preflight = SinglePreflight(parent, parent.output/'preflight')
         proof = preflight(parent.binding); parent.accept_preflight(preflight, proof)
+        if protocol is D19:
+            from .d19_roster import time_check
+            from .c6_offline import read
+            time_check(read(parent.output.parent.parent/'scope.json'), preflight=False)
         runner = SingleTaskRunner(parent)
         result = runner.run()
         return result
@@ -305,6 +320,8 @@ def execute_live(*, root, grant_bytes, confirmation_witness, protocol=C4):
                     finalization.attempt('persist:accounting.json',lambda:engine.write_json(parent.output/'accounting.json',receipt))
                     if runner is not None:
                         from .c6_results import strict_verdict
+                        if protocol is D19:
+                            from .d19_reporting import verdict as strict_verdict
                         verdict = strict_verdict(result,eligibility=getattr(runner,'eligibility',{}),
                             accounting_valid=receipt['valid'],isolation_valid=receipt['isolation_valid'],
                             cleanup_valid=receipt['cleanup_valid'])

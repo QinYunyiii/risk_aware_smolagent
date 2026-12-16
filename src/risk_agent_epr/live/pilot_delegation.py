@@ -9,7 +9,7 @@ import re
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import _check_file
 from .c6_offline import read
-from .contracts import D14, D15, D17, D18, require, sha, timed_pilot
+from .contracts import D14, D15, D17, D18, D19, require, sha, timed_pilot
 from .pilot import batch_limits, checked_size
 
 MODE = "DELEGATED_LOCAL_PROJECT_NOT_INDEPENDENTLY_SIGNED"
@@ -75,6 +75,17 @@ def d18_record(root: Path, parent: str, instruction_sha256: str) -> dict:
             "epr_request_contract": request_contract(D18)}
 
 
+D19_POLICY = POLICY.with_name("d19.json")
+D19_CONTROLS_SHA256 = "2c61942c30054b5849f069dad8d8cb8d75536f413f688c32ee4fdf52bb0050e7"
+
+
+def d19_record(root: Path, parent: str, instruction_sha256: str) -> dict:
+    from .d19_roster import contract
+    return {**policy_record(root,instruction_sha256),"schema":"pilot_delegation_d19_v1",
+            "stage":D19.stage,"parent_policy_sha256":parent,"controls_sha256":D19_CONTROLS_SHA256,
+            "protocol":contract(root),"tasks":24,"batches":1}
+
+
 def active_policy(root: Path, stage: str | None = None) -> str:
     path = root / POLICY
     require(path.is_file(), "delegation_absent_or_revoked")
@@ -85,7 +96,8 @@ def active_policy(root: Path, stage: str | None = None) -> str:
             canonical_hash(value) == canonical_hash(policy_record(root, value.get("instruction_sha256", ""))),
             "delegation_scope")
     scoped_stages = {D14.stage: (D14, D14_POLICY, d14_record), D15.stage: (D15, D15_POLICY, d15_record),
-                     D17.stage: (D17, D17_POLICY, d17_record), D18.stage: (D18, D18_POLICY, d18_record)}
+                     D17.stage: (D17, D17_POLICY, d17_record), D18.stage: (D18, D18_POLICY, d18_record),
+                     D19.stage: (D19, D19_POLICY, d19_record)}
     if stage in scoped_stages:
         protocol, path, record = scoped_stages[stage]
         extra = root / path
@@ -120,12 +132,17 @@ def bind(batch: dict, protocol, policy_sha256: str) -> None:
                 and all(r["prompt_hashes"]["epr_candidate"] == contract["planning_sha256"]
                         and r["prompt_hashes"]["epr_final_answer"] == contract["final_sha256"]
                         for r in batch["roster"]), "d17_delegated_prompts")
+    maximum = batch_limits(size)
+    actual = canonical_hash({k:batch[k] for k in CONTROLS})
+    if protocol is D19:
+        from .d19_roster import controls, limits
+        maximum,actual,approved = limits(), controls(batch), D19_CONTROLS_SHA256
     ids = {r["task"]["task_id"] for r in batch["roster"]}
     require(0 < size <= MAX_TASKS and len(ids) == size and ids.isdisjoint(batch["excluded_historical_task_ids"])
-            and canonical_hash(batch["batch_limits"]) == canonical_hash(batch_limits(size))
+            and canonical_hash(batch["batch_limits"]) == canonical_hash(maximum)
             and batch["research_dataset_eligible"] is False and batch["approval_received"] is False
             and all(r["task"]["split"] == "train" for r in batch["roster"])
-            and canonical_hash({k: batch[k] for k in CONTROLS}) == approved, "delegation_controls")
+            and actual == approved, "delegation_controls")
     batch["trusted_confirmation"] = dict(mode=MODE, source=SOURCE, json_or_cli_flag_alone_sufficient=False,
                                          real_witness_issued_this_stage=False)
     batch["final_review_head_binding"] = "Bind the exact local delivery HEAD at issue and recheck before nonce claim"

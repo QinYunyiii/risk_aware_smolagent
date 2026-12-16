@@ -16,7 +16,7 @@ from risk_agent_epr.integration.outcomes import verified_label
 from .c6_audit import audit_run
 from .c6_offline import read
 from .c6_remote_protocol import decode_frame
-from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
+from .contracts import D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, D19, epr_phase, order_for, timed_pilot, pilot_protocol, ORDER, PARENT_LIMITS, bindings, checkpoint_slot, receipt_scope, require, sha, validate_grant
 from .pilot import (AUDITS, D11_MANIFEST_SHA, D11_RESULTS_SHA, D11B_MANIFEST_SHA, D11B_RESULTS_SHA,
                     D12_MANIFEST_SHA, D12_STOP_SHA, D12R1_MANIFEST_SHA, D12R1_RESULTS_SHA,
                     D13_MANIFEST_SHA, D13_RESULTS_SHA, SIZE, input_rows, checked_size, pilot_size, select)
@@ -77,6 +77,9 @@ def _group(rows: list[dict], *, recovery: bool = False) -> dict:
 
 def aggregate(batch: dict, rows: list[dict]) -> dict:
     """Only a contiguous pre-registered prefix may be reported."""
+    if batch["stage"] == D19.stage:
+        from .d19_reporting import aggregate as d19_aggregate
+        return d19_aggregate(batch,rows)
     size = checked_size(batch)
     require(len(rows) <= size, "pilot_size")
     for spec, row in zip(batch["roster"], rows):
@@ -158,7 +161,7 @@ def extract_row(directory: Path, member: dict, audit: dict, *, protocol=D11) -> 
     require(cost["source"] == source["cost"] and all(sum(p[k] for p in cost.values()) == v
             for k, v in audit["accounting_totals"].items()), "pilot_source_cost")
     eligible = eligibility["eligible"]
-    require([b["action"] for b in result["branches"]] == (list(ORDER) if eligible else []), "pilot_branch_set")
+    require([b["action"] for b in result["branches"]] == (list(order_for(protocol,member)) if eligible else []), "pilot_branch_set")
     if eligible:
         pair = read(directory/"checkpoint_binding.json")
         require(source["checkpoint_id"] == checkpoint_slot(member, protocol=protocol)
@@ -172,12 +175,15 @@ def extract_row(directory: Path, member: dict, audit: dict, *, protocol=D11) -> 
                 and branch["checkpoint_id"] == source["checkpoint_id"] and branch["cost"] == cost[action]
                 and branch["paired_budget_hash"] == pair["paired_budget_hash"] and not branch.get("fatal_integrity")
                 and branch["status"] != "INFRASTRUCTURE_CENSORING", "pilot_branch_evidence")
-        label = verified_label(branch)
+        label = verified_label(dict(branch,action="EPR") if epr_phase(protocol,action) else branch)
         require(branch["y"] is None or (label is not None and type(branch["y"]) is int and label == branch["y"]),
                 "pilot_unverified_label")
         if label is not None:
-            checks = branch["verifier"]["checks"] if action == "EPR" else branch["outcome"]["verifier_checks"]
+            checks = branch["verifier"]["checks"] if epr_phase(protocol,action) else branch["outcome"]["verifier_checks"]
             require(set(checks) == CHECKS, "pilot_nine_checks")
+        if protocol is D19 and epr_phase(protocol,action):
+            require(not branch["tool_attempts"] or branch.get("validator",{}).get("decision")=="ACCEPT",
+                    "d19_unapproved_dispatch")
         if action == "EPR":
             decision = branch.get("validator", {}).get("decision", "NOT_REACHED")
             entered = branch["tool_attempts"] > 0
@@ -185,9 +191,11 @@ def extract_row(directory: Path, member: dict, audit: dict, *, protocol=D11) -> 
         labels[action], statuses[action] = label, branch["status"]
     require(labels == audit["verdict"]["raw_labels"], "pilot_labels_changed")
     fields = {}
-    if protocol in (D15, D17, D18):
+    if protocol in (D15, D17, D18, D19):
         fields = {key: eligibility[key] for key in ("fault_type", "filter_index", "triggered_matching_faults", "source_reason")}
         require(all(fields[k] == member[k] for k in ("fault_type", "filter_index")), "d15_assignment")
+    if protocol is D19:
+        fields["cohort"] = member["cohort"]
     return dict(**fields, slot=member["slot"], template=member["task"]["template_id"], task_id=source["task_id"],
                 eligible=eligible, labels=labels, statuses=statuses, decision=decision, entered_execution=entered,
                 cost=cost, task_wall_seconds=account["actual_task_wall_seconds"],
@@ -280,7 +288,7 @@ def review(root: Path, *, protocol=D11) -> dict:
     verify_scope(batch, protocol, scope, sha(root/protocol.manifest))
     _claims({protocol.namespace+":batch:"+batch["batch_id"]: canonical_hash(scope),
              protocol.namespace+":approval:"+scope["reference"]: canonical_hash(scope)})
-    if protocol in (D14, D15, D17, D18) and "delegation_sha256" in batch["entry"]:
+    if protocol in (D14, D15, D17, D18, D19) and "delegation_sha256" in batch["entry"]:
         _claims({protocol.namespace + ":delegation:" + scope["delegation_sha256"]: canonical_hash(scope)})
     if timed_pilot(protocol) and ((folder/"owned.json").exists() or (folder/"start_01.json").exists()
                                or (folder/"report.json").exists()):

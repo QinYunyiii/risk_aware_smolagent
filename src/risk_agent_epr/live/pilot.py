@@ -14,7 +14,7 @@ from risk_agent_epr.integration.proposal import prospective_task, public_tools
 from .c6_offline import read
 from . import d14, d15
 from .d12_tasks import ROW_COUNTS, stress_instance
-from .contracts import C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, d13_protocol, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
+from .contracts import C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, D19, d13_protocol, stress_protocol, pilot_protocol, PARENT_LIMITS, PREFLIGHT_LIMITS, require, sha
 
 AUDITS = Path("docs/phase2/audits")
 HISTORY = Path("runs/phase2_p2_d10c10/p2_d10c10_20261214T085748Z_9867970e")
@@ -62,8 +62,8 @@ def template_at(stage: str, slot: int) -> str:
 
 
 def pilot_size(stage: str) -> int:
-    require(stage in (D11.stage, D11B.stage, D12.stage, D12R1.stage, D13.stage, D13B.stage, D14.stage, D15.stage, D17.stage, D18.stage, *SUFFIX_START), "pilot_stage")
-    return len(input_rows(stage))
+    require(stage in (D11.stage, D11B.stage, D12.stage, D12R1.stage, D13.stage, D13B.stage, D14.stage, D15.stage, D17.stage, D18.stage, D19.stage, *SUFFIX_START), "pilot_stage")
+    return 24 if stage == D19.stage else len(input_rows(stage))
 
 
 def batch_limits(size: int) -> dict:
@@ -75,6 +75,10 @@ def batch_limits(size: int) -> dict:
 
 def checked_size(batch: dict) -> int:
     # No caller-supplied limit or partial roster may determine a batch size.
+    if batch["stage"] == D19.stage:
+        from .d19_roster import check
+        check(batch)
+        return 24
     size = pilot_size(batch["stage"])
     require(len(batch["roster"]) == size and canonical_hash(batch["batch_limits"]) == canonical_hash(batch_limits(size))
             and all(type(row["slot"]) is int and row["slot"] == i
@@ -126,6 +130,9 @@ def verify_predecessor(root: Path) -> dict:
 def instance(root: Path, slot: int, *, protocol=D11):
     require(pilot_protocol(protocol), "pilot_protocol")
     require(type(slot) is int and 1 <= slot <= pilot_size(protocol.stage), "pilot_slot")
+    if protocol is D19:
+        from .d19_tasks import instance as d19_instance, schedule
+        return (*d19_instance(slot),schedule()[slot-1].seed)
     if protocol.stage in SUFFIX_START:
         return instance(root, slot + SUFFIX_START[protocol.stage], protocol=D13B)
     if protocol is D12R1:
@@ -148,6 +155,9 @@ def instance(root: Path, slot: int, *, protocol=D11):
 
 def expand(root: Path, manifest: dict, *, protocol=D11) -> None:
     """Replace the single task with a roster before hashing the proposal."""
+    if protocol is D19:
+        from .d19_roster import expand as d19_expand
+        return d19_expand(root,manifest)
     source = root / AUDITS / "p2_d9_task_manifest.json"
     require(sha(source) == "881abd1484277fa6c1c6493afd8f32382ab3130120cd69dfdbca47faf98ebce1",
             "pilot_prior_roster")

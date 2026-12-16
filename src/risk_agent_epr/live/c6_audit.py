@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from risk_agent.collection.day5_gate import checkpoint_inventory
 from risk_agent.agent.agent_state_adapter import canonical_hash
-from .contracts import ORDER,require,sha,C7,C8,C9,C10,D11,D11B,D12,D12R1,D13,D13B,D13C,D13CR1,D13CR2,D14,D15,D17,D18,pilot_protocol,audited_planner_protocol,remote_protocol
+from .contracts import ORDER,require,sha,C7,C8,C9,C10,D11,D11B,D12,D12R1,D13,D13B,D13C,D13CR1,D13CR2,D14,D15,D17,D18,D19,order_for,epr_phase,pilot_protocol,audited_planner_protocol,remote_protocol
 from .c6_results import strict_verdict
 
 
@@ -31,7 +31,7 @@ def accounting_receipt(parent,runner):
                 model=client.models[0] if client.models else None,
                 sdk_client=client.models[0].client if client.models else None).items()}))
     costs = [r['cost'] for r in parent.receipts]
-    complete = [r['phase'] for r in parent.receipts] == ['source',*ORDER]
+    complete = [r['phase'] for r in parent.receipts] == ['source',*order_for(parent.protocol,parent.manifest)]
     branches = runner.results if runner else []
     isolation = len(branches) == 3 and len({b['workspace'] for b in branches}) == 3 and len({b['sqlite_inode'] for b in branches}) == 3
     if len(providers) == 4:
@@ -55,7 +55,12 @@ def accounting_receipt(parent,runner):
         from .c7_audit import verify_epr_receipts
         from risk_agent_epr.integration.recorder import error_detail
         try:
-            verify_epr_receipts(parent.output, branches[1], providers, parent.offline, protocol=parent.protocol)
+            if parent.protocol is D19:
+                for branch in branches:
+                    if epr_phase(D19,branch['action']):
+                        verify_epr_receipts(parent.output,branch,providers,parent.offline,protocol=D19)
+            else:
+                verify_epr_receipts(parent.output, branches[1], providers, parent.offline, protocol=parent.protocol)
         except Exception as exc:
             # Persist the mismatched receipts and costs for diagnosis. Never award PASS.
             receipt_error = error_detail(exc)
@@ -96,9 +101,12 @@ def audit_run(directory: Path, *, expected_protocol=None):
     parent = read('parent_receipt.json')
     if expected_protocol is not None:
         require(parent['schema'] == expected_protocol.grant_schema, 'audit_protocol_mismatch')
-    planner_protocol = next((proto for proto in (D18, D17, D15, D14, D13CR2, D13CR1, D13C, D13B, D13, D12R1, D12, D11B, D11, C10, C9, C8, C7)
+    planner_protocol = next((proto for proto in (D19, D18, D17, D15, D14, D13CR2, D13CR1, D13C, D13B, D13, D12R1, D12, D11B, D11, C10, C9, C8, C7)
         if proto.grant_schema in (parent['schema'],parent['grant']['schema'])
         or parent['grant']['run_id'].startswith('p2_'+proto.namespace+'_')), None)
+    verdict_fn = strict_verdict
+    if planner_protocol is D19:
+        from .d19_reporting import verdict as verdict_fn
     source_only = pilot_protocol(planner_protocol) and result.get('status') == 'NO_ELIGIBLE_CHECKPOINT'
     if planner_protocol:
         synthetic = accounting['synthetic_fixture']
@@ -119,7 +127,12 @@ def audit_run(directory: Path, *, expected_protocol=None):
             'remote_audit_original_identity_quota')
         require(accounting['renderer_quota']['claims']['persistent_cpu']['reserved'] == {'ssh':1},
                 'remote_audit_renderer_quota')
-    require([p['phase'] for p in phases] == (['source'] if source_only else ['source',*ORDER]),'C6_audit_phase_set')
+    order = ORDER
+    if planner_protocol is D19:
+        from .d19_roster import MECHANISM
+        order = MECHANISM if parent['grant']['d19_cohort']=='CDE' else ORDER
+        require(list(order)==parent['grant']['execution_order'], 'd19_account_phase_order')
+    require([p['phase'] for p in phases] == (['source'] if source_only else ['source',*order]),'C6_audit_phase_set')
     totals = dict(model_requests=0,joint_tokens=0)
     cleanup = True
     for p in phases:
@@ -159,7 +172,7 @@ def audit_run(directory: Path, *, expected_protocol=None):
     from risk_agent_epr.live.c6_results import source_eligibility
     source_state = json.loads((source_directory/'agent_state.json').read_bytes())
     prefix = source_state['payload']['canonical_next_model_input'] if pair is not None else []
-    if planner_protocol in (D15, D17, D18):
+    if planner_protocol in (D15, D17, D18, D19):
         from .d15 import eligibility as d15_eligibility
         expected = d15_eligibility(source_directory, prefix, pair, read("collection/fault_private.json"),
                                    parent["grant"]["fault_config_hash"])
@@ -178,7 +191,7 @@ def audit_run(directory: Path, *, expected_protocol=None):
                 source == phases[0]['parent_cost'] == result['sources'][0]['cost'] and
                 phases[0]['totals_match'] is True and not accounting['quota']['stopped'],
                 'pilot_ineligible_source_integrity')
-        verdict = strict_verdict(result, eligibility=eligibility, accounting_valid=accounting['valid'],
+        verdict = verdict_fn(result, eligibility=eligibility, accounting_valid=accounting['valid'],
                                  isolation_valid=accounting['isolation_valid'], cleanup_valid=cleanup)
         require(verdict == read('gate_verdict.json'), 'pilot_no_checkpoint_verdict')
         return dict(verdict=verdict, inventory=inventory, accounting_totals=totals,
@@ -192,7 +205,10 @@ def audit_run(directory: Path, *, expected_protocol=None):
     if planner_protocol:
         from .c7_audit import verify_epr_receipts
         verify_epr_receipts(directory, epr, phases, synthetic, protocol=planner_protocol)
-    if planner_protocol is D18:
+    if planner_protocol is D19:
+        from .d19_reporting import audit_arms
+        audit_arms(directory,branches,phases,accounting,parent["grant"])
+    if planner_protocol in (D18,D19):
         from .d18 import verify_budget
         verify_budget(directory, branches, accounting)
     native = epr['budget']
@@ -207,8 +223,8 @@ def audit_run(directory: Path, *, expected_protocol=None):
         source_consumed=native['source_consumed'],branch_started=0,steps=native['step_events'],
         final_dispatch_completed=native['final_dispatch_completed'])
     require(recovered.steps_verified() is True and native['steps_verified'] is True and
-        len(native['step_events']) == phases[2]['parent_cost']['agent_steps'],'C6_audit_native_steps')
-    verdict = strict_verdict(result,eligibility=read('source_eligibility.json'),accounting_valid=True,
+        len(native['step_events']) == phases[order.index('EPR')+1]['parent_cost']['agent_steps'],'C6_audit_native_steps')
+    verdict = verdict_fn(result,eligibility=read('source_eligibility.json'),accounting_valid=True,
                              isolation_valid=isolation,cleanup_valid=bool(cleanup))
     if planner_protocol:
         require(verdict == read('gate_verdict.json'), 'C7_verdict_disagreement')

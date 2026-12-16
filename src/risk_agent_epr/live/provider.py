@@ -17,7 +17,7 @@ from risk_agent_epr.integration.context import build_context
 from risk_agent_epr.integration.context_budget import render_hash, wire_input, ContextBlocked
 from risk_agent_epr.integration.recorder import ResultRecorder, CandidateAuditFailure
 from .admission import SingleTaskParent
-from .contracts import D17, D18, require, planner_for, ROLE, remote_protocol, c6_protocol
+from .contracts import D17, D18, D19, epr_phase, require, planner_for, ROLE, remote_protocol, c6_protocol
 
 
 class SingleTaskProvider(D9Provider):
@@ -43,6 +43,8 @@ class SingleTaskProvider(D9Provider):
             batch=parent, binding=parent.binding, phase=phase, transport=transport)
         parent.active.pop('phase')
         self.parent = parent
+        if epr_phase(parent.protocol,phase):
+            self.action = 'EPR'
         if phase == 'source': self._source['max_latency_seconds'] = 90
         self._base_wire = wire_for_domain(parent.task.domain, parent.contract)
         self._expected_wire = self._base_wire
@@ -82,7 +84,7 @@ class SingleTaskProvider(D9Provider):
             p = self.batch.active; source = self.batch.source or {}
             count = sum(c.function.name != 'final_answer' for c in message.tool_calls or [])
             used = model.live_runtime.budget.tool_calls_used-source.get('tool_attempts',0)
-            if self.batch.protocol is D18 and self.phase in ('CONTINUE', 'REPLAN'):
+            if self.batch.protocol in (D18,D19) and self.phase in ('CONTINUE', 'REPLAN'):
                 from risk_agent.agent import ModelRequestRejected
                 from .d18 import TOOL_LIMIT
                 steps = this.step_number - source['agent_steps']
@@ -125,6 +127,9 @@ class SingleTaskProvider(D9Provider):
 
     @property
     def planner_type(self):
+        if self.batch.protocol is D19:
+            from .d19_wire import planner_class
+            return planner_class(self.phase,self.batch.run_id)
         return planner_for(self.batch.protocol)
 
     def epr_provenance(self):
@@ -134,16 +139,25 @@ class SingleTaskProvider(D9Provider):
     def register_context(self, context, state):
         self._validate()
         p = self.batch.active
-        self._require(self.phase == 'EPR' and self._dynamic_context is None
+        self._require(epr_phase(self.batch.protocol,self.phase) and self._dynamic_context is None
             and state.agent is self._agent and context.hashes['source_prefix_hash'] == self.batch.pair['source_prefix_hash']
             and context.view.view_hash == self.batch.manifest['task']['public_task_view_hash'], 'EPR_context_owner')
-        authoritative, prefix, _ = build_context(public_task=self.contract.public_task, agent=state.agent,
+        builder = build_context
+        if self.batch.protocol is D19:
+            from .d19_wire import context_for,policy_for
+            builder = context_for(policy_for(self.phase,self.batch.run_id))
+        authoritative, prefix, _ = builder(public_task=self.contract.public_task, agent=state.agent,
             runtime=state.runtime, tools=list(state.agent.tools.values()), checkpoint_id=self.batch.checkpoint.checkpoint_id,
             budget=state.budget.frame(planning=True, sync=False))
         self._require(authoritative == context, "planning_projection_not_bound_to_restore")
         self._epr_budget = state.budget
         schema = self.planner_type(self.root).bound_schema(authoritative)
-        if self.batch.protocol in (D17, D18):
+        if self.batch.protocol is D19:
+            from .d19_roster import contract
+            self._require(self.batch.manifest["epr_request_contract"]==contract(self.root),"d19_request_contract")
+            self._prefix_ledger = prefix
+            tools = [state.agent.tools["final_answer"],CandidateTool(schema)]
+        elif self.batch.protocol in (D17, D18):
             from .d17 import request_contract
             self._require(self.batch.manifest["epr_request_contract"] == request_contract(self.batch.protocol), "d17_request_contract")
             self._prefix_ledger = prefix
@@ -155,7 +169,7 @@ class SingleTaskProvider(D9Provider):
         self._require(schema['properties']['checkpoint_id']['const'] == self.batch.checkpoint.checkpoint_id, 'dynamic_checkpoint_binding')
         self._dynamic_context = context
         p['context'], p['dynamic_schema'] = context.hashes, schema_hash
-        write_json(self.batch.output/'actual_dynamic_schema.json', dict(
+        write_json(self.batch.output/(self.phase+'_dynamic_schema.json' if self.batch.protocol is D19 else 'actual_dynamic_schema.json'), dict(
             checkpoint_id=self.batch.checkpoint.checkpoint_id, context_hash=context.hashes['context_hash'],
             candidate_schema_hash=schema_hash, wire_schema_hash=canonical_hash(self._expected_wire),
             schema=schema, recorded_before_candidate_send=True,
@@ -170,26 +184,33 @@ class SingleTaskProvider(D9Provider):
             self._require(self._agent is not None and self._agent.model is recorder, 'agent_not_bound')
             actual = [serialize_chat_message(m) for m in messages]
             current = self._agent.write_memory_to_messages()
-            if self.phase == "EPR" and not self.wire_records:
+            if epr_phase(self.batch.protocol,self.phase) and not self.wire_records:
                 self._require(self._dynamic_context is not None, "dynamic_schema_not_registered")
                 self._require(canonical_hash([serialize_chat_message(m) for m in current]) ==
                         self.batch.pair["source_prefix_hash"], "source_prefix_changed")
                 context = self._dynamic_context
-                if self.batch.protocol is D18:
+                if self.batch.protocol is D19:
+                    from .d19_wire import prepared
+                    context = prepared(context,self._prefix_ledger.policy)
+                elif self.batch.protocol is D18:
                     from risk_agent_epr.integration.d18_planner import prepare_context
                     context = prepare_context(context)
                 elif self.batch.protocol is D17:
                     from risk_agent_epr.integration.d16_planner import projected_context
                     context = projected_context(context)
-                current = planning_messages(context, self.planner_type.prompt)
-            elif self.phase == "EPR" and self.batch.protocol in (D17, D18):
+                current = planning_messages(context, self.planner_type(self.root).prompt if self.batch.protocol is D19 else self.planner_type.prompt)
+            elif epr_phase(self.batch.protocol,self.phase) and self.batch.protocol is D19:
+                from .d19_wire import final_wire
+                current = final_wire(self._dynamic_context,self._prefix_ledger,self._agent,
+                                     recorder.live_runtime,self.wire_records[0])
+            elif epr_phase(self.batch.protocol,self.phase) and self.batch.protocol in (D17, D18):
                 from .d17 import execution_messages
                 current = execution_messages(self._dynamic_context, self._prefix_ledger, self._agent,
                                              recorder.live_runtime, self.wire_records[0])
             self._require(actual == [serialize_chat_message(m) for m in current], 'request_not_live_agent_memory')
             wire = typed_wire_tools(kwargs.get('tools_to_call_from') or [], self.contract)
             self._require(wire == self._expected_wire, 'dynamic_or_base_schema_mismatch')
-            if self.phase == 'EPR':
+            if epr_phase(self.batch.protocol,self.phase):
                 self._require(self._dynamic_context is not None and self.batch.active['dynamic_schema'] is not None,
                         'dynamic_schema_not_registered')
                 self._require(self.batch.active['dynamic_schema'] == canonical_hash(self.planner_type(self.root).bound_schema(self._dynamic_context))
@@ -231,14 +252,14 @@ class SingleTaskProvider(D9Provider):
         self._require(self._recorder is not None and self._agent is not None, 'unbound_model_client')
         body = json.loads(request.content)
         self._require(body.get('tools') == self._expected_wire, 'actual_wire_schema_mismatch')
-        if self.phase == 'EPR' or c6_protocol(self.batch.protocol):
+        if epr_phase(self.batch.protocol,self.phase) or c6_protocol(self.batch.protocol):
             allowed = {"model", "messages", "tools", "tool_choice", "max_tokens", "chat_template_kwargs",
                        "temperature", "seed", "stream"}
-            if self.phase != 'EPR':
+            if not epr_phase(self.batch.protocol,self.phase):
                 allowed.add('stop')
                 self._require(body.get('stop') == ['Observation:', 'Calling tools:'],'C6_ordinary_stop_sequences_changed')
             self._require(set(body) <= allowed,'unexpected_wire_fields')
-            if self.phase == 'EPR':
+            if epr_phase(self.batch.protocol,self.phase):
                 self._require(render_hash(body) == self._epr_budget.wire_hash, 'unmetered_EPR_wire')
         if not c6_protocol(self.batch.protocol):
             return super()._send(request,backend)

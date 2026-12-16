@@ -158,6 +158,30 @@ D18 = GateProtocol('P2-D18','d3d503fc6f3d9fdba687be24b85e21e931cae2c2',
     'D18_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
 
 
+D19 = GateProtocol('P2-D19','187cd76a82085c65dff9235b143dad1555d62daf',
+    'runs/phase2_p2_d19_offline/registration/manifest_v1.json',
+    'runs/phase2_p2_d19_offline/registration/acceptance_v1.json',
+    'p2_d19_grant_v1','d19','P2_D19_SCOPED_',
+    'D19_OFFLINE_PASS_REQUIRES_INFRASTRUCTURE_SCOPE')
+
+
+def epr_phase(protocol, name):
+    return name == 'EPR' or (protocol is D19 and name in ('EPR_D', 'EPR_E'))
+
+
+def order_for(protocol, manifest):
+    if protocol is D19:
+        from .d19_roster import MECHANISM
+        from .d19_tasks import schedule
+        require(type(manifest['slot']) is int and 1<=manifest['slot']<=24,'d19_slot')
+        row = schedule()[manifest['slot']-1]
+        expected = ORDER if row.arms=='ABC' else MECHANISM
+        require(manifest['cohort']==row.arms and tuple(manifest['execution_order'])==expected,
+                'd19_phase_schedule')
+        return expected
+    return ORDER
+
+
 def d12_protocol(protocol) -> bool:
     return protocol is D12 or protocol is D12R1
 
@@ -167,11 +191,11 @@ def d13_protocol(protocol) -> bool:
 
 
 def timed_pilot(protocol) -> bool:
-    return protocol is D12R1 or d13_protocol(protocol) or protocol in (D14, D15, D17, D18)
+    return protocol is D12R1 or d13_protocol(protocol) or protocol in (D14, D15, D17, D18, D19)
 
 
 def stress_protocol(protocol) -> bool:
-    return d12_protocol(protocol) or d13_protocol(protocol) or protocol in (D14, D15, D17, D18)
+    return d12_protocol(protocol) or d13_protocol(protocol) or protocol in (D14, D15, D17, D18, D19)
 
 
 def pilot_protocol(protocol):
@@ -214,6 +238,9 @@ def planner_for(protocol):
     """Select the same generator for the proposal, provider and audit."""
     from risk_agent_epr.integration.planner import PlanGenerator
     registered_protocol(protocol)
+    if protocol is D19:
+        from .d19_wire import planner_class
+        return planner_class("EPR","manifest")
     if protocol is D18:
         from risk_agent_epr.integration.d18_planner import D18PlanGenerator
         return D18PlanGenerator
@@ -251,6 +278,15 @@ def validate_native_scope(a) -> None:
     """EPR is legal only in the new exact scope, never in old B1/B2 grants."""
     require(a.worker_id == 'worker-0' and a.model_id == 'Qwen/Qwen3-8B', 'native_worker_model')
     if a.approval_scope == 'GATE_D10C_SINGLE_TASK':
+        if a.permitted_actions == ('EPR',):
+            require((a.approved_by == ROLE or a.approved_by.startswith(D19.approval_prefix))
+                and a.maximum_branch_count == 3 and a.maximum_model_requests == 9
+                and a.maximum_network_requests == 10 and a.maximum_prompt_tokens == 82944
+                and a.maximum_completion_tokens == 9216 and a.maximum_wall_time == 15450
+                and a.maximum_compute_or_cost_budget == 15450
+                and 0 < (_date(a.expires_at)-_date(a.issued_at)).total_seconds() <= 18000,
+                'native_d19_mechanism_caps')
+            return
         require(a.permitted_actions == ACTIONS and a.maximum_branch_count == 3
             and a.maximum_model_requests == 19 and a.maximum_network_requests == 20
             and a.maximum_prompt_tokens == 118432 and a.maximum_completion_tokens == 19456
@@ -273,7 +309,12 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol
     require(manifest['status'] == 'PROPOSED_NOT_APPROVED_NOT_EXECUTABLE'
         and manifest['approval_received'] is False and manifest['research_dataset_eligible'] is False,
         'proposal_not_permission')
-    require(tuple(manifest['actions']) == ACTIONS and manifest['budget']['cohort_maximum'] == PARENT_LIMITS
+    order = order_for(protocol,manifest)
+    actions,limits = ACTIONS,PARENT_LIMITS
+    if protocol is D19 and manifest['cohort']=='CDE':
+        from .d19_protocol import PARENT
+        actions,limits = ('EPR',),PARENT['CDE']
+    require(tuple(manifest['actions']) == actions and manifest['budget']['cohort_maximum'] == limits
         and manifest['budget']['source_subcap'] == SOURCE_LIMITS
         and manifest['budget']['source_plus_each_branch_outer_limits'] == LIMITS, 'budget_or_actions')
     result = dict(schema=protocol.grant_schema, final_head=head,
@@ -284,14 +325,14 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol
         tool_schema_hash=manifest['tool_schema_hash'], prompt_hashes=manifest['prompt_hashes'],
         verifier_hash=manifest['verifier']['sha256'], model_id=ident['model_id'], worker_id='worker-0',
         generation_config_hash=ident['generation_config_hash'], run_id=manifest['run_id'],
-        actions=list(ACTIONS), sampling=manifest['checkpoint']['sampling'],
+        actions=list(actions), sampling=manifest['checkpoint']['sampling'],
         budget_hash=canonical_hash(manifest['budget']),
         identity_requirements=manifest['identity_requirements'],
         nonce_scope='p2_'+protocol.namespace+':'+manifest['run_id'], research_dataset_eligible=False)
     if c6_protocol(protocol):
         require(manifest['schema_version'] == ('p2_'+protocol.namespace+'_manifest_v1' if remote_protocol(protocol) else 'p2_d10c6_single_task_manifest_v1')
-            and manifest['execution_order'] == list(ORDER), 'C6_protocol_or_order')
-        result.update(fault_config_hash=t['fault_config_hash'], execution_order=list(ORDER),
+            and manifest['execution_order'] == list(order), 'C6_protocol_or_order')
+        result.update(fault_config_hash=t['fault_config_hash'], execution_order=list(order),
                       context_identity_hash=canonical_hash(manifest['context_identity']))
         if remote_protocol(protocol):
             result.update(connection_limits=manifest['connection_limits'],renderer_limits=manifest['renderer_limits'],
@@ -303,6 +344,9 @@ def bindings(manifest: dict, manifest_sha: str, head: str, settings, *, protocol
         require(canonical_hash(manifest.get('inference_policy')) == canonical_hash(policy)
                 and ident['model_id'] == policy['model_id'], 'C8_inference_scope')
         result['inference_policy'] = policy
+    if protocol is D19:
+        result.update(d19_cohort=manifest['cohort'],d19_slot=manifest['slot'],
+                      d19_protocol_hash=canonical_hash(manifest['epr_request_contract']))
     if timed_pilot(protocol) and 'delegation_sha256' in manifest['entry']:
         result['delegation_sha256'] = manifest['entry']['delegation_sha256']
     return result

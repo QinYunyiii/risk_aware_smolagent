@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from risk_agent.intervention.user_confirmed_admission import MODE
 from risk_agent_epr.integration.planner import CandidateTool
-from .contracts import (C7, D17, D18, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy,
+from .contracts import (C7, D17, D18, D19, chain_protocol, ROLE, require, receipt_scope, self_hosted_inference_policy,
                         scoped_inference_protocol, planner_for, timed_pilot, sha)
 from .c6_offline import read
 
@@ -52,7 +52,12 @@ def verify_parent_provenance(directory: Path, parent: dict, synthetic: bool, pro
 
 
 def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synthetic: bool, *, protocol=C7) -> None:
-    prompt_text = planner_for(protocol).prompt
+    phase_name = epr["action"] if protocol is D19 else "EPR"
+    if protocol is D19:
+        from .d19_wire import planner_class
+        prompt_text = planner_class(phase_name,"audit")(Path(__file__).resolve().parents[3]).prompt
+    else:
+        prompt_text = planner_for(protocol).prompt
     parent = read(directory / "parent_receipt.json")
     grant = parent["grant"]
     require(parent["schema"] == grant["schema"] == protocol.grant_schema
@@ -67,18 +72,22 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
     if not synthetic:
         require(directory.name == grant["run_id"] and grant["reference"].startswith(protocol.approval_prefix),
                 "C7_real_run_binding")
-    inner = read(directory / "collection/EPR/result.json")
-    outer = read(directory / "collection/EPR_result.json")
+    inner = read(directory / "collection" / phase_name / "result.json")
+    outer = read(directory / "collection" / (phase_name+"_result.json"))
     additions = {"cost", "source_counted_again", "paired_budget_hash"}
     expected = {k: v for k, v in outer.items() if k not in additions}
+    if protocol is D19:
+        require(inner["action"]=="EPR" and outer["action"]==phase_name and phase_name in grant["execution_order"],
+                "d19_outer_arm")
+        expected["action"]="EPR"
     require(additions <= outer.keys() and canonical_hash(inner) == canonical_hash(expected)
             and canonical_hash(outer) == canonical_hash(epr), "C7_EPR_result_disagreement")
 
-    phase = read(directory / "EPR_receipt.json")
-    provider, = [p for p in providers if p["phase"] == "EPR"]
+    phase = read(directory / (phase_name+"_receipt.json"))
+    provider, = [p for p in providers if p["phase"] == phase_name]
     wire = provider["wire"]
     count = len(wire)
-    require(phase["phase"] == "EPR" and phase["cost"] == outer["cost"] == provider["parent_cost"]
+    require(phase["phase"] == phase_name and phase["cost"] == outer["cost"] == provider["parent_cost"]
             and phase["evidence_role"] == (ROLE if synthetic else "live_engineering_not_formal")
             and count == phase["cost"]["model_requests"] == provider["model_requests"] == inner["model_requests"]
             and inner["candidate_requests"] == min(1, count) and inner["final_answer_requests"] == max(0, count-1)
@@ -87,20 +96,23 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
     require(inner["evidence_role"] == (ROLE if synthetic else "live_d10c_single_task_engineering")
             and type(inner["real_qwen_calls"]) is int and inner["real_qwen_calls"] == (0 if synthetic else count),
             "C7_EPR_provenance")
-    path = directory / "collection/EPR/provider_audit/provider_response_audit.jsonl"
+    path = directory / "collection" / phase_name / "provider_audit/provider_response_audit.jsonl"
     responses = [json.loads(line) for line in path.read_bytes().splitlines()] if path.exists() else []
     require(len(responses) == count, "C7_EPR_provider_count")
     if not count:
         return
-    registered = read(directory / "actual_dynamic_schema.json")
+    registered = read(directory / (phase_name+"_dynamic_schema.json" if protocol is D19 else "actual_dynamic_schema.json"))
     require(registered["recorded_before_candidate_send"] is True and registered["synthetic_fixture"] is synthetic
             and registered["candidate_schema_hash"] == canonical_hash(registered["schema"]) == phase["dynamic_schema_hash"]
             and registered["checkpoint_id"] == inner["checkpoint_id"]
             and registered["context_hash"] == inner["context_hashes"]["context_hash"], "C7_EPR_schema_receipt")
     planning = wire[0]["context_wire"]
     if scoped_inference_protocol(protocol):
-        _verify_public_binding(directory, inner, registered, wire[0], protocol)
-    if protocol in (D17, D18):
+        _verify_public_binding(directory, inner, registered, wire[0], protocol, phase_name)
+    if protocol is D19:
+        from .d19_wire import verify_requests
+        verify_requests(directory,grant,providers,registered["schema"],wire,phase_name)
+    elif protocol in (D17, D18):
         from .d17 import verify_requests
         verify_requests(directory, grant, providers, registered["schema"], wire, protocol=protocol)
     else:
@@ -109,8 +121,10 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
     require(declaration["name"] == CandidateTool.name and
             declaration["parameters"]["properties"]["candidate"] == CandidateTool(registered["schema"]).inputs["candidate"], "C7_EPR_candidate_declaration")
     prompt = planning["messages"][0]
+    expected_prompt = (grant["prompt_hashes"]["epr_by_phase"][phase_name] if protocol is D19
+                       else grant["prompt_hashes"]["epr_candidate"])
     require(prompt["role"] == "system" and prompt["content"] == [{"type": "text", "text": prompt_text}]
-            and grant["prompt_hashes"]["epr_candidate"] == inner["instruction_hash"] ==
+            and expected_prompt == inner["instruction_hash"] ==
             hashlib.sha256(prompt_text.encode()).hexdigest(), "C7_EPR_prompt_binding")
     for row, response, name in zip(wire, responses, ("epr_candidate_plan", "final_answer")):
         request = row["context_wire"]
@@ -127,11 +141,11 @@ def verify_epr_receipts(directory: Path, epr: dict, providers: list[dict], synth
                 "C7_EPR_provider_binding")
 
 
-def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: dict, protocol) -> None:
+def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: dict, protocol, phase_name="EPR") -> None:
     """Rebuild the declaration from the public ledger and compare original arguments."""
     from risk_agent_epr.models import canonical, digest
 
-    path = directory / "collection/EPR/epr_audit.jsonl"
+    path = directory / "collection" / phase_name / "epr_audit.jsonl"
     events = [json.loads(line) for line in path.read_bytes().splitlines()]
     contexts = [event["value"] for event in events if event["kind"] == "context"]
     require(len(contexts) == 1, "C8_public_context_count")
@@ -140,7 +154,13 @@ def _verify_public_binding(directory: Path, inner: dict, registered: dict, row: 
     context = SimpleNamespace(body=body, view=SimpleNamespace(**body["public_view"]))
     planner = planner_for(protocol)(Path(__file__).resolve().parents[3])
     projection = frame["planning"]
-    if protocol is D18:
+    if protocol is D19:
+        from .d19_wire import rebuild,planner_class,prepared
+        run_id = read(directory/"parent_receipt.json")["grant"]["run_id"]
+        context,ledger = rebuild(directory,frame,phase_name,run_id)
+        planner = planner_class(phase_name,run_id)(Path(__file__).resolve().parents[3])
+        projection = json.loads(prepared(context,ledger.policy).planning_json)
+    elif protocol is D18:
         from risk_agent_epr.integration.d16_replay import reconstruct
         from risk_agent_epr.integration.d18_planner import prepare_context
         context, _ = reconstruct(directory, frame)

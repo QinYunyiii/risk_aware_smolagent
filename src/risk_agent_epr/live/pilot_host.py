@@ -25,7 +25,7 @@ from risk_agent_epr.integration.recorder import CandidateAuditFailure
 from .c6_host import terminal_confirmation
 from .c6_offline import read
 from .c6_remote_proposal import validate_remote_evidence
-from .contracts import D11, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
+from .contracts import D11, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, D19, timed_pilot, pilot_protocol, bindings, receipt_scope, require, sha
 from . import pilot_delegation
 from .pilot import checked_size, pilot_size, select
 from .pilot_analysis import aggregate, audit_member
@@ -71,6 +71,8 @@ def prepare(root: Path, *, protocol=D11) -> tuple:
     batch = read(root/protocol.manifest)
     require("slot" not in batch and checked_size(batch) == pilot_size(protocol.stage), "pilot_whole_roster")
     validate_remote_evidence(root, batch, read(root/protocol.acceptance), protocol=protocol)
+    if protocol is D19:
+        require("delegation_sha256" in batch["entry"], "d19_one_batch_delegation_required")
     if "delegation_sha256" in batch["entry"]:
         pilot_delegation.validate_live_policy(root, batch, protocol, sha(root/protocol.manifest))
     settings = RemoteModelSettings.from_yaml(root/"configs/remote_model_continue_v2_2.yaml")
@@ -155,6 +157,9 @@ def sequence(batch, folder, dispatch, verify):
     rows = []
     for slot, spec in enumerate(batch["roster"], 1):
         require(spec["slot"] == slot <= size, "pilot_slot_order")
+        if batch.get("stage")==D19.stage:
+            from .d19_roster import time_check
+            time_check(read(folder/"scope.json"),preflight=True)
         write_json(folder/f"start_{slot:02d}.json", dict(slot=slot, run_id=spec["run_id"], attempt=1))
         dispatch(spec)
         row = verify(spec)
@@ -184,6 +189,8 @@ def run(root: Path, *, protocol=D11) -> dict:
         "严格 TLS 和主机密钥检查，不改动 GPU 或 vLLM。无重试、替换、重连。\n"
         "授权将一次性消费，预检失败也不能复用。按 Ctrl+C 取消。\n"
         f"批次 {batch['batch_id']}，请保持此窗口打开。")
+    if protocol is D19:
+        prompt = prompt.replace("合格后 CONTINUE → EPR → REPLAN","系统项 A/C/B，机制项 C/D/E")
     if timed_pilot(protocol):
         from .pilot_clock import WAIT_SECONDS
         prompt += f"\n确认后本地等待 {WAIT_SECONDS} 秒再检查 UTC，校验通过才建立连接。"
@@ -218,7 +225,7 @@ def run(root: Path, *, protocol=D11) -> dict:
     child = None
     try:
         ledger = _open_local_ledger()
-        if protocol in (D14, D15, D17, D18) and delegated:
+        if protocol in (D14, D15, D17, D18, D19) and delegated:
             ledger.claim_record(protocol.namespace + ":delegation:" + scope["delegation_sha256"], canonical_hash(scope))
         ledger.claim_record(protocol.namespace+":batch:"+batch["batch_id"], canonical_hash(scope))
         ledger.claim_record(protocol.namespace+":approval:"+reference, canonical_hash(scope))

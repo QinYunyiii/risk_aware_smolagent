@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from .c6_offline import suites,read,legacy_audit
 from .c6_remote_proposal import remote_dependencies
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, D19, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, chain_protocol, scoped_inference_protocol,
                         audited_planner_protocol, remote_protocol, require, sha)
 from .c6_remote_protocol import digest
 
@@ -14,6 +14,11 @@ class D16Offline:
 
 
 def remote_suites(root,protocol=C6_REMOTE):
+    if protocol is D19:
+        groups = remote_suites(root,D18)
+        for name in ("history","deterministic","tasks","provenance","protocol","statistics","live"):
+            groups["d19_"+name] = ["tests/test_p2_d19_"+name+".py"]
+        return groups
     if protocol is D18:
         return {**remote_suites(root, D17), "d18_new": ["tests/test_p2_d18.py"]}
     if protocol is D17:
@@ -58,6 +63,10 @@ def remote_suites(root,protocol=C6_REMOTE):
 
 
 def previous_suites(root, protocol):
+    if protocol is D19:
+        from .d19_roster import FREEZE, FREEZE_SHA
+        require(sha(root/FREEZE)==FREEZE_SHA,"d19_a_freeze_changed")
+        return read(root/FREEZE)["suites"]
     if protocol is D18:
         path = root/'runs/phase2_p2_d17_offline/20261215_01/freeze/freeze.json'
         require(sha(path) == 'b24237fe34307994ff34edac00944d88811914e2d1a5550e609d65e3b3bc67fe', 'D18_previous_freeze_changed')
@@ -150,7 +159,8 @@ def validate_remote_tests(root,directory,freeze,*,protocol=C6_REMOTE):
             receipt['code_hashes_sha256'] == digest(frozen['code_hashes']),'remote_test_receipt_binding')
         if protocol is D16Offline or audited_planner_protocol(protocol):
             require(receipt['real_network_operations'] == receipt['production_nonce_claims'] == 0
-                    and receipt['synthetic_fixture_only'] is True
+                    and receipt['synthetic_fixture_only'] is (not (protocol is D19 and name in ('d19_history','d19_deterministic')))
+                    and (protocol is not D19 or receipt.get('archived_d18_read_only',False) is (name in ('d19_history','d19_deterministic')))
                     and len(set(spec['nodeids'])) == spec['count'], 'C7_offline_receipt_scope')
         result[name] = auditor.validate_junit((directory/name/'junit.xml').read_bytes(),spec['nodeids'],receipt['junit_sha256'])
     summaries = [p for p in sorted((directory/'main/pytest').glob('*/c5_scenario.json')) if not p.parent.is_symlink()]

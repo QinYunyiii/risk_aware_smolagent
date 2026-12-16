@@ -3,7 +3,7 @@ from risk_agent_d93.preflight import ContinuationEpoch, ContinuationPreflight, F
 from risk_agent_epr.integration.harness import scoped
 from risk_agent.agent.agent_state_adapter import canonical_hash
 from .admission import SingleTaskParent
-from .contracts import BASE, C6, remote_protocol, c6_protocol, require
+from .contracts import BASE, C6, D19, remote_protocol, c6_protocol, require
 
 
 class SingleIdentityEpoch(ContinuationEpoch):
@@ -24,6 +24,7 @@ class SinglePreflight(ContinuationPreflight):
         parent._preflight_identity = self
         self._get_ticket = None
         self._started = parent.clock()
+        self._preflight_limit = 900 if parent.protocol is D19 else 14550
         self.renderer_fixture = renderer_fixture
         if remote_protocol(parent.protocol):
             from .c6_remote_meter import RemoteFixture
@@ -31,14 +32,14 @@ class SinglePreflight(ContinuationPreflight):
                 (not parent.offline and renderer_fixture is None),'remote_fixture_live_separation')
 
     def _next(self, kind, worker):
-        require(self.batch.clock()-self._started < 14550, 'preflight_wall_budget')
+        require(self.batch.clock()-self._started < self._preflight_limit, 'preflight_wall_budget')
         require(kind == 'get' and worker == 'worker-0' and self._get_ticket is None, 'one_GET_no_failover')
         self._get_ticket = self.batch.session.reserve_request(prompt=0, completion=0, timeout=30, model=False)
         self.batch._root_snapshot = self.batch._snapshot(self.batch.session)
         return super()._next(kind, worker)
 
     def _run(self, binding):
-        require(self.batch.clock()-self._started < 14550, 'preflight_wall_budget')
+        require(self.batch.clock()-self._started < self._preflight_limit, 'preflight_wall_budget')
         changes = dict(ContinuationEpoch=SingleIdentityEpoch)
         if c6_protocol(self.batch.protocol):
             from .c6_preflight import C6IdentityEpoch, C6IdentityVerifier
@@ -46,7 +47,7 @@ class SinglePreflight(ContinuationPreflight):
                 return C6IdentityVerifier(requirements=self.batch.manifest['identity_requirements'],**kwargs)
             changes.update(ContinuationEpoch=C6IdentityEpoch,SeparatedIdentityVerifierV2=verifier)
         proof = scoped(ContinuationPreflight._run, **changes)(self, binding)
-        require(self.batch.clock()-self._started < 14550, 'preflight_wall_budget')
+        require(self.batch.clock()-self._started < self._preflight_limit, 'preflight_wall_budget')
         require(self._get_ticket is not None, 'GET_ticket_missing')
         self.batch._settle(self.batch.session, self.batch.session.settle, self._get_ticket,
                           dict(prompt=0, completion=0, elapsed=proof['b0']['elapsed_seconds']))
@@ -62,13 +63,13 @@ class SinglePreflight(ContinuationPreflight):
             self.batch.renderer_lease = lease
             lease.start().calibrate(calibration_jobs(self.root))
             proof['renderer_lease'] = lease
-            require(self.batch.clock()-self._started < 14550,'remote_startup_exceeded_preflight_wall')
+            require(self.batch.clock()-self._started < self._preflight_limit,'remote_startup_exceeded_preflight_wall')
         return proof
 
     def renderer_remaining(self):
         parent = self.batch
         if parent.task_started is None:
-            return 14550-(parent.clock()-self._started)
+            return self._preflight_limit-(parent.clock()-self._started)
         left = 900-(parent.clock()-parent.task_started)
         if parent.active and parent.active['session'] is not None:
             left = min(left,parent.active['caps']['wall_seconds']-(parent.clock()-parent.active['session'].started))

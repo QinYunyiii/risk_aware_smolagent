@@ -26,11 +26,13 @@ from risk_agent_d93.admission import ClockBridge
 from risk_agent_epr.integration.proposal import prospective_task
 from risk_agent_epr.integration.controller import frozen_binding
 from risk_agent_epr.integration.budget import LIMITS, SOURCE_LIMITS
-from .contracts import (BASE, MANIFEST, ACCEPTANCE, ROLE, ACTIONS, ORDER, PARENT_LIMITS,
+from .contracts import (BASE, MANIFEST, ACCEPTANCE, ROLE, D19, epr_phase, order_for,
     PREFLIGHT_LIMITS, require, sha, bindings, validate_grant, receipt_scope, checkpoint_slot,
     C4, C6, pilot_protocol, remote_protocol, c6_protocol, registered_protocol)
 
 _FACTORY = object()
+
+
 
 
 class D10CSessionVerifier:
@@ -113,15 +115,16 @@ class SingleTaskParent:
             self.ledger.claim_record(self.protocol.namespace+':'+kind+':'+value,self.digest)
             self.claim_progress[kind] = 'claimed'
         self.output.mkdir(parents=True, exist_ok=False, mode=0o700)
-        self.quota = DurableQuota(self.output/'task_quota.json', limits=PARENT_LIMITS, scope=self.digest)
+        self.quota = DurableQuota(self.output/'task_quota.json', limits=self.manifest['budget']['cohort_maximum'], scope=self.digest)
         self.preflight_quota = DurableQuota(self.output/'preflight_quota.json', limits=PREFLIGHT_LIMITS, scope=self.digest)
         if remote_protocol(self.protocol):
             self.renderer_quota = DurableQuota(self.output/'renderer_quota.json',limits=dict(ssh=1),scope=self.digest)
         self.time_context = TimeEvidenceSession(ledger=self.ledger, directory=self.output/'clock_domain', sample=sample)
         self.utc = ClockBridge(self.time_context, self.output/'shared_clock.jsonl', self.abort)
         self._clock_seal = (self.time_context, self.utc)
-        self.session = self._session('parent', dict(model_requests=19, joint_tokens=118432,
-            wall_seconds=15450), 'GATE_D10C_SINGLE_TASK', ACTIONS)
+        parent_caps = self.manifest['budget']['cohort_maximum']
+        self.session = self._session('parent',dict(model_requests=parent_caps['model_requests'],
+            joint_tokens=parent_caps['joint_tokens'],wall_seconds=15450),'GATE_D10C_SINGLE_TASK',self.grant['actions'])
         self._root_snapshot = self._snapshot(self.session)
         self._root_identity = self.session
         write_json(self.output/'parent_receipt.json', dict(schema=self.protocol.grant_schema,
@@ -157,7 +160,7 @@ class SingleTaskParent:
             require(len(self.bindings) == 1 and b.case.task is self.task
                 and b.case.fault_case is self.fault and b.case.worker_id == 'worker-0'
                 and b.checkpoint_ids == (self.slot,) and b.cohort_manifest_sha256 == self.manifest_sha
-                and b.case.slot['branch_order'] == list(ORDER), 'binding_scope_changed')
+                and b.case.slot['branch_order'] == list(order_for(self.protocol,self.manifest)), 'binding_scope_changed')
         require(self._dependencies == self.manifest['dependencies']
             and self._private_dependencies == self.manifest['private_evidence_dependencies'], 'dependency_allowlist_changed')
         for path, expected in {**self._dependencies, **self._private_dependencies}.items():
@@ -266,6 +269,9 @@ class SingleTaskParent:
                 lease = proof['renderer_lease']
                 require(lease is self.renderer_lease and lease.state == 'READY','remote_preflight_lease_required')
                 self.context_meter = RemoteContextMeter(lease)
+                if self.protocol is D19:
+                    from .d19_roster import cap_meter
+                    cap_meter(self.context_meter, self.manifest)
                 self.renderer_seal = lease
             elif self.offline:
                 from risk_agent_epr.integration.context_budget import fixture_meter
@@ -291,7 +297,7 @@ class SingleTaskParent:
     def begin_phase(self, name):
         self.check(); require(self.active is None and self.proof is not None, 'preflight_and_single_phase_required')
         self.preflight.verify(self.binding, self.proof)
-        expected = ('source', *ORDER)
+        expected = ('source', *order_for(self.protocol,self.manifest))
         require(len(self._phase_names) < len(expected) and expected[len(self._phase_names)] == name, 'phase_order_or_replay')
         if name == 'source':
             require(self.source is None, 'source_replay'); caps = dict(SOURCE_LIMITS)
@@ -300,14 +306,14 @@ class SingleTaskParent:
             require(self.source is not None and self.checkpoint is not None, 'verified_checkpoint_required')
             require(checkpoint_inventory(self.checkpoint.checkpoint_path) == self.cp_inventory, 'checkpoint_changed')
             caps = {k: LIMITS[k]-self.source[k] for k in LIMITS}
-            if name == 'EPR':
+            if epr_phase(self.protocol,name):
                 for k, v in dict(model_requests=2, joint_tokens=18432, tool_attempts=5, agent_steps=7).items():
                     caps[k] = min(caps[k], v)
         require(all(v > 0 for v in caps.values()), 'no_phase_budget')
         self.quota.reserve(name, caps)
         self.active = dict(name=name, caps=caps, session=None, adapter=None, pending={}, source_floor=self.source,
                            runtime=None, agent=None, context=None, dynamic_schema=None)
-        session = self._session(name, caps, 'GATE_D10C_PHASE', ('CONTINUE' if name == 'source' else name,))
+        session = self._session(name, caps, 'GATE_D10C_PHASE', ('CONTINUE' if name == 'source' else 'EPR' if epr_phase(self.protocol,name) else name,))
         self.active['session'] = session; self.active['snapshot'] = self._snapshot(session)
         self.active.update(session_identity=session, authorization_digest=session.authorization.digest,
                            caps_hash=canonical_hash(caps))
@@ -331,7 +337,7 @@ class SingleTaskParent:
                 self.abort(); raise
         session.reserve_request, session.settle = reserved, settled
         if name != 'source':
-            session.begin_branch(self.task.task_id, self.slot, name)
+            session.begin_branch(self.task.task_id, self.slot, 'EPR' if epr_phase(self.protocol,name) else name)
         self._phase_names.append(name)
         return session
 
@@ -351,7 +357,7 @@ class SingleTaskParent:
                    and step.step_number > floor['agent_steps']]
         steps = len(numbers)
         step_events = [dict(number=n, role="ordinary_action") for n in numbers]
-        if p['name'] == 'EPR':
+        if epr_phase(self.protocol,p['name']):
             require(epr_budget is not None and epr_budget['steps_verified'], 'EPR_native_step_integrity')
             step_events = epr_budget['step_events']
             turns = [r for r in step_events if r['role'] in ('planning', 'final')]
@@ -399,7 +405,12 @@ class SingleTaskParent:
         require(checkpoint.task.task_id == self.task.task_id and checkpoint.checkpoint_id == self.slot
             and canonical_hash(task_to_dict(checkpoint.task)) == self._task_seal, 'checkpoint_task_or_slot')
         self.checkpoint = checkpoint; self.cp_inventory = checkpoint_inventory(checkpoint.checkpoint_path)
-        self.pair = frozen_binding(checkpoint, self.contract)
+        if self.protocol is D19:
+            from risk_agent_epr.integration.d19_view import view
+            from risk_agent_epr.integration.harness import scoped
+            self.pair = scoped(frozen_binding,public_view=view)(checkpoint,self.contract)
+        else:
+            self.pair = frozen_binding(checkpoint, self.contract)
         require(self.pair['task_spec_hash'] == self.manifest['task']['task_spec_hash']
             and self.pair['answer_contract_hash'] == self.manifest['task']['answer_contract_hash']
             and self.pair['public_task_view_hash'] == self.manifest['task']['public_task_view_hash'], 'checkpoint_contract')
@@ -419,7 +430,7 @@ class SingleTaskParent:
         if self.session is not None: self.session.failed = True
 
     def close(self, no_checkpoint=False):
-        self.check(); require(self.active is None and self._phase_names == (['source'] if no_checkpoint else ['source', *ORDER]), 'incomplete_pair')
+        self.check(); require(self.active is None and self._phase_names == (['source'] if no_checkpoint else ['source', *order_for(self.protocol,self.manifest)]), 'incomplete_pair')
         self.session.close(); self.closed = True
 
 
@@ -470,7 +481,7 @@ def _open(*, root, directory, manifest, raw_manifest, grant, witness, offline, l
         clock=clock, sample=sample,protocol=protocol)
     from types import SimpleNamespace
     case = SimpleNamespace(task=parent.task, fault_case=parent.fault, worker_id='worker-0',
-        hashes={'task_spec_hash':manifest['task']['task_spec_hash']}, slot={'branch_order':list(ORDER)})
+        hashes={'task_spec_hash':manifest['task']['task_spec_hash']}, slot={'branch_order':list(order_for(protocol,manifest))})
     parent.cases = [case]
     parent.bindings = [SimpleNamespace(case=case, checkpoint_ids=(parent.slot,), cohort_manifest_sha256=parent.manifest_sha,
                                      commitment=parent.digest, checkpoint=None)]

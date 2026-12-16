@@ -33,11 +33,14 @@ def verify_renderer_accounting(channel,providers,*,grant=None):
                 row['raw_response_snapshot']['usage']['prompt_tokens'] == live[rid]['prompt_tokens'] and
                 live[rid]['wire_hash'] == admission['wire_hash'],'remote_audit_HTTP_binding')
             sent.add(rid)
-            if provider['phase'] == 'EPR':epr_inputs[live[rid]['wire_hash']] = live[rid]['prompt_tokens']
+            if provider['phase'] == 'EPR' or (grant and grant.get('schema')=='p2_d19_grant_v1' and provider['phase'] in ('EPR_D','EPR_E')):epr_inputs[live[rid]['wire_hash']] = live[rid]['prompt_tokens']
     require(len(sent) == sum(len(p['wire']) for p in providers),'remote_audit_HTTP_count')
     for response in live.values():
         if response['wire_hash'] in epr_inputs:
             require(response['prompt_tokens'] == epr_inputs[response['wire_hash']],'remote_EPR_double_admission_disagrees')
+    if grant and grant.get('schema')=='p2_d19_grant_v1':
+        require(grant['d19_cohort'] in ('ABC','CDE') and
+                len(live) <= (15 if grant['d19_cohort']=='CDE' else 21),'d19_meter_budget')
     if grant is not None:
         require(grant['renderer_spec_sha256'] == channel['spec_sha256'] and
             grant['renderer_program_sha256'] == channel['program_sha256'] and

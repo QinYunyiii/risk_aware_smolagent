@@ -12,7 +12,7 @@ from risk_agent.intervention.live_preflight import require_clean_worktree,git_he
 from risk_agent.agent.worker_router import RemoteModelSettings
 from risk_agent_epr.integration.identity_observation import checked_path,checked_json
 from risk_agent_epr.integration.cpu_calibration import MEASUREMENT,MEASUREMENT_SHA256
-from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, audited_planner_protocol, chain_protocol, planner_for,
+from .contracts import (C6_REMOTE, C7, C8, C9, C10, D11, D11B, D12, D12R1, D13, D13B, D13C, D13CR1, D13CR2, D14, D15, D17, D18, D19, d13_protocol, timed_pilot, stress_protocol, pilot_protocol, audited_planner_protocol, chain_protocol, planner_for,
                         remote_protocol, require, scoped_inference_protocol, self_hosted_inference_policy, sha)
 from .c6_proposal import manifest_c6,c6_dependencies,verify_c5
 from .c6_offline import read
@@ -54,6 +54,18 @@ def _verify_delivery(root, path, expected_sha, commit):
 
 
 def verify_c6_history(root, *, protocol=C6_REMOTE):
+    if protocol is D19:
+        from .historical_replay import archive
+        from .d19_roster import FREEZE, FREEZE_SHA
+        binding,_,original = archive(root)
+        audit_path = "docs/phase2/audits/p2_d19_offline_review.json"
+        proof = read(root/audit_path)
+        require(subprocess.check_output(["git","show",D19.base+":"+audit_path],cwd=root)==(root/audit_path).read_bytes()
+                and proof["tests"]==sha(root/"docs/phase2/audits/p2_d19_test_results.json")
+                and proof["design"]==sha(root/"configs/p2_d19_offline_design.json"),"d19_engineering_binding")
+        require(proof["offline"]=="PASS" and proof["history"]["historical_review"]==digest(original)
+                and sha(root/FREEZE)==FREEZE_SHA and proof["total"]==2031,"d19_historical_gate")
+        return dict(d18=binding["original_review_digest"],d19_a=digest(proof),prior=verify_c6_history(root,protocol=D18))
     require(sha(root/C6_DELIVERY) == C6_DELIVERY_SHA,'remote_C6_delivery_history_changed')
     doc = read(root/C6_DELIVERY)
     for name,spec in {**doc['members_excluding_this_manifest'],**doc['source_changes']}.items():
@@ -133,7 +145,7 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
     value = manifest_c6(root,code_freeze_commit=code_freeze_commit,
                         run_id=run_id.replace(prefix+'_','p2_d10c6_single_'))
     spec = remote_spec(root)
-    if protocol in (D13CR1, D13CR2, D14, D15, D17, D18):
+    if protocol in (D13CR1, D13CR2, D14, D15, D17, D18, D19):
         require(isinstance(renderer_audit, dict) and renderer_audit.get('sha256') ==
                 '973b6fc926c068fcb491089deece8fe88a66535630f5c4a21e8cd0087edb9ea5',
                 'D13CR1_fresh_cpu_readiness')
@@ -162,6 +174,7 @@ def manifest_remote(root,*,code_freeze_commit,run_id,renderer_audit=None,protoco
                 D12: D11B_MANIFEST_SHA, D12R1: D12_MANIFEST_SHA, D13: D12R1_MANIFEST_SHA, D13B: D13_MANIFEST_SHA,
                 D13C: D13B_MANIFEST_SHA, D13CR1: D13C_MANIFEST_SHA, D13CR2: D13CR1_MANIFEST_SHA,
                 D14: D13CR2_MANIFEST_SHA, D15: D14_MANIFEST_SHA, D17: D15_MANIFEST_SHA, D18: D17_MANIFEST_SHA,
+                D19: '347a7f85ca4b81c062119b48a97952560d3babcfcc234d6c2249ab8b7e477f10',
             }[protocol]
             value['task']['task_selection'] = f'Same-instance engineering check under {protocol.stage.split("-")[-1]} only'
         else:
