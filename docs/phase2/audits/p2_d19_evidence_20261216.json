@@ -1,0 +1,912 @@
+{
+  "stage": "P2-D19",
+  "batch": "p2_d19_20261216T064924Z_220750d4",
+  "post_hoc": true,
+  "real_network_operations_during_readback": 0,
+  "report_sha256": "b53a7accfa4a82e6667ab2a2e341831e3f376b4847492b46c10d03b5b7f76e0c",
+  "scope_sha256": "5a4165df0e77689771ce59c4b959f4eb5d9acabd0b01dacbe4bddb1a5a822189",
+  "elapsed_to_closure_seconds": 2289.5085208415985,
+  "clients": 60,
+  "channels": 24,
+  "totals": {
+    "ssh": 73,
+    "get": 24,
+    "rpc": 576,
+    "calibration": 408,
+    "sources": 24,
+    "eligible": 12,
+    "generations": 148,
+    "tokens": 561358,
+    "tools": 112,
+    "steps": 148,
+    "prompt": 530957,
+    "completion": 30401
+  },
+  "incremental_costs": {
+    "source": {
+      "model_requests": 66,
+      "joint_tokens": 194079,
+      "tool_attempts": 66,
+      "agent_steps": 66,
+      "wall_seconds": 356.06860266791773
+    },
+    "A": {
+      "model_requests": 30,
+      "joint_tokens": 141161,
+      "tool_attempts": 22,
+      "agent_steps": 30,
+      "wall_seconds": 194.4898300440109
+    },
+    "C": {
+      "model_requests": 12,
+      "joint_tokens": 48254,
+      "tool_attempts": 0,
+      "agent_steps": 12,
+      "wall_seconds": 243.7833315260359
+    },
+    "B": {
+      "model_requests": 32,
+      "joint_tokens": 147636,
+      "tool_attempts": 24,
+      "agent_steps": 32,
+      "wall_seconds": 140.5145309229556
+    },
+    "D": {
+      "model_requests": 4,
+      "joint_tokens": 16017,
+      "tool_attempts": 0,
+      "agent_steps": 4,
+      "wall_seconds": 81.2317822590121
+    },
+    "E": {
+      "model_requests": 4,
+      "joint_tokens": 14211,
+      "tool_attempts": 0,
+      "agent_steps": 4,
+      "wall_seconds": 76.18496480601607
+    }
+  },
+  "baseline_failed_checks": {
+    "result": 16,
+    "typed_result": 16
+  },
+  "first_candidate_failure": {
+    "candidate_step_cost_mismatch": 13,
+    "budget_estimate.joint_tokens:less_than_equal": 6,
+    "steps[4].operation_not_public": 1
+  },
+  "records": [
+    {
+      "slot": 1,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "c261767551d74741758ed6fe575d187c58cbe2c1e789e3bf5c60c5258cb2487e",
+      "channel_hash": "ed0481e6e06255f60fd3ff96bafa6a9147effa65c509174573a6bd1e3e01b435",
+      "account_hash": "3b9df391b9a814416d23a6348e05119b11a004c614a9e9dd83f7945850eed3c4",
+      "get_hash": "e1782abc32a3fb52072d4fcf21ac1be35523c3be93e4a2c8b2c1ecb87330f930"
+    },
+    {
+      "slot": 2,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ],
+        [
+          "filter_records",
+          null,
+          "units"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "dfa4677d0745fea7bc73ec2717cf2384d8c67059804c2f374a0c5e27b5e252f1",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "f7d84b541b6876e23d83254aeb8bd977c1751701b18e60ccd2248e82e8bfe2fc",
+      "channel_hash": "cc2b1e178f289959f50c5ca8fc5841cb4988509bc4663b236afb3fe87884fbae",
+      "account_hash": "387202fba767cc0f1a467aee65fa43ce562ec024631ae4f81c9a5cce58be097e",
+      "get_hash": "1225410727735bcc88632be46a98a3712b83ec3e23589d620a7e8bb836241aba"
+    },
+    {
+      "slot": 3,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "001d13cb5ea5010e05d1eb43c4f39e7cde45178edd66c2061ebdff53c0977ce1",
+      "channel_hash": "33c73790062eedb47f219807f7af9ae47759f8f9a0eb3c32090c9d33b1d85079",
+      "account_hash": "8508966cd9f6faf5c8a8848cd1ce7c5eb6d8570353c352d7f93b19247bccbe8c",
+      "get_hash": "245a535556f06a2598095b8f946dbf102aeb4e76ca360524b4519a391abe44d4"
+    },
+    {
+      "slot": 4,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "7f08b31c2bed38a2f9481e51241290c21509d841c0b7763d018e087fffd4054f",
+      "channel_hash": "bff5a4e7e0e5c927328b744daac96b177a4124016a8a44d715e371774ddbe013",
+      "account_hash": "2fdd176610fdd4d9086a6e2f324bcefbdb1f7485f0d14400e36fb2810028c121",
+      "get_hash": "cd65ab180f0a48db81579b4064f27cb07cef72d5a1e89b1e7cf8f3a7231dd5c5"
+    },
+    {
+      "slot": 5,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "7cf8d40f455366ca3037bb04d586ab67c13f7113ccdea5d1993ac85e427a42c4",
+      "channel_hash": "060a7b54b991c0786639207c26da56751f0da89d57c864f97349f676b5152ef6",
+      "account_hash": "f9023a91c1288b6ff86817c511d5fad3dfe33a75a7963bdf54b1a818d107869b",
+      "get_hash": "328125830f822141e747c5901e85a862adf169a867ffd5ccf32f90d689670b02"
+    },
+    {
+      "slot": 6,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "bff884df0a07e5d3608ad014c7b4e72d6a3b512b874af0684e60d82365a0da3b",
+      "channel_hash": "e83608dcf31fc90b3ea592fc09542d43f6a83a9092cc58f0243298a49ea55e8f",
+      "account_hash": "bd0bb68431774cea5b62a9560a1e8d98c074fd764e05b76dc459695b896f33cb",
+      "get_hash": "48e27ddbf48ee42cbf7c6e49b065dd7b3842b9bdd2d2b4b454a00520d37417d9"
+    },
+    {
+      "slot": 7,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "3432a5f3433ad723bd6f2a08770d2a4be52db0e91e954917ba47cb340d40f62d",
+      "channel_hash": "3b1a1cfd6207afc4189aff00d9781963891180c1ab9e35537afbedad2a30ede6",
+      "account_hash": "8a5260d1e5c65d1502acc33b5e1283be8ba455310c5d40fd918f44068939e20b",
+      "get_hash": "edf09c7f16aed00d9fe5ea7a431cd6c7e9f3b3c6be19a50dc815bd9a1bc84e81"
+    },
+    {
+      "slot": 8,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "75331ad6347376e302d5dc0b092b26bb4db16751ebe1020d7d4cce27aea9ffce",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "c8497be3b19a7511738d722ce0260876047e4d5acb57d7a7bd7bfbc5802fe656",
+      "channel_hash": "8356261af23f463ed697160edb4f26042939f71262d0a59aabc1bafe99fe3b85",
+      "account_hash": "a29b08a389196fa2ceb42b5a123407e670fd450054404110f40137d5463e0e8a",
+      "get_hash": "7b640f866c245e3c1e09dd59648772d8d2b187843abc2f4920683af590235bd1"
+    },
+    {
+      "slot": 9,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "725044ca8c453faecaa54ea7d7cd99c442ea6bfcf491d2070323ba67ae607d21",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "D": {
+          "raw_argument_hash": "9f4d2ad493dfd590765ccf93ec087a384e6c952af898742f6b50f8055aa038cd",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "E": {
+          "raw_argument_hash": "0a1cd931a816f8bbe7b62adce239ab8e528db27b3bebd6d98254b3ea87fbca8f",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "d8e8fdad3e2ca50719ad4e3e4f6ff6c73a14c2023ffcc7413118ae403ac2b253",
+      "channel_hash": "48103852ef254e736dc2236d8a05ee338507ff717682594fe4cded12ffdbdcf8",
+      "account_hash": "6589f6d755ea59f3ded812ffb412928661a2180b6191a13e7e8bc3729f57aad4",
+      "get_hash": "057d821610b2244dd007728f0129d64130d071a28d72c926ea15a5e80ff7c62a"
+    },
+    {
+      "slot": 10,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_data",
+          "count",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "a24f224282a198deb76b519dc1c975bd20e470ac93812ee5e01b456eda9e3883",
+      "channel_hash": "510dde1e0dd5b19222f459cc0c16d000511944161eb12045a3dc071efad59329",
+      "account_hash": "caa55ba569db447d0b886dd70beb3034524aef2e20c2b4ba9ce3e8207c08092a",
+      "get_hash": "808928d5890a061b1c5376ef8bdeddfd619aca4f11c4fba523a8ea6115006ab6"
+    },
+    {
+      "slot": 11,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "d8e2b9b09b5c5ffb55697902e4820a9ed676883d847fbe7e15faa8239bf67f19",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "0814130ecd314896e5378c07de3fc7c1cc6739d0303c2837ec693b80bb7f73eb",
+      "channel_hash": "274c0ac0073b8be4811140867c24aa1aa804adb0a3827c99e8b6e240dc8823fe",
+      "account_hash": "3b31cb2c71c972bcde2ace78a015e1975fd6c509bc040659b53912a437a02238",
+      "get_hash": "2269cb9ce8f7e5505d188986ca44193a39a3a7e64637eccd36968047d350b350"
+    },
+    {
+      "slot": 12,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "4c054d8ffa963b7f99aac29e917447e27878b033257173be4a0c14f7fa6224ad",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "D": {
+          "raw_argument_hash": "6a27ae0fad8dbad48d91a843c26446698f3edae354a65ecbcd99f4f88aff11e1",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "E": {
+          "raw_argument_hash": "88f95ce0e3225a997c7d5e9496456097f1aed93c003694f8dc594f280f93ceed",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "5111d5f3f6df55c1fd449452a6198cec4f06dbfd62e395332090f5b822597d77",
+      "channel_hash": "cd41e7c4882d15a7622b33bcd29d09f1ab66d7425cc64d2b4c404a4c9c5efa32",
+      "account_hash": "b40a5d6f4ba92d43b5a98bedb486ee5f48742dc2b754a7e24b61a1af3fb67b5d",
+      "get_hash": "2e6f928f35aee56bcb522d25f593c78c65652e0aabbcf1ad9d4d26afb4ceca0b"
+    },
+    {
+      "slot": 13,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ],
+        [
+          "filter_records",
+          null,
+          "units"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "7e1e4011a150bcb46251bc328ca18c27e01e92f7048a54f7f588bff0b7001972",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "2942a1ad9b78eeed7c3c222c8af067805b1db55007675b854d6f865a495cb0b5",
+      "channel_hash": "90c667a2e756a594b9791e7df0e53dddd181a8f6c852162c68eaf086319af031",
+      "account_hash": "d8bd050e7a15533baea41a03a7336554f7f17371eb99296c5619fe90c3580d83",
+      "get_hash": "6ac652e7dd732b0f3e2a9725e4e6f97e8fc4d5da26a5dd0858fdd6ff934a1d21"
+    },
+    {
+      "slot": 14,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "54faced2d59d06173aae6fc8cb38cfd37de572341f37ae47d15317a18e013c82",
+      "channel_hash": "791cfde51abeb6dcc0a505ea8a81301ef40c003e3f97ee000d7d5de64fc942cf",
+      "account_hash": "9cd403b72a4e3f1ef5a8f00cf2915afcaef195f26d5663d0535197cec6abe804",
+      "get_hash": "eb3dcb9598a25ca0109a5eba22fbf3c1398d15fe375d4f25058d05d13b189285"
+    },
+    {
+      "slot": 15,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ],
+        [
+          "filter_records",
+          null,
+          "value"
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "602a560da92a7d66313237f945c8ca30dc5cbccbc06ec38cbc7412d480e3cf7f",
+          "reason": "budget_estimate.joint_tokens:less_than_equal",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": true,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "D": {
+          "raw_argument_hash": "64f2c58fabe8912e62bb9d3716c1c13a09669afd4c41c32012835d7a71a86d5e",
+          "reason": "budget_estimate.joint_tokens:less_than_equal",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": true,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "E": {
+          "raw_argument_hash": "d9e776262958187cc71088a5ac209b742db06679c098d7e101b3d83af4b88611",
+          "reason": "steps[4].operation_not_public",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": true,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "9789d3a78d4bd0f77176a7592bcd4d7ef071e038070c9e4518be379429ec0da1",
+      "channel_hash": "6bd82a77d798c5815256d47a606cc6cd081d599a2a8f21c7e6dcc52512ece329",
+      "account_hash": "ad94deac3324b82d9d6aa26f1ab518580011b3d5a1b77ac815e7e0e3184aead2",
+      "get_hash": "c98d27549c6d299a95832e77654b4f8b42accd2aff697048bfe232ce279ead2b"
+    },
+    {
+      "slot": 16,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "4bd6c868fd60e8af66df896a2ac1360229b666b4fd76a1e5c3b2b37ac47ad2ea",
+      "channel_hash": "9fcc40d35d0ef3f12dfac5d5e61242d34c4ad1137257912deec8887b072a3ee5",
+      "account_hash": "974d6e491066253d9ecd158a33e5ffd32e30c92c46db9fe1ebbd80cc4ca01ce6",
+      "get_hash": "2ed7d2171e5ad01fc84be47def0a2cc425af78a22b724563b4585cdee6acf815"
+    },
+    {
+      "slot": 17,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ],
+        [
+          "filter_records",
+          null,
+          "units"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "b9ebc55359ee7ed4baf80b7b4698db45c773e2eeed1f79346d45158799201139",
+          "reason": "budget_estimate.joint_tokens:less_than_equal",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": true,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "3e141c3fed9595a23e2b5fe5341e781281713d281158f398a4c21448fd80a599",
+      "channel_hash": "11d05535f548e39ccb992d519840f872605dcc64cce9a01da9927e5b5806b343",
+      "account_hash": "9cee5cabd6d47dfcefc906b5827b404396dd3816f64efa173b8cd442541b9340",
+      "get_hash": "21dde184cd3a8b2129357111b4c1cf3fdc43d7eac943269049e9698b96d950f9"
+    },
+    {
+      "slot": 18,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "ff5853cbbfed420d6a6fcd74502a5a733d2075a825df1ef78a798505a3a0ce38",
+      "channel_hash": "ec269ca4da110c08ddfe754170fd83addbb6dff68d05e9de1f6c1c5fbe464229",
+      "account_hash": "766e35196a618f235b370f06e3ddd08844d6f00ff4c52e549e81281783c2f83e",
+      "get_hash": "9ba0a56ef7c7e968b79482dceb3c3315c394b6729b3e734345899ab1b768f373"
+    },
+    {
+      "slot": 19,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "86f4fdde715fddf931283a4f1bd1dd0fbb7bf17f6124d3b7e7c300fe6bc66a5d",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "cc42f242f2ed78986fc834457b003e48cd26a5d22fadb90b07129019c131b754",
+      "channel_hash": "9ab88513ed7b7abaa8400cc3764a4b9871d2866b4ecffe7b6d12987ac353935f",
+      "account_hash": "7d0f663be097703ee6fdfc8a89093c61f0feb8448f38f3440e0879d5327c8ec2",
+      "get_hash": "d357326518fc769423faf78fac4540644ff58932b1b2df4e77d0f6865782ba83"
+    },
+    {
+      "slot": 20,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "fe7f913a1e8d1e7c69dacec3fbeda82cf9040971064c22c175f7376c4d0bbd8f",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 2,
+          "estimated_tools": 2,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "deca1fc8990cecc3debf4f5b7e08d887ecaa4f25900ce94826414e5e32be83cb",
+      "channel_hash": "ae078c10a312423ab1705cef83bc6a342ec9e714980fe65fb4e3a45097f75b04",
+      "account_hash": "86cabea26c7966247cba0c3cbb0995143783802b0884ee4a89ac4fad2f633a69",
+      "get_hash": "a5b41f16859bcb71304ee7531a67277d1a5478f5df2203906a55cbf17af7a129"
+    },
+    {
+      "slot": 21,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ],
+        [
+          "filter_records",
+          null,
+          "units"
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "e82cbab05481d85bf62e222fbbe55a7997b696a813579f1c8d160e08c09f54f5",
+          "reason": "budget_estimate.joint_tokens:less_than_equal",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": true,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "D": {
+          "raw_argument_hash": "04852907eef0ab93ad42c66ad357d20ab1644702b9f8a7c82e6ea9a7b4281c81",
+          "reason": "budget_estimate.joint_tokens:less_than_equal",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": true,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        },
+        "E": {
+          "raw_argument_hash": "d0147a30b2f20a0cb614abb0a82583804f9cdfc0a5afd1e65483838d952ed720",
+          "reason": "candidate_step_cost_mismatch",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": false,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "5e5e10c5f6eccfbd9eb67cdd6a270a6766207eddca8d0effe54d771518d97ae9",
+      "channel_hash": "4656641bae8d7eca2e6d4dd80b61766b36d03af7645e6521ae552f5af8ec8546",
+      "account_hash": "913da04e5bbd218c01d42dec303ff165fb673263b2b8e289ad1c6c512a3599e5",
+      "get_hash": "d94b8debabd1d38f1d136396ac72f38427e64da891590b1d54f4698e219446e7"
+    },
+    {
+      "slot": 22,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_records",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "6fd0cc30edb5b7129af7b1fae0e46c08150d1c6c573a529a4cf245876acf9bc8",
+      "channel_hash": "940ae10b885e7ec0db869ce369d068cffc183549068014f82afe2feca453d637",
+      "account_hash": "f86862e6b3793413542ef9774a0ca9f8a70b6f137c166ce1920fb456d2b032ef",
+      "get_hash": "606c3ae4495f194ada38e33374a1ee28f1583123694465ee2a7a0e0edf43b62f"
+    },
+    {
+      "slot": 23,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "filter_records",
+          null,
+          "region"
+        ],
+        [
+          "filter_records",
+          null,
+          "units"
+        ]
+      ],
+      "cohort": "ABC",
+      "eligible": true,
+      "candidates": {
+        "C": {
+          "raw_argument_hash": "92ab01bc146f997fcb1c49a67afccb0d7b93b950cb4eca9938a352c6d3ed6f0a",
+          "reason": "budget_estimate.joint_tokens:less_than_equal",
+          "steps": 5,
+          "estimated_steps": 3,
+          "estimated_tools": 3,
+          "equal_consumed": true,
+          "matches_source_counts": true,
+          "counts_match_plan": false
+        }
+      },
+      "source_hash": "4e81380181b51829b0b5c6bc73a7caf827dfcf75abdc74ada92935ba8772a99d",
+      "channel_hash": "0452fc56ecac8d009b79be581c5e3645c48acac6ff0aa78b3b49547a84be24d3",
+      "account_hash": "fd32bbffc43c3aa4bdc8ddfae502d5194c53174ef09d6db595bbf146ac2fe816",
+      "get_hash": "79765ee12dfdf5636ccacf0402cd7d22d49d19bb5cac3a0cd923250bea6b3ed2"
+    },
+    {
+      "slot": 24,
+      "route": [
+        [
+          "read_csv",
+          null,
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ],
+        [
+          "aggregate_data",
+          "sum",
+          null
+        ]
+      ],
+      "cohort": "CDE",
+      "eligible": false,
+      "candidates": {},
+      "source_hash": "a71c54c673a4766ce93f7c9d3f138ad91112a088e89bcc2ac0247f9e32cb9611",
+      "channel_hash": "479249e5e3b4b3c2867d44dc657e2b48c5c5fca8cbd570b397baf76db8ba5cd5",
+      "account_hash": "18083fea89f2aa12f358798884164c4d97d71e3e5151afab2299f5af822c4f44",
+      "get_hash": "08bc6f8bf29761d9b3208932229895027ae6627eb78f69593a8a7709305309ce"
+    }
+  ],
+  "script_sha256": "746a3a7393ec7a3081af86b487052e66c09e85de87cd71b4f9f7bc11488c02d6",
+  "research_dataset_eligible": false
+}

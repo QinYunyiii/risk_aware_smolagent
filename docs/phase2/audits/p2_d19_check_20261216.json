@@ -1,0 +1,30 @@
+{
+  "stage": "P2-D19",
+  "mode": "check",
+  "batch": "p2_d19_20261216T064924Z_220750d4",
+  "limits": {
+    "tasks": 24,
+    "sequential": true,
+    "attempts_per_slot": 1,
+    "replacements": 0,
+    "temporary_forward_ssh": 1,
+    "identity_ssh": 48,
+    "cpu_ssh": 24,
+    "GET": 24,
+    "weight_read_bytes": 393157209168,
+    "model_requests": 376,
+    "joint_tokens": 2558464,
+    "tool_attempts": 464,
+    "agent_steps": 608,
+    "wall_seconds": 18000,
+    "http_requests": 400,
+    "ssh_connections": 73,
+    "cpu_rpc": 864
+  },
+  "manifest_sha256": "851cbc0bc3bf3d0d1d4308c9e5574e425f5b48db152b197820bc7ff0590f706d",
+  "actual_terminal_confirmation_required": false,
+  "confirmation_scope": "local_project_delegation",
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "research_dataset_eligible": false
+}
