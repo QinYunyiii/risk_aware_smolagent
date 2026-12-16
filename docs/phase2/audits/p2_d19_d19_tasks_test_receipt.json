@@ -1,0 +1,13 @@
+{
+  "suite": "d19_tasks",
+  "exit_code": 0,
+  "freeze_sha256": "d9254152a0a1d95a3f4a048801db80769424b4de7ba767b2ed2f00c44ab5329a",
+  "code_hashes_sha256": "139b255312d25b32864e62ee22d7410185decec6c41600090c7a3d5ebfa11f14",
+  "nodeids_sha256": "66741337917f55b9a14b5cef94c4bd157a34f9643025f96c6c992fcfc03cd141",
+  "junit_sha256": "c9c1bddd0ad9e8686baa66502cc4bedf95f5ea7c8773b0b883d54e4b1b6ca2bc",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true,
+  "archived_d18_read_only": false
+}

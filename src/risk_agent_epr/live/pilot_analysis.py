@@ -245,6 +245,11 @@ def verify_scope(batch: dict, protocol, scope: dict, manifest_sha: str) -> None:
 def review(root: Path, *, protocol=D11) -> dict:
     """Read back the confirmed roster. Missing suffixes can never become observations."""
     require(pilot_protocol(protocol), "pilot_protocol")
+    if protocol is D18:
+        # Only this sealed, completed batch has an archive. Live admission
+        # continues to regenerate the manifest against today's entire tree.
+        from .historical_replay import review_d18
+        return review_d18(root)
     batch = read(root/protocol.manifest)
     size = checked_size(batch)
     if protocol is D13CR1:

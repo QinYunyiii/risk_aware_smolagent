@@ -1,0 +1,71 @@
+{
+  "stage": "P2-D19-A",
+  "tests": "f90d0c14d03f2ad657aeba5d433d58d0b914d3a824ecdeddba0e9e7477d7a70f",
+  "offline": "PASS",
+  "total": 2031,
+  "history": {
+    "diagnostic_sha256": "0fc8942d15a29ed695744960c1ec02687d0fa84dec0de6d6b368779cf18e236c",
+    "historical_review": "033851f893d298211162c3683b4372de31c0437773fbbc9996bf1358c9f9083e",
+    "groups": {
+      "G1": {
+        "comparisons": {
+          "exact": 0,
+          "normalized": 10,
+          "ordered_steps": 20,
+          "same_answer": 20,
+          "same_execution": 20,
+          "semantic": 10
+        },
+        "executed": 20,
+        "full": 20,
+        "generated": 20,
+        "joint_tokens": 0,
+        "model_calls": 0,
+        "n": 20,
+        "steps": 64,
+        "tools": 64,
+        "valid": 20
+      },
+      "G2": {
+        "comparisons": {
+          "exact": 0,
+          "normalized": 10,
+          "ordered_steps": 20,
+          "same_answer": 20,
+          "same_execution": 20,
+          "semantic": 10
+        },
+        "executed": 20,
+        "full": 20,
+        "generated": 20,
+        "joint_tokens": 0,
+        "model_calls": 0,
+        "n": 20,
+        "steps": 64,
+        "tools": 64,
+        "valid": 20
+      }
+    }
+  },
+  "fixtures": {
+    "synthetic_only": true,
+    "scenario_digest": "27a1b17c3bf6cb5a2a56761b2c6261aa5c308de889f02cb6aff53d04e1d2b763",
+    "arms": {
+      "A": 16,
+      "B": 16,
+      "C": 24,
+      "D": 8,
+      "E": 8,
+      "F": 8
+    },
+    "paired": 48,
+    "payload": 24,
+    "credit": 12
+  },
+  "design": "bac1cda3d7e935fa1c914dea1f5305452aa0f77d095217fe3addfba6ee54269e",
+  "inputs": "149bafc19f86b694ac6e24f9d582a54f11b4074567a921748045f7965f70ba18",
+  "grant_created": false,
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "research_dataset_eligible": false
+}

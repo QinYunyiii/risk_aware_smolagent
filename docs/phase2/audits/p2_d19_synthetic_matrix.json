@@ -1,0 +1,1370 @@
+{
+  "stage": "P2-D19-A",
+  "scope": "synthetic_offline_only",
+  "real_model_calls": 0,
+  "research_dataset_eligible": false,
+  "freeze_sha256": "d9254152a0a1d95a3f4a048801db80769424b4de7ba767b2ed2f00c44ab5329a",
+  "protocol_test_receipt_sha256": "7f8cd9ffaa38ad442a0caa0f1513a9e74b86add2ebe3d95181fbdb637c9d7e0f",
+  "rows": [
+    {
+      "slot": 1,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "de57d58cfdbb6f37a69f7c485da241a9437530e3db88abbdfd4a9116a5602100",
+          "initial": "94b6223a2e279280aefc551dd2ec4b8ba6fafbf91b5e3b7e6ecd25cfb9d002ca"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "8fabe38fd0624ef792e7d5d9a87e128d0688c862fba4de348217cf568e5ef7e4",
+          "initial": "94b6223a2e279280aefc551dd2ec4b8ba6fafbf91b5e3b7e6ecd25cfb9d002ca"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "c83a091f4f2b48c687caca5d1d9fad26ce171169dafed26e7beb15308838857c",
+          "initial": "94b6223a2e279280aefc551dd2ec4b8ba6fafbf91b5e3b7e6ecd25cfb9d002ca",
+          "audit_sha256": "3867c45ded9b8e2977b12f8cfda6809acb38840dcf1f3da2915b10fda48aa44a",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "f0aa7805f66eca86aa40cf75214ca80aada283a6f7e410a861d9df58177b9833"
+    },
+    {
+      "slot": 2,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "89ac0637a8509a278ac00dc00bf0b68793cb0a51e0baa6f9816f6c82fa13871e",
+          "initial": "06a1536f92916b11f43edd6327d70b814c005e74b5fdb072d6ae3750564d7ae6"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "faa46548919330a0a5e9c24ef0d57d13171ad941249aa3667239332434026906",
+          "initial": "06a1536f92916b11f43edd6327d70b814c005e74b5fdb072d6ae3750564d7ae6"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "878176d1e23b32fd47f6022d55f9a3f82428ab9b9da72fe51f35d7effb20eb8c",
+          "initial": "06a1536f92916b11f43edd6327d70b814c005e74b5fdb072d6ae3750564d7ae6",
+          "audit_sha256": "be593b37a3a0fb6b07229ec72e94b5b45afa1ed830878fce020710f163b2294b",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "a237794db241dc6a06cc580c76bfaae02e52ff97d0c8b05dfad7fcb0ea8bef43"
+    },
+    {
+      "slot": 3,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "5a7a19eac34e85550ab04ea3a7b5d3ba4aef11c3008ed021eb45e3f0dc63b373",
+          "initial": "f3431dd40c3b996840b19fbbf0b4fc6b9229d1e24248349039834029701fe735",
+          "audit_sha256": "cc7a83f6b1e33e49972a9d3589cf26afca6df10ba118dba0a69157324374d8ef",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "5a93ff7c298af9a4d7e2b9f73bcbeb15075330eed5aac741bf11e1a9778a5066",
+          "initial": "f3431dd40c3b996840b19fbbf0b4fc6b9229d1e24248349039834029701fe735",
+          "audit_sha256": "546742c0d008d7215104fa4862d8bbbf58d26b82d4a44a817184278f8f85a7e3",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "27c720c6919b4919b6fa4918c6df44dcf56c3919e3861d72f5e0d492859de45a",
+          "initial": "f3431dd40c3b996840b19fbbf0b4fc6b9229d1e24248349039834029701fe735",
+          "audit_sha256": "fa87a3c811ec09920d34b61b6a7e051d044ba6ce9ba74b011745bd9ca176174b",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "03d3bc5bbb510d0a099297f29d461f87cece48ae8e74b8260fcc5f16672071ef",
+          "initial": "f3431dd40c3b996840b19fbbf0b4fc6b9229d1e24248349039834029701fe735",
+          "audit_sha256": "33e023ddd02c53374800e60327c57d58431f84fcf97b66402d12ca71934c458b",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "13b45315fa7df33e14da09efa377745daa55e94b3bce2a339b9d0d90bbdfe351"
+    },
+    {
+      "slot": 4,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "32dca37e8b39c26da4d9a5bd04046625658ee6553146933fc7751d10d12538ad",
+          "initial": "6b77bf8a780e37c079a9783cb1b50a80293add680f2ae777b0952c69cf5d30c5"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "ca2355226083e892a42371a07d0bada859f70d201472600a2eb9807b71e5c068",
+          "initial": "6b77bf8a780e37c079a9783cb1b50a80293add680f2ae777b0952c69cf5d30c5"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "8cc81eb3a59d5c0087df7b7357011b655b94d2199c09928e487bb018488baaa0",
+          "initial": "6b77bf8a780e37c079a9783cb1b50a80293add680f2ae777b0952c69cf5d30c5",
+          "audit_sha256": "f242483fd1c6c670d87f2090f521a0380b3f18c40ae58530d72cbab7d35aefbe",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "08e3ae82e57f93106c144672663144af4156b6423aff00cc29c85c999fa15b46"
+    },
+    {
+      "slot": 5,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "1868a531f0b9ffac7f72cc871310a67896f4b98ab274088748c50b5c655a8b37",
+          "initial": "f80bc61038a4edbcdd5ebd5b4749b5658ee89130eadde92c2597fcd26c3631d5"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "11c76bf4195f001433062655ad2c83e8be30fd19e40b9e4693ba8e0200c2e1fd",
+          "initial": "f80bc61038a4edbcdd5ebd5b4749b5658ee89130eadde92c2597fcd26c3631d5"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "3f240f24f134d490f45ca8af7fcbd52fbf0e3fdea2a42ab3377f34f10f7ab8a5",
+          "initial": "f80bc61038a4edbcdd5ebd5b4749b5658ee89130eadde92c2597fcd26c3631d5",
+          "audit_sha256": "0ef8252725e50f9c7dd124d81a76b05a6d9ca1e7a43e10fe5379a60d4783c34d",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "c197c6e8004690885ccb7d2e345476066d15b07b79f4878a753e358162ae3c89"
+    },
+    {
+      "slot": 6,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "e79e8054b962b1919093f384079d20d193dbc578764302871ecf0f81b1c47629",
+          "initial": "3ed9628c35eed874074ebbefa97cac39d8f0638804784f91a620b74886e8e2f4",
+          "audit_sha256": "27b5be69e23d2ac061f45ac4ba038cefce8aa18954a065bc576c2f6c4196c15c",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "8320c6a87ada911a53ca40c07201edf373bf4aab84eb5352fd36de98c3427410",
+          "initial": "3ed9628c35eed874074ebbefa97cac39d8f0638804784f91a620b74886e8e2f4",
+          "audit_sha256": "04ae75ce373b5664cf0162af02815148d1b0024fc246e6eae0d537499d5bb37b",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "2221376a697e6b93592650e80ce838874f25562826f234aa5fec672942151f9f",
+          "initial": "3ed9628c35eed874074ebbefa97cac39d8f0638804784f91a620b74886e8e2f4",
+          "audit_sha256": "83e0f98280341f39896949b41855cf00b1ef98697e024d5b59d4f471aa36db00",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "cb0c3690109e05a6fb11422a7b200c99ef2f392a6ca871d8b7a928a8c73a4cfc",
+          "initial": "3ed9628c35eed874074ebbefa97cac39d8f0638804784f91a620b74886e8e2f4",
+          "audit_sha256": "c47f496c02bf7e0e06ee9fde25bc5e0803b0faca43c0a2dbc6f296209e848a67",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "ecd83a0151bccb7dbc75d6fad953745c2dfc5cdd772de92a3a388393f2e89646"
+    },
+    {
+      "slot": 7,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "c34804841b9cb2d0de02f643397570e03d2db86aef2fe2c36b852ab0ba9552e1",
+          "initial": "dec7aa1125f5a6ceb1411b93b118c29ab4799c5ad9e8d6093f919da117b2b6b9"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "a90d3288f07199d32cbd9998b494f6048e0fe5892d43f91a7139fd86cec5e78b",
+          "initial": "dec7aa1125f5a6ceb1411b93b118c29ab4799c5ad9e8d6093f919da117b2b6b9"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "aa5a67e5a03a5f5f11bd365f0da91d59c5f9ec48e42e03fc1458899424b6d3fa",
+          "initial": "dec7aa1125f5a6ceb1411b93b118c29ab4799c5ad9e8d6093f919da117b2b6b9",
+          "audit_sha256": "5134fdcc16004ab0d4f5d93e57f62223e66e0282c400d0cf9e778e28083c94ed",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "0b3debb61f83f52a5aefa970fc16e4e9dcd2ec10b87115966f48838a273f70d8"
+    },
+    {
+      "slot": 8,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "894e215850a2516ec14925628e71aedcaa6889ae8d2b57ae965d927e2244e8d1",
+          "initial": "08cfd1574f4b72e38fee3840920032f44359c04d992eab63c9885b1fe27adbfd"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "43b0fcbedff00e44d15e51d3ea635a20949326228280a5110cd7b6bdd57df8a6",
+          "initial": "08cfd1574f4b72e38fee3840920032f44359c04d992eab63c9885b1fe27adbfd"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "c059fd3bb121c05a0672776b893e0c24f15c27debaec479cb9e70dfd2b4899ce",
+          "initial": "08cfd1574f4b72e38fee3840920032f44359c04d992eab63c9885b1fe27adbfd",
+          "audit_sha256": "857be4940b0816f9128e99a7ebf11313528482dd68db4e86ad6c44b786427743",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "4106762bdc3592fb5bee503ca6ddc2dde562f2b9abebdd130072e021ab92759c"
+    },
+    {
+      "slot": 9,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "7179a0a3271f9b5c1b8ad4f3afa99899bf8b9068c7d904d505022ea3c6f8a7c2",
+          "initial": "9a6b1a783559f484be61ac54fcfcda5ecf215e65cc97454d1dddc9428365d860",
+          "audit_sha256": "c250aa96e5f3093a3255e7022bf2afe4aec0bedb52469122c34602168c5cbbc7",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "72db32ac4e7ddeeb8131e4168bfab4c604d0d3770839640d79736eceefbecae8",
+          "initial": "9a6b1a783559f484be61ac54fcfcda5ecf215e65cc97454d1dddc9428365d860",
+          "audit_sha256": "ce9ed6c8453d4076ff7aee11e60cb90c4766ff66535bf7e14b092e6a5a856234",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "fb4780674677fab50db0dd0694a030249a0ef807578fb776b16e133a3ac8e7a2",
+          "initial": "9a6b1a783559f484be61ac54fcfcda5ecf215e65cc97454d1dddc9428365d860",
+          "audit_sha256": "e5e9fc54f834605b57eecfe37a8a2f5058d550b23466d89a3f9974160104dbc3",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "422d1d73cc61b8859e4ba14c7ccbc9e82a12692ed2b29916e1a4a8f459f53e18",
+          "initial": "9a6b1a783559f484be61ac54fcfcda5ecf215e65cc97454d1dddc9428365d860",
+          "audit_sha256": "33bcb77b5c4f9cbdfbd16b3649f0648819a46ac1e68458874064afdf39fc441c",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "e4a1bf46c354d324a316242fa3e896e1a7791fdab7bb86c4b15dc5ba5c3c74d6"
+    },
+    {
+      "slot": 10,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "b3c93a7d928bfa9501f03ee28fa539cec368f321422be1e75c456e53b83ab265",
+          "initial": "76022ad334a6b8126c54c1258f8de656df218fedfd1e0ab09c4983111ae86b1b"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "c5fd100be952f3763077589283dfb51d53574d861997faba3f0e06b812689131",
+          "initial": "76022ad334a6b8126c54c1258f8de656df218fedfd1e0ab09c4983111ae86b1b"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "4d321acb5c655176928feb3491821cd0b80aef67328fef46f07764416f56a9e2",
+          "initial": "76022ad334a6b8126c54c1258f8de656df218fedfd1e0ab09c4983111ae86b1b",
+          "audit_sha256": "a68c2c765fd1f42307ff45648632008e53c70a23873c917de7b42e78d7275b5a",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "ddd614ea6978137fd793cf3c51b55ae12c6393ce80b56bf34a25bcfce32627d2"
+    },
+    {
+      "slot": 11,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "bfc3b0a49f4cbbda4996638b1239cef2c58a16ffc29fd3b000aac30c6bcac252",
+          "initial": "22e2d69414ad6d8a3efada4b6a37cfd3fbc3e82871caebb70e3bc80cecf37b51"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "4c9a24e11a614eeaf00b0337bed4dd41239e57a84efee37b8734afe605a609d3",
+          "initial": "22e2d69414ad6d8a3efada4b6a37cfd3fbc3e82871caebb70e3bc80cecf37b51"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "3f5af5d606a0d28ae9cf5fcea7fdf11110f3f6dea0fdfd02c84335d21841df2c",
+          "initial": "22e2d69414ad6d8a3efada4b6a37cfd3fbc3e82871caebb70e3bc80cecf37b51",
+          "audit_sha256": "05b03f55fa8db56e8156142a23c3e0a17eb295756f4e04e20542338b2d269076",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "e09aece5d68bd055668100dab85bc478546b78ca40dd53acdab0a3610e1d5383"
+    },
+    {
+      "slot": 12,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "6ccdf54acef9aa14d6f752e6e71b8397814c12110a6682a43ac5b84f90c9da4a",
+          "initial": "e38ff493b0851af36087b7cb24f142e8bffcf51b61fb24e63746eae86ca18aee",
+          "audit_sha256": "325c46a22ca1f9f873ffe7c86bb807bdc6acafaa51c5ac748c41037524fbd86e",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "f0957854e93ed4654c8f36acac1313fd91cedc75caa74f583eeb4f1e2000138d",
+          "initial": "e38ff493b0851af36087b7cb24f142e8bffcf51b61fb24e63746eae86ca18aee",
+          "audit_sha256": "e6e6154b63ed91f750d9ed5db924001b87cbb3a1eb2b52311ff40a3252bc26ac",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "866540b65bab9e26b8be002cc323ff8207a44376ecfd476a52c83c14edfd02e7",
+          "initial": "e38ff493b0851af36087b7cb24f142e8bffcf51b61fb24e63746eae86ca18aee",
+          "audit_sha256": "64e5d01a9a90a09cab747f167439a211c0c6d0edb8c48114b0c2e22eadaa3d91",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "98dc3246ce48ab9d8a689eb9ae7d0bccd63d3c042869a398b5764b472f38938e",
+          "initial": "e38ff493b0851af36087b7cb24f142e8bffcf51b61fb24e63746eae86ca18aee",
+          "audit_sha256": "a5396eafa2de6a2c1d6eec5eadf24ae7589d51050a80542833bbd823b445a13c",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "579a076b34eb738451dd2686f0a0c26cf8c8850f31d03a48c5ca0cbbfc704a08"
+    },
+    {
+      "slot": 13,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "7ff5c20430343477c75f83de66fe1caf83a2a67d3e9246d7efc577aaff3e18c0",
+          "initial": "dfc5c4b56a89c944fb4044f88237fe90cd6ce16f417cab68ceb65bd3b9796809"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "8847355832fd59b109dd3916bff8a18a04f0bd5c539ece1b9b584fa116f0944a",
+          "initial": "dfc5c4b56a89c944fb4044f88237fe90cd6ce16f417cab68ceb65bd3b9796809"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "0c481eb407abeeb488e48df53df9d641f673952cadb3edd99ca20c1ec8bf2995",
+          "initial": "dfc5c4b56a89c944fb4044f88237fe90cd6ce16f417cab68ceb65bd3b9796809",
+          "audit_sha256": "c40d54ace31fe75bc3ba7d211505b767b78453181447d1435e63e862138a7cba",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "6200dd874afb7262742369d13b95468b9dbc1e954359cb68e65a071e4c3aa1ad"
+    },
+    {
+      "slot": 14,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "f62358558378afb060e2c8d3d8fc06fd814e68b3f215ddcfe34af0b4f8316889",
+          "initial": "532a934084db5395186cff83f2d7328fe6fda4d85b611eeea3552e428f4cd3b1"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "58e61f17f0b295823a51ce8e01318b82310c922c0398c450138b30fab60844e0",
+          "initial": "532a934084db5395186cff83f2d7328fe6fda4d85b611eeea3552e428f4cd3b1"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "9e87dae8e6f06a12467ba40ab47335cfecfac56941e29a85792a4b22c4541d7b",
+          "initial": "532a934084db5395186cff83f2d7328fe6fda4d85b611eeea3552e428f4cd3b1",
+          "audit_sha256": "4b143fe2cae6be59a8ad78970804a06bf7f04ca5401f518b1c2ff547ac0961b6",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "50d27906984ad985c1cb194c20bb8597e57d775843ee6a0b06e69e39507b58f2"
+    },
+    {
+      "slot": 15,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "4eb9f1f517158a68433e6c01bd1b6afca0455baf30fe4d44527eabd0384c55fe",
+          "initial": "2f17b63dadd5144b7aa326007d8c2f5dde3a4a6729e2b5a3e59916fc399864f6",
+          "audit_sha256": "4b104272f4d58c98c8ef4d1c25616e826934436ab59cc5e4a8ce3862ce1a1537",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "fb8f232b4eeb3a69ed89dd6eb45a645a9cc5ef06199b3388fd085fef99afdeaf",
+          "initial": "2f17b63dadd5144b7aa326007d8c2f5dde3a4a6729e2b5a3e59916fc399864f6",
+          "audit_sha256": "bf6ee23dbe27380c36f67b50b953c74b1876c2c6bc9431b041279204389e8fef",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "c87a53333fa4b721186c19d5d9fb30827328731e8bda29ce5a945dad4627e6d9",
+          "initial": "2f17b63dadd5144b7aa326007d8c2f5dde3a4a6729e2b5a3e59916fc399864f6",
+          "audit_sha256": "ebbd1623533fd57d5f63835d9f9cf0b0e2d9e94058a1ffc6d69c4fc8e470947b",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "dbef161d815002243d47cc7feecb8929e44c4a1a1a5b21e27a89b193aba820f8",
+          "initial": "2f17b63dadd5144b7aa326007d8c2f5dde3a4a6729e2b5a3e59916fc399864f6",
+          "audit_sha256": "811a698c5c17b5a6b5ef19b6b4f53faa7392e75fb7e55e609c17933211ce680d",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "5e3c066f1249725795d7012ade51858df3b0a4ec6a5e27e74ecc8f3935ea06ce"
+    },
+    {
+      "slot": 16,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "ee9fa08f8b55a562cb46984712d49e7ac3b34eba184e43b797b1eed8d085c512",
+          "initial": "45afa0fd521a4ffc5c5c8040c7f6307301a2eccf079f2d1b1d6d8faf6e632266"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "5b9feeb6e2947b4b738132d6215a2c3eedd209786e5b1496711e86655fc58c07",
+          "initial": "45afa0fd521a4ffc5c5c8040c7f6307301a2eccf079f2d1b1d6d8faf6e632266"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "d0467974ded7e577f70a3b1fc9f1177fc3817f7f79b66a6a1bcff763bd04bae3",
+          "initial": "45afa0fd521a4ffc5c5c8040c7f6307301a2eccf079f2d1b1d6d8faf6e632266",
+          "audit_sha256": "ab9b5e960933c6ebc5a68aa7d338eb9fdd71f9f8357df5da253847b571731e27",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 2,
+          "new_step_transfer": 1,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "7a0eb2389f615e01cfa92a14a6379fad4db5bc79c1a82f1e9b297252c7556214"
+    },
+    {
+      "slot": 17,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "0ec8feef39403b4204ceeed311d862ea41795bb6c09a06750f1aadcc627dc09b",
+          "initial": "bdf832678082c7d8d87567015fd9294bcde8ec3734bd607cc3b450b9f9ed8d4e"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "2cf75d1af562e7f1eb8a76be7c1d6b30decac37971200864549b334389506544",
+          "initial": "bdf832678082c7d8d87567015fd9294bcde8ec3734bd607cc3b450b9f9ed8d4e"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "40f7a8d7335aa707a18862d393f01f96419e1eb4f1d395f5fd2a0879440927fb",
+          "initial": "bdf832678082c7d8d87567015fd9294bcde8ec3734bd607cc3b450b9f9ed8d4e",
+          "audit_sha256": "c2506eda7d17dc901766b3b2fab5c9ce8fcab9a8acd14e21f26cad56badd01d1",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "dd66dbbd0ef803a6e4974fa1d37924e086b4860ce701b3ded806e02c72542f8b"
+    },
+    {
+      "slot": 18,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "617c5d959e1616507a4cf5e05d87dea57a43664bac8a07be7f31e53a36c3fb05",
+          "initial": "a892e0b6677de8ead68f913f6455742303213e12d249e1b7cb67544a8b0511bd",
+          "audit_sha256": "f06b28c8b05ae940da9390df19d5ded183e85509c7bc3433f52465187ae12b91",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "f927d79ca62c830dbd38e3cc2660cab09a063d3a2b042ec5e338fcf4d386c99d",
+          "initial": "a892e0b6677de8ead68f913f6455742303213e12d249e1b7cb67544a8b0511bd",
+          "audit_sha256": "cb5ac182cc4928611d2766f2a855e35aeb89fc5675092a6c945f383115b8193e",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "cb36e0bbe5b47c8a5095f8899c4300dde13a6552788bc8699191f12449f7f00a",
+          "initial": "a892e0b6677de8ead68f913f6455742303213e12d249e1b7cb67544a8b0511bd",
+          "audit_sha256": "95762f43d420dc682982237cf7edda504c9626170029327d59132f8aa16bca18",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "0a8083dc5489fca621505e526ad9436aaa319680e6eb2960e6b877ea235c395d",
+          "initial": "a892e0b6677de8ead68f913f6455742303213e12d249e1b7cb67544a8b0511bd",
+          "audit_sha256": "02f31d71b5f0fa4d59873d7f505c6be98f1a766b425a7a6195abd383016813a8",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "2ee9b765e4aa6524578d8708050ebdd434e08bcd7721afe0b8dcbf77bdad3d36"
+    },
+    {
+      "slot": 19,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "73e56669599efa46339b6da74117952b4c326f6dbf950dcfebe9b0c2c9f4690b",
+          "initial": "1a07a581d3885ffc32b30faabbeac16d08635ad45074247b7baefe17cb1afcb1"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "b6b8b4ac9e22ae2de6bddf557c2ec6afef33bdbcf4a17c26c4b6d96d9f052c48",
+          "initial": "1a07a581d3885ffc32b30faabbeac16d08635ad45074247b7baefe17cb1afcb1"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "7d5181a530ed3ac38052668b06d0d414335eb5466d636e548c7ae7d90037a611",
+          "initial": "1a07a581d3885ffc32b30faabbeac16d08635ad45074247b7baefe17cb1afcb1",
+          "audit_sha256": "ad22dd367b1ae66f0ad2b23da395d0665186a4e424c734800c2cceab7505d0e0",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "e5335d7154f78ca4fa60e2281b4132dd685ea0cf2c2576890eac14a8ad7d7046"
+    },
+    {
+      "slot": 20,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "7d763d46bb2876d9115976febddc445a74757d2f26eee6486f826bdd6617b995",
+          "initial": "d32e06abf71ab9fbe11d9606b548ec4dd202c96194e8166423705d931f922eb6"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "4bf87bd7bca0191f60c10477302c736c7da0cdf3fae10f2f8bbc367fdaaa4cd6",
+          "initial": "d32e06abf71ab9fbe11d9606b548ec4dd202c96194e8166423705d931f922eb6"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "6ea3df6ba24052f74f7b2ee859dbf1ea84d4759e933aba355b8ec73b7ad4cff2",
+          "initial": "d32e06abf71ab9fbe11d9606b548ec4dd202c96194e8166423705d931f922eb6",
+          "audit_sha256": "f776adb0130781949be79a86a550bf59650b25e79a3ec33529430a2c6a461675",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "1912a6b6010a973eccabf38ccb53adde91e9e68dc663719875706617b90450de"
+    },
+    {
+      "slot": 21,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "67bd7f56fcd922917f8a0f8d0536f9da871d89fe744dc1146f3eda19a304e956",
+          "initial": "c9fb1b5ba250616b10bf512bee60c74c2999a4e70b27b28713922d20e15fc58e",
+          "audit_sha256": "ec80d69aea0feb1bf7b8228eb3ab130f2f2ec2f010edfeeb4360af6261e8389d",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "191d2e1e0a22f18f3df79fea21e6545bf99e75f41b374ad57759e369a833bb21",
+          "initial": "c9fb1b5ba250616b10bf512bee60c74c2999a4e70b27b28713922d20e15fc58e",
+          "audit_sha256": "86ce1965f39f530f731bd267c783e8d6d8198618b06adbea44afdda559334502",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "e16cc90432306dd1b7d37b2eef982a92d2be78aae7dca7780b1f4b1c5fae6e77",
+          "initial": "c9fb1b5ba250616b10bf512bee60c74c2999a4e70b27b28713922d20e15fc58e",
+          "audit_sha256": "5ec8daf67c896ca05d344e46af906e2f648efc100c33838254dee552c772d051",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "f09526d536c80c50f1cadeb16124dd860fea8b754f1480fc5c9272009342f9a6",
+          "initial": "c9fb1b5ba250616b10bf512bee60c74c2999a4e70b27b28713922d20e15fc58e",
+          "audit_sha256": "04dea52a2e16aaaf09024a0b5f10293beb962dfe0d0e10778f7559c931e1b4d1",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 2,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "c93e742e2b1d2c42eeff2fc514382917790ecba73482f45c45183881a7ed0f46"
+    },
+    {
+      "slot": 22,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "ae832b3d5289eabd89eca412835a26c756ae344d128888d3468f148c4dd9ffeb",
+          "initial": "e292bcdff1f14fe46669e6d237e8638102de7137df6b7cf101bf9d6b52a3793f"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "c37f6c8737c0163da1bae7cdd9e439c825907378ff2fb04a35bf34833539ad2a",
+          "initial": "e292bcdff1f14fe46669e6d237e8638102de7137df6b7cf101bf9d6b52a3793f"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "60e87015c7f69b251ff893f28170242495cc5963ccd4054a0b37e519e3e8bd1c",
+          "initial": "e292bcdff1f14fe46669e6d237e8638102de7137df6b7cf101bf9d6b52a3793f",
+          "audit_sha256": "3b977235384e86a1f6f126d80d2422f80dd4e340c457fa1562c1f0d63d4a549e",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "022757ca82bcfc95d128873cf4372ba83df35f16131473ccdb495e4c50a5905b"
+    },
+    {
+      "slot": 23,
+      "assigned": "ABC",
+      "fixture_extra": null,
+      "branches": {
+        "A": {
+          "status": "VERIFIED",
+          "result_sha256": "3f2c3082d4c4a171633ba3a4791d5d432fa1c4cbeee841b878f3496e9545e299",
+          "initial": "7a5fde5406e937a8f36f27c68ca1e0a9325274a4e40036cd55f99fbc517029ed"
+        },
+        "B": {
+          "status": "VERIFIED",
+          "result_sha256": "d7f27575a90de3ae27516ee36a9637e03bf87e7c7a7d9c2add147a2cb60516dc",
+          "initial": "7a5fde5406e937a8f36f27c68ca1e0a9325274a4e40036cd55f99fbc517029ed"
+        },
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "5c155bd3e4a20b556278813b203d1029925b064a14522ccca1f9a4e137f00db2",
+          "initial": "7a5fde5406e937a8f36f27c68ca1e0a9325274a4e40036cd55f99fbc517029ed",
+          "audit_sha256": "3ecf34f0fb461f45b79ab751dbfa9762f0ab7701b5a7ef30f7838ec1593e795e",
+          "tools": 3,
+          "historical_obligations": 1,
+          "history_payload": 1,
+          "new_step_transfer": 2,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 3,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "34380817572cd5d431dc22de870b347a42c84bb88dfdfe8fd1238f3e54ce306e"
+    },
+    {
+      "slot": 24,
+      "assigned": "CDE",
+      "fixture_extra": "F",
+      "branches": {
+        "C": {
+          "status": "VERIFIED",
+          "result_sha256": "06e88187f63a8b88055ccae4131326da8bb38763369e976cbecb34b1ce08346d",
+          "initial": "aa55e6ca6123f1dfb2bff02d269dcdb2f989284de099f950743ac2118b0589d2",
+          "audit_sha256": "9ad9d80040b3d76d359f0dfb5b0070b0c007cf214c3314dc14c45072369dfe24",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "D": {
+          "status": "VERIFIED",
+          "result_sha256": "03f5d3bbd68556167dce1eb708a16369cd20c4836caa98df52d431331380b704",
+          "initial": "aa55e6ca6123f1dfb2bff02d269dcdb2f989284de099f950743ac2118b0589d2",
+          "audit_sha256": "d36cc41843a51a0cd3661fea1ccd4b8dce9d658bf010713d5cd1eb5ad1d9a818",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        },
+        "E": {
+          "status": "VERIFIED",
+          "result_sha256": "12b1ab640a86124d8d13997d9284e4882f3fc154b0686b81f37de4b3ac384e1c",
+          "initial": "aa55e6ca6123f1dfb2bff02d269dcdb2f989284de099f950743ac2118b0589d2",
+          "audit_sha256": "1e05b1b3574e646b68df1f25af8b5de79a1317a6c28499f5c67604d4dd44d716",
+          "tools": 4,
+          "historical_obligations": 0,
+          "history_payload": 1,
+          "new_step_transfer": 3,
+          "path_acquisition": 0,
+          "recomputation": 0,
+          "verification_only": 0
+        },
+        "F": {
+          "status": "VERIFIED",
+          "result_sha256": "d56bc6f0c9ed00d7ae5104c2ca29f363f3ffe4b68831e13538ee440b89fbed52",
+          "initial": "aa55e6ca6123f1dfb2bff02d269dcdb2f989284de099f950743ac2118b0589d2",
+          "audit_sha256": "a09a2c60207133777371aaead13c6448c905b26e20880abb238819107946845c",
+          "tools": 5,
+          "historical_obligations": 0,
+          "history_payload": 0,
+          "new_step_transfer": 4,
+          "path_acquisition": 1,
+          "recomputation": 1,
+          "verification_only": 0
+        }
+      },
+      "diagnostic": {
+        "G1": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        },
+        "G2": {
+          "valid": true,
+          "executed": true,
+          "full": true,
+          "tools": 4,
+          "model_calls": 0
+        }
+      },
+      "diagnostic_sha256": "e8782ebd224cecc851cb7af776b13b649bb53c25c650d80be04f59ec7d8233ed"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "stage": "P2-D19-A",
+  "engineering_only": true,
+  "live_authorization": false,
+  "split": "train",
+  "cohorts": {"ABC": 16, "CDE": 8},
+  "fixture_only": ["F"],
+  "diagnostic_only": ["G1", "G2"],
+  "seeds": {"instances": 20261219, "order": 20261220, "fault": 20261210, "model": 20261118},
+  "source_maximum": {"model_requests": 3, "joint_tokens": 27648, "tool_attempts": 3, "agent_steps": 3, "wall_seconds": 90},
+  "budget": {"model_requests": 376, "joint_tokens": 2558464, "tool_attempts": 464, "agent_steps": 608, "http_requests": 400, "ssh_connections": 73, "cpu_rpc": 864},
+  "one_source_per_slot": true,
+  "automatic_retries": 0,
+  "replacement_slots": 0,
+  "stop_on_infrastructure_censoring": true,
+  "research_questions": {
+    "RQ0": {"primary": "valid deterministic plan fraction", "secondary": ["execution", "full verification"], "denominator": "all eligible checkpoints per cohort and template"},
+    "RQ1": {"primary": ["paired delivery C-A", "paired delivery C-B"], "secondary": ["verified paired difference", "valid candidate coverage"], "denominator": "assigned and audited system pairs"},
+    "RQ2": {"primary": "independent C and B recovery given failed A", "secondary": ["net independent recovery", "joint sensitivity bounds"], "denominator": "verified ACB triples with A=0"},
+    "RQ3": {"primary": ["paired delivery C-D", "paired valid candidate coverage C-E"], "secondary": ["paired delivery C-E", "history input and obligation credit"], "denominator": "assigned and audited mechanism pairs"}
+  },
+  "inference": "descriptive engineering contrasts only, no confirmatory tests",
+  "timing_seconds": {"window": 18000, "guard": 8, "preflight": 900, "task": 900, "cleanup": 120, "batch_close": 60}
+}

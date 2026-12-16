@@ -1,0 +1,12 @@
+{
+  "suite": "d18_new",
+  "exit_code": 0,
+  "freeze_sha256": "d9254152a0a1d95a3f4a048801db80769424b4de7ba767b2ed2f00c44ab5329a",
+  "code_hashes_sha256": "139b255312d25b32864e62ee22d7410185decec6c41600090c7a3d5ebfa11f14",
+  "nodeids_sha256": "1b003a77b0eda0dd9962abd31f972178e67dbec549c11c5de7572a6b0ea2c27f",
+  "junit_sha256": "822469a31b2d709a4e7b6fa07fea0943773789bddc844cccf9115de07ccd1648",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true
+}

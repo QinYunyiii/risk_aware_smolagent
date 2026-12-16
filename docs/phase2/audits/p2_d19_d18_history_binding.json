@@ -1,0 +1,27 @@
+{
+  "schema": "d19_d18_history_v1",
+  "batch_id": "p2_d18_20261215T171552Z_7f2f8c6c",
+  "private_commits": [
+    "2f36e247f20583d4af506d11db23d711614a8432",
+    "9cf0169cfda49768ed97be5764e0888c205c1ffa",
+    "9d6aa809703883b1166aab3e4279714c3320bd14"
+  ],
+  "public_commits": [
+    "5b8bda4024d33be0dd2e3adf21d89430b29241d1",
+    "79ed8086dd33f274b7943a30e364a81d82b48760",
+    "bfdfed8ea3b49737389ce07a5c40cc15a040a5bd"
+  ],
+  "public_files": {
+    "docs/phase2/audits/p2_d18_test_results.json": "c730c5603a8e19ca15cd1597834dba3ae8e41fd8f13f135b792a3f3cadf7e822",
+    "docs/phase2/audits/p2_d18_inputs_20261216.json": "fd3bde547d6aa546c579acf952e18627cd5835ca5691926c96cc9bb08c7dc6fb",
+    "docs/phase2/audits/p2_d18_engineering_review.json": "b1be6300682163fc5b2d8fca1f71d82fde3475146ab7eed1c2b34d2701b08602",
+    "docs/phase2/audits/p2_d18_public_registration.json": "641b6480c8d2e8af2cb49c74b57e94e091a7da3953c2e89784133cb6032cd099",
+    "docs/phase2/audits/p2_d18_live_20261216_results.json": "ac286bd3e7b6e09beb169c730d766c673425267c3bea241be36c5140f49a8200",
+    "docs/phase2/audits/p2_d18_comparable_slots_20261216.json": "7d217195c547152e9ba9edab5332694d6a12e436832dd3e082dde0ad2817d968",
+    "docs/phase2/audits/p2_d18_evidence_20261216.json": "bdaec2f24457c98f2be6bffafab5de8beb7fdd8089705eb8bad55e390216d49e",
+    "docs/phase2/p2_d18_pilot.md": "c973719f8d6687dd254c84f92b8bf9c005fb01265e46a37a0bac6bdad91ce13c"
+  },
+  "original_review_digest": "033851f893d298211162c3683b4372de31c0437773fbbc9996bf1358c9f9083e",
+  "validation_hash": "40989c28ffe211093695e34437a236acc18a0f9ba31067356631a5a07f9fa17f",
+  "scope_sha256": "b3c642851985cd24a984ae4bf510ef8a47170ed8ca9b7c43fcc032e9d76b2784"
+}

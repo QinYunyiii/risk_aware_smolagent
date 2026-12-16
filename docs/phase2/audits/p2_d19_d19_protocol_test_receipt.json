@@ -1,0 +1,13 @@
+{
+  "suite": "d19_protocol",
+  "exit_code": 0,
+  "freeze_sha256": "d9254152a0a1d95a3f4a048801db80769424b4de7ba767b2ed2f00c44ab5329a",
+  "code_hashes_sha256": "139b255312d25b32864e62ee22d7410185decec6c41600090c7a3d5ebfa11f14",
+  "nodeids_sha256": "87c0b76fc2574149f4c7a2946c5ed7e8c6228ed4b641a707fdab79926c306830",
+  "junit_sha256": "72910377ec397062db46edec7b00d05ee70a783198aad71b1a636b39ee283ac0",
+  "scenario_sha256": {},
+  "real_network_operations": 0,
+  "production_nonce_claims": 0,
+  "synthetic_fixture_only": true,
+  "archived_d18_read_only": false
+}
