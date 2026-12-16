@@ -1,0 +1,271 @@
+{
+  "schema": "p2_d19_public_registration_v1",
+  "stage": "P2-D19",
+  "batch_id": "p2_d19_20261216T064924Z_220750d4",
+  "registration_only": true,
+  "execution_commit": "15791c057d779c81d9d3e88a4f2da8b2137f4b42",
+  "public_code_commit": "1da87dd0669bf3752bc666c46e1a2a522565a1bf",
+  "manifest_sha256": "851cbc0bc3bf3d0d1d4308c9e5574e425f5b48db152b197820bc7ff0590f706d",
+  "acceptance_sha256": "3be69edbe60f99c8c645d126408ef286cc202919090dbc21bf51a71c42d1ab77",
+  "freeze_sha256": "5dd0d949d7e78601ae95c4fb2357ac594333afa94bfab75d285832540c927c5c",
+  "dependencies_sha256": "d8e95fc888e258afa579a79dfba4303719986179583286e47e2c1dc130cdb1f0",
+  "inputs_sha256": "149bafc19f86b694ac6e24f9d582a54f11b4074567a921748045f7965f70ba18",
+  "analysis_plan_sha256": "d1219717c6828ada02c5902766fef7cbfe61d83d1a40f7b0ae4387a691a877aa",
+  "analysis_script_sha256": "64e093291dca0a8df60629715b97583bf89bcc74d98885cedff77c34ed8664c2",
+  "confirmation_scope": "local_project_delegation",
+  "actual_terminal_confirmation_required": false,
+  "automatic_retries": 0,
+  "production_nonce_claims": 0,
+  "batch_limits": {
+    "tasks": 24,
+    "sequential": true,
+    "attempts_per_slot": 1,
+    "replacements": 0,
+    "temporary_forward_ssh": 1,
+    "identity_ssh": 48,
+    "cpu_ssh": 24,
+    "GET": 24,
+    "weight_read_bytes": 393157209168,
+    "model_requests": 376,
+    "joint_tokens": 2558464,
+    "tool_attempts": 464,
+    "agent_steps": 608,
+    "wall_seconds": 18000,
+    "http_requests": 400,
+    "ssh_connections": 73,
+    "cpu_rpc": 864
+  },
+  "expires_after_seconds": 18000,
+  "epr_request_contract": {
+    "arms": {
+      "C": {
+        "prompt": "8ab6eea327a5b588a58387de2d92f0ac2e77b873f1d29a165858df729ff8f7e1",
+        "reuse": true,
+        "strong": true
+      },
+      "D": {
+        "prompt": "336e6928885d56b5d08fa59cd122e044c79cc24c9224ceb881dd88ca5a63e23a",
+        "reuse": false,
+        "strong": true
+      },
+      "E": {
+        "prompt": "8ab6eea327a5b588a58387de2d92f0ac2e77b873f1d29a165858df729ff8f7e1",
+        "reuse": true,
+        "strong": false
+      }
+    },
+    "final_sha256": "98bf3449672575f2b7c5f428be97ec43f7aa4b8fc0b7b594f4bbd992767ac375",
+    "inputs": "149bafc19f86b694ac6e24f9d582a54f11b4074567a921748045f7965f70ba18",
+    "design": "bac1cda3d7e935fa1c914dea1f5305452aa0f77d095217fe3addfba6ee54269e",
+    "freeze": "d9254152a0a1d95a3f4a048801db80769424b4de7ba767b2ed2f00c44ab5329a",
+    "audit": "d8a8bdff20a268bc14ab50845d8cae67679625163a212969d49029542725d8a7",
+    "analysis": "d1219717c6828ada02c5902766fef7cbfe61d83d1a40f7b0ae4387a691a877aa"
+  },
+  "execution_order": {
+    "ABC": [
+      "CONTINUE",
+      "EPR",
+      "REPLAN"
+    ],
+    "CDE": [
+      "EPR",
+      "EPR_D",
+      "EPR_E"
+    ]
+  },
+  "roster": [
+    {
+      "slot": 1,
+      "cohort": "ABC",
+      "task_id": "d19_595bcb3005c4520a1b45",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 2,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 2,
+      "cohort": "ABC",
+      "task_id": "d19_2a6b4c133f50dd8c51b4",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 2,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 3,
+      "cohort": "CDE",
+      "task_id": "d19_cdf8560843e008befe5b",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 2,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 4,
+      "cohort": "ABC",
+      "task_id": "d19_97f306f8127358ee7c73",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 2,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 5,
+      "cohort": "ABC",
+      "task_id": "d19_2655fae951ca11b7bd6e",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 1,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 6,
+      "cohort": "CDE",
+      "task_id": "d19_1659b1a933e4e24ad6fc",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 2,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 7,
+      "cohort": "ABC",
+      "task_id": "d19_9ad1136c3411539df3d0",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 2,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 8,
+      "cohort": "ABC",
+      "task_id": "d19_24df310c28a6b501b218",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 1,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 9,
+      "cohort": "CDE",
+      "task_id": "d19_bf4fc060950782453fa4",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 1,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 10,
+      "cohort": "ABC",
+      "task_id": "d19_11c06cea8c730b8ca80b",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 1,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 11,
+      "cohort": "ABC",
+      "task_id": "d19_d55bbc6adb288ede0a0d",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 1,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 12,
+      "cohort": "CDE",
+      "task_id": "d19_4433736c0deac52eff29",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 1,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 13,
+      "cohort": "ABC",
+      "task_id": "d19_3a6b03ab83cc8aeddd08",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 2,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 14,
+      "cohort": "ABC",
+      "task_id": "d19_bb2552b66eb1abbf3173",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 1,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 15,
+      "cohort": "CDE",
+      "task_id": "d19_d2d7bc8636e92beb3ff4",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 2,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 16,
+      "cohort": "ABC",
+      "task_id": "d19_d6173d69d998f9f33430",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 2,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 17,
+      "cohort": "ABC",
+      "task_id": "d19_ecbb29beaa56c2e408cb",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 2,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 18,
+      "cohort": "CDE",
+      "task_id": "d19_59c1c71cbda9edd3fbec",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 1,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 19,
+      "cohort": "ABC",
+      "task_id": "d19_5430191432db8115dd5f",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 1,
+      "fault": "F2_API_503"
+    },
+    {
+      "slot": 20,
+      "cohort": "ABC",
+      "task_id": "d19_ab9a30aa86037d30f51b",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 1,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 21,
+      "cohort": "CDE",
+      "task_id": "d19_f91369eeb3b917203335",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 2,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 22,
+      "cohort": "ABC",
+      "task_id": "d19_165de3b1d1ec36e62f1b",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 1,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 23,
+      "cohort": "ABC",
+      "task_id": "d19_5c38d729098cdc89d749",
+      "template": "epr19_data_three_filter_group_sum",
+      "position": 2,
+      "fault": "F1_TIMEOUT"
+    },
+    {
+      "slot": 24,
+      "cohort": "CDE",
+      "task_id": "d19_0993f80b8b71d22432ce",
+      "template": "epr19_data_shared_prefix_dual_scope",
+      "position": 1,
+      "fault": "F1_TIMEOUT"
+    }
+  ],
+  "research_dataset_eligible": false
+}
